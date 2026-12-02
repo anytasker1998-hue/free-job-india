@@ -498,8 +498,27 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   showPage('home');
   if(section==='Latest Jobs'){$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';renderLive(window.__allApprovedJobs||{});$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(section==='Last Date Reminder'){renderLive(window.__allApprovedJobs||{});$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(section)){renderExamUpdates(section);return;}
   $('homePage').querySelector('h2').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
 }));
+async function renderExamUpdates(section){
+ const category=section;
+ $('homePage').querySelector('h2').textContent=section+' — Official Updates';
+ $('liveJobs').innerHTML='<p class="small">सरकारी वेबसाइटों से अपडेट लोड हो रहे हैं...</p>';
+ $('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
+ try{
+  const response=await fetch('./data/exam-updates.json?'+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Feed unavailable');
+  const feed=await response.json();
+  const items=(feed.items||[]).filter(item=>item.category===category);
+  const cards=items.map(item=>'<article class="job"><h3>'+escapeHtml(item.title)+'</h3><p class="org">'+escapeHtml(item.source)+'</p><p class="job-meta">'+escapeHtml(item.category)+' · Official source</p><p><a class="action" href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer">Official Notice / Open Link</a></p></article>').join('');
+  const checked=feed.generatedAt?'Last checked: '+new Date(feed.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'Automatic collection is waiting for its first successful run.';
+  const sources=(feed.sources||[]).map(source=>'<li><a href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.name)+'</a></li>').join('');
+  $('liveJobs').innerHTML='<p class="notice">Automatic public-link collection · '+escapeHtml(checked)+'. कृपया आवेदन/तारीख की पुष्टि मूल सरकारी वेबसाइट पर करें।</p>'+(cards||'<p class="small">इस श्रेणी में अभी कोई matching official update नहीं मिला। नीचे दिए गए official portals देखें।</p>')+'<div class="panel"><h3>Official source websites</h3><ul class="resource-links">'+sources+'</ul></div>';
+ }catch(error){
+  $('liveJobs').innerHTML='<p class="notice">Automatic updates अभी लोड नहीं हो पाए। कृपया नीचे दिए गए official portals देखें।</p><p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC</a> · <a href="https://www.nta.ac.in/NoticeBoardArchive" target="_blank" rel="noopener">NTA</a> · <a href="https://www.ossc.gov.in/Public/OSSC/Default.aspx" target="_blank" rel="noopener">OSSC</a> · <a href="https://www.osssc.gov.in/Public/OSSSC/Default.aspx" target="_blank" rel="noopener">OSSSC</a> · <a href="https://opsc.gov.in/Public/OPSC/Default.aspx" target="_blank" rel="noopener">OPSC</a></p>';
+ }
+}
 $('archiveBack').onclick=()=>showPage('home');
 $('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();renderLive(window.__allApprovedJobs||{});});
 $('homeSearch').addEventListener('input',()=>renderLive(window.__allApprovedJobs||{}));
