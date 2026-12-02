@@ -3,17 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="author" content="Free Job India">
-<meta name="googlebot" content="index,follow">
-<link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://anytasker1998-hue.github.io/free-job-india/">
-<meta name="twitter:card" content="summary">
+<meta name="description" id="metaDescription" content="Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India.">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#17365d">
-<meta property="og:title" content="Free Job India | Latest Government & Private Jobs">
-<meta property="og:description" content="Government and private job notifications, admit cards, results and employment updates.">
+<meta property="og:title" id="ogTitle" content="Free Job India | Latest Government & Private Jobs">
+<meta property="og:description" id="ogDescription" content="Government and private job notifications, admit cards, results and employment updates.">
+<link rel="canonical" id="canonicalUrl" href="https://anytasker1998-hue.github.io/free-job-india/">
 <title>Free Job India | Latest Government & Private Jobs</title>
 <style>
 :root{--saffron:#ff9933;--white:#fff;--green:#138808;--navy:#17365d;--ink:#172033;--muted:#667085;--bg:#f5f7fa;--line:#dce3eb}
@@ -77,15 +72,6 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .home-hero{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 2px 9px #00000008}
 .home-hero h2{margin:0 0 6px}.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.home-search input{margin:0}.home-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.home-section-title h2{margin:0}.home-section-title span{font-size:12px;color:var(--muted)}
 #closingSoonJobs .job{border-top-color:#d92d20}.job-deadline{font-size:12px;font-weight:700;color:#b42318;margin-top:8px}.job-meta{font-size:12px;color:var(--muted)}
-.home-quicklinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.home-quicklinks button{background:#fff;color:var(--navy);border:1px solid var(--line);text-align:center;padding:11px 7px;font-size:13px}
-.home-quicklinks button:hover,.home-quicklinks button.active{background:#fff1e2;border-color:var(--saffron)}
-.job-category{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf3fb;color:#174b87;font-size:11px;font-weight:700;margin-bottom:8px}
-.job-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#todayJobs .job{border-top-color:var(--green)}
-select{font:inherit;padding:10px 11px;margin:4px 0;width:100%;border:1px solid #ccd4df;border-radius:6px;background:#fff}
-.theme-dark select{background:#252c36;color:#f3f5f7;border-color:#46505e}
-@media(max-width:520px){.home-quicklinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .theme-dark .home-hero{background:#1b2028;border-color:#343b46}
 @media(max-width:600px){.home-search{grid-template-columns:1fr}.home-search button{width:100%}}
 
@@ -131,7 +117,6 @@ select{font:inherit;padding:10px 11px;margin:4px 0;width:100%;border:1px solid #
 
 #archiveList details{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}#archiveList summary{font-weight:700;cursor:pointer}.theme-dark #archiveList details{border-color:#46505e}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Free Job India","url":"https://anytasker1998-hue.github.io/free-job-india/","description":"Government and private job notifications, admit cards, results and career resources across India."}</script>
 </head>
 <body>
 <header>
@@ -195,27 +180,19 @@ select{font:inherit;padding:10px 11px;margin:4px 0;width:100%;border:1px solid #
         <button type="submit">Search Jobs</button>
       </form>
     </div>
-    <div class="home-quicklinks" aria-label="Job categories">
-      <button type="button" data-category="government">Government Jobs</button>
-      <button type="button" data-category="private">Private Jobs</button>
-      <button type="button" data-category="admit">Admit Card</button>
-      <button type="button" data-category="result">Results</button>
-      <button type="button" data-category="answer">Answer Key</button>
-      <button type="button" data-category="syllabus">Syllabus</button>
-    </div>
     <div class="panel">
-      <div class="home-section-title"><h2>Closing Soon</h2><span>अगले 7 दिनों में अंतिम तारीख</span></div>
+      <div class="home-section-title"><h2>Closing Soon</h2><span>अंतिम तारीख नजदीक</span></div>
       <div id="closingSoonJobs" class="jobs"><p class="small">Closing soon jobs लोड हो रही हैं...</p></div>
-    </div>
-    <div class="panel">
-      <div class="home-section-title"><h2>Today Updates</h2><span>आज जोड़ी गई पोस्ट</span></div>
-      <div id="todayJobs" class="jobs"><p class="small">आज की अपडेट लोड हो रही हैं...</p></div>
     </div>
     <div class="panel">
       <div class="home-section-title"><h2 data-i18n="jobheading">Latest Government & Private Jobs</h2><span>नई नौकरी सबसे ऊपर</span></div>
       <p class="small" data-i18n="jobintro">नई भर्तियाँ, योग्यता, पदों की संख्या और आवेदन लिंक यहाँ देखें।</p>
       <div id="liveJobs" class="jobs">नौकरियाँ लोड हो रही हैं...</div>
     </div>
+    <section id="jobDetailPage" class="panel hidden" aria-live="polite">
+      <button type="button" class="back-button" id="jobDetailBack">← Back to Jobs</button>
+      <div id="jobDetailContent"></div>
+    </section>
   </section>
   <section id="archivePage" class="hidden"><div class="panel"><button type="button" class="back-button" id="archiveBack">← Back to Jobs</button><h2>Job Archive</h2><p class="small">Purani posted jobs ko month aur year ke hisab se dekhein.</p><div id="archiveList">Archive load ho raha hai...</div></div></section>
 
@@ -236,7 +213,6 @@ select{font:inherit;padding:10px 11px;margin:4px 0;width:100%;border:1px solid #
         <p class="notice" data-i18n="postnotice">आपकी भेजी गई नौकरी Admin Approval के बाद ही Live Jobs में दिखाई देगी।</p>
         <form id="postForm" class="form-grid">
           <label class="full"><span data-i18n="jobtitle">Job Title / भर्ती का नाम</span><input id="title" data-i18n-placeholder="jobtitle" placeholder="Job Title / भर्ती का नाम" required maxlength="120"></label>
-          <label class="full"><span>Job Category / पोस्ट का प्रकार</span><select id="jobCategory" required><option value="government">Government Job</option><option value="private">Private Job</option><option value="admit">Admit Card</option><option value="result">Result</option><option value="answer">Answer Key</option><option value="syllabus">Syllabus</option><option value="examdate">Exam Date / Notice</option></select></label>
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
@@ -264,8 +240,6 @@ select{font:inherit;padding:10px 11px;margin:4px 0;width:100%;border:1px solid #
         <button id="logoutBtn" type="button">Logout</button>
         <h3>Pending Posts</h3>
         <div id="pendingJobs" class="jobs"></div>
-        <h3 style="margin-top:22px">Expired / Archived Posts</h3>
-        <div id="adminExpiredJobs" class="jobs"></div>
       </div>
     </div>
   </section>
@@ -492,27 +466,17 @@ function showPage(name){
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-navs.home.onclick=()=>{showPage('home');activeCategory='all';$('homePage').querySelector('.home-section-title h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));renderLive(window.__allApprovedJobs||{});};
+navs.home.onclick=()=>{showPage('home');$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));renderLive(window.__allApprovedJobs||{});};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
 // Menu labels are ready for future dedicated sections; currently keep job listings on the home page.
-let activeCategory='all';
-const navCategoryMap={'Latest Jobs':'all','Admit Card':'admit','Results':'result','Answer Key':'answer','Syllabus':'syllabus','Exam Dates':'examdate','Last Date Reminder':'closing','Jobs by Category':'all'};
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
   if(btn.dataset.info==='Job Archive'){showPage('archive');renderArchive(window.__allApprovedJobs||{});return;}
-  showPage('home');const cat=navCategoryMap[btn.dataset.info]||'all';activeCategory=cat;
-  $('homePage').querySelector('.home-section-title h2').textContent=btn.dataset.info;
-  renderLive(window.__allApprovedJobs||{},cat);
-  if(cat==='closing')$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});else $('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
-}));
-document.querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b===btn));
-  showPage('home');activeCategory=btn.dataset.category;$('homePage').querySelector('.home-section-title h2').textContent=btn.textContent;
-  renderLive(window.__allApprovedJobs||{},activeCategory);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
+  showPage('home');$('homePage').querySelector('h2').textContent=btn.dataset.info+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी जल्द जोड़ी जाएगी।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 $('archiveBack').onclick=()=>showPage('home');
-$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();renderLive(window.__allApprovedJobs||{},activeCategory);});
-$('homeSearch').addEventListener('input',()=>renderLive(window.__allApprovedJobs||{},activeCategory));
+$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();renderLive(window.__allApprovedJobs||{});});
+$('homeSearch').addEventListener('input',()=>renderLive(window.__allApprovedJobs||{}));
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   showPage('home');
@@ -521,85 +485,115 @@ document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('cli
   const all=window.__allApprovedJobs||{};
   const stateNames={AP:'ANDHRA PRADESH',AS:'ASSAM',BR:'BIHAR',CG:'CHHATTISGARH',DL:'DELHI',GJ:'GUJARAT',HP:'HIMACHAL PRADESH',HR:'HARYANA',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',MH:'MAHARASHTRA',MP:'MADHYA PRADESH',OD:'ODISHA',PB:'PUNJAB',RJ:'RAJASTHAN',TN:'TAMIL NADU',TS:'TELANGANA',UK:'UTTARAKHAND',UP:'UTTAR PRADESH',WB:'WEST BENGAL'};
    const filtered=Object.fromEntries(Object.entries(all).filter(([id,j])=>{const loc=String(j.location||'').toUpperCase();return loc.includes(code)||loc.includes(stateNames[code]||'');}));
-  activeCategory='all';renderLive(filtered,'all');
+  renderLive(filtered);
 }));
 
 function escapeHtml(s=''){
  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function getJobLastDate(j){
- const raw=String(j&&j.lastDate||'').trim();
- if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw;
+ if(j && j.lastDate && /^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate))) return String(j.lastDate);
  const text=String((j&&j.details)||'');
- const m=text.match(/(?:last\s*date|closing\s*date|application\s*last\s*date|आवेदन की अंतिम तिथि|अंतिम तिथि|आवेदन की आखिरी तारीख)[^\d]{0,45}(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}|\d{4}-\d{2}-\d{2})/i);
- if(!m)return '';
- const v=m[1];if(/^\d{4}-/.test(v))return v;
- const a=v.split(/[\/.-]/).map(Number);let y=a[2];if(y<100)y+=2000;
- // In Indian recruitment notices, slash dates are interpreted as DD/MM/YYYY.
- const date=new Date(Date.UTC(y,a[1]-1,a[0]));
- if(date.getUTCFullYear()!==y||date.getUTCMonth()!==a[1]-1||date.getUTCDate()!==a[0])return '';
- return String(y).padStart(4,'0')+'-'+String(a[1]).padStart(2,'0')+'-'+String(a[0]).padStart(2,'0');
+ const patterns=[/(?:last\s*date|closing\s*date| आवेदन की अंतिम तिथि|अंतिम तिथि|आवेदन की आखिरी तारीख)[^\d]{0,35}(\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i];
+ for(const re of patterns){const m=text.match(re);if(m){const v=m[1];if(/^\d{4}-/.test(v))return v;const parts=v.split(/[\/-]/);let y=parts[2];if(y.length===2)y='20'+y;return y+'-'+String(parts[1]).padStart(2,'0')+'-'+String(parts[0]).padStart(2,'0');}}
+ return '';
 }
 function indiaToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function isJobExpired(j){const last=getJobLastDate(j);return !!last&&last<indiaToday();}
 function jobCreatedAt(j){const n=Number(j&&j.createdAt);return Number.isFinite(n)?n:0;}
 function sortedJobs(data){return Object.entries(data||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));}
-const categoryLabels={government:'Government Job',private:'Private Job',admit:'Admit Card',result:'Result',answer:'Answer Key',syllabus:'Syllabus',examdate:'Exam Date / Notice'};
 function jobCard(j,id,admin=false){
  const apply=String(j.apply||'').trim();
- const safeUrl=/^https:\/\/[^\s]+$/i.test(apply);
- const last=getJobLastDate(j);const category=categoryLabels[j.category]||'Government / Job Update';
+ const safeUrl=/^https?:\/\/\S+$/i.test(apply);
+ const last=getJobLastDate(j);
  return `<article class="job">
- <span class="job-category">${escapeHtml(category)}</span>
- <h3>${escapeHtml(j.title||'Untitled job update')}</h3>
+ <h3><a href="${jobDetailUrl(id)}" class="job-detail-link">${escapeHtml(j.title||'')}</a></h3>
  <div class="org">${escapeHtml(j.org||'')}</div>
- ${j.location?`<p>📍 ${escapeHtml(j.location)}</p>`:''}
+ <p>📍 ${escapeHtml(j.location||'')}</p>
  ${j.salary?`<p><b>💰 वेतन:</b> ${escapeHtml(j.salary)}</p>`:''}
  ${last?`<p class="job-meta">अंतिम तिथि: ${escapeHtml(last)}</p>`:''}
  ${j.details?`<p class="details">${escapeHtml(j.details)}</p>`:''}
- <div class="job-actions">${apply?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer nofollow">Apply / Official Notice</a>`:`<span class="small">Apply link उपलब्ध नहीं है</span>`):''}
- ${admin?`<button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}</div>
+ ${apply?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">Apply Online</a>`:`<p><b>Apply / Contact:</b> ${escapeHtml(apply)}</p>`):''}
+ ${admin?`<button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
  </article>`;
 }
+const SITE_URL='https://anytasker1998-hue.github.io/free-job-india/';
+function setSeo(title,description,url,robots='index,follow'){
+ document.title=title;
+ $('metaDescription').setAttribute('content',description);
+ $('ogTitle').setAttribute('content',title);
+ $('ogDescription').setAttribute('content',description);
+ document.querySelector('meta[name="robots"]').setAttribute('content',robots);
+ $('canonicalUrl').setAttribute('href',url);
+}
+function cleanText(value){return String(value||'').replace(/\s+/g,' ').trim();}
+function jobDetailUrl(id){return SITE_URL+'?job='+encodeURIComponent(id);}
+function jobPostingJsonLd(j,id){
+ const title=cleanText(j.title),org=cleanText(j.org),location=cleanText(j.location),last=getJobLastDate(j);
+ if(!title||!org||!location||!last||isJobExpired(j))return null;
+ const posted=jobCreatedAt(j)?new Date(jobCreatedAt(j)).toISOString():'';
+ if(!posted)return null;
+ const data={
+  '@context':'https://schema.org/','@type':'JobPosting','title':title,
+  'description':cleanText(j.details)||title,
+  'datePosted':posted,'validThrough':last+'T23:59:00+05:30',
+  'hiringOrganization':{'@type':'Organization','name':org},
+  'jobLocation':{'@type':'Place','address':{'@type':'PostalAddress','addressLocality':location,'addressCountry':'IN'}},
+  'url':jobDetailUrl(id)
+ };
+ return data;
+}
+function showJobDetail(id,j){
+ $('homePage').querySelector('.home-hero').classList.add('hidden');
+ $('homePage').querySelectorAll('.home-hero, .home-hero ~ .panel').forEach(el=>el.classList.add('hidden'));
+ $('jobDetailPage').classList.remove('hidden');
+ if(!j){
+  $('jobDetailContent').innerHTML='<h2>Job Not Found</h2><p>यह नौकरी उपलब्ध नहीं है या हटा दी गई है।</p>';
+  setSeo('Job Not Found | Free Job India','यह नौकरी उपलब्ध नहीं है।',jobDetailUrl(id),'noindex,follow');return;
+ }
+ const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id);
+ const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,300);
+ $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(j.title||'Job Details')}</h1><p class="org">${escapeHtml(j.org||'')}</p><p>📍 ${escapeHtml(j.location||'')}</p>${j.salary?`<p><b>Salary:</b> ${escapeHtml(j.salary)}</p>`:''}${last?`<p><b>Last Date:</b> ${escapeHtml(last)}</p>`:''}<h2>Job Description</h2><div class="details">${escapeHtml(j.details||'Official notification details have not been provided.')}</div>${expired?'<p class="notice">इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':(j.apply&&/^https?:\/\//i.test(j.apply)?`<p><a class="action apply" href="${escapeHtml(j.apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">इस नौकरी का स्थायी लिंक</a></p></article>`;
+ setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
+ document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
+ const schema=jobPostingJsonLd(j,id);
+ if(schema){const script=document.createElement('script');script.type='application/ld+json';script.dataset.jobposting='true';script.textContent=JSON.stringify(schema);document.head.appendChild(script);}
+ if(expired){document.querySelector('meta[name="robots"]').setAttribute('content','noindex,follow');}
+}
+function openRequestedJob(data){
+ const id=new URLSearchParams(location.search).get('job');
+ if(!id)return false;
+ $('jobDetailPage').classList.remove('hidden');
+ document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.add('hidden'));
+ showJobDetail(id,(data||{})[id]);
+ return true;
+}
+$('jobDetailBack').addEventListener('click',()=>{history.pushState({},'',SITE_URL);$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);renderLive(window.__allApprovedJobs||{});});
+window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('job');if(id)openRequestedJob(window.__allApprovedJobs||{});else{$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);renderLive(window.__allApprovedJobs||{});}});
 function renderArchive(data){
  const items=sortedJobs(data).filter(([id,j])=>isJobExpired(j));
- const groups={};items.forEach(([id,j])=>{const ts=getJobLastDate(j)||'';const label=ts?new Date(ts+'T00:00:00').toLocaleString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}):'Date not recorded';(groups[label]||(groups[label]=[])).push(j);});
- $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(j=>jobCard(j,'')).join('')+'</details>').join(''):'अभी कोई expired job नहीं है। अंतिम तारीख बीतने पर नौकरी यहाँ अपने-आप दिखाई देगी।';
+ const groups={};items.forEach(([id,j])=>{const ts=j.createdAt?new Date(j.createdAt):null;const label=ts&&!isNaN(ts)?ts.toLocaleString('en-IN',{month:'long',year:'numeric'}):'Date not recorded';(groups[label]||(groups[label]=[])).push([id,j]);});
+ $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>jobCard(j,id)).join('')+'</details>').join(''):'अभी कोई expired job नहीं है। पुरानी और समाप्त भर्तियाँ यहाँ सुरक्षित रहेंगी।';
 }
 function renderClosingSoon(items){
  const today=indiaToday();const [y,m,d]=today.split('-').map(Number);const todayUtc=Date.UTC(y,m-1,d);
  const soon=items.filter(([id,j])=>{const last=getJobLastDate(j);if(!last||isJobExpired(j))return false;const [ly,lm,ld]=last.split('-').map(Number);const days=(Date.UTC(ly,lm-1,ld)-todayUtc)/86400000;return days>=0&&days<=7;});
  $('closingSoonJobs').innerHTML=soon.length?soon.map(([id,j])=>jobCard(j,id)).join(''):'अगले 7 दिनों में आवेदन की अंतिम तारीख वाली कोई नौकरी नहीं है।';
 }
-function renderToday(items){
- const today=indiaToday();const todays=items.filter(([id,j])=>{const ts=jobCreatedAt(j);return ts&&new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts))===today;}).slice(0,8);
- $('todayJobs').innerHTML=todays.length?todays.map(([id,j])=>jobCard(j,id)).join(''):'आज कोई नई पोस्ट नहीं जोड़ी गई है।';
-}
-function renderLive(data,category=activeCategory){
+function renderLive(data){
  const items=sortedJobs(data).filter(([id,j])=>!isJobExpired(j));
  const q=String($('homeSearch')?.value||'').trim().toLowerCase();
- const filtered=items.filter(([id,j])=>{
-  const cat=String(j.category||'government');
-  const categoryMatch=category==='all'||(category==='closing'?!!getJobLastDate(j):cat===category);
-  const searchable=[j.title,j.org,j.location,j.salary,j.details,categoryLabels[cat]].join(' ').toLowerCase();
-  return categoryMatch&&(!q||searchable.includes(q));
- });
- $('liveJobs').innerHTML=filtered.length?filtered.map(([id,j])=>jobCard(j,id)).join(''):'इस श्रेणी में अभी कोई नौकरी/अपडेट उपलब्ध नहीं है।';
- renderClosingSoon(items);renderToday(items);
-}
-function renderAdminExpired(data){
- const items=sortedJobs(data).filter(([id,j])=>isJobExpired(j));
- const box=$('adminExpiredJobs');if(!box)return;
- box.innerHTML=items.length?items.map(([id,j])=>`<article class="job"><h3>${escapeHtml(j.title||'')}</h3><p class="small">Expired: ${escapeHtml(getJobLastDate(j))}</p><button class="danger" data-expired-delete="${escapeHtml(id)}" type="button">Delete permanently</button></article>`).join(''):'No expired posts.';
- box.querySelectorAll('[data-expired-delete]').forEach(btn=>btn.onclick=async()=>{if(confirm('इस expired post को हमेशा के लिए हटाएँ?')){try{await remove(ref(db,'approvedJobs/'+btn.dataset.expiredDelete));}catch(e){alert('Delete error: '+e.message);}}});
+ const filtered=q?items.filter(([id,j])=>[j.title,j.org,j.location,j.salary,j.details].join(' ').toLowerCase().includes(q)):items;
+ $('liveJobs').innerHTML=filtered.length?filtered.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ $('liveJobs').querySelectorAll('.job-detail-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=new URL(a.href).searchParams.get('job');history.pushState({},'',jobDetailUrl(id));showJobDetail(id,(data||{})[id]);}));
+ renderClosingSoon(items);
 }
 function renderPending(data){
- const items=sortedJobs(data||{});
+ const items=Object.entries(data||{});
  $('pendingJobs').innerHTML=items.length?items.map(([id,j])=>jobCard(j,id,true)).join(''):'कोई Pending post नहीं है।';
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
    const id=btn.dataset.approve;
-   if(isJobExpired(data[id])){alert('इस नौकरी की अंतिम तारीख निकल चुकी है। इसे प्रकाशित नहीं किया जा सकता।');return;}
    try{await set(ref(db,'approvedJobs/'+id),data[id]);await remove(ref(db,'pendingJobs/'+id));}
    catch(e){alert('Approve error: '+e.message);}
   };
@@ -614,26 +608,22 @@ function renderPending(data){
  });
 }
 
-$('lastDate').min=indiaToday();
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const submitButton=$('postForm').querySelector('[type=submit]');if(submitButton.disabled)return;
- if($('lastDate').value<indiaToday()){$('postMsg').textContent='कृपया आज या भविष्य की अंतिम तारीख चुनें।';return;}
- const applyValue=$('apply').value.trim();if(applyValue&&!/^https:\/\//i.test(applyValue)){$('postMsg').textContent='Official Apply Link में https:// वाला लिंक डालें।';return;}
- submitButton.disabled=true;$('postMsg').textContent='पोस्ट भेजी जा रही है...';
+ $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
   const newRef=push(ref(db,'pendingJobs'));
   await set(newRef,{
-   title:$('title').value.trim(),category:$('jobCategory').value,org:$('org').value.trim(),
+   title:$('title').value.trim(),org:$('org').value.trim(),
    location:$('location').value.trim(),salary:$('salary').value.trim(),
    apply:$('apply').value.trim(),lastDate:$('lastDate').value,details:$('details').value.trim(),
    status:'pending',createdAt:Date.now()
   });
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
- }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}finally{submitButton.disabled=false;}
+ }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
 });
-onValue(ref(db,'approvedJobs'),snap=>{window.__allApprovedJobs=snap.val()||{};renderLive(window.__allApprovedJobs);renderArchive(window.__allApprovedJobs);renderAdminExpired(window.__allApprovedJobs);},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
+onValue(ref(db,'approvedJobs'),snap=>{window.__allApprovedJobs=snap.val()||{};if(!openRequestedJob(window.__allApprovedJobs)){renderLive(window.__allApprovedJobs);renderArchive(window.__allApprovedJobs);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
 
 $('loginBtn').addEventListener('click',async()=>{
  $('loginMsg').textContent='Login हो रहा है...';
