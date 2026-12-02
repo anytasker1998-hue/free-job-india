@@ -12,7 +12,7 @@ const sources = [
   { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" },
   { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/index.php/crp-updates/", host: "ibps.in" },
   { name: "State Bank of India (SBI)", url: "https://sbi.bank.in/web/careers/current-Openings", host: "sbi.bank.in" },
-  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/employment-notices.php", host: "www.rrbcdg.gov.in" }
+  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/employment-notices.php", host: "rrbcdg.gov.in" }
 ];
 const categories = [
   ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit|e-call\s*letter|call\s*letter/i],
