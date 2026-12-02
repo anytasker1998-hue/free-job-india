@@ -19,7 +19,7 @@ const categories = [
 ];
 const decode = s => String(s).replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
 const clean = s => decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
-const generic = /^(read more|view pdf|download|click here|more|details|view|link|download now)$/i;
+const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now)$/i;
 const items = [];
 const errors = [];
 for (const source of sources) {
@@ -41,7 +41,7 @@ for (const source of sources) {
       const context = clean(html.slice(Math.max(0, match.index - 650), Math.min(html.length, anchors.lastIndex + 350)));
       const title = (!anchorText || generic.test(anchorText)) ? context.slice(-260) : anchorText;
       if (title.length < 12 || title.length > 260) continue;
-      const found = categories.find(([, pattern]) => pattern.test(title) || pattern.test(context));
+      const matchText = (!anchorText || generic.test(anchorText)) ? context : anchorText;\n      const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
       const item = { id: Buffer.from(url.href).toString("base64url").slice(0, 28), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, checkedAt: new Date().toISOString() };
