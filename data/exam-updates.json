@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-02T10:38:45.695Z",
-  "note": "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
+  "note": "Automatically collected links from official public websites. Coverage varies by portal; always verify dates and instructions on the linked authority website.",
   "sources": [
     {
       "name": "Staff Selection Commission (SSC)",
@@ -25,6 +25,18 @@
     {
       "name": "Odisha Public Service Commission (OPSC)",
       "url": "https://opsc.gov.in/Public/OPSC/Default.aspx"
+    },
+    {
+      "name": "Institute of Banking Personnel Selection (IBPS)",
+      "url": "https://www.ibps.in/index.php/crp-updates/"
+    },
+    {
+      "name": "State Bank of India (SBI)",
+      "url": "https://sbi.bank.in/web/careers/current-Openings"
+    },
+    {
+      "name": "Railway Recruitment Board (RRB), Chandigarh",
+      "url": "https://www.rrbcdg.gov.in/employment-notices.php"
     }
   ],
   "errors": [
