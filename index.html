@@ -530,7 +530,7 @@ function jobCard(j,id,admin=false){
  const safeUrl=/^https?:\/\/\S+$/i.test(apply);
  const last=getJobLastDate(j);
  return `<article class="job">
- <h3><a href="${jobDetailUrl(id)}" class="job-detail-link">${escapeHtml(j.title||'')}</a></h3>
+ <h3>${admin?escapeHtml(j.title||''):`<a href="${jobStaticUrl(id)}">${escapeHtml(j.title||'')}</a>`}</h3>
  <div class="org">${escapeHtml(j.org||'')}</div>
  <p>📍 ${escapeHtml(j.location||'')}</p>
  ${j.salary?`<p><b>💰 वेतन:</b> ${escapeHtml(j.salary)}</p>`:''}
@@ -554,6 +554,7 @@ function setSeo(title,description,url,robots='index,follow'){
 }
 function cleanText(value){return String(value||'').replace(/\s+/g,' ').trim();}
 function jobDetailUrl(id){return SITE_URL+'?job='+encodeURIComponent(id);}
+function jobStaticUrl(id){return SITE_URL+'jobs/'+encodeURIComponent(id)+'/';}
 function jobPostingJsonLd(j,id){
  const title=cleanText(j.title),org=cleanText(j.org),location=cleanText(j.location),last=getJobLastDate(j);
  if(!title||!org||!location||!last||isJobExpired(j))return null;
