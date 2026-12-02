@@ -1,6 +1,7 @@
 // Fetch public exam notices from official recruiting/exam authorities.
 // This is a best-effort public-page monitor; every item links back to its official source.
 import { writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 
 const sources = [
   { name: "Staff Selection Commission (SSC)", url: "https://ssc.gov.in/", host: "ssc.gov.in" },
@@ -8,18 +9,21 @@ const sources = [
   { name: "National Testing Agency (NTA)", url: "https://www.nta.ac.in/NoticeBoardArchive", host: "nta.ac.in" },
   { name: "Odisha Staff Selection Commission (OSSC)", url: "https://www.ossc.gov.in/Public/OSSC/Default.aspx", host: "ossc.gov.in" },
   { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://www.osssc.gov.in/Public/OSSSC/Default.aspx", host: "osssc.gov.in" },
-  { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" }
+  { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" },
+  { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/index.php/crp-updates/", host: "ibps.in" },
+  { name: "State Bank of India (SBI)", url: "https://sbi.bank.in/web/careers/current-Openings", host: "sbi.bank.in" },
+  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/employment-notices.php", host: "www.rrbcdg.gov.in" }
 ];
 const categories = [
-  ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit/i],
-  ["Results", /\bresult\b|selection\s*list|merit\s*list|score\s*card|shortlisted/i],
+  ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit|e-call\s*letter|call\s*letter/i],
+  ["Results", /\bresult\b|selection\s*list|merit\s*list|score\s*card|scores?\s+of\s+(?:online\s+)?(?:main|preliminary)?\s*exam|shortlisted/i],
   ["Answer Key", /answer\s*key|response\s*sheet|objection\s*(?:tracker|to\s*the\s*question)/i],
   ["Syllabus", /syllabus|scheme\s*of\s*examination/i],
-  ["Exam Dates", /exam(?:ination)?\s*(?:date|calendar|schedule|programme)|test\s*schedule|date\s*of\s*exam|upcoming\s*exam/i]
+  ["Exam Dates", /exam(?:ination)?\s*(?:date|calendar|schedule|programme)|test\s*schedule|date\s*of\s*exam|upcoming\s*exam|interview\s*schedule/i]
 ];
 const decode = s => String(s).replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
 const clean = s => decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
-const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now)$/i;
+const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now|new|click)$/i;
 const items = [];
 const errors = [];
 for (const source of sources) {
@@ -45,7 +49,7 @@ for (const source of sources) {
       const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
-      const item = { id: Buffer.from(url.href).toString("base64url").slice(0, 28), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, checkedAt: new Date().toISOString() };
+      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, checkedAt: new Date().toISOString() };
       if (!items.some(x => x.url === item.url)) { items.push(item); added++; }
     }
   } catch (error) {
