@@ -41,7 +41,8 @@ for (const source of sources) {
       const context = clean(html.slice(Math.max(0, match.index - 650), Math.min(html.length, anchors.lastIndex + 350)));
       const title = (!anchorText || generic.test(anchorText)) ? context.slice(-260) : anchorText;
       if (title.length < 12 || title.length > 260) continue;
-      const matchText = (!anchorText || generic.test(anchorText)) ? context : anchorText;\n      const found = categories.find(([, pattern]) => pattern.test(matchText));
+      const matchText = (!anchorText || generic.test(anchorText)) ? context : anchorText;
+      const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
       const item = { id: Buffer.from(url.href).toString("base64url").slice(0, 28), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, checkedAt: new Date().toISOString() };
