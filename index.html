@@ -111,6 +111,23 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .quiz-option{display:block;margin:8px 0;padding:9px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
 .quiz-option input{width:auto;margin:0 8px 0 0}
 .quiz-result{padding:12px;border-radius:8px;background:#edf7ed;margin-top:12px;font-weight:700}
+.exam-instructions,.exam-main,.exam-side{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);margin:12px 0}
+.exam-instructions li{margin:7px 0;line-height:1.5}.exam-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.exam-meta div,.exam-summary div{background:#eef2f6;border-radius:8px;padding:10px;text-align:center}.exam-meta b,.exam-summary b{display:block;font-size:20px}
+.exam-workspace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin-top:12px}
+.exam-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.exam-timer{font-size:20px;font-weight:800;color:#b42318;background:#fff1f0;padding:7px 12px;border-radius:8px;font-variant-numeric:tabular-nums}
+.exam-question{font-size:18px;line-height:1.6;margin:18px 0}.exam-option{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:9px;margin:9px 0;cursor:pointer}
+.exam-option input{width:auto;margin:3px 0 0}.exam-option:has(input:checked){border-color:#16834a;background:#edf7f0}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.exam-actions button{flex:1 1 120px}
+.exam-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.exam-palette button{padding:9px 0;background:#eee;color:#222}
+.exam-palette button.current{outline:3px solid #2563eb}.exam-palette button.answered{background:#16834a;color:white}.exam-palette button.review{background:#f4c542;color:#222}
+.exam-legend{font-size:11px;line-height:1.8;margin:12px 0}.exam-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.exam-review{padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0}.exam-review.good{border-left:5px solid #16834a}.exam-review.bad{border-left:5px solid #c62828}
+.theme-dark .exam-instructions,.theme-dark .exam-main,.theme-dark .exam-side,.theme-dark .exam-review{background:#1b2028;color:#edf0f4;border-color:#46505e}
+.theme-dark .exam-meta div,.theme-dark .exam-summary div{background:#252c36;color:#edf0f4}
+@media(max-width:680px){.exam-workspace{grid-template-columns:1fr}.exam-side{order:-1}.exam-question{font-size:16px}.exam-actions button{flex:1 1 42%}}
+
 .resource-links li{margin:8px 0;line-height:1.5}
 .theme-dark{--bg:#101318;--ink:#edf0f4;--muted:#b0bac8;--line:#343b46}
 .theme-dark header,.theme-dark .panel,.theme-dark .resource-sidebar,.theme-dark .job,.theme-dark .post-aside,.theme-dark .post-form-panel{background:#1b2028;color:#edf0f4;border-color:#343b46}
@@ -559,25 +576,49 @@ setLanguage(savedLanguage);
    }
  }
  function renderQuiz(box,type){
-   const categoryKeys=['generalCategory','sscCategory','railCategory','bankCategory','policeCategory','teachCategory','pscCategory','odishaCategory','ctCategory','otherCategory'];
-   const opts=categoryKeys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
-   box.innerHTML='<p class="resource-intro">'+t('quizIntro')+'</p><div class="quiz-toolbar"><select id="examCategory" aria-label="Exam category">'+opts+'</select><button id="startQuiz">'+t('startQuiz')+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
-   document.getElementById('examCategory').value='ctCategory';
-   document.getElementById('startQuiz').onclick=()=>{
-    const selectedCategory=document.getElementById('examCategory').value;
-    let pool=(selectedCategory==='ctCategory'?ctQuestions:questions);
+  const keys=['generalCategory','sscCategory','railCategory','bankCategory','policeCategory','teachCategory','pscCategory','odishaCategory','ctCategory','otherCategory'];
+  const opts=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
+  const en=currentLang==='en';
+  const L=en?{intro:'Computer-based practice examination',rules:'Candidate Instructions',start:'Start Exam',time:'Time',questions:'Questions',marks:'Total Marks',q:'Question',prev:'Previous',next:'Save & Next',mark:'Mark for Review',unmark:'Remove Review',submit:'Submit Test',confirm:'Submit your test now?',answered:'Answered',blank:'Not Answered',review:'Marked for Review',done:'Test Submitted',correct:'Correct',wrong:'Incorrect',unanswered:'Unanswered',accuracy:'Accuracy',your:'Your answer',right:'Correct answer',none:'Not answered',retry:'Try Again',back:'Back to Resources'}:{intro:'कंप्यूटर आधारित अभ्यास परीक्षा',rules:'परीक्षार्थी के लिए निर्देश',start:'परीक्षा शुरू करें',time:'समय',questions:'प्रश्न',marks:'कुल अंक',q:'प्रश्न',prev:'पिछला',next:'सेव करें और आगे बढ़ें',mark:'Review के लिए रखें',unmark:'Review हटाएँ',submit:'परीक्षा जमा करें',confirm:'क्या आप परीक्षा जमा करना चाहते हैं?',answered:'उत्तर दिए',blank:'बिना उत्तर',review:'Review के लिए चिह्नित',done:'परीक्षा जमा हो गई',correct:'सही',wrong:'गलत',unanswered:'बिना उत्तर',accuracy:'सटीकता',your:'आपका उत्तर',right:'सही उत्तर',none:'उत्तर नहीं दिया',retry:'फिर से प्रयास करें',back:'संसाधनों पर जाएँ'};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const total=type==='daily'?10:20;
+  box.innerHTML='<p class="resource-intro">'+L.intro+'</p><label>'+t('chooseExam')+' <select id="examCategory">'+opts+'</select></label><div id="examStart" class="exam-instructions"><h3>📋 '+L.rules+'</h3><ul><li>'+(en?'Read each question carefully.':'हर प्रश्न ध्यान से पढ़ें।')+'</li><li>'+(en?'Choose one option for each question.':'हर प्रश्न के लिए एक विकल्प चुनें।')+'</li><li>'+(en?'Use the palette to move between questions.':'Question Palette से प्रश्न बदलें।')+'</li><li>'+(en?'Mark questions for review and return later.':'बाद में देखने के लिए प्रश्न को Review में रखें।')+'</li><li>'+(en?'No negative marking in this practice test.':'इस अभ्यास परीक्षा में नेगेटिव मार्किंग नहीं है।')+'</li><li>'+(en?'The test auto-submits when time ends.':'समय पूरा होने पर परीक्षा अपने आप जमा होगी।')+'</li></ul><div class="exam-meta"><div><b>'+total+'</b>'+L.questions+'</div><div><b>'+total+' min</b>'+L.time+'</div><div><b>'+total+'</b>'+L.marks+'</div></div><button id="startQuiz" type="button">'+L.start+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
+  document.getElementById('examCategory').value='ctCategory';
+  document.getElementById('startQuiz').onclick=()=>{
+    const cat=document.getElementById('examCategory').value;
+    let pool=cat==='ctCategory'?ctQuestions:questions;
     if(type==='daily'){const day=Math.floor(Date.now()/86400000);pool=pool.slice(day%pool.length).concat(pool.slice(0,day%pool.length));}
-    const total=Math.min(type==='daily'?10:20,pool.length);activeQuestions=pool.slice(0,total);
-    let idx=0,score=0;const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
-    function showQ(){
-      if(idx>=activeQuestions.length){qbox.innerHTML='';fb.innerHTML='<div class="quiz-result"><h3>Level Complete!</h3><p>Score: '+score+'/'+activeQuestions.length+'</p><p>'+(score>=Math.ceil(activeQuestions.length*.7)?'Level cleared! Agle level / set ke liye practice continue karein.':'Practice again to improve your score.')+'</p><button id="nextSet">Next Set / Retry</button></div>';document.getElementById('nextSet').onclick=()=>renderQuiz(box,type);return;}
-      const q=activeQuestions[idx],qtext=q.q.includes('|')?q.q.split('|')[currentLang==='en'?0:1]:q.q;
-      qbox.innerHTML='<div class="quiz-question"><p><b>Level '+(Math.floor(idx/5)+1)+' · Question '+(idx+1)+'/'+activeQuestions.length+'</b></p><h3>'+qtext+'</h3>'+q.o.map((op,j)=>'<label class="quiz-option"><input type="radio" name="oneq" value="'+j+'"> '+op+'</label>').join('')+'<button id="nextQ">'+(idx===activeQuestions.length-1?'Finish':'Next Question')+'</button></div>';
-      fb.textContent='';document.getElementById('nextQ').onclick=()=>{const sel=document.querySelector('input[name="oneq"]:checked');if(!sel){fb.textContent=t('selectAnswer');return;}if(Number(sel.value)===q.a)score++;idx++;showQ();};
-    }showQ();
-   };
- }
-
+    const paper=pool.slice(0,Math.min(total,pool.length)),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
+    let idx=0,left=paper.length*60,ended=false,timer=null;
+    const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
+    const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+    document.getElementById('examStart').classList.add('hidden');
+    function drawPalette(){
+      const p=document.getElementById('examPalette');if(!p)return;
+      p.innerHTML=paper.map((q,i)=>'<button type="button" data-index="'+i+'" class="'+(i===idx?'current ':'')+(answers[i]!==null?'answered ':'')+(marked[i]?'review':'')+'">'+(i+1)+'</button>').join('');
+      p.querySelectorAll('button').forEach(b=>b.onclick=()=>{idx=Number(b.dataset.index);drawQuestion();});
+      const st=document.getElementById('examStats');if(st)st.textContent=L.answered+': '+answers.filter(x=>x!==null).length+' · '+L.blank+': '+answers.filter(x=>x===null).length+' · '+L.review+': '+marked.filter(Boolean).length;
+    }
+    function finish(auto){
+      if(ended)return;ended=true;if(timer)clearInterval(timer);
+      const right=answers.filter((v,i)=>v===paper[i].a).length,wrong=answers.filter((v,i)=>v!==null&&v!==paper[i].a).length,blank=paper.length-right-wrong,pct=Math.round(right/paper.length*100);
+      qbox.innerHTML='<div class="exam-instructions"><h2>'+L.done+'</h2><p>'+(auto?(en?'Time is over. Your test was submitted automatically.':'समय पूरा हुआ, परीक्षा अपने आप जमा हो गई।'):'')+'</p><div class="exam-summary"><div><b>'+right+'/'+paper.length+'</b>'+L.correct+'</div><div><b>'+wrong+'</b>'+L.wrong+'</div><div><b>'+blank+'</b>'+L.unanswered+'</div></div><p><b>'+L.accuracy+': '+pct+'%</b></p><button id="retryExam">'+L.retry+'</button> <button id="backExam">'+L.back+'</button></div><h3>Answer Review</h3>'+paper.map((q,i)=>{const prompt=q.q.includes('|')?q.q.split('|')[en?0:1]:q.q;return '<div class="exam-review '+(answers[i]===q.a?'good':'bad')+'"><b>'+(i+1)+'. '+esc(prompt)+'</b><p>'+L.your+': '+esc(answers[i]===null?L.none:q.o[answers[i]])+'</p><p>'+L.right+': <b>'+esc(q.o[q.a])+'</b></p></div>';}).join('');
+      document.getElementById('retryExam').onclick=()=>renderQuiz(box,type);document.getElementById('backExam').onclick=()=>showResource(type);
+    }
+    function drawQuestion(){
+      const q=paper[idx],prompt=q.q.includes('|')?q.q.split('|')[en?0:1]:q.q;
+      qbox.innerHTML='<div class="exam-workspace"><section class="exam-main"><div class="exam-head"><b>'+L.q+' '+(idx+1)+' / '+paper.length+'</b><span id="examTimer" class="exam-timer">'+clock(left)+'</span></div><p class="exam-question">'+esc(prompt)+'</p>'+q.o.map((op,j)=>'<label class="exam-option"><input type="radio" name="examAnswer" value="'+j+'" '+(answers[idx]===j?'checked':'')+'><span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(op)+'</span></label>').join('')+'<div class="exam-actions"><button id="prevExam" '+(idx===0?'disabled':'')+'>'+L.prev+'</button><button id="markExam">'+(marked[idx]?L.unmark:L.mark)+'</button><button id="nextExam">'+(idx===paper.length-1?L.submit:L.next)+'</button></div></section><aside class="exam-side"><h3>Question Palette</h3><div id="examPalette" class="exam-palette"></div><p class="exam-legend">🟩 '+L.answered+'<br>⬜ '+L.blank+'<br>🟨 '+L.review+'</p><p id="examStats" class="small"></p><button id="submitExam" class="danger">'+L.submit+'</button></aside></div>';
+      qbox.querySelectorAll('input[name="examAnswer"]').forEach(r=>r.onchange=()=>{answers[idx]=Number(r.value);drawPalette();});
+      document.getElementById('prevExam').onclick=()=>{if(idx>0){idx--;drawQuestion();}};
+      document.getElementById('markExam').onclick=()=>{marked[idx]=!marked[idx];drawPalette();document.getElementById('markExam').textContent=marked[idx]?L.unmark:L.mark;};
+      document.getElementById('nextExam').onclick=()=>{if(idx===paper.length-1){if(confirm(L.confirm))finish(false);}else{idx++;drawQuestion();}};
+      document.getElementById('submitExam').onclick=()=>{if(confirm(L.confirm))finish(false);};
+      drawPalette();
+    }
+    document.getElementById('startQuiz').disabled=true;drawQuestion();
+    timer=setInterval(()=>{if(ended)return;left=Math.max(0,left-1);const el=document.getElementById('examTimer');if(el)el.textContent=clock(left);if(left===0)finish(true);},1000);
+  };
+}
  document.querySelectorAll('[data-resource]').forEach(b=>b.addEventListener('click',()=>showResource(b.dataset.resource)));
  document.getElementById('backHome').addEventListener('click',()=>{
   document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');
