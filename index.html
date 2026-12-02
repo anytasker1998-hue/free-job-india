@@ -671,7 +671,7 @@ setLanguage(savedLanguage);
     timer=setInterval(()=>{if(ended)return;left=Math.max(0,left-1);const el=document.getElementById('examTimer');if(el)el.textContent=clock(left);if(left===0)finish(true);},1000);
   };
 }
- document.querySelectorAll('[data-resource]').forEach(b=>b.addEventListener('click',()=>showResource(b.dataset.resource)));
+ window.__fjiShowResource=showResource;
  document.getElementById('backHome').addEventListener('click',()=>{
   document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');
   document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));
@@ -680,6 +680,17 @@ setLanguage(savedLanguage);
  document.getElementById('langEn').addEventListener('click',()=>{currentLang='en';});
  document.getElementById('langHi').addEventListener('click',()=>{currentLang='hi';});
 })();
+</script>
+<script>
+/* Reliable delegated navigation for Free Job India resource buttons. */
+document.addEventListener('click',function(event){
+  const button=event.target.closest('[data-resource]');
+  if(!button)return;
+  if(typeof window.__fjiShowResource==='function'){
+    event.preventDefault();
+    window.__fjiShowResource(button.dataset.resource);
+  }
+});
 </script>
 
 <script type="module">
