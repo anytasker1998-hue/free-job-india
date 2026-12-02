@@ -1,0 +1,122 @@
+// Build crawlable static pages from the public Firebase approvedJobs node.
+// If Firebase cannot be read, fail before changing the generated output.
+const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const DB_URL = "https://free-job-india-e8971-default-rtdb.firebaseio.com/approvedJobs.json";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const response = await fetch(DB_URL, { headers: { accept: "application/json" } });
+if (!response.ok) throw new Error(\`Firebase read failed: HTTP \${response.status}\`);
+const jobs = await response.json();
+if (!jobs || typeof jobs !== "object" || Array.isArray(jobs)) {
+  throw new Error("Firebase approvedJobs returned no job object; refusing to replace sitemap.");
+}
+
+const esc = (v = "") => String(v).replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+const clean = v => String(v ?? "").replace(/\s+/g, " ").trim();
+const indiaToday = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+}).format(new Date());
+
+function lastDate(job) {
+  const raw = String(job.lastDate ?? "");
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  const text = String(job.details ?? "");
+  const match = text.match(/(?:last\s*date|closing\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\d]{0,35}(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i);
+  if (!match) return "";
+  const value = match[1];
+  if (/^\d{4}-/.test(value)) return value;
+  const [d, m, y0] = value.split(/[/-]/);
+  const y = y0.length === 2 ? "20" + y0 : y0;
+  const date = new Date(Number(y), Number(m) - 1, Number(d));
+  if (date.getFullYear() !== Number(y) || date.getMonth() !== Number(m) - 1 || date.getDate() !== Number(d)) return "";
+  return \`\${y}-\${m.padStart(2,"0")}-\${d.padStart(2,"0")}\`;
+}
+function safeApply(value) {
+  try { const u = new URL(String(value ?? "")); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
+  catch { return ""; }
+}
+function pageFor(id, job) {
+  const title = clean(job.title) || "Job Details";
+  const org = clean(job.org);
+  const location = clean(job.location);
+  const details = clean(job.details);
+  const salary = clean(job.salary);
+  const apply = safeApply(job.apply);
+  const last = lastDate(job);
+  const created = Number(job.createdAt);
+  const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
+  const expired = !!last && last < indiaToday;
+  const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
+  const desc = [title, org, location, details].filter(Boolean).join(" | ").slice(0, 300);
+  const paragraphs = (details || "Official notification details have not been provided.")
+    .split(/\n+/).map(line => \`<p>\${esc(line)}</p>\`).join("");
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title,
+    description: details || title,
+    hiringOrganization: { "@type": "Organization", name: org },
+    jobLocation: { "@type": "Place", address: {
+      "@type": "PostalAddress", addressLocality: location, addressCountry: "IN"
+    } },
+    url
+  };
+  if (posted) schema.datePosted = posted;
+  if (last) schema.validThrough = last + "T23:59:00+05:30";
+  if (apply) schema.directApply = true;
+  const schemaAllowed = !!(title && org && location && posted && !expired);
+  const html = \`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\${esc(title)} | \${esc(org)} | Free Job India</title>
+<meta name="description" content="\${esc(desc)}">
+<meta name="robots" content="\${expired ? "noindex,follow" : "index,follow"}">
+<link rel="canonical" href="\${esc(url)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="\${esc(title)} | Free Job India">
+<meta property="og:description" content="\${esc(desc)}">
+<meta property="og:url" content="\${esc(url)}">
+\${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, "\\\\u003c") + "</script>" : ""}
+<style>
+:root{font-family:Arial,sans-serif;color:#172033;background:#f5f7fa}*{box-sizing:border-box}body{margin:0}.flag{height:7px;background:linear-gradient(to bottom,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66%)}header{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #dce3eb}header a{color:#17365d;text-decoration:none;font-size:25px;font-weight:bold}.wrap{max-width:850px;margin:24px auto;padding:0 14px}.job{background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:22px}.org{font-weight:bold;color:#17365d}.muted{color:#667085}.details{line-height:1.65;overflow-wrap:anywhere}.apply{display:inline-block;background:#138808;color:#fff;padding:12px 18px;border-radius:7px;text-decoration:none;font-weight:bold}.notice{background:#fff4e5;padding:12px;border-radius:8px}footer{text-align:center;padding:22px;color:#667085}a{color:#0752a4}
+</style>
+</head>
+<body><div class="flag"></div><header><a href="\${SITE}">🇮🇳 FREE JOB INDIA</a><div class="muted">Latest Government &amp; Private Jobs</div></header>
+<main class="wrap"><article class="job">
+<h1>\${esc(title)}</h1><p class="org">\${esc(org)}</p><p>📍 \${esc(location)}</p>
+\${salary ? \`<p><b>Salary:</b> \${esc(salary)}</p>\` : ""}
+\${last ? \`<p><b>Last Date:</b> \${esc(last)}</p>\` : ""}
+<h2>Job Description</h2><div class="details">\${paragraphs}</div>
+\${expired ? '<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>' : apply ? \`<p><a class="apply" href="\${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website</a></p>\` : ""}
+<p class="muted">Job ID: \${esc(id)}</p><p><a href="\${SITE}">← Back to Free Job India</a></p>
+</article></main><footer>Free Job India · Verify all details in the official recruitment notification.</footer></body></html>\`;
+  return { url, html, expired, schemaAllowed, title };
+}
+
+const entries = Object.entries(jobs).filter(([id, job]) =>
+  /^[A-Za-z0-9_-]+$/.test(id) && job && typeof job === "object" && !Array.isArray(job)
+);
+if (!entries.length) throw new Error("No valid approved job records found; refusing to replace sitemap.");
+
+const urls = [];
+for (const [id, job] of entries) {
+  const page = pageFor(id, job);
+  const dir = path.join("jobs", id);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, "index.html"), page.html, "utf8");
+  if (!page.expired && page.schemaAllowed) urls.push({ url: page.url, lastmod: new Date(Number(job.createdAt)).toISOString().slice(0,10) });
+}
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  \`  <url><loc>\${SITE}</loc></url>\`,
+  ...urls.map(x => \`  <url><loc>\${esc(x.url)}</loc><lastmod>\${x.lastmod}</lastmod></url>\`),
+  '</urlset>', ''
+].join("\n");
+await writeFile("sitemap.xml", sitemap, "utf8");
+console.log(\`Generated \${entries.length} job pages; \${urls.length} active eligible job URLs added to sitemap.\`);
