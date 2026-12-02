@@ -57,6 +57,7 @@ button.danger{background:#b42318}
 .job{border:1px solid #dbe2ec;border-top:4px solid var(--saffron);border-bottom:2px solid var(--green);border-radius:8px;padding:15px;background:#fff}
 .job h3{margin:0 0 9px;color:var(--navy);line-height:1.35;font-size:18px}
 .job .org{font-weight:700;color:#344054}.job p{line-height:1.55;margin:8px 0;overflow-wrap:anywhere}.job .details{white-space:pre-wrap;color:#344054}.job .apply{background:var(--green);margin-top:8px}
+.job-more{margin:10px 0 4px;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#f8fafc}.job-more summary{cursor:pointer;color:var(--navy);font-weight:700;font-size:13px}.job-more .details{margin-top:10px;white-space:pre-wrap;color:#344054;line-height:1.6;overflow-wrap:anywhere}.theme-dark .job-more{background:#252c36;border-color:#46505e}.theme-dark .job-more summary,.theme-dark .job-more .details{color:#edf0f4}
 .small{font-size:13px;color:var(--muted)}.hidden{display:none!important}
 .notice{background:#fff8ef;border-left:4px solid var(--saffron);padding:11px 12px;border-radius:5px}
 #loginMsg,#postMsg{margin-top:8px}
@@ -599,7 +600,7 @@ function jobCard(j,id,admin=false){
  <p>📍 ${escapeHtml(j.location||'')}</p>
  ${j.salary?`<p><b>💰 वेतन:</b> ${escapeHtml(j.salary)}</p>`:''}
  ${last?`<p class="job-meta">अंतिम तिथि: ${escapeHtml(last)}</p>`:''}
- ${j.details?`<p class="details">${escapeHtml(j.details)}</p>`:''}
+ ${j.details?`<details class="job-more"><summary>पूरी जानकारी देखें / View full details</summary><div class="details">${escapeHtml(j.details)}</div></details>`:''}
  ${apply&&!isJobExpired(j)?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">Apply Online</a>`:`<p><b>Apply / Contact:</b> ${escapeHtml(apply)}</p>`):''}
  ${admin?`<button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
  </article>`;
