@@ -131,7 +131,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .info-pages{max-width:1160px;margin:20px auto;padding:0 14px;min-height:55vh}.info-page{max-width:950px;margin:14px auto}.info-page p{line-height:1.75}.backToJobs{margin-bottom:14px;background:#5b6472}.theme-dark .team-section{color:#edf0f4}.theme-dark .team-card{background:#1b2028;border-color:#343b46}.theme-dark .team-card h3,.theme-dark .team-card p{color:#edf0f4}
 
 #archiveList details{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}#archiveList summary{font-weight:700;cursor:pointer}.theme-dark #archiveList details{border-color:#46505e}
-</style>
+\n/* Daily motivation and date-based festival celebration banner */\n.daily-banner{max-width:1180px;margin:12px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.daily-motivation,.festival-greeting{min-height:112px;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 18px #14233b18;position:relative;overflow:hidden}\n.daily-motivation{background:linear-gradient(120deg,#fff7e8,#fff 55%,#edf8ef);border:1px solid #f3d6a8;border-top:5px solid var(--saffron)}\n.banner-kicker{font-size:13px;font-weight:800;color:#a64b00;margin-bottom:7px}\n#motivationText{font-size:clamp(16px,2.2vw,21px);line-height:1.4;color:#17365d;transition:opacity .35s}\n.motivation-count{font-size:11px;color:#667085;margin-top:6px}\n.festival-greeting{background:linear-gradient(120deg,#fff0d9,#fff 48%,#e9f8e8);border:1px solid #f0d3a5;border-bottom:5px solid #138808;color:#17365d}\n.festival-greeting .festival-emoji{font-size:27px;line-height:1.2;margin-bottom:4px}\n#festivalTitle{font-size:clamp(17px,2.3vw,23px);font-weight:900;line-height:1.3}\n#festivalMessage{font-size:13px;font-weight:700;margin-top:5px}\n.daily-banner.festival-active .festival-greeting{background:var(--festival-bg,linear-gradient(120deg,#fff0d9,#fff,#e9f8e8));border:2px solid var(--festival-border,#ff9933);box-shadow:0 6px 22px #00000018}\n.daily-banner.festival-active .festival-greeting:before,.daily-banner.festival-active .festival-greeting:after{content:"✦  ✧  ✦";position:absolute;top:7px;color:var(--festival-accent,#c46b00);font-size:16px;letter-spacing:8px}\n.daily-banner.festival-active .festival-greeting:before{left:8px}.daily-banner.festival-active .festival-greeting:after{right:8px}\n@media(max-width:650px){.daily-banner{grid-template-columns:1fr;padding:0 10px}.daily-motivation,.festival-greeting{min-height:98px;padding:13px}}\n</style>
 </head>
 <body>
 <header>
@@ -158,24 +158,69 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <button id="postNav" type="button" data-i18n="postjob">Post Job</button>
   <button id="adminNav" type="button" data-i18n="admin">Admin</button>
 </nav>
-<div id="dailyBanner" class="panel" style="margin:10px auto;max-width:1180px;text-align:center;padding:10px 14px"><strong id="motivationText"></strong><div id="festivalText" style="margin-top:4px;font-size:13px"></div></div>
+<section id="dailyBanner" class="daily-banner" aria-live="polite"><div class="daily-motivation"><span class="banner-kicker">🌟 आज की प्रेरणा</span><strong id="motivationText">✨ आज की मेहनत, कल की सफलता बनेगी।</strong><span id="motivationCount" class="motivation-count">1 / 5</span></div><div id="festivalText" class="festival-greeting"><span class="festival-emoji">🇮🇳</span><strong id="festivalTitle">FREE JOB INDIA की ओर से शुभकामनाएँ</strong><span id="festivalMessage">आपका दिन मंगलमय हो!</span></div></section>
 <div class="statebar" aria-label="राज्य के अनुसार नौकरी">
   <button type="button" data-state="AP">AP</button><button type="button" data-state="AS">AS</button><button type="button" data-state="BR">BR</button><button type="button" data-state="CG">CG</button><button type="button" data-state="DL">DL</button><button type="button" data-state="GJ">GJ</button><button type="button" data-state="HP">HP</button><button type="button" data-state="HR">HR</button><button type="button" data-state="JH">JH</button><button type="button" data-state="KA">KA</button><button type="button" data-state="KL">KL</button><button type="button" data-state="MH">MH</button><button type="button" data-state="MP">MP</button><button type="button" data-state="OD">OD</button><button type="button" data-state="PB">PB</button><button type="button" data-state="RJ">RJ</button><button type="button" data-state="TN">TN</button><button type="button" data-state="TS">TS</button><button type="button" data-state="UK">UK</button><button type="button" data-state="UP">UP</button><button type="button" data-state="WB">WB</button>
 </div>
 
 <script>
 (function(){
- const quotes=['छोटे कदम भी बड़े लक्ष्य तक पहुँचाते हैं।','आज की मेहनत कल की सफलता बनेगी।','हार मत मानिए, तैयारी जारी रखिए।','अपने सपनों के लिए रोज़ थोड़ा आगे बढ़ें।','अवसर उन्हीं को मिलता है जो तैयारी करते हैं।'];
+ const quotes=['छोटे कदम भी बड़े लक्ष्य तक पहुँचाते हैं।','आज की मेहनत कल की सफलता बनेगी।','हार मत मानिए, तैयारी जारी रखिए।','अपने सपनों के लिए रोज़ थोड़ा आगे बढ़ें।','अवसर उन्हीं को मिलता है जो तैयारी करते हैं।','हर दिन सीखिए, हर दिन आगे बढ़िए।','सफलता का रास्ता लगातार कोशिश से बनता है।'];
  let quoteIndex=0;
  const motivation=document.getElementById('motivationText');
- function rotateMotivation(){motivation.textContent='✨ '+quotes[quoteIndex%quotes.length];quoteIndex++;}
+ const count=document.getElementById('motivationCount');
+ function rotateMotivation(){
+   if(!motivation)return;
+   motivation.style.opacity='0';
+   window.setTimeout(function(){
+     motivation.textContent='✨ '+quotes[quoteIndex%quotes.length];
+     if(count)count.textContent=(quoteIndex%quotes.length+1)+' / '+quotes.length;
+     motivation.style.opacity='1';
+     quoteIndex++;
+   },250);
+ }
  rotateMotivation();
- window.setInterval(rotateMotivation,12000);
- const d=new Date();
- const festivals={'01-01':'नववर्ष की शुभकामनाएँ!','01-14':'मकर संक्रांति की शुभकामनाएँ!','01-26':'गणतंत्र दिवस की शुभकामनाएँ!','04-14':'अंबेडकर जयंती की शुभकामनाएँ!','05-01':'मजदूर दिवस की शुभकामनाएँ!','08-15':'स्वतंत्रता दिवस की शुभकामनाएँ!','10-02':'गांधी जयंती पर शुभकामनाएँ!','11-14':'बाल दिवस की शुभकामनाएँ!','12-25':'क्रिसमस की शुभकामनाएँ!'};
- const key=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- const el=document.getElementById('festivalText');
- el.textContent=festivals[key]?'🎉 '+festivals[key]:'आज का दिन नई शुरुआत और मेहनत के नाम!';
+ window.setInterval(rotateMotivation,5000);
+ const festivals={
+  '2026-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a'],
+  '2027-01-01':['🎉','नववर्ष 2027 की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
+  '2027-01-14':['🌾','मकर संक्रांति की हार्दिक शुभकामनाएँ!','आपके जीवन में सुख, समृद्धि और नई ऊर्जा आए।','#fff0d9','#ff9933','#b45b00'],
+  '2027-01-15':['🌞','पोंगल और माघ बिहू की शुभकामनाएँ!','फसल, खुशहाली और समृद्धि का उत्सव मंगलमय हो।','#fff4dc','#e4a11b','#9a5b00'],
+  '2027-01-26':['🇮🇳','गणतंत्र दिवस की हार्दिक शुभकामनाएँ!','आइए, एक मजबूत और शिक्षित भारत का निर्माण करें।','#fff0e4','#138808','#17365d'],
+  '2027-03-06':['🔱','महाशिवरात्रि की हार्दिक शुभकामनाएँ!','आपके जीवन में शांति, शक्ति और सद्भाव बना रहे।','#f0ebff','#7652b5','#49317c'],
+  '2027-03-10':['🌙','ईद की हार्दिक शुभकामनाएँ!','आपके घर में अमन, खुशियाँ और बरकत रहे।','#e8f7ee','#138808','#176b3a'],
+  '2027-03-23':['🎨','होली की हार्दिक शुभकामनाएँ!','रंगों का यह त्योहार आपके जीवन को खुशियों से भर दे।','#ffe8f1','#e83e8c','#9a245c'],
+  '2027-04-07':['🌸','उगादी और नववर्ष की शुभकामनाएँ!','नई शुरुआत आपके लिए सफलता और समृद्धि लाए।','#fff0f5','#d65b91','#8a3158'],
+  '2027-04-14':['🙏','अंबेडकर जयंती की शुभकामनाएँ!','शिक्षा, समानता और न्याय के मूल्यों को आगे बढ़ाएँ।','#eaf2ff','#2563eb','#17365d'],
+  '2027-04-15':['🏹','राम नवमी की हार्दिक शुभकामनाएँ!','सत्य, साहस और मर्यादा का संदेश जीवन में अपनाएँ।','#fff2dc','#ff9933','#9a4e00'],
+  '2027-05-17':['🌙','ईद-उल-अजहा की शुभकामनाएँ!','त्याग, दया और भाईचारे का संदेश सब तक पहुँचे।','#e8f7ee','#138808','#176b3a'],
+  '2027-07-05':['🚩','जगन्नाथ रथ यात्रा की हार्दिक शुभकामनाएँ!','जय जगन्नाथ! सभी के जीवन में मंगल और खुशहाली हो।','#fff1df','#d97706','#8a3d08'],
+  '2027-08-15':['🇮🇳','स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ!','गर्व से कहें — जय हिंद, जय भारत!','#fff0e4','#138808','#17365d'],
+  '2027-08-25':['🦚','जन्माष्टमी की हार्दिक शुभकामनाएँ!','श्रीकृष्ण की कृपा से जीवन में प्रेम और आनंद बना रहे।','#eef5ff','#3b82f6','#174b87'],
+  '2027-09-04':['🐘','गणेश चतुर्थी की हार्दिक शुभकामनाएँ!','गणपति बप्पा आपके सभी शुभ कार्य सफल करें।','#fff0df','#e58a16','#934c00'],
+  '2027-10-02':['🕊️','गांधी जयंती पर शुभकामनाएँ!','सत्य और अहिंसा के मार्ग पर आगे बढ़ें।','#f2f7ed','#138808','#23613b'],
+  '2027-10-09':['🏹','दशहरा की हार्दिक शुभकामनाएँ!','अच्छाई की हमेशा बुराई पर जीत हो।','#fff0df','#ff9933','#9a4e00'],
+  '2027-10-29':['🪔','दीपावली की हार्दिक शुभकामनाएँ!','आपके घर-आँगन में सुख, समृद्धि और रोशनी आए। शुभ दीपावली!','#fff1cc','#f59e0b','#a34b00'],
+  '2027-11-14':['🙏','गुरु नानक जयंती की शुभकामनाएँ!','सेवा, समानता और प्रेम का संदेश फैलाएँ।','#eef6ff','#2563eb','#17365d'],
+  '2027-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
+ };
+ const now=new Date();
+ const key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ const banner=document.getElementById('dailyBanner');
+ const data=festivals[key];
+ const title=document.getElementById('festivalTitle');
+ const message=document.getElementById('festivalMessage');
+ const emoji=document.querySelector('.festival-emoji');
+ if(data&&banner&&title&&message&&emoji){
+   banner.classList.add('festival-active');
+   emoji.textContent=data[0];title.textContent=data[1];message.textContent=data[2];
+   banner.style.setProperty('--festival-bg','linear-gradient(120deg,'+data[3]+',#fff,'+data[3]+')');
+   banner.style.setProperty('--festival-border',data[4]);
+   banner.style.setProperty('--festival-accent',data[5]);
+ }else if(title&&message&&emoji){
+   emoji.textContent='🇮🇳';title.textContent='FREE JOB INDIA की ओर से शुभकामनाएँ';
+   message.textContent='आपका दिन मंगलमय हो! मेहनत करते रहें, आगे बढ़ते रहें।';
+ }
 })();
 </script>
 <main class="site-layout">
