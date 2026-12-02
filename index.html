@@ -272,6 +272,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
       <div class="home-section-title"><h2 data-i18n="jobheading">Latest Government & Private Jobs</h2><span>नई नौकरी सबसे ऊपर</span></div>
       <p class="small" data-i18n="jobintro">नई भर्तियाँ, योग्यता, पदों की संख्या और आवेदन लिंक यहाँ देखें।</p>
       <div id="liveJobs" class="jobs">नौकरियाँ लोड हो रही हैं...</div>
+      <div id="liveJobsPagination" aria-label="Jobs pages" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px"></div>
     </div>
     <section class="panel applicant-guides" id="applicantGuides">
       <div class="home-section-title"><h2>Job Seeker Guides</h2><span>नौकरी खोजने वालों के लिए उपयोगी मार्गदर्शन</span></div>
@@ -1006,6 +1007,8 @@ document.querySelectorAll('.backToJobs').forEach(btn=>btn.addEventListener('clic
 const pages={home:$('homePage'),post:$('postPage'),admin:$('adminPage'),resource:$('resourcePage'),archive:$('archivePage')};
 const navs={home:$('homeNav'),post:$('postNav'),admin:$('adminNav')};
 let activeStateCode='';
+const JOBS_PER_PAGE=20;
+let liveJobsPage=1;
 const STATE_NAMES={AP:'ANDHRA PRADESH',AS:'ASSAM',BR:'BIHAR',CG:'CHHATTISGARH',DL:'DELHI',GJ:'GUJARAT',HP:'HIMACHAL PRADESH',HR:'HARYANA',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',MH:'MAHARASHTRA',MP:'MADHYA PRADESH',OD:'ODISHA',PB:'PUNJAB',RJ:'RAJASTHAN',TN:'TAMIL NADU',TS:'TELANGANA',UK:'UTTARAKHAND',UP:'UTTAR PRADESH',WB:'WEST BENGAL'};
 
 function showPage(name){
@@ -1013,7 +1016,7 @@ function showPage(name){
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-navs.home.onclick=()=>{activeStateCode='';showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));renderLive(window.__allApprovedJobs||{});};
+navs.home.onclick=()=>{activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));renderLive(window.__allApprovedJobs||{});};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1021,7 +1024,7 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   if(section==='Job Archive'){showPage('archive');renderArchive(window.__allApprovedJobs||{});return;}
   activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
   showPage('home');
-  if(section==='Latest Jobs'){$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';renderLive(window.__allApprovedJobs||{});$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(section==='Latest Jobs'){liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';renderLive(window.__allApprovedJobs||{});$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(section==='Last Date Reminder'){renderLive(window.__allApprovedJobs||{});$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(section)){renderExamUpdates(section);return;}
   $('homePage').querySelector('h2').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1045,10 +1048,10 @@ async function renderExamUpdates(section){
  }
 }
 $('archiveBack').onclick=()=>showPage('home');
-$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();renderLive(window.__allApprovedJobs||{});});
-$('homeSearch').addEventListener('input',()=>renderLive(window.__allApprovedJobs||{}));
+$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();liveJobsPage=1;renderLive(window.__allApprovedJobs||{});});
+$('homeSearch').addEventListener('input',()=>{liveJobsPage=1;renderLive(window.__allApprovedJobs||{});});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
-  activeStateCode=btn.dataset.state;
+  activeStateCode=btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   showPage('home');$('homeSearch').value='';
   $('homePage').querySelector('h2').textContent='Latest Jobs — '+btn.dataset.state;
@@ -1170,7 +1173,14 @@ function renderLive(data){
  if(activeStateCode){const code=activeStateCode,fullName=STATE_NAMES[code]||code;items=items.filter(([id,j])=>{const loc=String(j.location||'').toUpperCase();return loc.includes(code)||loc.includes(fullName);});}
  const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?items.filter(([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi].join(' ').toLowerCase().includes(q)):items;
- $('liveJobs').innerHTML=filtered.length?filtered.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
+ liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
+ const start=(liveJobsPage-1)*JOBS_PER_PAGE;
+ const pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
+ $('liveJobs').innerHTML=filtered.length?pageItems.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ $('liveJobsPagination').innerHTML=filtered.length>JOBS_PER_PAGE?'<button type="button" id="prevJobsPage" '+(liveJobsPage===1?'disabled':'')+'>Previous</button><span style="font-size:13px">Page '+liveJobsPage+' of '+totalPages+' · '+filtered.length+' Jobs</span><button type="button" id="nextJobsPage" '+(liveJobsPage===totalPages?'disabled':'')+'>Next</button>':'';
+ $('prevJobsPage')?.addEventListener('click',()=>{liveJobsPage--;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
+ $('nextJobsPage')?.addEventListener('click',()=>{liveJobsPage++;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('liveJobs').querySelectorAll('.job-detail-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=new URL(a.href).searchParams.get('job');history.pushState({},'',jobDetailUrl(id));showJobDetail(id,(data||{})[id]);}));
  renderClosingSoon(items);
 }
