@@ -156,11 +156,16 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <script>
 (function(){
  const quotes=['छोटे कदम भी बड़े लक्ष्य तक पहुँचाते हैं।','आज की मेहनत कल की सफलता बनेगी।','हार मत मानिए, तैयारी जारी रखिए।','अपने सपनों के लिए रोज़ थोड़ा आगे बढ़ें।','अवसर उन्हीं को मिलता है जो तैयारी करते हैं।'];
- const d=new Date(), day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
- document.getElementById('motivationText').textContent='✨ '+quotes[((day%quotes.length)+quotes.length)%quotes.length];
- const festivals={'01-01':'नववर्ष की शुभकामनाएँ!','01-14':'मकर संक्रांति की शुभकामनाएँ!','01-26':'गणतंत्र दिवस की शुभकामनाएँ!','03-08':'होली की शुभकामनाएँ!','08-15':'स्वतंत्रता दिवस की शुभकामनाएँ!','10-02':'गांधी जयंती पर शुभकामनाएँ!','10-20':'दीपावली की शुभकामनाएँ!','12-25':'क्रिसमस की शुभकामनाएँ!'};
+ let quoteIndex=0;
+ const motivation=document.getElementById('motivationText');
+ function rotateMotivation(){motivation.textContent='✨ '+quotes[quoteIndex%quotes.length];quoteIndex++;}
+ rotateMotivation();
+ window.setInterval(rotateMotivation,12000);
+ const d=new Date();
+ const festivals={'01-01':'नववर्ष की शुभकामनाएँ!','01-14':'मकर संक्रांति की शुभकामनाएँ!','01-26':'गणतंत्र दिवस की शुभकामनाएँ!','04-14':'अंबेडकर जयंती की शुभकामनाएँ!','05-01':'मजदूर दिवस की शुभकामनाएँ!','08-15':'स्वतंत्रता दिवस की शुभकामनाएँ!','10-02':'गांधी जयंती पर शुभकामनाएँ!','11-14':'बाल दिवस की शुभकामनाएँ!','12-25':'क्रिसमस की शुभकामनाएँ!'};
  const key=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
- const el=document.getElementById('festivalText'); if(festivals[key])el.textContent='🎉 '+festivals[key];
+ const el=document.getElementById('festivalText');
+ el.textContent=festivals[key]?'🎉 '+festivals[key]:'आज का दिन नई शुरुआत और मेहनत के नाम!';
 })();
 </script>
 <main class="site-layout">
@@ -445,7 +450,7 @@ setLanguage(savedLanguage);
 
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getDatabase,ref,push,set,remove,onValue} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getDatabase,ref,push,set,remove,update,onValue} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 const firebaseConfig={
@@ -583,9 +588,9 @@ function openRequestedJob(data){
 $('jobDetailBack').addEventListener('click',()=>{history.pushState({},'',SITE_URL);$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);renderLive(window.__allApprovedJobs||{});});
 window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('job');if(id)openRequestedJob(window.__allApprovedJobs||{});else{$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);renderLive(window.__allApprovedJobs||{});}});
 function renderArchive(data){
- const items=sortedJobs(data);
+ const items=sortedJobs(data).filter(([id,j])=>isJobExpired(j));
  const groups={};items.forEach(([id,j])=>{const ts=j.createdAt?new Date(j.createdAt):null;const label=ts&&!isNaN(ts)?ts.toLocaleString('en-IN',{month:'long',year:'numeric'}):'Date not recorded';(groups[label]||(groups[label]=[])).push([id,j]);});
- $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>jobCard(j,id)).join('')+'</details>').join(''):'अभी कोई expired job नहीं है। पुरानी और समाप्त भर्तियाँ यहाँ सुरक्षित रहेंगी।';
+ $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>jobCard(j,id)).join('')+'</details>').join(''):'अभी कोई समाप्त नौकरी Archive में नहीं है।';
 }
 function renderClosingSoon(items){
  const today=indiaToday();const [y,m,d]=today.split('-').map(Number);const todayUtc=Date.UTC(y,m-1,d);
@@ -607,8 +612,9 @@ function renderPending(data){
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
    const id=btn.dataset.approve;
-   try{await set(ref(db,'approvedJobs/'+id),data[id]);await remove(ref(db,'pendingJobs/'+id));}
-   catch(e){alert('Approve error: '+e.message);}
+   try{
+    await update(ref(db),{['approvedJobs/'+id]:data[id],['pendingJobs/'+id]:null});
+   }catch(e){alert('Approve error: '+e.message);}
   };
  });
  $('pendingJobs').querySelectorAll('[data-delete]').forEach(btn=>{
@@ -645,6 +651,7 @@ $('loginBtn').addEventListener('click',async()=>{
 });
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
+let stopPendingListener=null;
 onAuthStateChanged(auth,user=>{
  const isAdmin=!!user&&user.uid===ADMIN_UID;
  $('loginBox').classList.toggle('hidden',isAdmin);
@@ -657,9 +664,10 @@ onAuthStateChanged(auth,user=>{
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
    pendingListenerStarted=true;
-   onValue(ref(db,'pendingJobs'),snap=>renderPending(snap.val()||{}),err=>$('pendingJobs').textContent='Pending load error: '+err.message);
+   stopPendingListener=onValue(ref(db,'pendingJobs'),snap=>renderPending(snap.val()||{}),err=>$('pendingJobs').textContent='Pending load error: '+err.message);
   }
  }else{
+  if(stopPendingListener){stopPendingListener();stopPendingListener=null;}
   pendingListenerStarted=false;
   $('pendingJobs').innerHTML='';
  }
