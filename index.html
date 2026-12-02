@@ -675,14 +675,18 @@ function indiaToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kol
 function isJobExpired(j){const last=getJobLastDate(j);return !!last&&last<indiaToday();}
 function jobCreatedAt(j){const n=Number(j&&j.createdAt);return Number.isFinite(n)?n:0;}
 function sortedJobs(data){return Object.entries(data||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));}
+function isHindiSelected(){
+ const hindiButton=document.getElementById('langHi');
+ return !!(hindiButton&&hindiButton.classList.contains('active'));
+}
 function jobText(j,key){
  const hindi=String(j&&j[key+'Hi']||'').trim();
- return document.documentElement.lang==='hi'&&hindi?hindi:String(j&&j[key]||'');
+ return isHindiSelected()&&hindi?hindi:String(j&&j[key]||'');
 }
 function jobCard(j,id,admin=false){
  const apply=String(j.apply||'').trim();
  const safeUrl=/^https?:\/\/\S+$/i.test(apply);
- const last=getJobLastDate(j),lang=document.documentElement.lang||'en';
+ const last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
  return `<article class="job">
@@ -736,7 +740,7 @@ function showJobDetail(id,j){
  }
  const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id);
  const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,300);
- const lang=document.documentElement.lang||'en';
+ const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
  $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details">${escapeHtml(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(j.apply&&/^https?:\/\//i.test(j.apply)?`<p><a class="action apply" href="${escapeHtml(j.apply)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
