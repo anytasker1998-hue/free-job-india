@@ -1,0 +1,37 @@
+name: Fetch official exam updates
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-official-exam-updates
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Collect public links from official exam authorities
+        run: node scripts/fetch-exam-updates.mjs
+      - name: Commit updated exam feed
+        run: |
+          if [[ -n "$(git status --porcelain data/exam-updates.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/exam-updates.json
+            git commit -m "Update automatic official exam notices"
+            git push
+          else
+            echo "No exam feed changes."
+          fi
