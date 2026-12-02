@@ -1,0 +1,32 @@
+{
+  "generatedAt": null,
+  "note": "The automatic official exam updates workflow will populate this feed after its first successful run.",
+  "sources": [
+    {
+      "name": "Staff Selection Commission (SSC)",
+      "url": "https://ssc.gov.in/"
+    },
+    {
+      "name": "Union Public Service Commission (UPSC)",
+      "url": "https://upsc.gov.in/"
+    },
+    {
+      "name": "National Testing Agency (NTA)",
+      "url": "https://www.nta.ac.in/NoticeBoardArchive"
+    },
+    {
+      "name": "Odisha Staff Selection Commission (OSSC)",
+      "url": "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
+    },
+    {
+      "name": "Odisha Sub-ordinate Staff Selection Commission (OSSSC)",
+      "url": "https://www.osssc.gov.in/Public/OSSSC/Default.aspx"
+    },
+    {
+      "name": "Odisha Public Service Commission (OPSC)",
+      "url": "https://opsc.gov.in/Public/OPSC/Default.aspx"
+    }
+  ],
+  "errors": [],
+  "items": []
+}
