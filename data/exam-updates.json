@@ -1,6 +1,6 @@
 {
-  "generatedAt": null,
-  "note": "The automatic official exam updates workflow will populate this feed after its first successful run.",
+  "generatedAt": "2026-12-02T10:38:45.695Z",
+  "note": "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
   "sources": [
     {
       "name": "Staff Selection Commission (SSC)",
@@ -27,6 +27,65 @@
       "url": "https://opsc.gov.in/Public/OPSC/Default.aspx"
     }
   ],
-  "errors": [],
-  "items": []
+  "errors": [
+    {
+      "source": "Union Public Service Commission (UPSC)",
+      "message": "HTTP 403"
+    },
+    {
+      "source": "National Testing Agency (NTA)",
+      "message": "fetch failed"
+    },
+    {
+      "source": "Odisha Sub-ordinate Staff Selection Commission (OSSSC)",
+      "message": "fetch failed"
+    }
+  ],
+  "items": [
+    {
+      "id": "aHR0cHM6Ly9vcHNjLmdvdi5pbi9Q",
+      "title": "Download Admission Certificate",
+      "category": "Admit Card",
+      "source": "Odisha Public Service Commission (OPSC)",
+      "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
+      "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=VO/uz97buK3DBoFIVkTEOw==",
+      "checkedAt": "2026-12-02T10:38:45.689Z"
+    },
+    {
+      "id": "aHR0cHM6Ly9vcHNjLmdvdi5pbi9Q",
+      "title": "Examination Syllabus",
+      "category": "Syllabus",
+      "source": "Odisha Public Service Commission (OPSC)",
+      "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
+      "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=5b9HSNplj2JDUafP+k7rrg==",
+      "checkedAt": "2026-12-02T10:38:45.689Z"
+    },
+    {
+      "id": "aHR0cHM6Ly93d3cub3NzYy5nb3Yu",
+      "title": "Upcoming Exam",
+      "category": "Exam Dates",
+      "source": "Odisha Staff Selection Commission (OSSC)",
+      "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+      "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=DGluQTQqZTADRjvTULLIoA==",
+      "checkedAt": "2026-12-02T10:38:42.890Z"
+    },
+    {
+      "id": "aHR0cHM6Ly93d3cub3NzYy5nb3Yu",
+      "title": "Objection Tracker",
+      "category": "Answer Key",
+      "source": "Odisha Staff Selection Commission (OSSC)",
+      "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+      "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=KzBCsCQK20H291Qnco6XQQ==",
+      "checkedAt": "2026-12-02T10:38:42.890Z"
+    },
+    {
+      "id": "aHR0cHM6Ly93d3cub3NzYy5nb3Yu",
+      "title": "Download Admit Card",
+      "category": "Admit Card",
+      "source": "Odisha Staff Selection Commission (OSSC)",
+      "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+      "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=C9b2YKMBT/uqqeRzU3B22A==",
+      "checkedAt": "2026-12-02T10:38:42.890Z"
+    }
+  ]
 }
