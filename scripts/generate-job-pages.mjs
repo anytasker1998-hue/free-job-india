@@ -42,7 +42,8 @@ function pageFor(id, job) {
   const title = clean(job.title) || "Job Details";
   const org = clean(job.org);
   const location = clean(job.location);
-  const details = clean(job.details);
+  const detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(job.apply);
   const last = lastDate(job);
@@ -51,8 +52,9 @@ function pageFor(id, job) {
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   const desc = [title, org, location, details].filter(Boolean).join(" | ").slice(0, 300);
-  const paragraphs = (details || "Official notification details have not been provided.")
-    .split(/\n+/).map(line => `<p>${esc(line)}</p>`).join("");
+  const paragraphs = (detailsRaw || "Official notification details have not been provided.")
+    .split(/\n+/).map(line => line.trim()).filter(Boolean)
+    .map(line => `<p>${esc(line)}</p>`).join("");
   const schema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
