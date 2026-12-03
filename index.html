@@ -1080,7 +1080,7 @@ document.addEventListener('click',function(event){
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getDatabase,ref,push,set,remove,update,onValue,get,query,orderByChild,limitToLast,endAt,startAt,limitToFirst} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 const firebaseConfig={
 apiKey:'AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM',
@@ -1393,25 +1393,24 @@ $('loginBtn').addEventListener('click',async()=>{
 });
 $('logoutBtn').onclick=()=>signOut(auth);
 $('jobAlertLogoutBtn').onclick=()=>signOut(auth);
+getRedirectResult(auth).then(result=>{
+ if(result&&result.user){
+  $('googleLoginMsg').textContent='Google Login सफल हुआ। अब Job Alerts चालू कर सकते हैं।';
+ }
+}).catch(e=>{
+ $('googleLoginMsg').textContent='Google Login Error: '+(e.code||e.message)+'। कृपया यह Error Code नोट करें।';
+});
 $('googleLoginBtn').addEventListener('click',async()=>{
  const btn=$('googleLoginBtn');
  if(btn.disabled)return;
  btn.disabled=true;
- $('googleLoginMsg').textContent='Google Login हो रहा है... कृपया Popup खुलने तक प्रतीक्षा करें।';
+ $('googleLoginMsg').textContent='Google Login शुरू हो रहा है... Google Account चुनने के लिए आगे बढ़ें।';
  try{
   const provider=new GoogleAuthProvider();
   provider.setCustomParameters({prompt:'select_account'});
-  await signInWithPopup(auth,provider);
-  $('googleLoginMsg').textContent='';
+  await signInWithRedirect(auth,provider);
  }catch(e){
-  if(e.code==='auth/cancelled-popup-request'){
-   $('googleLoginMsg').textContent='पिछला Google Login Popup Cancel हुआ। पेज Refresh करके एक बार ही Login दबाएँ।';
-  }else if(e.code==='auth/popup-blocked'){
-   $('googleLoginMsg').textContent='Browser ने Popup रोक दिया। Address bar में Popup को Allow करें और फिर कोशिश करें।';
-  }else{
-   $('googleLoginMsg').textContent='Google Login Error: '+(e.code||e.message)+'। Firebase Authentication में Google provider और Authorized domains जाँचें।';
-  }
- }finally{
+  $('googleLoginMsg').textContent='Google Login Error: '+(e.code||e.message)+'। कृपया यह Error Code नोट करें।';
   btn.disabled=false;
  }
 });
