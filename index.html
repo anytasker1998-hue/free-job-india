@@ -1011,6 +1011,7 @@ const JOBS_PER_PAGE=20;
 let liveJobsPage=1;
 let livePageItems=[];
 let livePageNumber=1;
+let hasOlderJobsPage=false;
 let fullJobsCache=null;
 let liveMode='paged';
 const STATE_NAMES={AP:'ANDHRA PRADESH',AS:'ASSAM',BR:'BIHAR',CG:'CHHATTISGARH',DL:'DELHI',GJ:'GUJARAT',HP:'HIMACHAL PRADESH',HR:'HARYANA',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',MH:'MAHARASHTRA',MP:'MADHYA PRADESH',OD:'ODISHA',PB:'PUNJAB',RJ:'RAJASTHAN',TN:'TAMIL NADU',TS:'TELANGANA',UK:'UTTARAKHAND',UP:'UTTAR PRADESH',WB:'WEST BENGAL'};
@@ -1195,7 +1196,7 @@ function renderPagedJobs(items){
  liveMode='paged';livePageItems=items||[];
  const visible=livePageItems.filter(([id,j])=>!isJobExpired(j));
  $('liveJobs').innerHTML=visible.length?visible.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
- $('liveJobsPagination').innerHTML='<button type="button" id="prevJobsPage" '+(livePageNumber<=1?'disabled':'')+'>Previous</button><span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span><button type="button" id="nextJobsPage" '+(livePageItems.length<JOBS_PER_PAGE?'disabled':'')+'>Next</button>';
+ $('liveJobsPagination').innerHTML=(livePageNumber>1?'<button type="button" id="prevJobsPage">Previous</button>':'')+'<span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span>'+(hasOlderJobsPage?'<button type="button" id="nextJobsPage">Next</button>':'');
  $('prevJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('newer');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('older');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  renderClosingSoon(visible);
@@ -1207,12 +1208,18 @@ async function loadAdjacentJobsPage(direction){
  $('liveJobsPagination').querySelectorAll('button').forEach(b=>b.disabled=true);
  try{
   const pageQuery=direction==='older'
-   ?query(ref(db,'approvedJobs'),orderByChild('createdAt'),endAt(stamp,boundaryId),limitToLast(JOBS_PER_PAGE+1))
-   :query(ref(db,'approvedJobs'),orderByChild('createdAt'),startAt(stamp,boundaryId),limitToFirst(JOBS_PER_PAGE+1));
+   ?query(ref(db,'approvedJobs'),orderByChild('createdAt'),endAt(stamp,boundaryId),limitToLast(JOBS_PER_PAGE+2))
+   :query(ref(db,'approvedJobs'),orderByChild('createdAt'),startAt(stamp,boundaryId),limitToFirst(JOBS_PER_PAGE+2));
   const snap=await get(pageQuery);
   let entries=snapshotEntries(snap).filter(([id])=>id!==boundaryId);
-  entries=direction==='older'?entries.slice(-JOBS_PER_PAGE).reverse():entries.slice(0,JOBS_PER_PAGE).reverse();
   if(!entries.length){renderPagedJobs(livePageItems);return;}
+  if(direction==='older'){
+   hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+   entries=entries.slice(-JOBS_PER_PAGE).reverse();
+  }else{
+   entries=entries.slice(0,JOBS_PER_PAGE).reverse();
+   hasOlderJobsPage=true;
+  }
   livePageItems=entries;livePageNumber+=direction==='older'?1:-1;renderPagedJobs(livePageItems);
  }catch(err){$('liveJobsPagination').innerHTML='<span>Jobs load error: '+escapeHtml(err.message)+'</span>';}
 }
@@ -1227,8 +1234,10 @@ async function resetToLatestJobs(){
  livePageNumber=1;liveJobsPage=1;fullJobsCache=null;liveMode='paged';
  $('liveJobs').textContent='नौकरियाँ लोड हो रही हैं...';
  try{
-  const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE)));
-  livePageItems=snapshotEntries(snap).reverse();renderPagedJobs(livePageItems);
+  const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)));
+  const entries=snapshotEntries(snap).reverse();
+  hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+  livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);
  }catch(err){$('liveJobs').textContent='Jobs load error: '+err.message;}
 }
 function renderPending(data){
@@ -1270,7 +1279,7 @@ $('postForm').addEventListener('submit',async e=>{
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
 });
-onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){livePageItems=snapshotEntries(snap).reverse();renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
+onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){const entries=snapshotEntries(snap).reverse();hasOlderJobsPage=entries.length>JOBS_PER_PAGE;livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
 
 $('loginBtn').addEventListener('click',async()=>{
  $('loginMsg').textContent='Login हो रहा है...';
