@@ -1171,7 +1171,7 @@ function jobCard(j,id,admin=false){
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
  return `<article class="job">
- <h3>${admin?escapeHtml(title):`<a href="${jobStaticUrl(id)}">${escapeHtml(title)}</a>`}</h3>
+ <h3>${admin?escapeHtml(title):`<a href="${jobDetailUrl(id)}">${escapeHtml(title)}</a>`}</h3>
  <div class="org">${escapeHtml(org)}</div>
  <p>📍 ${escapeHtml(location)}</p>
  ${salary?`<p><b>💰 ${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}
