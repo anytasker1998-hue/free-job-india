@@ -1317,5 +1317,93 @@ document.addEventListener('fji-language-change',()=>{
  if(pendingListenerStarted)renderPending(window.__pendingJobsCache||{});
 });
 </script>
+
+<style>
+#fjiSupportWidget{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:Arial,sans-serif}
+#fjiSupportToggle{border:0;border-radius:999px;padding:13px 17px;background:#17365d;color:#fff;font-weight:700;box-shadow:0 5px 22px #0003;cursor:pointer}
+#fjiSupportPanel{display:none;position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 28px));max-height:min(520px,calc(100vh - 105px));overflow:auto;background:#fff;color:#172033;border:1px solid #dce3eb;border-radius:14px;box-shadow:0 10px 35px #0003}
+#fjiSupportPanel.open{display:block}
+.fji-support-head{background:#17365d;color:#fff;padding:14px 16px;border-radius:13px 13px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fji-support-head strong{font-size:15px}
+#fjiSupportClose{background:transparent;color:#fff;border:0;font-size:22px;cursor:pointer}
+.fji-support-body{padding:14px}
+#fjiSupportWelcome{font-size:13px;line-height:1.5;margin:0 0 12px}
+.fji-support-questions{display:grid;gap:7px}
+.fji-support-questions button{width:100%;text-align:left;border:1px solid #dce3eb;border-radius:9px;background:#f8fafc;color:#17365d;padding:10px;font-size:13px;cursor:pointer}
+#fjiSupportAnswer{display:none;margin-top:12px;padding:11px;border-left:3px solid #138808;background:#f0fdf4;border-radius:7px;font-size:13px;line-height:1.55;white-space:pre-line}
+.fji-support-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fji-support-contact a{display:inline-block;padding:9px 11px;border-radius:8px;background:#eaf1f8;color:#17365d;text-decoration:none;font-size:12px;font-weight:700}
+#fjiSupportNote{font-size:11px;color:#667085;margin:11px 0 0;line-height:1.4}
+.theme-dark #fjiSupportPanel{background:#172033;color:#f8fafc;border-color:#475467}
+.theme-dark .fji-support-questions button{background:#202d42;color:#f8fafc;border-color:#475467}
+.theme-dark #fjiSupportAnswer{background:#123322;color:#e5ffed}
+.theme-dark .fji-support-contact a{background:#263b56;color:#fff}
+@media(max-width:600px){#fjiSupportWidget{right:10px;bottom:10px}#fjiSupportToggle{padding:12px 14px;font-size:13px}}
+</style>
+<div id="fjiSupportWidget">
+ <section id="fjiSupportPanel" role="dialog" aria-label="Free Job India customer support" aria-modal="false">
+  <div class="fji-support-head"><strong id="fjiSupportTitle">FREE JOB INDIA सहायता</strong><button id="fjiSupportClose" type="button" aria-label="Close support">×</button></div>
+  <div class="fji-support-body">
+   <p id="fjiSupportWelcome">नमस्ते! अपना सवाल चुनें। हम तुरंत उपलब्ध जानकारी दिखाएँगे।</p>
+   <div class="fji-support-questions" id="fjiSupportQuestions"></div>
+   <div id="fjiSupportAnswer" aria-live="polite"></div>
+   <div class="fji-support-contact">
+    <a href="mailto:anytasker1998@gmail.com" id="fjiSupportEmail">ईमेल करें</a>
+    <a href="https://wa.me/918018733114" target="_blank" rel="noopener noreferrer" id="fjiSupportWhatsApp">WhatsApp</a>
+   </div>
+   <p id="fjiSupportNote">यह स्वचालित FAQ सहायता है, लाइव AI एजेंट नहीं। व्यक्तिगत जानकारी, पासवर्ड या OTP साझा न करें।</p>
+  </div>
+ </section>
+ <button id="fjiSupportToggle" type="button" aria-expanded="false" aria-controls="fjiSupportPanel">💬 सहायता / Help</button>
+</div>
+<script>
+(function(){
+ const panel=document.getElementById('fjiSupportPanel');
+ const toggle=document.getElementById('fjiSupportToggle');
+ const close=document.getElementById('fjiSupportClose');
+ const list=document.getElementById('fjiSupportQuestions');
+ const answer=document.getElementById('fjiSupportAnswer');
+ if(!panel||!toggle||!list||!answer)return;
+ const faq={
+  hi:[
+   ['नई Jobs कहाँ देखें?','Home या Latest Jobs सेक्शन खोलें। नई Approved Jobs वहाँ दिखाई देती हैं।'],
+   ['Job के लिए Apply कैसे करें?','जिस Job में रुचि है उसे खोलें, जानकारी और पात्रता ध्यान से पढ़ें, फिर Official Apply Link पर जाएँ। आवेदन से पहले आधिकारिक नोटिफिकेशन जरूर जाँचें।'],
+   ['Admit Card और Result कहाँ मिलेंगे?','मुख्य मेन्यू में Admit Card या Results चुनें। उपलब्ध अपडेट और आधिकारिक लिंक वहाँ देखें।'],
+   ['अपनी Job कैसे पोस्ट करें?','Post Job सेक्शन में सही जानकारी और Official Apply Link भरकर Submit Job करें। आपकी पोस्ट Admin Approval के बाद ही प्रकाशित होगी।'],
+   ['Mock Test कैसे दें?','FREE RESOURCES में Free Mock Test या Daily Quiz चुनें और अपनी परीक्षा का टेस्ट खोलें।'],
+   ['गलत जानकारी कैसे बताएँ?','Job का नाम और आधिकारिक नोटिफिकेशन लिंक भेजकर Email या WhatsApp से संपर्क करें।']
+  ],
+  en:[
+   ['Where can I find new jobs?','Open Home or Latest Jobs. Newly approved job listings appear there.'],
+   ['How do I apply for a job?','Open the job, read its details and eligibility carefully, then use the Official Apply Link. Always verify the official notification before applying.'],
+   ['Where are Admit Cards and Results?','Choose Admit Card or Results from the main menu to see available updates and official links.'],
+   ['How can I post a job?','Open Post Job, enter accurate details and the official apply link, then submit. Your post appears only after admin approval.'],
+   ['How do I take a mock test?','Open Free Mock Test or Daily Quiz under FREE RESOURCES and choose your exam.'],
+   ['How do I report incorrect information?','Contact us by Email or WhatsApp with the job title and official notification link.']
+  ]
+ };
+ function render(){
+  const en=document.documentElement.lang==='en';
+  const data=faq[en?'en':'hi'];
+  document.getElementById('fjiSupportTitle').textContent=en?'FREE JOB INDIA Support':'FREE JOB INDIA सहायता';
+  document.getElementById('fjiSupportWelcome').textContent=en?'Hello! Choose a question to see helpful information.':'नमस्ते! अपना सवाल चुनें। हम तुरंत उपलब्ध जानकारी दिखाएँगे।';
+  document.getElementById('fjiSupportEmail').textContent=en?'Email us':'ईमेल करें';
+  document.getElementById('fjiSupportWhatsApp').textContent='WhatsApp';
+  document.getElementById('fjiSupportNote').textContent=en?'Automated FAQ support, not a live AI agent. Never share passwords or OTPs.':'यह स्वचालित FAQ सहायता है, लाइव AI एजेंट नहीं। व्यक्तिगत जानकारी, पासवर्ड या OTP साझा न करें।';
+  toggle.textContent=en?'💬 Help / सहायता':'💬 सहायता / Help';
+  list.replaceChildren();
+  data.forEach(function(item){
+   const b=document.createElement('button');b.type='button';b.textContent=item[0];
+   b.addEventListener('click',function(){answer.textContent=item[1];answer.style.display='block';});
+   list.appendChild(b);
+  });
+ }
+ toggle.addEventListener('click',function(){const open=!panel.classList.contains('open');panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});
+ close.addEventListener('click',function(){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');});
+ document.addEventListener('fji-language-change',render);
+ render();
+})();
+</script>
+
 </body>
 </html>
