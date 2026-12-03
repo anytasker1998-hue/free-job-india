@@ -411,7 +411,25 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <div class="panel">
       <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
       <h2>Admin Login</h2>
+      <div id="jobAlertLoginBox" style="margin:12px 0;padding:14px;border:1px solid #dce3eb;border-radius:9px;background:#f7fafc">
+        <h3 style="margin:0 0 7px;color:#17365d">Get Job Alerts on Gmail</h3>
+        <p class="small">Google से Login करें। Job Alerts पाने के लिए अगली स्क्रीन पर अपनी अनुमति दें।</p>
+        <button id="googleLoginBtn" type="button">Continue with Google</button>
+        <div id="googleLoginMsg" role="status" aria-live="polite"></div>
+      </div>
+      <div id="jobAlertBox" class="hidden" style="margin:12px 0;padding:14px;border:1px solid #cfe2d4;border-radius:9px;background:#f3fbf4">
+        <p id="jobAlertUserEmail" style="font-weight:700;overflow-wrap:anywhere"></p>
+        <label style="display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5">
+          <input id="jobAlertConsent" type="checkbox" style="width:auto;margin:3px 0 0">
+          <span>मैं Free Job India से नई Jobs, Admit Card और Result के ईमेल अलर्ट पाने की अनुमति देता/देती हूँ।</span>
+        </label>
+        <button id="saveJobAlertBtn" type="button" style="margin-top:10px">Subscribe to Job Alerts</button>
+        <button id="stopJobAlertBtn" type="button" style="margin-top:10px;background:#667085">Unsubscribe</button>
+        <button id="jobAlertLogoutBtn" type="button" style="margin-top:10px;background:#17365d">Logout</button>
+        <div id="jobAlertMsg" role="status" aria-live="polite"></div>
+      </div>
       <div id="loginBox">
+        <h3>Admin Login</h3>
         <input id="email" type="email" placeholder="Admin Email">
         <input id="password" type="password" placeholder="Password">
         <button id="loginBtn" type="button">Admin Login</button>
@@ -1053,7 +1071,7 @@ document.addEventListener('click',function(event){
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getDatabase,ref,push,set,remove,update,onValue,get,query,orderByChild,limitToLast,endAt,startAt,limitToFirst} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
 const firebaseConfig={
 apiKey:'AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM',
@@ -1364,16 +1382,59 @@ $('loginBtn').addEventListener('click',async()=>{
  catch(e){$('loginMsg').textContent='Login error: '+e.message;}
 });
 $('logoutBtn').onclick=()=>signOut(auth);
+$('jobAlertLogoutBtn').onclick=()=>signOut(auth);
+$('googleLoginBtn').addEventListener('click',async()=>{
+ $('googleLoginMsg').textContent='Google Login हो रहा है...';
+ try{
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  await signInWithPopup(auth,provider);
+  $('googleLoginMsg').textContent='';
+ }catch(e){
+  $('googleLoginMsg').textContent='Google Login नहीं हो सका: '+e.message+' (Firebase में Google provider Enable होना चाहिए।)';
+ }
+});
+async function loadJobAlertPreference(user){
+ $('jobAlertUserEmail').textContent='Login Email: '+(user.email||'');
+ $('jobAlertMsg').textContent='आपकी Alert preference जाँची जा रही है...';
+ try{
+  const snap=await get(ref(db,'jobAlertSubscribers/'+user.uid));
+  $('jobAlertConsent').checked=!!(snap.exists()&&snap.val().subscribed===true);
+  $('jobAlertMsg').textContent=$('jobAlertConsent').checked?'आप Job Alerts के लिए subscribed हैं।':'अभी आपने Job Alerts चालू नहीं किए हैं।';
+ }catch(e){
+  $('jobAlertConsent').checked=false;
+  $('jobAlertMsg').textContent='Firebase Database Rules अपडेट होने के बाद Subscribe चालू होगा।';
+ }
+}
+$('saveJobAlertBtn').addEventListener('click',async()=>{
+ const user=auth.currentUser;
+ if(!user||!user.email){$('jobAlertMsg').textContent='पहले Google से Login करें।';return;}
+ if(!$('jobAlertConsent').checked){$('jobAlertMsg').textContent='Subscribe करने के लिए अनुमति वाला checkbox चुनें।';return;}
+ $('jobAlertMsg').textContent='आपकी अनुमति सेव हो रही है...';
+ try{
+  await set(ref(db,'jobAlertSubscribers/'+user.uid),{email:user.email,subscribed:true,updatedAt:Date.now()});
+  $('jobAlertMsg').textContent='आपकी अनुमति सेव हो गई। Email Alerts भेजने की सुविधा अगला चरण पूरा होने पर शुरू होगी।';
+ }catch(e){$('jobAlertMsg').textContent='सेव नहीं हो सका। Firebase Rules अपडेट करें: '+e.message;}
+});
+$('stopJobAlertBtn').addEventListener('click',async()=>{
+ const user=auth.currentUser;
+ if(!user)return;
+ $('jobAlertConsent').checked=false;
+ try{
+  await remove(ref(db,'jobAlertSubscribers/'+user.uid));
+  $('jobAlertMsg').textContent='आपने Job Alerts बंद कर दिए हैं।';
+ }catch(e){$('jobAlertMsg').textContent='Unsubscribe सेव नहीं हो सका। Firebase Rules अपडेट करें: '+e.message;}
+});
 let pendingListenerStarted=false;
 let stopPendingListener=null;
 onAuthStateChanged(auth,user=>{
  const isAdmin=!!user&&user.uid===ADMIN_UID;
- $('loginBox').classList.toggle('hidden',isAdmin);
+ const isRegularUser=!!user&&!isAdmin;
+ $('loginBox').classList.toggle('hidden',!!user);
+ $('jobAlertLoginBox').classList.toggle('hidden',!!user);
+ $('jobAlertBox').classList.toggle('hidden',!isRegularUser);
  $('adminBox').classList.toggle('hidden',!isAdmin);
- if(user&&!isAdmin){
-  $('loginMsg').textContent='यह अकाउंट Admin नहीं है।';
-  signOut(auth);return;
- }
+ if(isRegularUser){loadJobAlertPreference(user);}
  if(isAdmin){
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
