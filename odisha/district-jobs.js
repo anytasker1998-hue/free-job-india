@@ -14,7 +14,11 @@ const firebaseConfig = {
 const districtAliases = {
   khordha: ['khordha', 'khurda'],
   subarnapur: ['subarnapur', 'sonepur'],
-  balasore: ['balasore', 'baleswar']
+  balasore: ['balasore', 'baleswar'],
+  kaimur: ['kaimur', 'bhabua'],
+  purnia: ['purnia', 'purnea'],
+  'east-champaran': ['east champaran', 'purbi champaran', 'purba champaran'],
+  'west-champaran': ['west champaran', 'pashchim champaran', 'paschim champaran']
 };
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
