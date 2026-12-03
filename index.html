@@ -35,12 +35,16 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .brand{padding:15px 16px 13px;text-align:center;position:relative}
 .brand h1{margin:0;color:var(--navy);font-size:28px;letter-spacing:.4px}
 .brand-logo-area{display:flex;justify-content:center;align-items:center;min-height:82px;margin:0 auto;max-width:520px}
-.fji-premium-mark{display:flex;align-items:center;justify-content:center;padding:0;margin:0 auto}\n.fji-logo-wordmark{display:block;margin-left:14px;max-width:210px;font-size:28px;font-weight:1000;line-height:1.16;letter-spacing:1.25px;text-align:left;background:linear-gradient(180deg,#f07819 0%,#ff9933 34%,#ffffff 48%,#138808 78%,#08712f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 1px 0 #ffffff,0 2px 0 #d5dbe3,0 3px 1px #17365d55,0 5px 7px #17365d35;filter:drop-shadow(0 2px 1px #9a6a2855)}
-.fji-logo-icon{display:block;width:116px;height:116px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 6px 7px #8B641F55)}
+.fji-premium-mark{display:flex;align-items:center;justify-content:center;gap:14px;padding:0;margin:0 auto}
+.fji-logo-wordmark{display:block;flex:0 0 auto;margin:0;max-width:190px;font-size:34px;font-weight:1000;line-height:1.02;letter-spacing:1.1px;text-align:left;background:linear-gradient(180deg,#ffb35b 0%,#f07819 22%,#ff9933 43%,#fffaf0 58%,#ffffff 68%,#138808 88%,#075d2a 100%);background-size:100% 180%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.35px #9b5a1b;text-shadow:0 1px 0 #fff3d7,0 2px 0 #d5a15f,0 4px 0 #8c4d1c,0 6px 8px #17365d55;filter:drop-shadow(0 3px 2px #9a6a2866);animation:fjiWordmarkFloat 3.2s ease-in-out infinite,fjiWordmarkShine 5s ease-in-out infinite}
+.fji-logo-icon{display:block;width:116px;height:116px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 6px 7px #8B641F55);animation:fjiLogoFloat 3.4s ease-in-out infinite}
 .fji-flag-wave{animation:fjiFlagWave 3.8s ease-in-out infinite alternate;transform-origin:80px 80px}
 @keyframes fjiFlagWave{0%{transform:translateX(-3px) skewY(-1deg)}50%{transform:translateX(2px) skewY(1deg)}100%{transform:translateX(-1px) skewY(-.5deg)}}
-@media(max-width:600px){.brand-logo-area{min-height:120px;max-width:100%}.fji-logo-icon{width:106px;height:106px}.fji-logo-wordmark{font-size:23px;margin-left:10px;letter-spacing:.8px;line-height:1.2;max-width:185px}}
-@media(prefers-reduced-motion:reduce){.fji-flag-wave{animation:none}}
+@keyframes fjiLogoFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes fjiWordmarkFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
+@keyframes fjiWordmarkShine{0%,100%{background-position:0 0}50%{background-position:0 100%}}
+@media(max-width:600px){.brand-logo-area{min-height:120px;max-width:100%}.fji-premium-mark{gap:9px}.fji-logo-icon{width:106px;height:106px}.fji-logo-wordmark{font-size:28px;letter-spacing:.65px;line-height:1.02;max-width:150px}}
+@media(prefers-reduced-motion:reduce){.fji-flag-wave,.fji-logo-icon,.fji-logo-wordmark{animation:none}}
 .brand-logo-area img{display:block;width:100%;max-width:360px;height:auto;max-height:90px;object-fit:contain}
 @media(max-width:600px){.brand-logo-area{min-height:42px;max-width:270px}.brand-logo-area img{max-width:250px;max-height:68px}.brand h1{font-size:24px}}
 .brand p{margin:6px 0 0;color:#475467;font-size:13px;font-weight:600}
@@ -177,7 +181,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
             <linearGradient id="fjiFlagWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F2"/></linearGradient>
             <linearGradient id="fjiFlagGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BE0A0"/><stop offset="1" stop-color="#087A38"/></linearGradient>
             <clipPath id="fjiFlagClip"><circle cx="80" cy="80" r="49"/></clipPath>
-            <path id="fjiRingTextPath" d="M 23,80 A 57,57 0 1,1 137,80 A 57,57 0 1,1 23,80"/>
+            <path id="fjiRingTextPath" d="M 19,77 A 61,61 0 1,1 141,77 A 61,61 0 1,1 19,77"/>
             <filter id="fjiRoundShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <g filter="url(#fjiRoundShadow)">
@@ -200,18 +204,18 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
               <g stroke="#17365D" stroke-width="1.1" opacity=".9">
                 <path d="M80 65V95 M65 80H95 M69.4 69.4L90.6 90.6 M90.6 69.4L69.4 90.6 M74.3 66L85.7 94 M66 74.3L94 85.7 M85.7 66L74.3 94 M94 74.3L66 85.7"/>
               </g>
-              <circle cx="80" cy="80" r="23" fill="#FFFDF7" stroke="#D6A64D" stroke-width="2.2"/> 
-              <text x="80" y="77" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.8" font-weight="900" letter-spacing=".15" fill="#102D50">FREE JOB</text>
-              <text x="80" y="89" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.6" font-weight="900" letter-spacing=".35" fill="#138808">INDIA</text>
+              <circle cx="80" cy="80" r="24" fill="#102D50" stroke="url(#fjiGoldRing)" stroke-width="3"/>
+              <circle cx="80" cy="80" r="20" fill="none" stroke="#FFF2B5" stroke-width=".8" opacity=".9"/>
+              <text x="80" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="1000" letter-spacing=".3" fill="#FFF2B5" stroke="#8E5C16" stroke-width=".35" paint-order="stroke">SR</text>
             </g>
             <circle cx="80" cy="77" r="56" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
-            <text fill="#FFF6D5" font-family="Arial,sans-serif" font-size="9.2" font-weight="900" letter-spacing="1.1">
-              <textPath href="#fjiRingTextPath" startOffset="50%" text-anchor="middle">FREE JOB INDIA •</textPath>
+            <text fill="#FFF6D5" font-family="Arial,sans-serif" font-size="8.2" font-weight="900" letter-spacing=".75">
+              <textPath href="#fjiRingTextPath" startOffset="50%" text-anchor="middle" textLength="350" lengthAdjust="spacingAndGlyphs">FREE JOB INDIA • FREE JOB INDIA •</textPath>
             </text>
             <circle cx="80" cy="77" r="72" fill="none" stroke="#FFF5CF" stroke-width="1" opacity=".8"/>
           </g>
         </svg>
-        <span class="fji-logo-wordmark" aria-hidden="true">FREE JOB<br>INDIA</span>
+        <span class="fji-logo-wordmark" aria-hidden="true">FREE<br>JOB<br>INDIA</span>
       </div>
     </div>
     <p data-i18n="tagline">Latest Government & Private Jobs | Admit Card | Results | Employment Updates</p>
