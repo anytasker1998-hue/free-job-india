@@ -35,15 +35,12 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .brand{padding:15px 16px 13px;text-align:center;position:relative}
 .brand h1{margin:0;color:var(--navy);font-size:28px;letter-spacing:.4px}
 .brand-logo-area{display:flex;justify-content:center;align-items:center;min-height:82px;margin:0 auto;max-width:520px}
-.fji-premium-mark{display:flex;align-items:center;justify-content:center;gap:12px;padding:2px 12px}
-.fji-logo-icon{width:88px;height:82px;flex:0 0 auto;filter:drop-shadow(0 5px 5px #102d5040);overflow:visible}
-.fji-logo-type h1{filter:drop-shadow(0 2px 2px #102d5028)}
-.fji-word-free,.fji-word-job,.fji-word-india{-webkit-text-stroke:.25px currentColor}
-.fji-logo-type{text-align:left}
-.fji-logo-type h1{margin:0;font-size:clamp(25px,4vw,36px);font-weight:900;letter-spacing:.35px;line-height:1.08;text-shadow:0 1px 0 #fff,0 2px 3px #102d501c}
-.fji-word-free{color:#E87519}.fji-word-job{color:#17365D}.fji-word-india{color:#138808}
-.fji-logo-tag{margin-top:5px;color:#526174;font-size:10px;font-weight:800;letter-spacing:2px}
-@media(max-width:600px){.brand-logo-area{min-height:68px;max-width:100%}.fji-premium-mark{gap:7px;padding:2px 4px}.fji-logo-icon{width:66px;height:62px}.fji-logo-type h1{font-size:clamp(20px,6vw,27px);letter-spacing:0}.fji-logo-tag{font-size:8px;letter-spacing:1.3px}.brand h1{font-size:24px}}
+.fji-premium-mark{display:flex;align-items:center;justify-content:center;padding:0;margin:0 auto}
+.fji-logo-icon{display:block;width:116px;height:116px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 6px 7px #8B641F55)}
+.fji-flag-wave{animation:fjiFlagWave 3.8s ease-in-out infinite alternate;transform-origin:80px 80px}
+@keyframes fjiFlagWave{0%{transform:translateX(-3px) skewY(-1deg)}50%{transform:translateX(2px) skewY(1deg)}100%{transform:translateX(-1px) skewY(-.5deg)}}
+@media(max-width:600px){.brand-logo-area{min-height:120px;max-width:100%}.fji-logo-icon{width:106px;height:106px}}
+@media(prefers-reduced-motion:reduce){.fji-flag-wave{animation:none}}
 .brand-logo-area img{display:block;width:100%;max-width:360px;height:auto;max-height:90px;object-fit:contain}
 @media(max-width:600px){.brand-logo-area{min-height:42px;max-width:270px}.brand-logo-area img{max-width:250px;max-height:68px}.brand h1{font-size:24px}}
 .brand p{margin:6px 0 0;color:#475467;font-size:13px;font-weight:600}
@@ -171,36 +168,48 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <div class="top-controls"><button id="themeToggle" type="button" aria-label="Toggle black and white theme">◐ Black / White</button></div>
     <div class="language" aria-label="Choose language"><button id="langEn" type="button">English</button><button id="langHi" class="active" type="button">हिंदी</button></div>
     <div class="brand-logo-area" id="fjiBrandLogoArea">
-      <div class="fji-premium-mark" role="img" aria-label="Free Job India career logo">
-        <svg class="fji-logo-icon" viewBox="0 0 100 94" aria-hidden="true" focusable="false">
+      <div class="fji-premium-mark" role="img" aria-label="Free Job India circular tricolour SR logo">
+        <svg class="fji-logo-icon" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="fjiCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C91C8"/><stop offset=".38" stop-color="#214F83"/><stop offset="1" stop-color="#091F3D"/></linearGradient>
-            <linearGradient id="fjiCaseSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173D68"/><stop offset="1" stop-color="#071A33"/></linearGradient>
-            <linearGradient id="fjiGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE09A"/><stop offset=".45" stop-color="#FF9D32"/><stop offset="1" stop-color="#D95A08"/></linearGradient>
-            <linearGradient id="fjiWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F2"/></linearGradient>
-            <linearGradient id="fjiGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#69D58A"/><stop offset="1" stop-color="#087A38"/></linearGradient>
-            <filter id="fjiShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="fjiGoldRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2B5"/><stop offset=".22" stop-color="#D9A441"/><stop offset=".48" stop-color="#FFF0A6"/><stop offset=".72" stop-color="#B77A1B"/><stop offset="1" stop-color="#FFE7A0"/></linearGradient>
+            <linearGradient id="fjiGoldFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#D6A64D"/><stop offset="1" stop-color="#8E5C16"/></linearGradient>
+            <linearGradient id="fjiSaffron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#E87519"/></linearGradient>
+            <linearGradient id="fjiFlagWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F2"/></linearGradient>
+            <linearGradient id="fjiFlagGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BE0A0"/><stop offset="1" stop-color="#087A38"/></linearGradient>
+            <clipPath id="fjiFlagClip"><circle cx="80" cy="80" r="49"/></clipPath>
+            <path id="fjiRingTextPath" d="M 23,80 A 57,57 0 1,1 137,80 A 57,57 0 1,1 23,80"/>
+            <filter id="fjiRoundShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
-          <g filter="url(#fjiShadow)">
-            <path d="M17 25Q17 17 25 17H75Q83 17 83 25V62Q83 70 75 70H25Q17 70 17 62Z" fill="url(#fjiCaseSide)" stroke="#09213D" stroke-width="1.5"/>
-            <path d="M21 24Q21 19 27 19H73Q79 19 79 25V59Q79 65 73 65H27Q21 65 21 59Z" fill="url(#fjiCase)" stroke="#7FA9D1" stroke-width="1.2"/>
-            <path d="M37 23V18Q37 12 43 12H57Q63 12 63 18V23" fill="none" stroke="#0B2748" stroke-width="8" stroke-linecap="round"/>
-            <path d="M37 21V17Q37 13 43 13H57Q63 13 63 17V21" fill="none" stroke="#B7D7F5" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M22 31H78" stroke="#C8E2FA" stroke-width="1.5" opacity=".8"/>
-            <path d="M22 34H78V57Q78 63 72 63H28Q22 63 22 57Z" fill="#0D3159" opacity=".28"/>
-            <path d="M43 48L52 39L60 45L73 31" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M65 31H73V39" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M23 25Q25 21 31 21H66" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".35" stroke-linecap="round"/>
-            <path d="M17 73C32 65 43 77 57 72C70 67 79 69 87 74" fill="none" stroke="#A94B0A" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-            <path d="M13 70C29 62 43 74 57 68C70 63 80 66 89 70" fill="none" stroke="url(#fjiGold)" stroke-width="6" stroke-linecap="round"/>
-            <path d="M11 78C27 70 42 82 57 76C70 71 80 74 90 78" fill="none" stroke="url(#fjiWhite)" stroke-width="6" stroke-linecap="round"/>
-            <path d="M9 86C26 78 42 90 57 84C70 79 81 82 92 86" fill="none" stroke="url(#fjiGreen)" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="75" cy="25" r="2.2" fill="#FFE4A8"/>
+          <g filter="url(#fjiRoundShadow)">
+            <circle cx="80" cy="80" r="75" fill="#6E4712"/>
+            <circle cx="80" cy="77" r="73" fill="url(#fjiGoldRing)" stroke="#FFF4C8" stroke-width="1.5"/>
+            <circle cx="80" cy="77" r="65" fill="#102D50" stroke="#8C5D1A" stroke-width="2"/>
+            <circle cx="80" cy="77" r="60" fill="url(#fjiGoldFace)" opacity=".23"/>
+            <circle cx="80" cy="77" r="55" fill="#FFFDF7" stroke="#FBE7B1" stroke-width="1.5"/>
+            <g clip-path="url(#fjiFlagClip)">
+              <rect x="25" y="31" width="110" height="33" fill="url(#fjiSaffron)"/>
+              <rect x="25" y="64" width="110" height="33" fill="url(#fjiFlagWhite)"/>
+              <rect x="25" y="97" width="110" height="34" fill="url(#fjiFlagGreen)"/>
+              <g class="fji-flag-wave">
+                <path d="M18 43 Q43 34 67 43 T116 43 T164 43" fill="none" stroke="#FFF0D8" stroke-width="8" opacity=".25"/>
+                <path d="M18 76 Q43 67 67 76 T116 76 T164 76" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".42"/>
+                <path d="M18 109 Q43 100 67 109 T116 109 T164 109" fill="none" stroke="#D9FFE4" stroke-width="8" opacity=".3"/>
+              </g>
+              <circle cx="80" cy="80" r="15" fill="none" stroke="#17365D" stroke-width="2.3"/>
+              <circle cx="80" cy="80" r="3" fill="#17365D"/>
+              <g stroke="#17365D" stroke-width="1.1" opacity=".9">
+                <path d="M80 65V95 M65 80H95 M69.4 69.4L90.6 90.6 M90.6 69.4L69.4 90.6 M74.3 66L85.7 94 M66 74.3L94 85.7 M85.7 66L74.3 94 M94 74.3L66 85.7"/>
+              </g>
+              <text x="80" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" letter-spacing="-2" fill="#102D50" stroke="#FFFFFF" stroke-width="1.1" paint-order="stroke">SR</text>
+            </g>
+            <circle cx="80" cy="77" r="56" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
+            <text fill="#FFF6D5" font-family="Arial,sans-serif" font-size="10.5" font-weight="900" letter-spacing="2.1">
+              <textPath href="#fjiRingTextPath" startOffset="50%" text-anchor="middle">FREE JOB INDIA • FREE JOB INDIA •</textPath>
+            </text>
+            <circle cx="80" cy="77" r="72" fill="none" stroke="#FFF5CF" stroke-width="1" opacity=".8"/>
           </g>
-        </svg>       <div class="fji-logo-type">
-          <h1><span class="fji-word-free">FREE</span> <span class="fji-word-job">JOB</span> <span class="fji-word-india">INDIA</span></h1>
-          <div class="fji-logo-tag">YOUR CAREER • YOUR FUTURE</div>
-        </div>
+        </svg>
+      </div>
       </div>
     </div>
     <p data-i18n="tagline">Latest Government & Private Jobs | Admit Card | Results | Employment Updates</p>
