@@ -1345,6 +1345,10 @@ document.addEventListener('fji-language-change',()=>{
   <div class="fji-support-head"><strong id="fjiSupportTitle">FREE JOB INDIA सहायता</strong><button id="fjiSupportClose" type="button" aria-label="Close support">×</button></div>
   <div class="fji-support-body">
    <p id="fjiSupportWelcome">नमस्ते! अपना सवाल चुनें। हम तुरंत उपलब्ध जानकारी दिखाएँगे।</p>
+   <div class="fji-support-search" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 11px">
+    <input id="fjiSupportSearchInput" type="search" aria-label="Search support" placeholder="अपना सवाल लिखें..." style="min-width:0;margin:0;padding:10px;border:1px solid #dce3eb;border-radius:8px">
+    <button id="fjiSupportSearchBtn" type="button" style="padding:9px 11px;border-radius:8px">खोजें</button>
+   </div>
    <div class="fji-support-questions" id="fjiSupportQuestions"></div>
    <div id="fjiSupportAnswer" aria-live="polite"></div>
    <div class="fji-support-contact">
@@ -1363,7 +1367,9 @@ document.addEventListener('fji-language-change',()=>{
  const close=document.getElementById('fjiSupportClose');
  const list=document.getElementById('fjiSupportQuestions');
  const answer=document.getElementById('fjiSupportAnswer');
- if(!panel||!toggle||!list||!answer)return;
+ const searchInput=document.getElementById('fjiSupportSearchInput');
+ const searchButton=document.getElementById('fjiSupportSearchBtn');
+ if(!panel||!toggle||!list||!answer||!searchInput||!searchButton)return;
  const faq={
   hi:[
    ['नई Jobs कहाँ देखें?','Home या Latest Jobs सेक्शन खोलें। नई Approved Jobs वहाँ दिखाई देती हैं।'],
@@ -1390,7 +1396,10 @@ document.addEventListener('fji-language-change',()=>{
   document.getElementById('fjiSupportEmail').textContent=en?'Email us':'ईमेल करें';
   document.getElementById('fjiSupportWhatsApp').textContent='WhatsApp';
   document.getElementById('fjiSupportNote').textContent=en?'Automated FAQ support, not a live AI agent. Never share passwords or OTPs.':'यह स्वचालित FAQ सहायता है, लाइव AI एजेंट नहीं। व्यक्तिगत जानकारी, पासवर्ड या OTP साझा न करें।';
+  searchInput.placeholder=en?'Type your question...':'अपना सवाल लिखें...';
+  searchButton.textContent=en?'Search':'खोजें';
   toggle.textContent=en?'💬 Help / सहायता':'💬 सहायता / Help';
+  answer.style.display='none';
   list.replaceChildren();
   data.forEach(function(item){
    const b=document.createElement('button');b.type='button';b.textContent=item[0];
@@ -1398,6 +1407,30 @@ document.addEventListener('fji-language-change',()=>{
    list.appendChild(b);
   });
  }
+ function searchFaq(){
+  const en=document.documentElement.lang==='en';
+  const data=faq[en?'en':'hi'];
+  const query=searchInput.value.trim().toLocaleLowerCase();
+  if(!query){
+   answer.textContent=en?'Please type a question to search.':'खोजने के लिए अपना सवाल लिखें।';
+   answer.style.display='block';return;
+  }
+  const words=query.split(/[\\s,!?।]+/).filter(Boolean);
+  const ranked=data.map(function(item){
+   const text=(item[0]+' '+item[1]).toLocaleLowerCase();
+   const score=words.reduce((n,word)=>n+(text.includes(word)?1:0),0);
+   return {item,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+  if(ranked.length){
+   answer.textContent=ranked.slice(0,3).map(x=>x.item[0]+'\\n'+x.item[1]).join('\\n\\n');
+  }else{
+   answer.textContent=en?'Sorry, no matching FAQ was found. Please contact us by Email or WhatsApp below.':'माफ़ कीजिए, इस सवाल का जवाब FAQ में नहीं मिला। नीचे Email या WhatsApp से संपर्क करें।';
+  }
+  answer.style.display='block';
+ }
+ searchButton.addEventListener('click',searchFaq);
+ searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchFaq();}});
+ searchInput.addEventListener('input',function(){if(!searchInput.value.trim())answer.style.display='none';});
  toggle.addEventListener('click',function(){const open=!panel.classList.contains('open');panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});
  close.addEventListener('click',function(){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false');});
  document.addEventListener('fji-language-change',render);
