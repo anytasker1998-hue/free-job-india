@@ -500,7 +500,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <div class="footer-brand"><div class="fji-footer-brandline"><span class="fji-mini-mark" aria-hidden="true">SR</span><strong>FREE JOB INDIA</strong></div><p>Government & Private Job Updates, Admit Cards, Results and Career Resources.</p><p>🇮🇳 नौकरी की जानकारी सबके लिए</p></div>
     <div><h3>Website Team</h3><p><strong>Developer:</strong> Saroj Naik</p><p><strong>Director:</strong> Saroj Naik</p><p><strong>Founder:</strong> Rinu Behera</p></div>
     <div><h3>Contact & Location</h3><p><strong>Current Location:</strong> Bhubaneswar, Odisha</p><p><strong>Home District:</strong> Bargarh, Odisha</p><p><a href="https://wa.me/918018733114" target="_blank" rel="noopener noreferrer">WhatsApp: 8018733114</a></p><p><a href="mailto:anytasker1998@gmail.com">Email: anytasker1998@gmail.com</a></p></div>
-    <div><h3>Follow Us</h3><p><a href="https://www.instagram.com/sarojnaik175?bqrl=MTRnbzBqczVld3YxdA==" target="_blank" rel="noopener noreferrer">Instagram</a></p><p><a href="https://www.facebook.com/share/19qm1trZ8v/" target="_blank" rel="noopener noreferrer">Facebook</a></p><h3 style="margin-top:16px">Website Policies</h3><div class="policy-links"><a href="#aboutPage" data-info-page="aboutPage">About</a><span>·</span><a href="#contactPage" data-info-page="contactPage">Contact</a><span>·</span><a href="#privacyPage" data-info-page="privacyPage">Privacy Policy</a><span>·</span><a href="#disclaimerPage" data-info-page="disclaimerPage">Disclaimer</a><span>·</span><a href="#termsPage" data-info-page="termsPage">Terms</a></div></div>
+    <div><h3>Follow Us</h3><p><a href="https://www.instagram.com/sarojnaik175?bqrl=MTRnbzBqczVld3YxdA==" target="_blank" rel="noopener noreferrer">Instagram</a></p><p><a href="https://www.facebook.com/share/19qm1trZ8v/" target="_blank" rel="noopener noreferrer">Facebook</a></p><h3 style="margin-top:16px">Website Policies</h3><div class="policy-links"><a href="https://anytasker1998-hue.github.io/free-job-india/">Home</a><span>·</span><a href="#aboutPage" data-info-page="aboutPage">About</a><span>·</span><a href="#contactPage" data-info-page="contactPage">Contact</a><span>·</span><a href="#privacyPage" data-info-page="privacyPage">Privacy Policy</a><span>·</span><a href="#disclaimerPage" data-info-page="disclaimerPage">Disclaimer</a><span>·</span><a href="#termsPage" data-info-page="termsPage">Terms</a></div></div>
   </div>
   <div class="footer-bottom"><p>© 2026 Free Job India. All Rights Reserved.</p><p>Disclaimer: Please verify recruitment details on the official website.</p></div>
 </footer>
@@ -1083,6 +1083,17 @@ let liveMode='paged';
 const STATE_NAMES={AP:'ANDHRA PRADESH',AS:'ASSAM',BR:'BIHAR',CG:'CHHATTISGARH',DL:'DELHI',GJ:'GUJARAT',HP:'HIMACHAL PRADESH',HR:'HARYANA',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',MH:'MAHARASHTRA',MP:'MADHYA PRADESH',OD:'ODISHA',PB:'PUNJAB',RJ:'RAJASTHAN',TN:'TAMIL NADU',TS:'TELANGANA',UK:'UTTARAKHAND',UP:'UTTAR PRADESH',WB:'WEST BENGAL'};
 
 function showPage(name){
+  const siteLayout=document.querySelector('.site-layout');
+  const infoPages=document.getElementById('infoPages');
+  if(siteLayout)siteLayout.classList.remove('hidden');
+  if(infoPages)infoPages.classList.add('hidden');
+  document.querySelectorAll('#infoPages .info-page').forEach(el=>el.classList.add('hidden'));
+  const jobDetail=document.getElementById('jobDetailPage');
+  if(jobDetail)jobDetail.classList.add('hidden');
+  if(new URLSearchParams(location.search).has('job')){
+    history.pushState({},'',SITE_URL);
+    setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);
+  }
   Object.entries(pages).forEach(([key,el])=>el.classList.toggle('hidden',key!==name));
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
   window.scrollTo({top:0,behavior:'smooth'});
