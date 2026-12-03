@@ -236,6 +236,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <button type="button" data-info="Tools" data-i18n="tools">Tools</button>
   <button type="button" data-info="Job Archive">Job Archive</button>
   <button id="postNav" type="button" data-i18n="postjob">Post Job</button>
+  <button id="jobAlertsNav" type="button">Job Alerts</button>
   <button id="adminNav" type="button" data-i18n="admin">Admin</button>
 </nav>
 <section id="dailyBanner" class="daily-banner" aria-live="polite"><div class="daily-motivation"><span class="banner-kicker">🌟 आज की प्रेरणा</span><strong id="motivationText">✨ आज की मेहनत, कल की सफलता बनेगी।</strong><span id="motivationCount" class="motivation-count">1 / 5</span></div><div id="festivalText" class="festival-greeting"><span class="festival-emoji">🇮🇳</span><strong id="festivalTitle">FREE JOB INDIA की ओर से शुभकामनाएँ</strong><span id="festivalMessage">आपका दिन मंगलमय हो!</span></div></section>
@@ -411,6 +412,27 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <div class="panel">
       <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
       <h2>Admin Login</h2>
+      <div id="loginBox">
+        <h3>Admin Login</h3>
+        <input id="email" type="email" placeholder="Admin Email">
+        <input id="password" type="password" placeholder="Password">
+        <button id="loginBtn" type="button">Admin Login</button>
+        <div id="loginMsg" role="status"></div>
+      </div>
+      <div id="adminBox" class="hidden">
+        <p id="adminStatus"></p>
+        <button id="logoutBtn" type="button">Logout</button>
+        <h3>Pending Posts</h3>
+        <div id="pendingJobs" class="jobs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobAlertsPage" class="hidden">
+    <div class="panel">
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+      <h2>Job Alerts on Gmail</h2>
+      <p>नई Jobs, Admit Card और Result के ईमेल अलर्ट पाने के लिए Google से Login करें।</p>
       <div id="jobAlertLoginBox" style="margin:12px 0;padding:14px;border:1px solid #dce3eb;border-radius:9px;background:#f7fafc">
         <h3 style="margin:0 0 7px;color:#17365d">Get Job Alerts on Gmail</h3>
         <p class="small">Google से Login करें। Job Alerts पाने के लिए अगली स्क्रीन पर अपनी अनुमति दें।</p>
@@ -427,19 +449,6 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <button id="stopJobAlertBtn" type="button" style="margin-top:10px;background:#667085">Unsubscribe</button>
         <button id="jobAlertLogoutBtn" type="button" style="margin-top:10px;background:#17365d">Logout</button>
         <div id="jobAlertMsg" role="status" aria-live="polite"></div>
-      </div>
-      <div id="loginBox">
-        <h3>Admin Login</h3>
-        <input id="email" type="email" placeholder="Admin Email">
-        <input id="password" type="password" placeholder="Password">
-        <button id="loginBtn" type="button">Admin Login</button>
-        <div id="loginMsg" role="status"></div>
-      </div>
-      <div id="adminBox" class="hidden">
-        <p id="adminStatus"></p>
-        <button id="logoutBtn" type="button">Logout</button>
-        <h3>Pending Posts</h3>
-        <div id="pendingJobs" class="jobs"></div>
       </div>
     </div>
   </section>
@@ -1088,8 +1097,8 @@ const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-info-page]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const pageId=link.dataset.infoPage;document.querySelector('.site-layout').classList.add('hidden');document.getElementById('infoPages').classList.remove('hidden');document.querySelectorAll('#infoPages .info-page').forEach(el=>el.classList.toggle('hidden',el.id!==pageId));window.scrollTo({top:0,behavior:'smooth'});}));
 document.querySelectorAll('.backToJobs').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('infoPages').classList.add('hidden');document.querySelector('.site-layout').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}));
-const pages={home:$('homePage'),post:$('postPage'),admin:$('adminPage'),resource:$('resourcePage'),archive:$('archivePage')};
-const navs={home:$('homeNav'),post:$('postNav'),admin:$('adminNav')};
+const pages={home:$('homePage'),post:$('postPage'),admin:$('adminPage'),jobAlerts:$('jobAlertsPage'),resource:$('resourcePage'),archive:$('archivePage')};
+const navs={home:$('homeNav'),post:$('postNav'),admin:$('adminNav'),jobAlerts:$('jobAlertsNav')};
 let activeStateCode='';
 const JOBS_PER_PAGE=20;
 let liveJobsPage=1;
@@ -1119,6 +1128,7 @@ function showPage(name){
 navs.home.onclick=()=>{activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
+navs.jobAlerts.onclick=()=>showPage('jobAlerts');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
   const section=btn.dataset.info;
   if(section==='Job Archive'){showPage('archive');$('archiveList').textContent='Archive लोड हो रहा है...';loadAllApprovedJobs().then(renderArchive).catch(err=>$('archiveList').textContent='Archive load error: '+err.message);return;}
