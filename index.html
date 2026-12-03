@@ -1351,6 +1351,12 @@ document.addEventListener('fji-language-change',()=>{
    </div>
    <div class="fji-support-questions" id="fjiSupportQuestions"></div>
    <div id="fjiSupportAnswer" aria-live="polite"></div>
+   <div style="margin-top:12px;padding-top:10px;border-top:1px solid #dce3eb">
+    <label id="fjiSupportMessageLabel" for="fjiSupportMessage" style="display:block;font-size:12px;font-weight:700;margin-bottom:6px">सवाल नहीं मिला? अपना संदेश लिखें</label>
+    <textarea id="fjiSupportMessage" rows="3" maxlength="1000" placeholder="अपनी समस्या यहाँ लिखें..." style="box-sizing:border-box;width:100%;padding:9px;border:1px solid #dce3eb;border-radius:8px;font:inherit;font-size:13px;resize:vertical"></textarea>
+    <button id="fjiSupportSend" type="button" style="margin-top:7px;padding:9px 12px;border:0;border-radius:8px;background:#17365d;color:#fff;font-weight:700;cursor:pointer">ईमेल से भेजें</button>
+    <p id="fjiSupportFormNote" style="font-size:11px;color:#667085;margin:6px 0 0">यह बटन आपके ईमेल ऐप में संदेश तैयार करेगा; संदेश वेबसाइट पर सेव नहीं होता।</p>
+   </div>
    <div class="fji-support-contact">
     <a href="mailto:anytasker1998@gmail.com" id="fjiSupportEmail">ईमेल करें</a>
     <a href="https://wa.me/918018733114" target="_blank" rel="noopener noreferrer" id="fjiSupportWhatsApp">WhatsApp</a>
@@ -1369,6 +1375,8 @@ document.addEventListener('fji-language-change',()=>{
  const answer=document.getElementById('fjiSupportAnswer');
  const searchInput=document.getElementById('fjiSupportSearchInput');
  const searchButton=document.getElementById('fjiSupportSearchBtn');
+ const messageInput=document.getElementById('fjiSupportMessage');
+ const sendButton=document.getElementById('fjiSupportSend');
  if(!panel||!toggle||!list||!answer||!searchInput||!searchButton)return;
  const faq={
   hi:[
@@ -1398,6 +1406,10 @@ document.addEventListener('fji-language-change',()=>{
   document.getElementById('fjiSupportNote').textContent=en?'Automated FAQ support, not a live AI agent. Never share passwords or OTPs.':'यह स्वचालित FAQ सहायता है, लाइव AI एजेंट नहीं। व्यक्तिगत जानकारी, पासवर्ड या OTP साझा न करें।';
   searchInput.placeholder=en?'Type your question...':'अपना सवाल लिखें...';
   searchButton.textContent=en?'Search':'खोजें';
+  document.getElementById('fjiSupportMessageLabel').textContent=en?'Still need help? Write your message':'सवाल नहीं मिला? अपना संदेश लिखें';
+  messageInput.placeholder=en?'Describe your issue here...':'अपनी समस्या यहाँ लिखें...';
+  sendButton.textContent=en?'Prepare Email':'ईमेल से भेजें';
+  document.getElementById('fjiSupportFormNote').textContent=en?'This opens your email app with a draft; the message is not stored on the website.':'यह आपके ईमेल ऐप में संदेश तैयार करेगा; संदेश वेबसाइट पर सेव नहीं होता।';
   toggle.textContent=en?'💬 Help / सहायता':'💬 सहायता / Help';
   answer.style.display='none';
   list.replaceChildren();
@@ -1429,6 +1441,14 @@ document.addEventListener('fji-language-change',()=>{
   answer.style.display='block';
  }
  searchButton.addEventListener('click',searchFaq);
+ sendButton.addEventListener('click',function(){
+  const body=messageInput.value.trim();
+  const en=document.documentElement.lang==='en';
+  if(!body){answer.textContent=en?'Please write your message first.':'कृपया पहले अपना संदेश लिखें।';answer.style.display='block';return;}
+  const subject=encodeURIComponent('Free Job India Support Request');
+  const mailBody=encodeURIComponent(body+'\\n\\nSent from Free Job India Support.');
+  window.location.href='mailto:anytasker1998@gmail.com?subject='+subject+'&body='+mailBody;
+ });
  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchFaq();}});
  searchInput.addEventListener('input',function(){if(!searchInput.value.trim())answer.style.display='none';});
  toggle.addEventListener('click',function(){const open=!panel.classList.contains('open');panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});
