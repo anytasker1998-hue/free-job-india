@@ -14,6 +14,7 @@
 <meta name="twitter:title" id="twitterTitle" content="Free Job India | Latest Government & Private Jobs">
 <meta name="twitter:description" id="twitterDescription" content="Government and private job notifications, admit cards, results and employment updates.">
 <link rel="canonical" id="canonicalUrl" href="https://anytasker1998-hue.github.io/free-job-india/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317365d'/%3E%3Ccircle cx='32' cy='32' r='25' fill='white'/%3E%3Cpath d='M8 22a26 26 0 0 1 48 0H8' fill='%23ff9933'/%3E%3Cpath d='M8 42a26 26 0 0 0 48 0H8' fill='%23138808'/%3E%3Ctext x='32' y='37' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2317365d'%3ESR%3C/text%3E%3C/svg%3E">
 <title>Free Job India | Latest Government & Private Jobs</title>
 <script type="application/ld+json">
 {
@@ -363,6 +364,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     </section>
     <section id="jobDetailPage" class="panel hidden" aria-live="polite">
       <button type="button" class="back-button" id="jobDetailBack">← Back to Jobs</button>
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
       <div id="jobDetailContent"></div>
     </section>
   </section>
@@ -407,6 +409,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 
   <section id="adminPage" class="hidden">
     <div class="panel">
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
       <h2>Admin Login</h2>
       <div id="loginBox">
         <input id="email" type="email" placeholder="Admin Email">
@@ -426,6 +429,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <section id="resourcePage" class="hidden">
     <div class="panel">
       <button id="backHome" class="back-button" type="button" data-i18n="backHome">← Back to Home</button>
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
       <h2 id="resourceTitle">Free Resources</h2>
       <div id="resourceBody"></div>
     </div>
@@ -434,6 +438,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <div id="infoPages" class="hidden info-pages">
 <section class="panel info-page hidden" id="aboutPage">
 <button class="backToJobs" type="button">← Back to Jobs</button>
+<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
 <h2>About Free Job India</h2>
 <p><strong>Free Job India</strong> is an independent employment-information website created to help job seekers find government and private recruitment notices, admit cards, results, answer keys, syllabuses, exam dates and free preparation resources in one place.</p>
 <h3>What we publish</h3><ul><li>Recruitment notices and job details shared for public information.</li><li>Links to official admit-card, result, answer-key and examination pages when available.</li><li>Study resources, practice quizzes and exam-preparation guides.</li><li>Job posts submitted by users, which are reviewed by the site administrator before publication.</li></ul>
@@ -443,6 +448,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 </section>
 <section class="panel info-page hidden" id="contactPage">
 <button class="backToJobs" type="button">← Back to Jobs</button>
+<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
 <h2>Contact Free Job India</h2>
 <p>For corrections, broken links, content feedback, job-post questions, privacy requests or other website enquiries, contact us using the details below.</p>
 <p><strong>Email:</strong> <a href="mailto:anytasker1998@gmail.com">anytasker1998@gmail.com</a></p>
@@ -1378,6 +1384,12 @@ document.addEventListener('fji-language-change',()=>{
 });
 </script>
 
+<style>
+.fji-section-brand{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 0 13px;padding:7px 11px 7px 7px;border:1px solid #d8e6ed;border-radius:12px;background:#f5fbfd}
+.fji-section-mark{width:38px;height:38px;flex:0 0 38px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #17365d;border-radius:50%;background:linear-gradient(to bottom,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66% 100%);color:#17365d;font-size:12px;font-weight:900}
+.fji-section-brand strong{font-size:clamp(16px,2vw,20px);font-weight:800;letter-spacing:.3px;color:#25899b}
+.theme-dark .fji-section-brand{background:#202d35;border-color:#465b65}.theme-dark .fji-section-brand strong{color:#63c4d3}
+</style>
 <style>
 #fjiSupportWidget{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:Arial,sans-serif}
 #fjiSupportToggle{border:0;border-radius:999px;padding:13px 17px;background:#17365d;color:#fff;font-weight:700;box-shadow:0 5px 22px #0003;cursor:pointer}
