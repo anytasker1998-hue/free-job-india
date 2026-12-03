@@ -1394,14 +1394,25 @@ $('loginBtn').addEventListener('click',async()=>{
 $('logoutBtn').onclick=()=>signOut(auth);
 $('jobAlertLogoutBtn').onclick=()=>signOut(auth);
 $('googleLoginBtn').addEventListener('click',async()=>{
- $('googleLoginMsg').textContent='Google Login हो रहा है...';
+ const btn=$('googleLoginBtn');
+ if(btn.disabled)return;
+ btn.disabled=true;
+ $('googleLoginMsg').textContent='Google Login हो रहा है... कृपया Popup खुलने तक प्रतीक्षा करें।';
  try{
   const provider=new GoogleAuthProvider();
   provider.setCustomParameters({prompt:'select_account'});
   await signInWithPopup(auth,provider);
   $('googleLoginMsg').textContent='';
  }catch(e){
-  $('googleLoginMsg').textContent='Google Login नहीं हो सका: '+e.message+' (Firebase में Google provider Enable होना चाहिए।)';
+  if(e.code==='auth/cancelled-popup-request'){
+   $('googleLoginMsg').textContent='पिछला Google Login Popup Cancel हुआ। पेज Refresh करके एक बार ही Login दबाएँ।';
+  }else if(e.code==='auth/popup-blocked'){
+   $('googleLoginMsg').textContent='Browser ने Popup रोक दिया। Address bar में Popup को Allow करें और फिर कोशिश करें।';
+  }else{
+   $('googleLoginMsg').textContent='Google Login Error: '+(e.code||e.message)+'। Firebase Authentication में Google provider और Authorized domains जाँचें।';
+  }
+ }finally{
+  btn.disabled=false;
  }
 });
 async function loadJobAlertPreference(user){
