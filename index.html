@@ -1350,7 +1350,7 @@ if(activeStateCode){
  items=items.filter(([id,j])=>{
   const loc=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName].join(' '));
   const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
-  const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA|INDIA)( |$)/.test(loc);
+  const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(loc);
   const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.details,j.detailsHi].join(' ')));
   const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||explicitState.split(' ').includes(code);
   return nationalLocation||nationalScope||explicitStateMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);

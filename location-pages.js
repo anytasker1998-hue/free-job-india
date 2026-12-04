@@ -30,7 +30,7 @@ function matchesLocation(job){
  const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
  if(districtSlug){const names=districtAliases[districtSlug]||[districtName];return names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));}
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
- const nationalLocation=/^(all india|across india|pan india|nationwide|india|central government|central govt|government of india|govt of india)( |$)/.test(loc)||/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(loc);
+ const nationalLocation=/^(all india|across india|pan india|nationwide|central government|central govt|government of india|govt of india)( |$)/.test(loc)||/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(loc);
  const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode));
  return nationalLocation||explicitStateMatch||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
 }
