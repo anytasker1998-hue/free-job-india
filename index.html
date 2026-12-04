@@ -1502,14 +1502,12 @@ if(requestedDistrict){
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
   const j=normalizeJob(entry[1]),explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
   const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const normalized=normQual(explicit);
+  const qualificationText=[explicit,j.details,j.detailsHi].filter(Boolean).join(' ');
+  const normalized=normQual(qualificationText);
   if(/(^| )(any|all|all qualifications|any qualifications|all eligible candidates|all streams|any stream)( |$)/.test(normalized))return true;
   const wanted=qualificationAliases[selectedQualification.toLowerCase()]||[normQual(selectedQualification)];
-  if(explicit){
-   if(wanted.some(a=>normalized===a||normalized.includes(a)))return true;
-   return qualificationPattern?qualificationPattern.test(explicit):false;
-  }
-  return qualificationPattern?qualificationPattern.test(fields(entry)):false;
+  if(wanted.some(a=>a&&(' '+normalized+' ').includes(' '+a+' ')))return true;
+  return qualificationPattern?qualificationPattern.test(qualificationText||fields(entry)):false;
  }):categoryFiltered;
 const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
