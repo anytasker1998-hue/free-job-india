@@ -1349,7 +1349,9 @@ if(activeStateCode){
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
   const loc=normalizeJobPlace([j.location,j.locationHi].join(' '));
-  const placeFields=normalizeJobPlace([j.location,j.locationHi].join(' ')); const jobText=normalizeJobPlace([j.title,j.org,j.details,j.category,j.location,j.titleHi,j.orgHi,j.detailsHi].join(' ')); const nationwide=/(^| )(ALL INDIA|ACROSS INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA|UPSC|SSC|RAILWAY RECRUITMENT|INDIAN RAILWAYS)( |$)/.test(jobText)||/(ALL INDIA|ACROSS INDIA|NATIONWIDE|INDIA)/.test(placeFields); return nationwide||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
+  const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA|INDIA)( |$)/.test(loc);
+  const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.details,j.detailsHi].join(' ')));
+  return nationalLocation||nationalScope||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
 }
 if(requestedDistrict){

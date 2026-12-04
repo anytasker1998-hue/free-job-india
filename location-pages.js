@@ -29,7 +29,8 @@ function matchesLocation(job){
  const loc=normalize([job.location,job.locationHi].join(' '));
  if(districtSlug){const names=districtAliases[districtSlug]||[districtName];return names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));}
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
- return (' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
+ const nationalLocation=/^(all india|across india|pan india|nationwide|india|central government|central govt|government of india|govt of india)( |$)/.test(loc)||/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(loc);
+ return nationalLocation||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
 }
 function showApprovedJobs(data){
  const jobs=Object.entries(data||{}).filter(([id,j])=>{
