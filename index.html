@@ -1373,7 +1373,7 @@ if(activeStateCode){
   const loc=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName].join(' '));
   const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
   const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(loc);
-  const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.details,j.detailsHi].join(' ')));
+  const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.title,j.titleHi,j.org,j.orgHi,j.details,j.detailsHi].join(' ')));
   const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||explicitState.split(' ').includes(code);
   return nationalLocation||nationalScope||explicitStateMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
@@ -1400,7 +1400,7 @@ if(requestedDistrict){
   'Private':/(private|company|corporate|non.?government|ngo|startup|private limited|pvt\.?\s*ltd)/i,
   'Other':/(other|contract|apprentice|internship|consultant)/i
  };
- const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.qualification].join(' ');
+ const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply].join(' ');
  const categoryPattern=categoryRules[selectedCategory];
  const categoryFiltered=categoryPattern?items.filter(entry=>{const j=entry[1],v=String(j.category||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');if(v){const aliases={'bank':['bank','bank jobs','banking','bank government'],'teaching':['teaching','teaching jobs','education','teacher'],'engineering':['engineering','engineering jobs'],'railway':['railway','railways','railway jobs','rrb'],'police defence':['police','defence','defense','police defence','police/defence','army'],'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],'state government':['state government','state govt','state government jobs'],'private':['private','private jobs','private sector']};if((aliases[selectedCategory.toLowerCase()]||[selectedCategory.toLowerCase()]).includes(v)||(selectedCategory==='Government'&&/(central|all india)/.test(v)))return true;}return categoryPattern.test(fields(entry));}):items;
  const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
@@ -1409,27 +1409,35 @@ if(requestedDistrict){
   '10th':/(\b10th\b|\b10 pass\b|matric(ulation)?|class x\b|class 10\b|secondary school)/i,
   '12th':/(\b12th\b|\b12 pass\b|10\s*\+\s*2|10\+2|intermediate|higher secondary|senior secondary|class xii|class 12)/i,
   'Graduation':/(graduate|graduation|bachelor|degree holder|any degree|\bBA\b|\bBSc\b|\bB\.Sc\b|\bBCom\b|\bB\.Com\b|\bBBA\b|\bBCA\b|\bBTech\b|\bB\.Tech\b|\bBE\b)/i,
-  'BA':/(\bBA\b|bachelor of arts)/i,
-  'BSc':/(\bBSc\b|\bB\.Sc\b|bachelor of science)/i,
-  'BCom':/(\bBCom\b|\bB\.Com\b|bachelor of commerce)/i,
-  'ITI':/(\bITI\b|industrial training institute|NCVT|SCVT)/i,
-  'Diploma':/(\bdiploma\b|polytechnic)/i,
-  'BTech':/(\bBTech\b|\bB\.Tech\b|\bBE\b|bachelor of technology|bachelor of engineering)/i,
-  'BEd':/(\bBEd\b|\bB\.Ed\b|bachelor of education)/i,
-  'Postgraduate':/(post.?graduate|\bPG\b|master'?s degree|\bMA\b|\bMSc\b|\bM\.Sc\b|\bMCom\b|\bMBA\b|\bMCA\b|\bPhD\b)/i
+  'BA':/(\bBA\b|bachelor of arts)/i,'BSc':/(\bBSc\b|\bB\.Sc\b|bachelor of science)/i,
+  'BCom':/(\bBCom\b|\bB\.Com\b|bachelor of commerce)/i,'ITI':/(\bITI\b|industrial training institute|NCVT|SCVT)/i,
+  'Diploma':/(\bdiploma\b|polytechnic)/i,'BTech':/(\bBTech\b|\bB\.Tech\b|\bBE\b|bachelor of technology|bachelor of engineering)/i,
+  'BEd':/(\bBEd\b|\bB\.Ed\b|bachelor of education)/i,'Postgraduate':/(post.?graduate|\bPG\b|master'?s degree|\bMA\b|\bMSc\b|\bM\.Sc\b|\bMCom\b|\bMBA\b|\bMCA\b|\bPhD\b)/i
+ };
+ const qualificationAliases={
+  '8th':['8th','8 pass','class 8','class viii','eighth','middle pass'],
+  '10th':['10th','10 pass','class 10','class x','matric','matriculation'],
+  '12th':['12th','12 pass','class 12','class xii','10 2','intermediate','higher secondary','senior secondary'],
+  'graduation':['graduation','graduate','any graduate','graduate pass','bachelor','degree','ba','b a','bsc','b sc','bcom','b com','bba','bca','btech','b tech','be'],
+  'ba':['ba','b a','bachelor of arts'],'bsc':['bsc','b sc','bachelor of science'],
+  'bcom':['bcom','b com','bachelor of commerce'],'iti':['iti','industrial training institute','ncvt','scvt'],
+  'diploma':['diploma','polytechnic'],'btech':['btech','b tech','be','bachelor of technology','bachelor of engineering'],
+  'bed':['bed','b ed','bachelor of education'],'postgraduate':['postgraduate','post graduate','pg','masters','master degree','ma','msc','m sc','mcom','mba','mca','phd']
  };
  const qualificationPattern=qualificationRules[selectedQualification];
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
-  const j=entry[1],explicit=String(j.qualification||'').trim().toLowerCase();
-  if(/^(any|all|all qualifications?|any qualifications?|all eligible candidates|all streams)$/.test(explicit))return true;
+  const j=entry[1],explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
+  const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const normalized=normQual(explicit);
+  if(/(^| )(any|all|all qualifications|any qualifications|all eligible candidates|all streams|any stream)( |$)/.test(normalized))return true;
+  const wanted=qualificationAliases[selectedQualification.toLowerCase()]||[normQual(selectedQualification)];
   if(explicit){
-   const values=explicit.split(/[;,/|]+/).map(x=>x.trim());
-   const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); const aliases={'8th':['8th','8 pass','class 8','class viii','eighth'],'10th':['10th','10 pass','class 10','class x','matric','matriculation'],'12th':['12th','12 pass','class 12','class xii','10 2','intermediate','higher secondary','senior secondary'],'graduation':['graduation','graduate','any graduate','graduate pass','bachelor','degree','ba','b a','bsc','b sc','bcom','b com','bba','bca','btech','b tech','be'],'ba':['ba','b a','bachelor of arts'],'bsc':['bsc','b sc','bachelor of science'],'bcom':['bcom','b com','bachelor of commerce'],'iti':['iti','industrial training institute','ncvt','scvt'],'diploma':['diploma','polytechnic'],'btech':['btech','b tech','be','bachelor of technology','bachelor of engineering'],'bed':['bed','b ed','bachelor of education'],'postgraduate':['postgraduate','post graduate','pg','masters','master degree','ma','msc','m sc','mcom','mba','mca','phd']}; const wanted=aliases[selectedQualification.toLowerCase()]||[selectedQualification.toLowerCase()]; const normalized=values.map(normQual); if(normalized.some(v=>wanted.includes(v)||wanted.some(a=>v.includes(a))))return true; if(selectedQualification==='Graduation'&&normalized.some(v=>/graduate|bachelor|degree|\bba\b|\bbsc\b|\bbcom\b|\bbtech\b|\bbe\b/.test(v)))return true; return false;
+   if(wanted.some(a=>normalized===a||normalized.includes(a)))return true;
+   return qualificationPattern?qualificationPattern.test(explicit):false;
   }
-  const allQual=/all qualifications?|any qualifications?|all eligible candidates|any stream|all streams|8th.{0,35}10th.{0,35}12th.{0,35}graduat|10th.{0,35}12th.{0,35}graduat/i.test(fields(entry));
-  return allQual||(qualificationPattern?qualificationPattern.test(fields(entry)):false);
+  return qualificationPattern?qualificationPattern.test(fields(entry)):false;
  }):categoryFiltered;
- const q=String($('homeSearch')?.value||'').trim().toLowerCase();
+const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
