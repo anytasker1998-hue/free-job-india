@@ -1260,14 +1260,54 @@ function escapeHtml(s=''){
 }
 function validIsoDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return '';const [y,m,d]=String(v).split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d?String(v):'';}
 function getApplyUrl(j){const v=String(j&&(j.applyUrl||j.apply)||'').trim();return /^https?:\/\/\S+$/i.test(v)?v:'';}
-function inferQualification(j){if(j.qualification||j.qualificationHi)return String(j.qualification||j.qualificationHi);const t=String(j.details||j.detailsHi||''),m=t.match(/(?:educational\s+)?qualification\s*[:：-]\s*([\s\S]*?)(?=\s+(?:age\s+limit|application\s+dates?|last\s+date|selection\s+process|application\s+fee|how\s+to\s+apply)\s*[:：-]|$)/i);return m?m[1].replace(/\s+/g,' ').trim().slice(0,260):'';}
-function inferCategory(j){if(j.category||j.categoryHi)return String(j.category||j.categoryHi);const t=[j.title,j.org,j.details].join(' '),rules=[['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard)\b/i],['Railway',/\b(railway|railways|rrb|r[.]r[.]c[.])\b/i],['Teaching',/\b(teacher|teaching|faculty|professor|lecturer|ctet|tet|pgt|tgt)\b/i],['Police Defence',/\b(police|army|navy|air force|constable|crpf|bsf)\b/i],['Engineering',/\b(engineer|engineering|technical trainee)\b/i],['State Government',/\b(ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|tnpsc|state govt)\b/i],['Government',/\b(upsc|ssc|staff selection|public service commission|government of india|central govt)\b/i]];const x=rules.find(a=>a[1].test(t));return x?x[0]:'';}
-function normalizeJob(j){const x={...(j||{})},u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);if(!validIsoDate(x.lastDate)){const t=String(x.details||''),m=t.match(/(?:last\s*date|closing\s*date|application\s+dates?)[^:：-]{0,35}[:：-]?([\s\S]{0,140})/i);if(m){const a=[...m[1].matchAll(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?,?\s+(20\d{2})\b/gi)];if(a.length){const d=a[a.length-1],mo=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(d[2].slice(0,3).toLowerCase())+1;x.lastDate=d[3]+'-'+String(mo).padStart(2,'0')+'-'+String(d[1]).padStart(2,'0');}}}else x.lastDate=validIsoDate(x.lastDate);return x;}
+function inferQualification(j){
+ if(j.qualification||j.qualificationHi)return String(j.qualification||j.qualificationHi);
+ const t=[j.details,j.detailsHi].filter(Boolean).join(' ');
+ const m=t.match(/(?:educational\s+)?(?:qualification|eligibility\s*(?:&|and)?\s*qualification|eligibility|योग्यता)\s*[:：-]\s*([\s\S]*?)(?=\s+(?:age\s+limit|application\s+dates?|last\s+date|selection\s+process|application\s+fee|how\s+to\s+apply|important\s+dates|अंतिम\s+तिथि|आयु\s+सीमा)\s*[:：-]|$)/i);
+ return m?m[1].replace(/\s+/g,' ').trim().slice(0,420):'';
+}
+function inferCategory(j){
+ if(j.category||j.categoryHi)return String(j.category||j.categoryHi);
+ const t=[j.title,j.org,j.details,j.titleHi,j.orgHi,j.detailsHi].join(' ');
+ const rules=[
+  ['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard|bank of baroda)\b/i],
+  ['Railway',/\b(railway|railways|rrb|rrc|railway recruitment cell)\b/i],
+  ['Teaching',/\b(teacher|teaching|faculty|professor|lecturer|ctet|tet|pgt|tgt)\b/i],
+  ['Police Defence',/\b(police|army|navy|air force|constable|crpf|bsf|cisf|itbp)\b/i],
+  ['Engineering',/\b(engineer|engineering|technical trainee|bhel)\b/i],
+  ['State Government',/\b(ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|tnpsc|state govt|high court of orissa|orissa high court|cdm\s*&?\s*pho|national health mission)\b/i],
+  ['Government',/\b(upsc|ssc|staff selection|public service commission|government of india|central govt|aiims|svnirtar|ordnance factory|ofbl|rashtriya chemicals|rcf ltd)\b/i]
+ ];
+ const found=rules.find(r=>r[1].test(t));return found?found[0]:'';
+}
+function normalizeJob(j){
+ const x={...(j||{})},u=getApplyUrl(x);
+ if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}
+ x.qualification=inferQualification(x);x.category=inferCategory(x);
+ x.lastDate=validIsoDate(x.lastDate)||getJobLastDate(x)||'';
+ return x;
+}
 function getJobLastDate(j){
- if(j && validIsoDate(j.lastDate)) return validIsoDate(j.lastDate);
- const text=String((j&&j.details)||'');
- const patterns=[/(?:last\s*date|closing\s*date| आवेदन की अंतिम तिथि|अंतिम तिथि|आवेदन की आखिरी तारीख)[^\d]{0,35}(\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i];
- for(const re of patterns){const m=text.match(re);if(m){const v=m[1];if(/^\d{4}-/.test(v))return v;const parts=v.split(/[\/-]/);let y=parts[2];if(y.length===2)y='20'+y;return y+'-'+String(parts[1]).padStart(2,'0')+'-'+String(parts[0]).padStart(2,'0');}}
+ if(j&&validIsoDate(j.lastDate))return validIsoDate(j.lastDate);
+ const text=[j&&j.details,j&&j.detailsHi].filter(Boolean).join(' ');
+ const label=/(?:last\s*date(?:\s*to\s*apply)?|closing\s*date|application\s+dates?|अंतिम\s+तिथि|आवेदन\s+की\s+अंतिम\s+तिथि|आवेदन\s+की\s+आखिरी\s+तारीख)/ig;
+ let segment=text,lastIndex=-1,m;
+ while((m=label.exec(text))!==null)lastIndex=m.index;
+ if(lastIndex>=0)segment=text.slice(lastIndex,lastIndex+240);
+ const iso=[...segment.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)];
+ if(iso.length)return validIsoDate(iso[iso.length-1][1])||'';
+ const numeric=[...segment.matchAll(/\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})\b/g)];
+ if(numeric.length){
+  const v=numeric[numeric.length-1][1],mo=numeric[numeric.length-1][2],yr=numeric[numeric.length-1][3],y=yr.length===2?'20'+yr:yr;
+  const date=y+'-'+String(mo).padStart(2,'0')+'-'+String(v).padStart(2,'0');
+  return validIsoDate(date)||'';
+ }
+ const monthNames='Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
+ const months=[...segment.matchAll(new RegExp('\\b(\\d{1,2})\\s+('+monthNames+')\\.?[,]?\\s+(20\\d{2})\\b','gi'))];
+ if(months.length){
+  const d=months[months.length-1],mo=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(d[2].slice(0,3).toLowerCase())+1;
+  return validIsoDate(d[3]+'-'+String(mo).padStart(2,'0')+'-'+String(d[1]).padStart(2,'0'))||'';
+ }
  return '';
 }
 function indiaToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
