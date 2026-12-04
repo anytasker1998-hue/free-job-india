@@ -1161,7 +1161,7 @@ async function renderExamUpdates(section){
     const u=new URL(String(item.url||''));
     const source=new URL(String(item.sourceUrl||''));
     if(u.protocol==='http:')u.protocol='https:';
-    const sourceHost=source.hostname.replace(/^www\\./i,'');
+    const sourceHost=source.hostname.toLowerCase().startsWith('www.')?source.hostname.slice(4).toLowerCase():source.hostname.toLowerCase();
     if(u.protocol!=='https:'||!(u.hostname===sourceHost||u.hostname.endsWith('.'+sourceHost)))return '';
     return u.href;
    }catch{return '';}
