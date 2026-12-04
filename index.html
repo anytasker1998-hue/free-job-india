@@ -165,7 +165,12 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .info-pages{max-width:1160px;margin:20px auto;padding:0 14px;min-height:55vh}.info-page{max-width:950px;margin:14px auto}.info-page p{line-height:1.75}.backToJobs{margin-bottom:14px;background:#5b6472}.theme-dark .team-section{color:#edf0f4}.theme-dark .team-card{background:#1b2028;border-color:#343b46}.theme-dark .team-card h3,.theme-dark .team-card p{color:#edf0f4}
 
 #archiveList details{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}#archiveList summary{font-weight:700;cursor:pointer}.theme-dark #archiveList details{border-color:#46505e}
-\n/* Daily motivation and date-based festival celebration banner */\n.daily-banner{max-width:1180px;margin:12px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.daily-motivation,.festival-greeting{min-height:112px;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 18px #14233b18;position:relative;overflow:hidden}\n.daily-motivation{background:linear-gradient(120deg,#fff7e8,#fff 55%,#edf8ef);border:1px solid #f3d6a8;border-top:5px solid var(--saffron)}\n.banner-kicker{font-size:13px;font-weight:800;color:#a64b00;margin-bottom:7px}\n#motivationText{font-size:clamp(16px,2.2vw,21px);line-height:1.4;color:#17365d;transition:opacity .35s}\n.motivation-count{font-size:11px;color:#667085;margin-top:6px}\n.festival-greeting{background:linear-gradient(120deg,#fff0d9,#fff 48%,#e9f8e8);border:1px solid #f0d3a5;border-bottom:5px solid #138808;color:#17365d}\n.festival-greeting .festival-emoji{font-size:27px;line-height:1.2;margin-bottom:4px}\n#festivalTitle{font-size:clamp(17px,2.3vw,23px);font-weight:900;line-height:1.3}\n#festivalMessage{font-size:13px;font-weight:700;margin-top:5px}\n.daily-banner.festival-active .festival-greeting{background:var(--festival-bg,linear-gradient(120deg,#fff0d9,#fff,#e9f8e8));border:2px solid var(--festival-border,#ff9933);box-shadow:0 6px 22px #00000018}\n.daily-banner.festival-active .festival-greeting:before,.daily-banner.festival-active .festival-greeting:after{content:"✦  ✧  ✦";position:absolute;top:7px;color:var(--festival-accent,#c46b00);font-size:16px;letter-spacing:8px}\n.daily-banner.festival-active .festival-greeting:before{left:8px}.daily-banner.festival-active .festival-greeting:after{right:8px}\n@media(max-width:650px){.daily-banner{grid-template-columns:1fr;padding:0 10px}.daily-motivation,.festival-greeting{min-height:98px;padding:13px}}\n</style>
+\n/* Daily motivation and date-based festival celebration banner */\n.daily-banner{max-width:1180px;margin:12px auto;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.daily-motivation,.festival-greeting{min-height:112px;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 18px #14233b18;position:relative;overflow:hidden}\n.daily-motivation{background:linear-gradient(120deg,#fff7e8,#fff 55%,#edf8ef);border:1px solid #f3d6a8;border-top:5px solid var(--saffron)}\n.banner-kicker{font-size:13px;font-weight:800;color:#a64b00;margin-bottom:7px}\n#motivationText{font-size:clamp(16px,2.2vw,21px);line-height:1.4;color:#17365d;transition:opacity .35s}\n.motivation-count{font-size:11px;color:#667085;margin-top:6px}\n.festival-greeting{background:linear-gradient(120deg,#fff0d9,#fff 48%,#e9f8e8);border:1px solid #f0d3a5;border-bottom:5px solid #138808;color:#17365d}\n.festival-greeting .festival-emoji{font-size:27px;line-height:1.2;margin-bottom:4px}\n#festivalTitle{font-size:clamp(17px,2.3vw,23px);font-weight:900;line-height:1.3}\n#festivalMessage{font-size:13px;font-weight:700;margin-top:5px}\n.daily-banner.festival-active .festival-greeting{background:var(--festival-bg,linear-gradient(120deg,#fff0d9,#fff,#e9f8e8));border:2px solid var(--festival-border,#ff9933);box-shadow:0 6px 22px #00000018}\n.daily-banner.festival-active .festival-greeting:before,.daily-banner.festival-active .festival-greeting:after{content:"✦  ✧  ✦";position:absolute;top:7px;color:var(--festival-accent,#c46b00);font-size:16px;letter-spacing:8px}\n.daily-banner.festival-active .festival-greeting:before{left:8px}.daily-banner.festival-active .festival-greeting:after{right:8px}\n@media(max-width:650px){.daily-banner{grid-template-columns:1fr;padding:0 10px}.daily-motivation,.festival-greeting{min-height:98px;padding:13px}}\n
+.fji-category-nav{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
+.fji-category-nav a{display:inline-block;padding:7px 10px;border:1px solid #d7e1ec;border-radius:6px;background:#f8fafc;color:#174b87;text-decoration:none;font-size:12px;font-weight:700}
+.fji-category-nav a:hover{background:#fff1e2;border-color:var(--saffron)}
+@media(max-width:600px){.fji-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.fji-category-nav a{text-align:center;padding:9px 4px;font-size:11px}}
+</style>
 </head>
 <body>
 <header>
@@ -223,6 +228,15 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <p data-i18n="tagline">Latest Government & Private Jobs | Admit Card | Results | Employment Updates</p>
   </div>
 </header>
+<nav class="fji-category-nav" aria-label="Job categories">
+<a href="?fjiCategory=Government">All India Govt Jobs</a>
+<a href="?fjiCategory=State Government">State Govt Jobs</a>
+<a href="?fjiCategory=Bank">Bank Jobs</a>
+<a href="?fjiCategory=Teaching">Teaching Jobs</a>
+<a href="?fjiCategory=Engineering">Engineering Jobs</a>
+<a href="?fjiCategory=Railway">Railway Jobs</a>
+<a href="?fjiCategory=Police Defence">Police/Defence Jobs</a>
+</nav>
 <nav class="mainnav" aria-label="मुख्य मेन्यू">
   <button id="homeNav" class="active" type="button" data-i18n="home">Home</button>
   <button type="button" data-info="Latest Jobs" data-i18n="latest">Latest Jobs</button>
@@ -1553,5 +1567,23 @@ document.addEventListener('fji-language-change',()=>{
 })();
 </script>
 
+
+<script>
+(function(){
+ const p=new URLSearchParams(location.search),q=p.get('fjiCategory');
+ if(!q)return;
+ function run(){
+  const input=document.getElementById('homeSearch');
+  if(input){
+   input.value=q;
+   const home=document.getElementById('homeNav');if(home)home.click();
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   document.getElementById('homePage')?.scrollIntoView({behavior:'smooth'});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,350));
+ else setTimeout(run,350);
+})();
+</script>
 </body>
 </html>
