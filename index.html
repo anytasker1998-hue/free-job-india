@@ -1293,7 +1293,8 @@ function getJobLastDate(j){
  const label=/(?:last\s*date(?:\s*to\s*apply)?|closing\s*date|application\s+dates?|अंतिम\s+तिथि|आवेदन\s+की\s+अंतिम\s+तिथि|आवेदन\s+की\s+आखिरी\s+तारीख)/ig;
  let segment=text,lastIndex=-1,m;
  while((m=label.exec(text))!==null)lastIndex=m.index;
- if(lastIndex>=0)segment=text.slice(lastIndex,lastIndex+240);
+ if(lastIndex<0)return '';
+ segment=text.slice(lastIndex,lastIndex+240);
  const iso=[...segment.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)];
  if(iso.length)return validIsoDate(iso[iso.length-1][1])||'';
  const numeric=[...segment.matchAll(/\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})\b/g)];
