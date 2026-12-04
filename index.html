@@ -1299,7 +1299,13 @@ function jobPostingJsonLd(j,id){
   'description':cleanText(j.details)||title,
   'datePosted':posted,'validThrough':last+'T23:59:00+05:30',
   'hiringOrganization':{'@type':'Organization','name':org},
-  'jobLocation':{'@type':'Place','address':{'@type':'PostalAddress','addressLocality':location,'addressCountry':'IN'}},
+  'educationRequirements':cleanText(j.qualification)||undefined,
+  'jobLocation':{'@type':'Place','address':{
+   '@type':'PostalAddress',
+   'addressLocality':cleanText(j.districtName||j.district)||location,
+   'addressRegion':cleanText(j.stateName||j.state)||undefined,
+   'addressCountry':'IN'
+  }},
   'url':jobDetailUrl(id)
  };
  return data;
