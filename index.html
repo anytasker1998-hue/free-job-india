@@ -454,6 +454,10 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
       <div id="adminBox" class="hidden">
         <p id="adminStatus"></p>
         <button id="logoutBtn" type="button">Logout</button>
+        <h3>Old approved job data</h3>
+        <p class="small">पुराने approvedJobs रिकॉर्ड का format सुधारें। कोई रिकॉर्ड delete नहीं होगा।</p>
+        <button id="repairApprovedJobsBtn" type="button">Repair old approved jobs</button>
+        <p id="repairApprovedJobsMsg" role="status"></p>
         <h3>Pending Posts</h3>
         <div id="pendingJobs" class="jobs"></div>
       </div>
@@ -1568,6 +1572,28 @@ $('loginBtn').addEventListener('click',async()=>{
  try{await signInWithEmailAndPassword(auth,$('email').value,$('password').value);$('loginMsg').textContent='';}
  catch(e){$('loginMsg').textContent='Login error: '+e.message;}
 });
+$('repairApprovedJobsBtn').addEventListener('click',async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('repairApprovedJobsMsg').textContent='Admin login जरूरी है।';return;}
+ if(!confirm('approvedJobs के सभी records normalize करें और status=approved सेट करें? कोई record delete नहीं होगा।'))return;
+ const button=$('repairApprovedJobsBtn');button.disabled=true;$('repairApprovedJobsMsg').textContent='पुराने records जाँचे जा रहे हैं...';
+ try{
+  const snap=await get(ref(db,'approvedJobs')),records=snap.val()||{},patch={};let changed=0,missingQualification=0,missingCategory=0,missingDate=0;
+  for(const [id,raw] of Object.entries(records)){
+   const j=normalizeJob(raw),next={...raw,status:'approved'},apply=getApplyUrl(j);
+   if(apply){next.apply=apply;next.applyUrl=apply;}
+   if(j.qualification)next.qualification=j.qualification;else missingQualification++;
+   if(j.category)next.category=j.category;else missingCategory++;
+   if(j.lastDate)next.lastDate=j.lastDate;else missingDate++;
+   if(raw.status!=='approved'||raw.applyUrl!==next.applyUrl||raw.qualification!==next.qualification||raw.category!==next.category||raw.lastDate!==next.lastDate){patch[id]=next;changed++;}
+  }
+  if(Object.keys(patch).length)await update(ref(db,'approvedJobs'),patch);
+  fullJobsCache=null;
+  $('repairApprovedJobsMsg').textContent='पूरा: '+Object.keys(records).length+' records जाँचे, '+changed+' अपडेट हुए। स्पष्ट जानकारी न मिलने वाले: Qualification '+missingQualification+', Category '+missingCategory+', Last Date '+missingDate+'.';
+  if(liveMode==='full')await applyFullJobFilters();else await resetToLatestJobs();
+ }catch(err){$('repairApprovedJobsMsg').textContent='Repair नहीं हो पाया: '+err.message;}
+ finally{button.disabled=false;}
+});
+
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
