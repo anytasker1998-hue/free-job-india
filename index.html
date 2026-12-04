@@ -169,6 +169,11 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .fji-category-nav{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .fji-category-nav a{display:inline-block;padding:7px 10px;border:1px solid #d7e1ec;border-radius:6px;background:#f8fafc;color:#174b87;text-decoration:none;font-size:12px;font-weight:700}
 .fji-category-nav a:hover{background:#fff1e2;border-color:var(--saffron)}
+.fji-qualification-nav{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.fji-qualification-nav strong{font-size:12px;color:var(--navy);margin-right:4px}
+.fji-qualification-nav a{display:inline-block;padding:7px 10px;border:1px solid #cfe0d2;border-radius:6px;background:#f0f8f1;color:#17613a;text-decoration:none;font-size:12px;font-weight:700}
+.fji-qualification-nav a:hover{background:#e0f2e3;border-color:var(--green)}
+@media(max-width:600px){.fji-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.fji-qualification-nav strong{grid-column:1/-1;text-align:center}.fji-qualification-nav a{text-align:center;padding:8px 3px;font-size:11px}}
 @media(max-width:600px){.fji-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.fji-category-nav a{text-align:center;padding:9px 4px;font-size:11px}}
 </style>
 </head>
@@ -236,6 +241,10 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <a href="?fjiCategory=Engineering">Engineering Jobs</a>
 <a href="?fjiCategory=Railway">Railway Jobs</a>
 <a href="?fjiCategory=Police Defence">Police/Defence Jobs</a>
+</nav>
+<nav class="fji-qualification-nav" id="fji-qualification-nav" aria-label="Qualification-wise jobs">
+<strong>Qualification Jobs:</strong>
+<a href="?fjiQualification=8th">8th Pass</a><a href="?fjiQualification=10th">10th Pass</a><a href="?fjiQualification=12th">12th Pass</a><a href="?fjiQualification=Graduation">Graduation</a><a href="?fjiQualification=BA">BA</a><a href="?fjiQualification=BSc">BSc</a><a href="?fjiQualification=BCom">BCom</a><a href="?fjiQualification=ITI">ITI</a><a href="?fjiQualification=Diploma">Diploma</a><a href="?fjiQualification=BTech">BTech / BE</a><a href="?fjiQualification=BEd">B.Ed</a><a href="?fjiQualification=Postgraduate">Post Graduate</a><a href="?fjiQualification=All">All Jobs</a>
 </nav>
 <nav class="mainnav" aria-label="मुख्य मेन्यू">
   <button id="homeNav" class="active" type="button" data-i18n="home">Home</button>
@@ -412,6 +421,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
+          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select qualification (optional)</option><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option>Any</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
           <label><span>Last Date to Apply (auto-expiry के लिए जरूरी)</span><input id="lastDate" type="date" required></label>
           <label class="full"><span data-i18n="details">Total Posts, Qualification, Age Limit, Dates आदि</span><textarea id="details" rows="5" data-i18n-placeholder="details" placeholder="Total Posts, Advt No., Qualification, Age Limit, Application Dates आदि पूरी जानकारी लिखें" required maxlength="5000"></textarea></label>
@@ -1311,8 +1321,29 @@ function renderLive(data){
  const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi].join(' ');
  const categoryPattern=categoryRules[selectedCategory];
  const categoryFiltered=categoryPattern?items.filter(entry=>categoryPattern.test(fields(entry))):items;
+ const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
+ const qualificationRules={
+  '8th':/(\b8th\b|\b8 pass\b|class viii|class 8|eighth standard|middle pass)/i,
+  '10th':/(\b10th\b|\b10 pass\b|matric(ulation)?|class x\b|class 10\b|secondary school)/i,
+  '12th':/(\b12th\b|\b12 pass\b|10\s*\+\s*2|10\+2|intermediate|higher secondary|senior secondary|class xii|class 12)/i,
+  'Graduation':/(graduate|graduation|bachelor|degree holder|any degree|\bBA\b|\bBSc\b|\bB\.Sc\b|\bBCom\b|\bB\.Com\b|\bBBA\b|\bBCA\b|\bBTech\b|\bB\.Tech\b|\bBE\b)/i,
+  'BA':/(\bBA\b|bachelor of arts)/i,
+  'BSc':/(\bBSc\b|\bB\.Sc\b|bachelor of science)/i,
+  'BCom':/(\bBCom\b|\bB\.Com\b|bachelor of commerce)/i,
+  'ITI':/(\bITI\b|industrial training institute|NCVT|SCVT)/i,
+  'Diploma':/(\bdiploma\b|polytechnic)/i,
+  'BTech':/(\bBTech\b|\bB\.Tech\b|\bBE\b|bachelor of technology|bachelor of engineering)/i,
+  'BEd':/(\bBEd\b|\bB\.Ed\b|bachelor of education)/i,
+  'Postgraduate':/(post.?graduate|\bPG\b|master'?s degree|\bMA\b|\bMSc\b|\bM\.Sc\b|\bMCom\b|\bMBA\b|\bMCA\b|\bPhD\b)/i
+ };
+ const qualificationPattern=qualificationRules[selectedQualification];
+ const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
+  const j=entry[1],explicit=String(j.qualification||'').trim().toLowerCase();
+  if(explicit&&(explicit===selectedQualification.toLowerCase()||explicit.split(/[;,/|]+/).map(x=>x.trim()).includes(selectedQualification.toLowerCase())))return true;
+  return qualificationPattern?qualificationPattern.test(fields(entry)):false;
+ }):categoryFiltered;
  const q=String($('homeSearch')?.value||'').trim().toLowerCase();
- const filtered=q?categoryFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):categoryFiltered;
+ const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
  const start=(liveJobsPage-1)*JOBS_PER_PAGE,pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
@@ -1398,7 +1429,7 @@ $('postForm').addEventListener('submit',async e=>{
   const newRef=push(ref(db,'pendingJobs'));
   await set(newRef,{
    title:$('title').value.trim(),org:$('org').value.trim(),
-   location:$('location').value.trim(),salary:$('salary').value.trim(),
+   location:$('location').value.trim(),salary:$('salary').value.trim(),qualification:$('qualification').value.trim(),
    titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
    locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
    detailsHi:$('detailsHi').value.trim(),
@@ -1600,12 +1631,12 @@ document.addEventListener('fji-language-change',()=>{
 
 <script>
 (function(){
- const p=new URLSearchParams(location.search),q=p.get('fjiCategory');
- if(!q)return;
+ const p=new URLSearchParams(location.search),category=p.get('fjiCategory'),qualification=p.get('fjiQualification');
+ if(!category&&!qualification)return;
  function run(){
   const input=document.getElementById('homeSearch');
   if(input){
-   input.value=q;
+   input.value='';
    const home=document.getElementById('homeNav');if(home)home.click();
    input.dispatchEvent(new Event('input',{bubbles:true}));
    document.getElementById('homePage')?.scrollIntoView({behavior:'smooth'});
