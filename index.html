@@ -458,6 +458,12 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <p class="small">पुराने approvedJobs रिकॉर्ड का format सुधारें। कोई रिकॉर्ड delete नहीं होगा।</p>
         <button id="repairApprovedJobsBtn" type="button">Repair old approved jobs</button>
         <p id="repairApprovedJobsMsg" role="status"></p>
+        <h3>Missing information audit</h3>
+        <p class="small">पुराने Jobs में जिनकी Qualification, Category या Last Date स्पष्ट नहीं है, उनकी पूरी सूची बनाएँ। यह केवल पढ़ेगा, Firebase में कोई बदलाव नहीं करेगा।</p>
+        <button id="generateJobAuditBtn" type="button">Generate missing info report</button>
+        <button id="copyJobAuditBtn" type="button" disabled>Copy report</button>
+        <p id="jobAuditMsg" role="status"></p>
+        <textarea id="jobAuditReport" rows="12" readonly placeholder="Report यहाँ दिखाई देगी..." style="width:100%;box-sizing:border-box"></textarea>
         <h3>Pending Posts</h3>
         <div id="pendingJobs" class="jobs"></div>
       </div>
@@ -1594,6 +1600,43 @@ $('repairApprovedJobsBtn').addEventListener('click',async()=>{
  finally{button.disabled=false;}
 });
 
+$('generateJobAuditBtn').addEventListener('click',async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('jobAuditMsg').textContent='Admin login जरूरी है।';return;}
+ const button=$('generateJobAuditBtn');button.disabled=true;$('jobAuditMsg').textContent='Jobs की जाँच हो रही है...';
+ try{
+  const snap=await get(ref(db,'approvedJobs')),records=snap.val()||{},lines=[];
+  for(const [id,raw] of Object.entries(records)){
+   const j=normalizeJob(raw),missing=[];
+   if(!j.qualification)missing.push('Qualification');
+   if(!j.category)missing.push('Category');
+   if(!j.lastDate)missing.push('Last Date');
+   if(!missing.length)continue;
+   lines.push([
+    'JOB ID: '+id,
+    'Missing: '+missing.join(', '),
+    'Title: '+(j.title||raw.title||'Not available'),
+    'Organization: '+(j.org||raw.org||'Not available'),
+    'Location: '+(j.location||raw.location||'Not available'),
+    'Qualification: '+(j.qualification||'NOT FOUND'),
+    'Category: '+(j.category||'NOT FOUND'),
+    'Last Date: '+(j.lastDate||'NOT FOUND'),
+    'Apply Link: '+(getApplyUrl(j)||'Not available'),
+    'Details: '+(j.details||raw.details||'Not available'),
+    '----------------------------------------'
+   ].join('\\n'));
+  }
+  const report='FREE JOB INDIA — MISSING JOB INFORMATION AUDIT\\nTotal approved records: '+Object.keys(records).length+'\\nRecords needing review: '+lines.length+'\\n\\n'+(lines.join('\\n\\n')||'All records have these fields. No missing information found.');
+  $('jobAuditReport').value=report;
+  $('copyJobAuditBtn').disabled=!lines.length;
+  $('jobAuditMsg').textContent='Report तैयार: '+lines.length+' Jobs में जानकारी जाँचनी है। इसे Copy करके यहाँ भेजें। Firebase में कोई बदलाव नहीं हुआ।';
+ }catch(err){$('jobAuditMsg').textContent='Audit नहीं हो पाया: '+err.message;}
+ finally{button.disabled=false;}
+});
+$('copyJobAuditBtn').addEventListener('click',async()=>{
+ const field=$('jobAuditReport');if(!field.value)return;
+ try{await navigator.clipboard.writeText(field.value);$('jobAuditMsg').textContent='Report copy हो गई। इसे ChatGPT में paste करें।';}
+ catch(err){field.focus();field.select();$('jobAuditMsg').textContent='Report select कर दी है। Copy दबाएँ और यहाँ paste करें।';}
+});
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
