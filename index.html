@@ -1125,6 +1125,13 @@ let hasOlderJobsPage=false;
 let fullJobsCache=null;
 let liveMode='paged';
 const STATE_NAMES={AN:'ANDAMAN AND NICOBAR ISLANDS',AP:'ANDHRA PRADESH',AR:'ARUNACHAL PRADESH',AS:'ASSAM',BR:'BIHAR',CH:'CHANDIGARH',CG:'CHHATTISGARH',DN:'DADRA AND NAGAR HAVELI AND DAMAN AND DIU',DL:'DELHI',GA:'GOA',GJ:'GUJARAT',HR:'HARYANA',HP:'HIMACHAL PRADESH',JK:'JAMMU AND KASHMIR',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',LA:'LADAKH',LD:'LAKSHADWEEP',MH:'MAHARASHTRA',MN:'MANIPUR',ML:'MEGHALAYA',MZ:'MIZORAM',NL:'NAGALAND',OD:'ODISHA',PY:'PUDUCHERRY',PB:'PUNJAB',RJ:'RAJASTHAN',SK:'SIKKIM',TN:'TAMIL NADU',TS:'TELANGANA',TR:'TRIPURA',UP:'UTTAR PRADESH',UK:'UTTARAKHAND',WB:'WEST BENGAL',MP:'MADHYA PRADESH'};
+function canonicalStateCode(value){
+ const raw=String(value||'').trim().toUpperCase();
+ if(raw==='OR'||raw==='ORISSA'||raw==='ODISHA'||raw==='उड़ीसा'||raw==='ओडिशा')return 'OD';
+ if(STATE_NAMES[raw])return raw;
+ const normalized=raw.replace(/[_-]+/g,' ').replace(/\\s+/g,' ').trim();
+ return Object.keys(STATE_NAMES).find(code=>STATE_NAMES[code]===normalized)||'';
+}
 
 function showPage(name){
   const siteLayout=document.querySelector('.site-layout');
@@ -1192,7 +1199,7 @@ async function applyFullJobFilters(){liveJobsPage=1;$('liveJobs').textContent='J
 $('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();applyFullJobFilters();});
 $('homeSearch').addEventListener('input',()=>{if($('homeSearch').value.trim()||activeStateCode)applyFullJobFilters();else resetToLatestJobs();});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
-  activeStateCode=btn.dataset.state;liveJobsPage=1;
+  activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);params.delete('fjiDistrict');history.pushState({},'',SITE_URL+'?'+params.toString());
   showPage('home');$('homeSearch').value='';
@@ -1206,7 +1213,7 @@ function applyIncomingJobFilters(){
  const requestedQualification=params.get('fjiQualification')||'';
  const requestedDistrict=params.get('fjiDistrict')||'';
  const requestedSection=params.get('fjiSection')||'';
- activeStateCode=STATE_NAMES[requestedState]?requestedState:'';
+ activeStateCode=canonicalStateCode(requestedState);
  document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b.dataset.state===activeStateCode));
  if(requestedState||requestedCategory||requestedQualification||requestedDistrict){
   liveJobsPage=1;
@@ -1385,7 +1392,7 @@ const normalizeJobPlace=v=>{
 const requestedDistrict=new URLSearchParams(location.search).get('fjiDistrict')||'';
 if(activeStateCode){
  const code=activeStateCode,fullName=STATE_NAMES[code]||code;
- const aliases={AN:['ANDAMAN AND NICOBAR ISLANDS','ANDAMAN NICOBAR'],AP:['ANDHRA PRADESH'],AR:['ARUNACHAL PRADESH'],AS:['ASSAM'],BR:['BIHAR'],CH:['CHANDIGARH'],CG:['CHHATTISGARH'],DN:['DADRA AND NAGAR HAVELI AND DAMAN AND DIU','DADRA NAGAR HAVELI','DAMAN AND DIU'],DL:['DELHI'],GA:['GOA'],GJ:['GUJARAT'],HP:['HIMACHAL PRADESH'],HR:['HARYANA'],JK:['JAMMU AND KASHMIR','JAMMU KASHMIR'],JH:['JHARKHAND'],KA:['KARNATAKA'],KL:['KERALA'],LA:['LADAKH'],LD:['LAKSHADWEEP'],MH:['MAHARASHTRA'],MN:['MANIPUR'],ML:['MEGHALAYA'],MZ:['MIZORAM'],NL:['NAGALAND'],MP:['MADHYA PRADESH'],OD:['ODISHA','ORISSA','ओडिशा','उड़ीसा','उड़िसा'],PY:['PUDUCHERRY','PONDICHERRY'],PB:['PUNJAB'],RJ:['RAJASTHAN'],SK:['SIKKIM'],TN:['TAMIL NADU'],TS:['TELANGANA'],TR:['TRIPURA'],UK:['UTTARAKHAND','UTTARANCHAL'],UP:['UTTAR PRADESH'],WB:['WEST BENGAL']};
+ const aliases={AN:['ANDAMAN AND NICOBAR ISLANDS','ANDAMAN NICOBAR'],AP:['ANDHRA PRADESH'],AR:['ARUNACHAL PRADESH'],AS:['ASSAM'],BR:['BIHAR'],CH:['CHANDIGARH'],CG:['CHHATTISGARH'],DN:['DADRA AND NAGAR HAVELI AND DAMAN AND DIU','DADRA NAGAR HAVELI','DAMAN AND DIU'],DL:['DELHI'],GA:['GOA'],GJ:['GUJARAT'],HP:['HIMACHAL PRADESH'],HR:['HARYANA'],JK:['JAMMU AND KASHMIR','JAMMU KASHMIR'],JH:['JHARKHAND'],KA:['KARNATAKA'],KL:['KERALA'],LA:['LADAKH'],LD:['LAKSHADWEEP'],MH:['MAHARASHTRA'],MN:['MANIPUR'],ML:['MEGHALAYA'],MZ:['MIZORAM'],NL:['NAGALAND'],MP:['MADHYA PRADESH'],OD:['ODISHA','ORISSA','OD','OR','ओडिशा','उड़ीसा','उड़िसा'],PY:['PUDUCHERRY','PONDICHERRY'],PB:['PUNJAB'],RJ:['RAJASTHAN'],SK:['SIKKIM'],TN:['TAMIL NADU'],TS:['TELANGANA'],TR:['TRIPURA'],UK:['UTTARAKHAND','UTTARANCHAL'],UP:['UTTAR PRADESH'],WB:['WEST BENGAL']};
  const stateNames=aliases[code]||[fullName];
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
@@ -1393,7 +1400,7 @@ if(activeStateCode){
   const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
   const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(loc);
   const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.title,j.titleHi,j.org,j.orgHi,j.details,j.detailsHi].join(' ')));
-  const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||explicitState.split(' ').includes(code);
+  const codeAliases=code==='OD'?['OD','OR']: [code];\n  const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||codeAliases.some(alias=>explicitState.split(' ').includes(alias));
   return nationalLocation||nationalScope||explicitStateMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
 }
