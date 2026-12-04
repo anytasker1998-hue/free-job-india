@@ -103,7 +103,7 @@ ${expired ? '<p class="notice">इस भर्ती की अंतिम त
 const entries = Object.entries(jobs).filter(([id, job]) =>
   /^[A-Za-z0-9_-]+$/.test(id) && job && typeof job === "object" && !Array.isArray(job)
 );
-if (!entries.length) throw new Error("No valid approved job records found; refusing to replace sitemap.");
+if (!entries.length) throw new Error("No valid approved job records found; refusing to replace jobs-sitemap.xml.");
 
 const urls = [];
 for (const [id, job] of entries) {
@@ -116,9 +116,8 @@ for (const [id, job] of entries) {
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  `  <url><loc>${SITE}</loc></url>`,
   ...urls.map(x => `  <url><loc>${esc(x.url)}</loc><lastmod>${x.lastmod}</lastmod></url>`),
   '</urlset>', ''
 ].join("\n");
-await writeFile("sitemap.xml", sitemap, "utf8");
+await writeFile("jobs-sitemap.xml", sitemap, "utf8");
 console.log(`Generated ${entries.length} job pages; ${urls.length} active eligible job URLs added to sitemap.`);
