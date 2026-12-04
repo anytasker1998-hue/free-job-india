@@ -228,7 +228,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <p data-i18n="tagline">Latest Government & Private Jobs | Admit Card | Results | Employment Updates</p>
   </div>
 </header>
-<nav class="fji-category-nav" aria-label="Job categories">
+<nav class="fji-category-nav" id="fji-category-nav" aria-label="Job categories">
 <a href="?fjiCategory=Government">All India Govt Jobs</a>
 <a href="?fjiCategory=State Government">State Govt Jobs</a>
 <a href="?fjiCategory=Bank">Bank Jobs</a>
@@ -1129,7 +1129,8 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   if(section==='Job Archive'){showPage('archive');$('archiveList').textContent='Archive लोड हो रहा है...';loadAllApprovedJobs().then(renderArchive).catch(err=>$('archiveList').textContent='Archive load error: '+err.message);return;}
   activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
   showPage('home');
-  if(section==='Latest Jobs'){liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(section==='Jobs by Category'){$('fji-category-nav')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(section==='Latest Jobs'){history.pushState({},'',SITE_URL);activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(section==='Last Date Reminder'){$('closingSoonJobs').textContent='Closing Soon लोड हो रहा है...';loadAllApprovedJobs().then(data=>renderClosingSoon(sortedJobs(data).filter(([id,j])=>!isJobExpired(j)))).catch(err=>$('closingSoonJobs').textContent='Load error: '+err.message);$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(section)){renderExamUpdates(section);return;}
   $('homePage').querySelector('h2').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1159,10 +1160,26 @@ $('homeSearch').addEventListener('input',()=>{if($('homeSearch').value.trim()||a
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
   activeStateCode=btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
+  const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);history.pushState({},'',SITE_URL+'?'+params.toString());
   showPage('home');$('homeSearch').value='';
-  $('homePage').querySelector('h2').textContent='Latest Jobs — '+btn.dataset.state;
+  $('homePage').querySelector('h2').textContent='Latest Jobs — '+(STATE_NAMES[activeStateCode]||activeStateCode);
   applyFullJobFilters();
 }));
+function applyIncomingJobFilters(){
+ const params=new URLSearchParams(location.search);
+ const requestedState=params.get('fjiState')||'';
+ const requestedCategory=params.get('fjiCategory')||'';
+ activeStateCode=STATE_NAMES[requestedState]?requestedState:'';
+ document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b.dataset.state===activeStateCode));
+ if(requestedState||requestedCategory){
+  liveJobsPage=1;
+  const label=activeStateCode?(STATE_NAMES[activeStateCode]||activeStateCode):'';
+  $('homePage').querySelector('h2').textContent=[requestedCategory, label].filter(Boolean).join(' — ')+' Jobs';
+  applyFullJobFilters();
+ }
+}
+window.addEventListener('popstate',applyIncomingJobFilters);
+applyIncomingJobFilters();
 
 function escapeHtml(s=''){
  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1280,7 +1297,7 @@ function renderLive(data){
  liveMode='full';
  const all=sortedJobs(data).filter(([id,j])=>!isJobExpired(j));
  let items=all;
- if(activeStateCode){const code=activeStateCode,fullName=STATE_NAMES[code]||code;items=items.filter(([id,j])=>{const loc=String(j.location||'').toUpperCase();return loc.includes(code)||loc.includes(fullName);});}
+ if(activeStateCode){const code=activeStateCode,fullName=STATE_NAMES[code]||code;const aliases={AP:['ANDHRA PRADESH'],AS:['ASSAM'],BR:['BIHAR'],CG:['CHHATTISGARH'],DL:['DELHI'],GJ:['GUJARAT'],HP:['HIMACHAL PRADESH'],HR:['HARYANA'],JH:['JHARKHAND'],KA:['KARNATAKA'],KL:['KERALA'],MH:['MAHARASHTRA'],MP:['MADHYA PRADESH'],OD:['ODISHA','ORISSA'],PB:['PUNJAB'],RJ:['RAJASTHAN'],TN:['TAMIL NADU'],TS:['TELANGANA'],UK:['UTTARAKHAND','UTTARANCHAL'],UP:['UTTAR PRADESH'],WB:['WEST BENGAL']};const names=aliases[code]||[fullName];items=items.filter(([id,j])=>{const loc=String(j.location||'').toUpperCase().replace(/[^A-Z]+/g,' ').trim();return names.some(n=>(' '+loc+' ').includes(' '+n+' '))||new RegExp('(^|\\\\s)'+code+'($|\\\\s)','i').test(loc);});}
  const selectedCategory=new URLSearchParams(location.search).get('fjiCategory')||'';
  const categoryRules={
   'Government':/(government|govt|central government|central govt|upsc|ssc|staff selection|public service commission|civil services|ministries|defence civilian)/i,
@@ -1294,7 +1311,7 @@ function renderLive(data){
  const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi].join(' ');
  const categoryPattern=categoryRules[selectedCategory];
  const categoryFiltered=categoryPattern?items.filter(entry=>categoryPattern.test(fields(entry))):items;
- const q=selectedCategory?'':String($('homeSearch')?.value||'').trim().toLowerCase();
+ const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?categoryFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):categoryFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
