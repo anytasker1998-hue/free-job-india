@@ -1390,7 +1390,7 @@ if(requestedDistrict){
  const qualificationPattern=qualificationRules[selectedQualification];
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
   const j=entry[1],explicit=String(j.qualification||'').trim().toLowerCase();
-  if(/^(any|all|all qualifications|any qualification|all eligible candidates|all streams)$/.test(explicit))return true;
+  if(/^(any|all|all qualifications?|any qualifications?|all eligible candidates|all streams)$/.test(explicit))return true;
   if(explicit){
    const values=explicit.split(/[;,/|]+/).map(x=>x.trim());
    if(values.includes(selectedQualification.toLowerCase()))return true;
