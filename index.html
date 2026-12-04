@@ -1348,16 +1348,18 @@ if(activeStateCode){
  const stateNames=aliases[code]||[fullName];
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
-  const loc=normalizeJobPlace([j.location,j.locationHi].join(' '));
+  const loc=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName].join(' '));
+  const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
   const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA|INDIA)( |$)/.test(loc);
   const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.details,j.detailsHi].join(' ')));
-  return nationalLocation||nationalScope||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
+  const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||explicitState.split(' ').includes(code);
+  return nationalLocation||nationalScope||explicitStateMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
 }
 if(requestedDistrict){
  const districtAliases={'khordha':['KHORDHA','KHURDA'],'subarnapur':['SUBARNAPUR','SONEPUR'],'balasore':['BALASORE','BALESWAR'],'kaimur':['KAIMUR','BHABUA'],'purnia':['PURNIA','PURNEA'],'east-champaran':['EAST CHAMPARAN','PURBI CHAMPARAN','PURBA CHAMPARAN'],'west-champaran':['WEST CHAMPARAN','PASHCHIM CHAMPARAN','PASCHIM CHAMPARAN']};
  const names=districtAliases[requestedDistrict]||[requestedDistrict.replace(/-/g,' ').toUpperCase()];
- items=items.filter(([id,j])=>{const loc=normalizeJobPlace(j.location);return names.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));});
+ items=items.filter(([id,j])=>{const loc=normalizeJobPlace([j.location,j.locationHi,j.district,j.districtName].join(' '));return names.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));});
 }
  const selectedCategory=new URLSearchParams(location.search).get('fjiCategory')||'';
  const categoryRules={

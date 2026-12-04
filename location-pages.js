@@ -26,11 +26,13 @@ function installBrand(){
 }
 function matchesLocation(job){
  if(isIndiaDirectory)return true;
- const loc=normalize([job.location,job.locationHi].join(' '));
+ const loc=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.district,job.districtName].join(' '));
+ const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
  if(districtSlug){const names=districtAliases[districtSlug]||[districtName];return names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));}
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
  const nationalLocation=/^(all india|across india|pan india|nationwide|india|central government|central govt|government of india|govt of india)( |$)/.test(loc)||/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(loc);
- return nationalLocation||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
+ const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode));
+ return nationalLocation||explicitStateMatch||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
 }
 function showApprovedJobs(data){
  const jobs=Object.entries(data||{}).filter(([id,j])=>{
