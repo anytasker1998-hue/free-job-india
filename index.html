@@ -1179,15 +1179,32 @@ function applyIncomingJobFilters(){
  const params=new URLSearchParams(location.search);
  const requestedState=params.get('fjiState')||'';
  const requestedCategory=params.get('fjiCategory')||'';
+ const requestedQualification=params.get('fjiQualification')||'';
  activeStateCode=STATE_NAMES[requestedState]?requestedState:'';
  document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b.dataset.state===activeStateCode));
- if(requestedState||requestedCategory){
+ if(requestedState||requestedCategory||requestedQualification){
   liveJobsPage=1;
+  $('homeSearch').value='';
   const label=activeStateCode?(STATE_NAMES[activeStateCode]||activeStateCode):'';
-  $('homePage').querySelector('h2').textContent=[requestedCategory, label].filter(Boolean).join(' — ')+' Jobs';
+  $('homePage').querySelector('h2').textContent=[requestedCategory,requestedQualification,label].filter(Boolean).join(' — ')+' Jobs';
   applyFullJobFilters();
  }
 }
+function bindFilterLinks(selector,param){
+ document.querySelectorAll(selector+' a').forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();
+  const target=new URL(link.href);
+  const value=target.searchParams.get(param);
+  const params=new URLSearchParams(location.search);
+  if(value==='All')params.delete(param);else if(value)params.set(param,value);
+  const query=params.toString();
+  history.pushState({},'',SITE_URL+(query?'?'+query:''));
+  applyIncomingJobFilters();
+  $('homePage').scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+}
+bindFilterLinks('#fji-category-nav','fjiCategory');
+bindFilterLinks('#fji-qualification-nav','fjiQualification');
 window.addEventListener('popstate',applyIncomingJobFilters);
 applyIncomingJobFilters();
 
@@ -1629,22 +1646,6 @@ document.addEventListener('fji-language-change',()=>{
 </script>
 
 
-<script>
-(function(){
- const p=new URLSearchParams(location.search),category=p.get('fjiCategory'),qualification=p.get('fjiQualification');
- if(!category&&!qualification)return;
- function run(){
-  const input=document.getElementById('homeSearch');
-  if(input){
-   input.value='';
-   const home=document.getElementById('homeNav');if(home)home.click();
-   input.dispatchEvent(new Event('input',{bubbles:true}));
-   document.getElementById('homePage')?.scrollIntoView({behavior:'smooth'});
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(run,350));
- else setTimeout(run,350);
-})();
-</script>
+
 </body>
 </html>
