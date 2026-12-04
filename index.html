@@ -1195,6 +1195,7 @@ function applyIncomingJobFilters(){
  if(requestedSection){
   if(requestedSection==='Post Job'){showPage('post');return;}
   if(requestedSection==='Admin'){showPage('admin');return;}
+  if(requestedSection==='Tools'){document.querySelector('[data-resource="daily"]')?.click();return;}
   showPage('home');
   if(requestedSection==='Latest Jobs'){history.replaceState({},'',SITE_URL);resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(requestedSection)){renderExamUpdates(requestedSection);return;}
