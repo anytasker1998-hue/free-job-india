@@ -1252,6 +1252,8 @@ function jobCard(j,id,admin=false){
  <h3>${admin?escapeHtml(title):`<a href="${jobDetailUrl(id)}">${escapeHtml(title)}</a>`}</h3>
  <div class="org">${escapeHtml(org)}</div>
  <p>📍 ${escapeHtml(location)}</p>
+ ${j.qualification?`<p><b>Qualification:</b> ${escapeHtml(/^any$/i.test(String(j.qualification))?'All Qualifications':j.qualification)}</p>`:'' }
+ ${j.category?`<p><b>Sector:</b> ${escapeHtml(j.category)}</p>`:'' }
  ${salary?`<p><b>💰 ${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}
  ${last?`<p class="job-meta">${lang==='hi'?'अंतिम तिथि':'Last Date'}: ${escapeHtml(last)}</p>`:''}
  ${details?`<details class="job-more"><summary>${lang==='hi'?'पूरी जानकारी देखें':'View full details'}</summary><div class="details">${escapeHtml(details)}</div></details>`:''}
@@ -1345,7 +1347,7 @@ if(activeStateCode){
  const stateNames=aliases[code]||[fullName];
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
-  const loc=normalizeJobPlace(j.location);
+  const loc=normalizeJobPlace([j.location,j.locationHi].join(' '));
   return stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
 }

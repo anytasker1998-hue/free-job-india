@@ -25,7 +25,7 @@ function installBrand(){
  document.head.append(style);header.insertAdjacentElement('afterend',nav);
 }
 function matchesLocation(job){
- const loc=normalize(job.location);
+ const loc=normalize([job.location,job.locationHi].join(' '));
  if(districtSlug){const names=districtAliases[districtSlug]||[districtName];return names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));}
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
  return (' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
