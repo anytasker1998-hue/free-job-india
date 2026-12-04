@@ -1127,13 +1127,12 @@ let liveMode='paged';
 const STATE_NAMES={AN:'ANDAMAN AND NICOBAR ISLANDS',AP:'ANDHRA PRADESH',AR:'ARUNACHAL PRADESH',AS:'ASSAM',BR:'BIHAR',CH:'CHANDIGARH',CG:'CHHATTISGARH',DN:'DADRA AND NAGAR HAVELI AND DAMAN AND DIU',DL:'DELHI',GA:'GOA',GJ:'GUJARAT',HR:'HARYANA',HP:'HIMACHAL PRADESH',JK:'JAMMU AND KASHMIR',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',LA:'LADAKH',LD:'LAKSHADWEEP',MH:'MAHARASHTRA',MN:'MANIPUR',ML:'MEGHALAYA',MZ:'MIZORAM',NL:'NAGALAND',OD:'ODISHA',PY:'PUDUCHERRY',PB:'PUNJAB',RJ:'RAJASTHAN',SK:'SIKKIM',TN:'TAMIL NADU',TS:'TELANGANA',TR:'TRIPURA',UP:'UTTAR PRADESH',UK:'UTTARAKHAND',WB:'WEST BENGAL',MP:'MADHYA PRADESH'};
 function canonicalStateCode(value){
  const raw=String(value||'').trim().toUpperCase();
- const aliases={OR:'OD',ORISSA:'OD','उड़ीसा':'OD','उड़िसा':'OD','ओडिशा':'OD',PONDICHERRY:'PY','PUDUCHERRY':'PY',UTTARANCHAL:'UK','JAMMU KASHMIR':'JK','ANDAMAN NICOBAR':'AN','DADRA NAGAR HAVELI':'DN'};
+ const aliases={OR:'OD',ORISSA:'OD','उड़ीसा':'OD','उड़िसा':'OD','ओडिशा':'OD',PONDICHERRY:'PY',PUDUCHERRY:'PY',UTTARANCHAL:'UK','JAMMU KASHMIR':'JK','ANDAMAN NICOBAR':'AN','DADRA NAGAR HAVELI':'DN'};
  if(aliases[raw])return aliases[raw];
  if(STATE_NAMES[raw])return raw;
- const normalized=raw.replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+ const normalized=raw.replace(/[_-]+/g,' ').replace(/ +/g,' ').trim();
  return Object.keys(STATE_NAMES).find(code=>STATE_NAMES[code]===normalized)||'';
 }
-
 function showPage(name){
   const siteLayout=document.querySelector('.site-layout');
   const infoPages=document.getElementById('infoPages');
@@ -1401,7 +1400,8 @@ if(activeStateCode){
   const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
   const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(loc);
   const nationalScope=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace([j.title,j.titleHi,j.org,j.orgHi,j.details,j.detailsHi].join(' ')));
-  const codeAliases=code==='OD'?['OD','OR']: [code];\n  const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||codeAliases.some(alias=>explicitState.split(' ').includes(alias));
+  const codeAliases=code==='OD'?['OD','OR']: [code];
+  const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||codeAliases.some(alias=>explicitState.split(' ').includes(alias));
   return nationalLocation||nationalScope||explicitStateMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||loc.split(' ').includes(code);
  });
 }
