@@ -1259,7 +1259,7 @@ function jobCard(j,id,admin=false){
  ${last?`<p class="job-meta">${lang==='hi'?'अंतिम तिथि':'Last Date'}: ${escapeHtml(last)}</p>`:''}
  ${details?`<details class="job-more"><summary>${lang==='hi'?'पूरी जानकारी देखें':'View full details'}</summary><div class="details">${escapeHtml(details)}</div></details>`:''}
  ${apply&&!isJobExpired(j)?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें':'Apply Online'}</a>`:`<p><b>Apply / Contact:</b> ${escapeHtml(apply)}</p>`):''}
- ${admin?`<button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
+ ${admin?`<button data-edit="${escapeHtml(id)}" type="button">Edit</button> <button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
  </article>`;
 }
 const SITE_URL='https://anytasker1998-hue.github.io/free-job-india/';
@@ -1464,11 +1464,24 @@ async function resetToLatestJobs(){
 function renderPending(data){
  const items=Object.entries(data||{});
  $('pendingJobs').innerHTML=items.length?items.map(([id,j])=>jobCard(j,id,true)).join(''):'कोई Pending post नहीं है।';
+ $('pendingJobs').querySelectorAll('[data-edit]').forEach(btn=>{
+  btn.onclick=async()=>{
+   const id=btn.dataset.edit,j=data[id];if(!j)return;
+   const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL']];
+   const edited={...j};
+   for(const pair of fields){const key=pair[0],label=pair[1],value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
+   const validDate=/^\d{4}-\d{2}-\d{2}$/.test(edited.lastDate)&&!Number.isNaN(Date.parse(edited.lastDate));
+   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!edited.category||!validDate||!edited.details||!/^https?:\/\//i.test(edited.apply)){alert('Save नहीं हुआ: सभी जरूरी fields और Official Apply URL भरें।');return;}
+   try{await update(ref(db,'pendingJobs/'+id),edited);}catch(e){alert('Edit error: '+e.message);}
+  };
+ });
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
-   const id=btn.dataset.approve;
+   const id=btn.dataset.approve,j=data[id]||{};
+   const validDate=/^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate||''))&&!Number.isNaN(Date.parse(j.lastDate));
+   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||!j.details||!/^https?:\/\//i.test(String(j.apply||''))){alert('Approval रोक दिया गया: जरूरी fields अधूरे हैं। पहले Edit करें।');return;}
    try{
-    await update(ref(db),{['approvedJobs/'+id]:data[id],['pendingJobs/'+id]:null});
+    await update(ref(db),{['approvedJobs/'+id]:{...j,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
    }catch(e){alert('Approve error: '+e.message);}
   };
  });
@@ -1484,6 +1497,10 @@ function renderPending(data){
 
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['jobCategory','Category'],['lastDate','Last Date'],['details','Job Details'],['apply','Official Apply URL']];
+ const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
+ const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
+ if(missing.length||!/^https?:\/\//i.test(applyValue)||!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)||dateValue<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, State/District Location, Qualification, Category, सही Last Date, Details और https:// वाला Official Apply URL भरें।';return; }
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
   const newRef=push(ref(db,'pendingJobs'));
