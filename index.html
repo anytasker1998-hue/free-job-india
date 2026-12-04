@@ -421,7 +421,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
-          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select qualification (optional)</option><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option>Any</option></select></label>
+          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select qualification (optional)</option><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option value="Any">Any / All Qualifications</option></select></label>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
           <label><span>Last Date to Apply (auto-expiry के लिए जरूरी)</span><input id="lastDate" type="date" required></label>
@@ -1132,7 +1132,7 @@ function showPage(name){
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-navs.home.onclick=()=>{activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
+navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1182,6 +1182,7 @@ function applyIncomingJobFilters(){
  const requestedCategory=params.get('fjiCategory')||'';
  const requestedQualification=params.get('fjiQualification')||'';
  const requestedDistrict=params.get('fjiDistrict')||'';
+ const requestedSection=params.get('fjiSection')||'';
  activeStateCode=STATE_NAMES[requestedState]?requestedState:'';
  document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b.dataset.state===activeStateCode));
  if(requestedState||requestedCategory||requestedQualification||requestedDistrict){
@@ -1190,6 +1191,15 @@ function applyIncomingJobFilters(){
   const label=activeStateCode?(STATE_NAMES[activeStateCode]||activeStateCode):'';
   $('homePage').querySelector('h2').textContent=[requestedCategory,requestedQualification,requestedDistrict.replace(/-/g,' '),label].filter(Boolean).join(' — ')+' Jobs';
   applyFullJobFilters();
+ }
+ if(requestedSection){
+  if(requestedSection==='Post Job'){showPage('post');return;}
+  if(requestedSection==='Admin'){showPage('admin');return;}
+  showPage('home');
+  if(requestedSection==='Latest Jobs'){history.replaceState({},'',SITE_URL);resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(requestedSection)){renderExamUpdates(requestedSection);return;}
+  const navButton=[...document.querySelectorAll('[data-info]')].find(b=>b.dataset.info===requestedSection);
+  if(navButton){navButton.click();return;}
  }
 }
 function bindFilterLinks(selector,param){
@@ -1352,7 +1362,9 @@ if(requestedDistrict){
   'Teaching':/(teacher|teaching|faculty|professor|lecturer|school|college|university|ctet|tet|bed|d\.el\.ed|deled|pgt|tgt|prt|instructor)/i,
   'Engineering':/(engineer|engineering|junior engineer|assistant engineer|technical officer|diploma|civil|mechanical|electrical|electronics|computer engineer)/i,
   'Railway':/(railway|rail road|rrb|rRC|railway recruitment|locomotive|train manager|technician railway)/i,
-  'Police Defence':/(police|defence|defense|army|navy|air force|airforce|coast guard|capf|crpf|bsf|cisf|itbp|ssb|paramilitary|constable|sub inspector|border security)/i
+  'Police Defence':/(police|defence|defense|army|navy|air force|airforce|coast guard|capf|crpf|bsf|cisf|itbp|ssb|paramilitary|constable|sub inspector|border security)/i,
+  'Private':/(private|company|corporate|non.?government|ngo|startup|private limited|pvt\.?\s*ltd)/i,
+  'Other':/(other|contract|apprentice|internship|consultant)/i
  };
  const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.qualification].join(' ');
  const categoryPattern=categoryRules[selectedCategory];
