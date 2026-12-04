@@ -1237,8 +1237,13 @@ applyIncomingJobFilters();
 function escapeHtml(s=''){
  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+function validIsoDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return '';const [y,m,d]=String(v).split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d?String(v):'';}
+function getApplyUrl(j){const v=String(j&&(j.applyUrl||j.apply)||'').trim();return /^https?:\/\/\S+$/i.test(v)?v:'';}
+function inferQualification(j){if(j.qualification||j.qualificationHi)return String(j.qualification||j.qualificationHi);const t=String(j.details||j.detailsHi||''),m=t.match(/(?:educational\s+)?qualification\s*[:：-]\s*([\s\S]*?)(?=\s+(?:age\s+limit|application\s+dates?|last\s+date|selection\s+process|application\s+fee|how\s+to\s+apply)\s*[:：-]|$)/i);return m?m[1].replace(/\s+/g,' ').trim().slice(0,260):'';}
+function inferCategory(j){if(j.category||j.categoryHi)return String(j.category||j.categoryHi);const t=[j.title,j.org,j.details].join(' '),rules=[['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard)\b/i],['Railway',/\b(railway|railways|rrb|r[.]r[.]c[.])\b/i],['Teaching',/\b(teacher|teaching|faculty|professor|lecturer|ctet|tet|pgt|tgt)\b/i],['Police Defence',/\b(police|army|navy|air force|constable|crpf|bsf)\b/i],['Engineering',/\b(engineer|engineering|technical trainee)\b/i],['State Government',/\b(ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|tnpsc|state govt)\b/i],['Government',/\b(upsc|ssc|staff selection|public service commission|government of india|central govt)\b/i]];const x=rules.find(a=>a[1].test(t));return x?x[0]:'';}
+function normalizeJob(j){const x={...(j||{})},u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);if(!validIsoDate(x.lastDate)){const t=String(x.details||''),m=t.match(/(?:last\s*date|closing\s*date|application\s+dates?)[^:：-]{0,35}[:：-]?([\s\S]{0,140})/i);if(m){const a=[...m[1].matchAll(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?,?\s+(20\d{2})\b/gi)];if(a.length){const d=a[a.length-1],mo=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(d[2].slice(0,3).toLowerCase())+1;x.lastDate=d[3]+'-'+String(mo).padStart(2,'0')+'-'+String(d[1]).padStart(2,'0');}}}else x.lastDate=validIsoDate(x.lastDate);return x;}
 function getJobLastDate(j){
- if(j && j.lastDate && /^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate))) return String(j.lastDate);
+ if(j && validIsoDate(j.lastDate)) return validIsoDate(j.lastDate);
  const text=String((j&&j.details)||'');
  const patterns=[/(?:last\s*date|closing\s*date| आवेदन की अंतिम तिथि|अंतिम तिथि|आवेदन की आखिरी तारीख)[^\d]{0,35}(\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i];
  for(const re of patterns){const m=text.match(re);if(m){const v=m[1];if(/^\d{4}-/.test(v))return v;const parts=v.split(/[\/-]/);let y=parts[2];if(y.length===2)y='20'+y;return y+'-'+String(parts[1]).padStart(2,'0')+'-'+String(parts[0]).padStart(2,'0');}}
@@ -1257,8 +1262,9 @@ function jobText(j,key){
  return isHindiSelected()&&hindi?hindi:String(j&&j[key]||'');
 }
 function jobCard(j,id,admin=false){
- const apply=String(j.apply||'').trim();
- const safeUrl=/^https?:\/\/\S+$/i.test(apply);
+ j=normalizeJob(j);
+ const apply=getApplyUrl(j);
+ const safeUrl=!!apply;
  const last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
@@ -1291,6 +1297,7 @@ function cleanText(value){return String(value||'').replace(/\s+/g,' ').trim();}
 function jobDetailUrl(id){return SITE_URL+'?job='+encodeURIComponent(id);}
 function jobStaticUrl(id){return SITE_URL+'jobs/'+encodeURIComponent(id)+'/';}
 function jobPostingJsonLd(j,id){
+ j=normalizeJob(j);
  const title=cleanText(j.title),org=cleanText(j.org),location=cleanText(j.location),last=getJobLastDate(j);
  if(!title||!org||!location||!last||isJobExpired(j))return null;
  const posted=jobCreatedAt(j)?new Date(jobCreatedAt(j)).toISOString():'';
@@ -1312,6 +1319,7 @@ function jobPostingJsonLd(j,id){
  return data;
 }
 function showJobDetail(id,j){
+ if(j)j=normalizeJob(j);
  $('homePage').querySelector('.home-hero').classList.add('hidden');
  $('homePage').querySelectorAll('.home-hero, .home-hero ~ .panel').forEach(el=>el.classList.add('hidden'));
  $('jobDetailPage').classList.remove('hidden');
@@ -1319,12 +1327,12 @@ function showJobDetail(id,j){
   $('jobDetailContent').innerHTML='<h2>Job Not Found</h2><p>यह नौकरी उपलब्ध नहीं है या हटा दी गई है।</p>';
   setSeo('Job Not Found | Free Job India','यह नौकरी उपलब्ध नहीं है।',jobDetailUrl(id),'noindex,follow');return;
  }
- const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id);
+ const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id),applyUrl=getApplyUrl(j);
  const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,300);
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
- $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details">${escapeHtml(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(j.apply&&/^https?:\/\//i.test(j.apply)?`<p><a class="action apply" href="${escapeHtml(j.apply)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
+ $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details">${escapeHtml(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
@@ -1356,7 +1364,7 @@ function renderClosingSoon(items){
 }
 function renderLive(data){
  liveMode='full';
- const all=sortedJobs(data).filter(([id,j])=>!isJobExpired(j));
+ const all=sortedJobs(data).map(([id,j])=>[id,normalizeJob(j)]).filter(([id,j])=>!isJobExpired(j));
  let items=all;
  const STATE_DISTRICTS={"AN":["nicobar","north-middle-andaman","south-andaman"],"AP":["alluri-sitharama-raju","anakapalli","ananthapuramu","annamayya","bapatla","chitoor","dr-b-r-ambedkar-konaseema","east-godavari","eluru","guntur","kakinada","krishna","kurnool","markapuram","nandyal","ntr","palnadu","parvathipuram-manyam","polavaram","prakasam","sri-potti-sriramulu-nellore","sri-sathya-sai","srikakulam","tirupati","visakhapatnam","vizianagaram","west-godavari","ysr-kadapa"],"AR":["anjaw","bichom","changlang","dibang-valley","east-kameng","east-siang","itanagar-capital-region","kamle","keyi-panyor","kra-daadi","kurung-kumey","leparada","lohit","longding","lower-dibang-valley","lower-siang","lower-subansiri","namsai","pakke-kessang","papum-pare","shi-yomi","siang","tawang","tirap","upper-siang","upper-subansiri","west-kameng","west-siang"],"AS":["bajali","baksa","barpeta","biswanath","bongaigaon","cachar","charaideo","chirang","darrang","dhemaji","dhubri","dibrugarh","dima-hasao","goalpara","golaghat","hailakandi","hojai","jorhat","kamrup-metropolitan","kamrup","karbi-anglong","kokrajhar","lakhimpur","majuli","morigaon","nagaon","nalbari","sivasagar","sonitpur","south-salmara-mankachar","sribhumi","tamulpur","tinsukia","udalguri","west-karbi-anglong"],"BR":["araria","arwal","aurangabad","banka","begusarai","bhagalpur","bhojpur","buxar","darbhanga","east-champaran","gaya","gopalganj","jamui","jehanabad","kaimur","katihar","khagaria","kishanganj","lakhisarai","madhepura","madhubani","munger","muzaffarpur","nalanda","nawada","patna","purnia","rohtas","saharsa","samastipur","saran","sheikhpura","sheohar","sitamarhi","siwan","supaul","vaishali","west-champaran"],"CH":["chandigarh"],"CG":["balod","baloda-bazar","balrampur","bastar","bemetara","bijapur","bilaspur","dantewada","dhamtari","durg","gariaband","gaurela-pendra-marwahi","janjgir-champa","jashpur","kabirdham","kanker","khairagarh-chhuikhadan-gandai","kondagaon","korba","korea","mahasamund","manendragarh-chirmiri-bharatpur","mohla-manpur-ambagarh-chowki","mungeli","narayanpur","raigarh","raipur","rajnandgaon","sakti","sarangarh-bilaigarh","sukma","surajpur","surguja"],"DN":["dadra-and-nagar-haveli","daman","diu"],"DL":["central-north","central","east","new-delhi","north-east","north-west","north","old-delhi","outer-north","south-east","south-west","south","west"],"GA":["kushavati","north-goa","south-goa"],"GJ":["ahmedabad","amreli","anand","aravalli","banaskantha","bharuch","bhavnagar","botad","chhota-udepur","dahod","dang","devbhumi-dwarka","gandhinagar","gir-somnath","jamnagar","junagadh","kachchh","kheda","mahisagar","mehsana","morbi","narmada","navsari","panchmahal","patan","porbandar","rajkot","sabarkantha","surat","surendranagar","tapi","vadodara","valsad","vav-tharad"],"HR":["ambala","bhiwani","charkhi-dadri","faridabad","fatehabad","gurugram","hansi","hisar","jhajjar","jind","kaithal","karnal","kurukshetra","mahendragarh","nuh","palwal","panchkula","panipat","rewari","rohtak","sirsa","sonipat","yamunanagar"],"HP":["bilaspur","chamba","hamirpur","kangra","kinnaur","kullu","lahaul-and-spiti","mandi","shimla","sirmaur","solan","una"],"JK":["anantnag","bandipora","baramulla","budgam","doda","ganderbal","jammu","kathua","kishtwar","kulgam","kupwara","poonch","pulwama","rajouri","ramban","reasi","samba","shopian","srinagar","udhampur"],"JH":["bokaro","chatra","deoghar","dhanbad","dumka","east-singhbhum","garhwa","giridih","godda","gumla","hazaribagh","jamtara","khunti","koderma","latehar","lohardaga","pakur","palamu","ramgarh","ranchi","sahibganj","saraikela-kharsawan","simdega","west-singhbhum"],"KA":["bagalkote","ballari","belagavi","bengaluru-rural","bengaluru-south","bengaluru-urban","bidar","chamarajanagar","chikkaballapura","chikkamagaluru","chitradurga","dakshina-kannada","davanagere","dharwad","gadag","hassan","haveri","kalaburagi","kodagu","kolar","koppal","mandya","mysuru","raichur","shivamogga","tumakuru","udupi","uttara-kannada","vijayanagara","vijayapura","yadgir"],"KL":["alappuzha","ernakulam","idukki","kannur","kasaragod","kollam","kottayam","kozhikode","malappuram","palakkad","pathanamthitta","thiruvananthapuram","thrissur","wayanad"],"LA":["changthang","drass","kargil","leh","nubra","sankoo","sham","zanskar"],"LD":["lakshadweep-district"],"MP":["agar-malwa","ahilyanagar","akola","alirajpur","amravati","anuppur","ashoknagar","balaghat","barwani","beed","betul","bhandara","bhind","bhopal","buldhana","burhanpur","chandrapur","chhatarpur","chhatrapati-sambhajinagar","chhindwara","damoh","datia","dewas","dhar","dharashiv","dhule","dindori","gadchiroli","gondia","guna","gwalior","harda","hingoli","indore","jabalpur","jalgaon","jalna","jhabua","katni","khandwa","khargone","kolhapur","latur","maihar","mandla","mandsaur","mauganj","morena","mumbai-city","narmadapuram","narsinghpur","neemuch","niwari","pandhurna","panna","raisen","rajgarh","ratlam","rewa","sagar","satna","sehore","seoni","shahdol","shajapur","sheopur","shivpuri","sidhi","singrauli","tikamgarh","ujjain","umaria","vidisha"],"MH":["ahilyanagar","akola","amravati","beed","bhandara","buldhana","chandrapur","chhatrapati-sambhajinagar","dharashiv","dhule","gadchiroli","gondia","hingoli","jalgaon","jalna","kolhapur","latur","mumbai-city","mumbai-suburban","nagpur","nanded","nandurbar","nashik","palghar","parbhani","pune","raigad","ratnagiri","sangli","satara","sindhudurg","solapur","thane","wardha","washim","yavatmal"],"MN":["bishnupur","chandel","churachandpur","imphal-east","imphal-west","jiribam","kakching","kamjong","kangpokpi","noney","pherzawl","senapati","tamenglong","tengnoupal","thoubal","ukhrul"],"ML":["east-garo-hills","east-jaintia-hills","east-khasi-hills","eastern-west-khasi-hills","north-garo-hills","ri-bhoi","south-garo-hills","south-west-garo-hills","south-west-khasi-hills","west-garo-hills","west-jaintia-hills","west-khasi-hills"],"MZ":["aizawl","champhai","hnahthial","khawzawl","kolasib","lawngtlai","lunglei","mamit","saitual","serchhip","siaha"],"NL":["chumoukedima","dimapur","kiphire","kohima","longleng","meluri","mokokchung","mon","niuland","noklak","peren","phek","shamator","tseminyu","tuensang","wokha","zunheboto"],"OD":["angul","balangir","balasore","bargarh","bhadrak","boudh","cuttack","deogarh","dhenkanal","gajapati","ganjam","jagatsinghpur","jajpur","jharsuguda","kalahandi","kandhamal","kendrapara","keonjhar","khordha","koraput","malkangiri","mayurbhanj","nabarangpur","nayagarh","nuapada","puri","rayagada","sambalpur","subarnapur","sundargarh"],"PY":["karaikal","mahe","puducherry","yanam"],"PB":["amritsar","barnala","bathinda","faridkot","fatehgarh-sahib","fazilka","ferozepur","gurdaspur","hoshiarpur","jalandhar","kapurthala","ludhiana","malerkotla","mansa","moga","pathankot","patiala","rupnagar","sangrur","sas-nagar","shaheed-bhagat-singh-nagar","sri-muktsar-sahib","tarn-taran"],"RJ":["ajmer","alwar","balotra","banswara","baran","barmer","beawar","bharatpur","bhilwara","bikaner","bundi","chittorgarh","churu","dausa","deeg","dholpur","didwana-kuchaman","dungarpur","hanumangarh","jaipur","jaisalmer","jalore","jhalawar","jhunjhunu","jodhpur","karauli","khairthal-tijara","kota","kotputli-behror","nagaur","pali","phalodi","pratapgarh","rajsamand","salumbar","sawai-madhopur","sikar","sirohi","sri-ganganagar","tonk","udaipur"],"SK":["gangtok","gyalshing","mangan","namchi","pakyong","soreng"],"TN":["ariyalur","chengalpattu","chennai","coimbatore","cuddalore","dharmapuri","dindigul","erode","kallakurichi","kancheepuram","kanniyakumari","karur","krishnagiri","madurai","mayiladuthurai","nagapattinam","namakkal","perambalur","pudukkottai","ramanathapuram","ranipet","salem","sivaganga","tenkasi","thanjavur","the-nilgiris","theni","thoothukudi","tiruchirappalli","tirunelveli","tirupathur","tiruppur","tiruvallur","tiruvannamalai","tiruvarur","vellore","viluppuram","virudhunagar"],"TS":["adilabad","bhadradri-kothagudem","hanumakonda","hyderabad","jagtial","jangaon","jayashankar-bhupalpally","jogulamba-gadwal","kamareddy","karimnagar","khammam","kumuram-bheem","mahabubabad","mahabubnagar","mancherial","medak","medchal-malkajgiri","mulugu","nagarkurnool","nalgonda","narayanpet","nirmal","nizamabad","peddapalli","rajanna-sircilla","rangareddy","sangareddy","siddipet","suryapet","vikarabad","wanaparthy","warangal","yadadri-bhuvanagiri"],"TR":["dhalai","gomati","khowai","north-tripura","sepahijala","south-tripura","unakoti","west-tripura"],"UP":["agra","aligarh","ambedkar-nagar","amethi","amroha","auraiya","ayodhya","azamgarh","baghpat","bahraich","ballia","balrampur","banda","barabanki","bareilly","basti","bhadohi","bijnor","budaun","bulandshahr","chandauli","chitrakoot","deoria","etah","etawah","farrukhabad","fatehpur","firozabad","gautam-buddha-nagar","ghaziabad","ghazipur","gonda","gorakhpur","hamirpur","hapur","hardoi","hathras","jalaun","jaunpur","jhansi","kannauj","kanpur-dehat","kanpur-nagar","kasganj","kaushambi","kushinagar","lakhimpur-kheri","lalitpur","lucknow","maharajganj","mahoba","mainpuri","mathura","mau","meerut","mirzapur","moradabad","muzaffarnagar","pilibhit","pratapgarh","prayagraj","raebareli","rampur","saharanpur","sambhal","sant-kabir-nagar","sant-ravidas-nagar","shahjahanpur","shamli","shravasti","siddharthnagar","sitapur","sonbhadra","sultanpur","unnao","varanasi"],"UK":["almora","bageshwar","chamoli","champawat","dehradun","haridwar","nainital","pauri-garhwal","pithoragarh","rudraprayag","tehri-garhwal","udham-singh-nagar","uttarkashi"],"WB":["alipurduar","bankura","birbhum","cooch-behar","dakshin-dinajpur","darjeeling","hooghly","howrah","jalpaiguri","jhargram","kalimpong","kolkata","malda","murshidabad","nadia","north-24-parganas","paschim-bardhaman","paschim-medinipur","purba-bardhaman","purba-medinipur","purulia","south-24-parganas","uttar-dinajpur"]};
 const normalizeJobPlace=v=>{
@@ -1401,7 +1409,7 @@ if(requestedDistrict){
   'Private':/(private|company|corporate|non.?government|ngo|startup|private limited|pvt\.?\s*ltd)/i,
   'Other':/(other|contract|apprentice|internship|consultant)/i
  };
- const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply].join(' ');
+ const fields=([id,raw])=>{const j=normalizeJob(raw);return [j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply,j.applyUrl].join(' ');};
  const categoryPattern=categoryRules[selectedCategory];
  const categoryFiltered=categoryPattern?items.filter(entry=>{const j=entry[1],v=String(j.category||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');if(v){const aliases={'bank':['bank','bank jobs','banking','bank government'],'teaching':['teaching','teaching jobs','education','teacher'],'engineering':['engineering','engineering jobs'],'railway':['railway','railways','railway jobs','rrb'],'police defence':['police','defence','defense','police defence','police/defence','army'],'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],'state government':['state government','state govt','state government jobs'],'private':['private','private jobs','private sector']};if((aliases[selectedCategory.toLowerCase()]||[selectedCategory.toLowerCase()]).includes(v)||(selectedCategory==='Government'&&/(central|all india)/.test(v)))return true;}return categoryPattern.test(fields(entry));}):items;
  const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
@@ -1427,7 +1435,7 @@ if(requestedDistrict){
  };
  const qualificationPattern=qualificationRules[selectedQualification];
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
-  const j=entry[1],explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
+  const j=normalizeJob(entry[1]),explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
   const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const normalized=normQual(explicit);
   if(/(^| )(any|all|all qualifications|any qualifications|all eligible candidates|all streams|any stream)( |$)/.test(normalized))return true;
@@ -1451,7 +1459,7 @@ const q=String($('homeSearch')?.value||'').trim().toLowerCase();
 }
 function renderPagedJobs(items){
  liveMode='paged';livePageItems=items||[];
- const visible=livePageItems.filter(([id,j])=>!isJobExpired(j));
+ const visible=livePageItems.map(([id,j])=>[id,normalizeJob(j)]).filter(([id,j])=>!isJobExpired(j));
  $('liveJobs').innerHTML=visible.length?visible.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
  $('liveJobsPagination').innerHTML=(livePageNumber>1?'<button type="button" id="prevJobsPage">Previous</button>':'')+'<span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span>'+(hasOlderJobsPage?'<button type="button" id="nextJobsPage">Next</button>':'');
  $('prevJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('newer');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
@@ -1502,22 +1510,22 @@ function renderPending(data){
  $('pendingJobs').innerHTML=items.length?items.map(([id,j])=>jobCard(j,id,true)).join(''):'कोई Pending post नहीं है।';
  $('pendingJobs').querySelectorAll('[data-edit]').forEach(btn=>{
   btn.onclick=async()=>{
-   const id=btn.dataset.edit,j=data[id];if(!j)return;
+   const id=btn.dataset.edit,j=normalizeJob(data[id]);if(!j)return;
    const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL']];
-   const edited={...j};
+   const edited={...j,apply:getApplyUrl(j)};
    for(const pair of fields){const key=pair[0],label=pair[1],value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
    const validDate=/^\d{4}-\d{2}-\d{2}$/.test(edited.lastDate)&&!Number.isNaN(Date.parse(edited.lastDate));
    if(!edited.title||!edited.org||!edited.location||!edited.qualification||!edited.category||!validDate||!edited.details||!/^https?:\/\//i.test(edited.apply)){alert('Save नहीं हुआ: सभी जरूरी fields और Official Apply URL भरें।');return;}
-   try{await update(ref(db,'pendingJobs/'+id),edited);}catch(e){alert('Edit error: '+e.message);}
+undefined
   };
  });
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
-   const id=btn.dataset.approve,j=data[id]||{};
+   const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=/^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate||''))&&!Number.isNaN(Date.parse(j.lastDate));
-   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||!j.details||!/^https?:\/\//i.test(String(j.apply||''))){alert('Approval रोक दिया गया: जरूरी fields अधूरे हैं। पहले Edit करें।');return;}
+   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||!j.details||!/^https?:\/\//i.test(String(getApplyUrl(j)||''))){alert('Approval रोक दिया गया: जरूरी fields अधूरे हैं। पहले Edit करें।');return;}
    try{
-    await update(ref(db),{['approvedJobs/'+id]:{...j,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
+    await update(ref(db),{['approvedJobs/'+id]:{...j,apply:getApplyUrl(j),applyUrl:getApplyUrl(j),status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
    }catch(e){alert('Approve error: '+e.message);}
   };
  });
@@ -1546,7 +1554,7 @@ $('postForm').addEventListener('submit',async e=>{
    titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
    locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
    detailsHi:$('detailsHi').value.trim(),
-   apply:$('apply').value.trim(),lastDate:$('lastDate').value,details:$('details').value.trim(),
+   apply:$('apply').value.trim(),applyUrl:$('apply').value.trim(),lastDate:$('lastDate').value,details:$('details').value.trim(),
    status:'pending',createdAt:Date.now()
   });
   $('postForm').reset();
