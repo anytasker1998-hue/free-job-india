@@ -1281,8 +1281,21 @@ function renderLive(data){
  const all=sortedJobs(data).filter(([id,j])=>!isJobExpired(j));
  let items=all;
  if(activeStateCode){const code=activeStateCode,fullName=STATE_NAMES[code]||code;items=items.filter(([id,j])=>{const loc=String(j.location||'').toUpperCase();return loc.includes(code)||loc.includes(fullName);});}
- const q=String($('homeSearch')?.value||'').trim().toLowerCase();
- const filtered=q?items.filter(([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi].join(' ').toLowerCase().includes(q)):items;
+ const selectedCategory=new URLSearchParams(location.search).get('fjiCategory')||'';
+ const categoryRules={
+  'Government':/(government|govt|central government|central govt|upsc|ssc|staff selection|public service commission|civil services|ministries|defence civilian)/i,
+  'State Government':/(state government|state govt|state public service|public service commission|state staff selection|state recruitment|state police|ossc|opsc|bpsc|uppsc|mppsc|rpsc|gpsc|hpsc|jpsc|cgpsc|wbpsc|kerala psc|tnpsc|kpsc)/i,
+  'Bank':/(bank|banking|rbi|nabard|ibps|sbi|cooperative bank|co-operative bank|regional rural bank|rrb po|rrb clerk)/i,
+  'Teaching':/(teacher|teaching|faculty|professor|lecturer|school|college|university|ctet|tet|bed|d\.el\.ed|deled|pgt|tgt|prt|instructor)/i,
+  'Engineering':/(engineer|engineering|junior engineer|assistant engineer|technical officer|diploma|civil|mechanical|electrical|electronics|computer engineer)/i,
+  'Railway':/(railway|rail road|rrb|rRC|railway recruitment|locomotive|train manager|technician railway)/i,
+  'Police Defence':/(police|defence|defense|army|navy|air force|airforce|coast guard|capf|crpf|bsf|cisf|itbp|ssb|paramilitary|constable|sub inspector|border security)/i
+ };
+ const fields=([id,j])=>[j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi].join(' ');
+ const categoryPattern=categoryRules[selectedCategory];
+ const categoryFiltered=categoryPattern?items.filter(entry=>categoryPattern.test(fields(entry))):items;
+ const q=selectedCategory?'':String($('homeSearch')?.value||'').trim().toLowerCase();
+ const filtered=q?categoryFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):categoryFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
  const start=(liveJobsPage-1)*JOBS_PER_PAGE,pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
