@@ -1712,12 +1712,12 @@ if(requestedDistrict){
 }
  const selectedCategory=new URLSearchParams(location.search).get('fjiCategory')||'';
  const categoryRules={
-  'Government':/(central government|central govt|government of india|govt of india|upsc|ssc|staff selection|civil services|ministries|defence civilian|\bbhel\b|rashtriya chemicals|\brcf\b|aiims|ordnance factory|munitions india|svnirtar|public sector undertaking|\bpsu\b)/i,
-  'State Government':/(state government|state govt|state public service|public service commission|state staff selection|state recruitment|state police|ossc|opsc|bpsc|uppsc|mppsc|rpsc|gpsc|hpsc|jpsc|cgpsc|wbpsc|kerala psc|tnpsc|kpsc)/i,
+  'Government':/(central government|central govt|government of india|govt of india|union government|upsc|ssc|staff selection commission|civil services|central ministries|defence civilian|\bbhel\b|rashtriya chemicals|\brcf\b|aiims|ordnance factory|munitions india|svnirtar|public sector undertaking|\bpsu\b)/i,
+  'State Government':/(state government|state govt|state public service commission|state staff selection|state recruitment|state police|ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|gpsc|hpsc|jpsc|cgpsc|wbpsc|kerala psc|tnpsc|kpsc)/i,
   'Bank':/(bank|banking|rbi|nabard|ibps|sbi|cooperative bank|co-operative bank|regional rural bank|rrb po|rrb clerk)/i,
-  'Teaching':/(teacher|teaching|faculty|professor|lecturer|school|college|university|ctet|tet|bed|d\.el\.ed|deled|pgt|tgt|prt|instructor)/i,
-  'Engineering':/(engineer|engineering|junior engineer|assistant engineer|technical officer|diploma|civil|mechanical|electrical|electronics|computer engineer)/i,
-  'Railway':/(railway|rail road|rrb|rRC|railway recruitment|locomotive|train manager|technician railway)/i,
+  'Teaching':/(teacher|teaching|faculty|professor|lecturer|ctet|tet|b\.?ed\.?|d\.el\.ed|deled|pgt|tgt|prt)/i,
+  'Engineering':/(engineer|engineering|junior engineer|assistant engineer|technical officer|engineering services|btech|b\.tech|\bb\.e\b|computer engineer)/i,
+  'Railway':/(railway|rail road|rrb|rrc|railway recruitment|locomotive|train manager|railway technician)/i,
   'Police Defence':/(police|defence|defense|army|navy|air force|airforce|coast guard|capf|crpf|bsf|cisf|itbp|ssb|paramilitary|constable|sub inspector|border security)/i,
   'Private':/(private|company|corporate|non.?government|ngo|startup|private limited|pvt\.?\s*ltd)/i,
   'Other':/(other|contract|apprentice|internship|consultant)/i
