@@ -1201,7 +1201,7 @@ async function renderExamUpdates(section){
 $('archiveBack').onclick=()=>showPage('home');
 async function applyFullJobFilters(){liveJobsPage=1;$('liveJobs').textContent='Jobs search हो रहे हैं...';try{const data=await loadAllApprovedJobs();renderLive(data);}catch(err){$('liveJobs').textContent='Search error: '+err.message;}}
 $('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();applyFullJobFilters();});
-$('homeSearch').addEventListener('input',()=>{if($('homeSearch').value.trim()||activeStateCode)applyFullJobFilters();else resetToLatestJobs();});
+$('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));if($('homeSearch').value.trim()||hasFilters||activeStateCode)applyFullJobFilters();else resetToLatestJobs();});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
   activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
@@ -1235,6 +1235,13 @@ function applyIncomingJobFilters(){
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(requestedSection)){renderExamUpdates(requestedSection);return;}
   const navButton=[...document.querySelectorAll('[data-info]')].find(b=>b.dataset.info===requestedSection);
   if(navButton){navButton.click();return;}
+ }
+ if(!requestedState&&!requestedCategory&&!requestedQualification&&!requestedDistrict&&!requestedSection){
+  activeStateCode='';liveJobsPage=1;
+  document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
+  $('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';
+  $('homeSearch').value='';
+  resetToLatestJobs();
  }
 }
 function bindFilterLinks(selector,param){
