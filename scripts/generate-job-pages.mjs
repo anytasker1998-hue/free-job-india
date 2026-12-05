@@ -41,7 +41,7 @@ function safeApply(value) {
   try { const u = new URL(String(value ?? "")); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
   catch { return ""; }
 }
-function pageFor(id, job) {
+function pageFor(id, job, duplicateOf = "") {
   const title = clean(job.title) || "Job Details";
   const org = clean(job.org);
   const location = clean(job.location);
@@ -81,7 +81,7 @@ function pageFor(id, job) {
   if (last) schema.validThrough = last + "T23:59:00+05:30";
   if (apply) schema.directApply = true;
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
-  const schemaAllowed = !!(title && org && location && posted && last && !expired);
+  const schemaAllowed = !!(title && org && location && posted && last && !expired && !duplicateOf);
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -89,8 +89,8 @@ function pageFor(id, job) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(org)} | Free Job India</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="${expired ? "noindex,follow" : "index,follow"}">
-<link rel="canonical" href="${esc(url)}">
+<meta name="robots" content="${expired || duplicateOf ? "noindex,follow" : "index,follow"}">
+<link rel="canonical" href="${esc(duplicateOf || url)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)} | Free Job India">
 <meta property="og:description" content="${esc(desc)}">
@@ -117,9 +117,31 @@ const entries = Object.entries(jobs).filter(([id, job]) =>
 );
 if (!entries.length) throw new Error("No valid approved job records found; refusing to replace jobs-sitemap.xml.");
 
+// Keep the oldest record as the canonical SEO page when the same recruitment
+// was submitted more than once. Firebase records are not changed or deleted.
+const orderedEntries = [...entries].sort((a, b) =>
+  (Number(a[1].createdAt) || 0) - (Number(b[1].createdAt) || 0)
+);
+const canonicalByKey = new Map();
+const duplicateOfById = new Map();
+for (const [id, job] of orderedEntries) {
+  const parts = [
+    clean(job.title).toLowerCase(),
+    clean(job.org).toLowerCase(),
+    clean(job.location).toLowerCase(),
+    lastDate(job),
+    safeApply(job.applyUrl || job.apply)
+  ];
+  if (!parts[0] || !parts[1] || !parts[2]) continue;
+  const key = parts.join("|");
+  const originalId = canonicalByKey.get(key);
+  if (originalId) duplicateOfById.set(id, SITE + "jobs/" + encodeURIComponent(originalId) + "/");
+  else canonicalByKey.set(key, id);
+}
+
 const urls = [];
 for (const [id, job] of entries) {
-  const page = pageFor(id, job);
+  const page = pageFor(id, job, duplicateOfById.get(id) || "");
   const dir = path.join("jobs", id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page.html, "utf8");
@@ -132,4 +154,4 @@ const sitemap = [
   '</urlset>', ''
 ].join("\n");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
-console.log(`Generated ${entries.length} job pages; ${urls.length} active eligible job URLs added to sitemap.`);
+console.log(`Generated ${entries.length} job pages; ${urls.length} active canonical job URLs added to sitemap; ${duplicateOfById.size} duplicate pages set to noindex.`);
