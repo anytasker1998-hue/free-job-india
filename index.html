@@ -1128,6 +1128,8 @@ let livePageItems=[];
 let livePageNumber=1;
 let hasOlderJobsPage=false;
 let fullJobsCache=null;
+let fullJobFilterTimer=null;
+let fullJobFilterRequest=0;
 let liveMode='paged';
 const STATE_NAMES={AN:'ANDAMAN AND NICOBAR ISLANDS',AP:'ANDHRA PRADESH',AR:'ARUNACHAL PRADESH',AS:'ASSAM',BR:'BIHAR',CH:'CHANDIGARH',CG:'CHHATTISGARH',DN:'DADRA AND NAGAR HAVELI AND DAMAN AND DIU',DL:'DELHI',GA:'GOA',GJ:'GUJARAT',HR:'HARYANA',HP:'HIMACHAL PRADESH',JK:'JAMMU AND KASHMIR',JH:'JHARKHAND',KA:'KARNATAKA',KL:'KERALA',LA:'LADAKH',LD:'LAKSHADWEEP',MH:'MAHARASHTRA',MN:'MANIPUR',ML:'MEGHALAYA',MZ:'MIZORAM',NL:'NAGALAND',OD:'ODISHA',PY:'PUDUCHERRY',PB:'PUNJAB',RJ:'RAJASTHAN',SK:'SIKKIM',TN:'TAMIL NADU',TS:'TELANGANA',TR:'TRIPURA',UP:'UTTAR PRADESH',UK:'UTTARAKHAND',WB:'WEST BENGAL',MP:'MADHYA PRADESH'};
 function canonicalStateCode(value){
@@ -1200,11 +1202,11 @@ async function renderExamUpdates(section){
  }
 }
 $('archiveBack').onclick=()=>showPage('home');
-async function applyFullJobFilters(){liveJobsPage=1;$('liveJobs').textContent='Jobs search हो रहे हैं...';try{const data=await loadAllApprovedJobs();renderLive(data);}catch(err){$('liveJobs').textContent='Search error: '+err.message;}}
-$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();applyFullJobFilters();});
-$('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));if($('homeSearch').value.trim()||hasFilters||activeStateCode)applyFullJobFilters();else resetToLatestJobs();});
+async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;$('liveJobs').textContent='Jobs search हो रहे हैं...';try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
+$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(fullJobFilterTimer);applyFullJobFilters();});
+$('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));clearTimeout(fullJobFilterTimer);if($('homeSearch').value.trim()||hasFilters||activeStateCode){$('liveJobs').textContent='Jobs search हो रहे हैं...';fullJobFilterTimer=setTimeout(()=>applyFullJobFilters(),320);}else{fullJobFilterRequest++;resetToLatestJobs();}});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
-  activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
+  clearTimeout(fullJobFilterTimer);activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);params.delete('fjiDistrict');history.pushState({},'',SITE_URL+'?'+params.toString());
   showPage('home');$('homeSearch').value='';
@@ -1435,7 +1437,7 @@ function showJobDetail(id,j){
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
- $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details">${escapeHtml(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
+ $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
