@@ -1361,7 +1361,7 @@ function jobText(j,key){
  const hindi=String(j&&j[key+'Hi']||'').trim();
  return isHindiSelected()&&hindi?hindi:String(j&&j[key]||'');
 }
-function jobCard(j,id,admin=false){
+function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
  const apply=getApplyUrl(j);
  const safeUrl=!!apply;
@@ -1369,7 +1369,7 @@ function jobCard(j,id,admin=false){
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
  return `<article class="job">
- <h3>${admin?escapeHtml(title):`<a href="${jobDetailUrl(id)}">${escapeHtml(title)}</a>`}</h3>
+ <h3>${admin?escapeHtml(title):`<a href="${useStaticUrl?jobStaticUrl(id):jobDetailUrl(id)}">${escapeHtml(title)}</a>`}</h3>
  <div class="org">${escapeHtml(org)}</div>
  <p>📍 ${escapeHtml(location)}</p>
  ${j.qualification?`<p><b>Qualification:</b> ${escapeHtml(/^any$/i.test(String(j.qualification))?'All Qualifications':j.qualification)}</p>`:'' }
@@ -1514,7 +1514,7 @@ function renderArchive(data){
   const label=ts&&!isNaN(ts)?ts.toLocaleString('en-IN',{month:'long',year:'numeric'}):'Date not recorded';
   (groups[label]||(groups[label]=[])).push([id,j]);
  });
- $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>'<div class="archive-job-status"><span class="small">'+(isJobExpired(j)?'⌛ आवेदन की अंतिम तिथि समाप्त':'✓ आवेदन स्थिति: जाँचें')+'</span>'+jobCard(j,id)+'</div>').join('')+'</details>').join(''):'अभी कोई approved job Archive में उपलब्ध नहीं है।';
+ $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>'<div class="archive-job-status"><span class="small">'+(isJobExpired(j)?'⌛ आवेदन की अंतिम तिथि समाप्त':'✓ आवेदन स्थिति: जाँचें')+'</span>'+jobCard(j,id,false,true)+'</div>').join('')+'</details>').join(''):'अभी कोई approved job Archive में उपलब्ध नहीं है।';
 }
 function renderClosingSoon(items){
  const today=indiaToday();const [y,m,d]=today.split('-').map(Number);const todayUtc=Date.UTC(y,m-1,d);
