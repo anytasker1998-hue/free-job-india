@@ -23,10 +23,10 @@ const indiaToday = new Intl.DateTimeFormat("en-CA", {
 function lastDate(job) {
   const text = String(job.details ?? "");
   const raw = clean(job.lastDate);
-  const match = raw || text.match(/(?:last\\s*date|closing\\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\\d]{0,35}(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})/i)?.[1] || "";
+  const match = raw || text.match(/(?:last\s*date|closing\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\d]{0,35}(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i)?.[1] || "";
   if (!match) return "";
   let y, m, d;
-  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(match)) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(match)) {
     [y, m, d] = match.split("-").map(Number);
   } else {
     const parts = match.split(/[/-]/).map(Number);
