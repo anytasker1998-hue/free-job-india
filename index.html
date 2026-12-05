@@ -175,6 +175,34 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .fji-qualification-nav a:hover{background:#e0f2e3;border-color:var(--green)}
 @media(max-width:600px){.fji-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.fji-qualification-nav strong{grid-column:1/-1;text-align:center}.fji-qualification-nav a{text-align:center;padding:8px 3px;font-size:11px}}
 @media(max-width:600px){.fji-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.fji-category-nav a{text-align:center;padding:9px 4px;font-size:11px}}
+
+/* Professional recruitment detail page */
+.job-detail{max-width:900px;margin:0 auto;color:var(--ink,#263445)}
+.job-detail-header{padding:22px 20px;background:linear-gradient(135deg,#f4f8fc,#fff8ef);border:1px solid var(--line);border-top:5px solid var(--saffron);border-radius:12px;margin-bottom:16px}
+.job-detail-kicker{font-size:11px;letter-spacing:.8px;font-weight:800;color:#147044}
+.job-detail-header h1{font-size:clamp(21px,4vw,30px);line-height:1.3;color:var(--navy);margin:10px 0}
+.job-detail-org{font-weight:800;font-size:16px;margin:6px 0;color:#344054}
+.job-detail-location{font-size:14px;margin:6px 0 12px;color:#475467}
+.job-detail-status{display:inline-block;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.job-detail-status.open{background:#e8f5e9;color:#176b38}.job-detail-status.expired{background:#fff0ef;color:#b42318}
+.job-overview,.job-description-section{border:1px solid var(--line);border-radius:11px;padding:17px;margin:14px 0;background:var(--card,#fff)}
+.job-overview h2,.job-description-section h2{font-size:18px;margin:0 0 13px}
+.job-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.job-overview-item{padding:12px;border:1px solid var(--line);border-radius:8px;background:#f8fafc;min-width:0}
+.job-overview-item span{display:block;font-size:11px;color:#667085;margin-bottom:5px}
+.job-overview-item strong{display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere;color:#263445}
+.job-detail-applybar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;background:#edf7f0;border:1px solid #b8dfc4;border-radius:10px;margin:14px 0}
+.job-detail-applybar .action{margin:0}.job-detail-applybar span{font-size:12px;color:#475467}
+.job-description-section .formatted-details{line-height:1.8}
+.job-detail-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+.job-permalink{font-size:13px;color:var(--navy);font-weight:700;margin-left:8px}
+.theme-dark .job-detail-header{background:#202a36;border-color:#46505e}
+.theme-dark .job-detail-org,.theme-dark .job-detail-location,.theme-dark .job-overview-item strong{color:#e7edf5}
+.theme-dark .job-overview-item{background:#252c36;border-color:#46505e}
+.theme-dark .job-detail-applybar{background:#1b3326;border-color:#315d42}
+.theme-dark .job-detail-applybar span{color:#d9e6dd}
+@media(max-width:600px){.job-detail-header{padding:17px 14px}.job-overview,.job-description-section{padding:13px}.job-overview-grid{grid-template-columns:1fr 1fr;gap:7px}.job-overview-item{padding:9px}.job-overview-item strong{font-size:12px}.job-detail-footer{align-items:flex-start;flex-direction:column}.job-detail-applybar{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -1437,7 +1465,19 @@ function showJobDetail(id,j){
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
- $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${j.qualification?`<p><b>${lang==='hi'?'योग्यता':'Qualification'}:</b> ${escapeHtml(j.qualification)}</p>`:''}${j.category?`<p><b>${lang==='hi'?'श्रेणी':'Sector'}:</b> ${escapeHtml(j.category)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
+ $('jobDetailContent').innerHTML=`<article class="job-detail">
+ <header class="job-detail-header"><span class="job-detail-kicker">🇮🇳 FREE JOB INDIA · ${lang==='hi'?'भर्ती सूचना':'RECRUITMENT NOTIFICATION'}</span><h1>${escapeHtml(title)}</h1><p class="job-detail-org">${escapeHtml(org)}</p><p class="job-detail-location">📍 ${escapeHtml(location)}</p><div class="job-detail-status ${expired?'expired':'open'}">${expired?(lang==='hi'?'आवेदन की अंतिम तिथि समाप्त':'APPLICATION CLOSED'):(lang==='hi'?'आवेदन की जानकारी देखें':'APPLICATION DETAILS')}</div></header>
+ <section class="job-overview"><h2>${lang==='hi'?'भर्ती की मुख्य जानकारी':'Recruitment Overview'}</h2><div class="job-overview-grid">
+ <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification||'Notification में देखें')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'विभाग / सेक्टर':'Department / Sector'}</span><strong>${escapeHtml(j.category||'Not specified')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(last||'Check notification')}</strong></div>
+ </div></section>
+ ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
+ <section class="job-description-section"><h2>${lang==='hi'?'पूरी भर्ती जानकारी':'Detailed Recruitment Information'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div></section>
+ ${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:''}
+ <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ Share Job</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
+ </article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
