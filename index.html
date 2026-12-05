@@ -1267,8 +1267,9 @@ function inferQualification(j){
  return m?m[1].replace(/\s+/g,' ').trim().slice(0,420):'';
 }
 function inferCategory(j){
- if(j.category||j.categoryHi)return String(j.category||j.categoryHi);
  const t=[j.title,j.org,j.details,j.titleHi,j.orgHi,j.detailsHi].join(' ');
+ if(/\b(railway|railways|rrb|rrc|railway recruitment cell)\b/i.test(t))return 'Railway';
+ if(j.category||j.categoryHi)return String(j.category||j.categoryHi);
  const rules=[
   ['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard|bank of baroda)\b/i],
   ['Railway',/\b(railway|railways|rrb|rrc|railway recruitment cell)\b/i],
@@ -1415,7 +1416,14 @@ async function openRequestedJob(data){
 $('jobDetailBack').addEventListener('click',()=>{history.pushState({},'',SITE_URL);$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);resetToLatestJobs();});
 window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('job');if(id)openRequestedJob({});else{$('jobDetailPage').classList.add('hidden');document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.remove('hidden'));setSeo('Free Job India | Latest Government & Private Jobs','Government and private job notifications, admit cards, results and employment updates.',SITE_URL);resetToLatestJobs();}});
 function renderArchive(data){
- const items=sortedJobs(data);
+ const seen=new Set();
+ const items=sortedJobs(data).filter(([id,raw])=>{
+  const j=normalizeJob(raw);
+  const key=[j.title,j.org,j.location].map(v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()).join('|');
+  if(!key.replace(/\|/g,''))return true;
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ });
  const groups={};
  items.forEach(([id,j])=>{
   const ts=j.createdAt?new Date(j.createdAt):null;
