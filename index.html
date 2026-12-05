@@ -1321,6 +1321,7 @@ document.addEventListener('click',function(event){
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getDatabase,ref,push,set,remove,update,onValue,get,query,orderByChild,limitToLast,endAt,startAt,limitToFirst} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
 
 const firebaseConfig={
 apiKey:'AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM',
@@ -1333,7 +1334,9 @@ appId:'1:195035148870:web:211c38b79f35937f9c5047',
 measurementId:'G-9BD370Z2PW'
 };
 const ADMIN_UID='uMG9e7MljNauuHN7Ue9OeuVJgPJ3';
-const app=initializeApp(firebaseConfig),db=getDatabase(app),auth=getAuth(app);
+const app=initializeApp(firebaseConfig);
+const appCheck=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6Ldgxj8uAAAAAJlLuxIwayU8kIuE37-ZmayR57o9'),isTokenAutoRefreshEnabled:true});
+const db=getDatabase(app),auth=getAuth(app);
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-info-page]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const pageId=link.dataset.infoPage;document.querySelector('.site-layout').classList.add('hidden');document.getElementById('infoPages').classList.remove('hidden');document.querySelectorAll('#infoPages .info-page').forEach(el=>el.classList.toggle('hidden',el.id!==pageId));window.scrollTo({top:0,behavior:'smooth'});}));
 document.querySelectorAll('.backToJobs').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('infoPages').classList.add('hidden');document.querySelector('.site-layout').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}));
