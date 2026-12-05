@@ -34,12 +34,12 @@ function matchesLocation(job){
  const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
  if(districtSlug){
   const names=districtAliases[districtSlug]||[districtName];
-  const nationalText=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.title,job.titleHi,job.details,job.detailsHi].join(' '));
+  const nationalText=normalize([job.location,job.locationHi].join(' '));
   const national=/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(nationalText);
   return national||names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));
 }
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
- const nationalText=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.district,job.districtName,job.title,job.titleHi,job.details,job.detailsHi].join(' '));
+ const nationalText=normalize([job.location,job.locationHi].join(' '));
  const nationalLocation=/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(nationalText);
  const stateAliases={OD:['od','or','orissa','odisha']};
  const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode))||(stateAliases[stateCode]||[]).some(alias=>explicitState.split(' ').includes(alias));
