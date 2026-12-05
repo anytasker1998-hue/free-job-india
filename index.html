@@ -459,8 +459,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <button id="repairApprovedJobsBtn" type="button">Repair old approved jobs</button>
         <p id="repairApprovedJobsMsg" role="status"></p>
         <h3>Verified job corrections</h3>
-        <p class="small">पहले से जाँची गई 6 नौकरियों के खाली/गलत Qualification, Category और Last Date ही ठीक करें। केवल Admin चला सकता है; बाकी fields नहीं बदलेंगी।</p>
-        <button id="applyVerifiedJobFixesBtn" type="button">Apply verified fixes to 6 jobs</button>
+        <p class="small">ऑडिट में मिली 6 नौकरियों की पुष्टि की गई Qualification और गलत Category ठीक करें। केवल Admin चला सकता है; बाकी fields नहीं बदलेंगी।</p>
+        <button id="applyVerifiedJobFixesBtn" type="button">Apply verified fixes to 6 audit records</button>
         <p id="applyVerifiedJobFixesMsg" role="status"></p>
         <h3>Missing information audit</h3>
         <p class="small">पुराने Jobs में जिनकी Qualification, Category या Last Date स्पष्ट नहीं है, उनकी पूरी सूची बनाएँ। यह केवल पढ़ेगा, Firebase में कोई बदलाव नहीं करेगा।</p>
@@ -1658,30 +1658,30 @@ $('repairApprovedJobsBtn').addEventListener('click',async()=>{
 
 $('applyVerifiedJobFixesBtn').addEventListener('click',async()=>{
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('applyVerifiedJobFixesMsg').textContent='Admin login जरूरी है।';return;}
- if(!confirm('केवल इन 6 जाँची गई नौकरियों के Qualification/Category/Last Date fields update करें? कोई Job delete नहीं होगी और दूसरे fields नहीं बदलेंगे।'))return;
+ if(!confirm('ऑडिट में मिली 6 नौकरियों के पुष्टि किए गए Qualification और गलत Category fields update करें? कोई Job delete नहीं होगी और दूसरे fields नहीं बदलेंगे।'))return;
  const button=$('applyVerifiedJobFixesBtn');button.disabled=true;$('applyVerifiedJobFixesMsg').textContent='Verified corrections लागू हो रहे हैं...';
  try{
   const fixes={
-   '-P7gNj2vBc_fX0ui_RoX':{qualification:'Engineer Trainee (Technical): B.E./B.Tech or 5-year Integrated Master’s/Dual Degree in relevant engineering. Executive Trainee HR: Bachelor’s degree plus PG qualification in HR/MBA HR. Executive Trainee Finance: CA/CMA. Supervisor Trainee Technical: relevant Diploma; HR: BBA/related degree; Finance: B.Com.',category:'Engineering',lastDate:'2026-12-28'},
-   '-P7gPNnVcfOA2aJd0_Fs':{lastDate:'2026-12-20'},
-   '-P7gQOvX5Fr_iUuKBy3x':{qualification:'Technician Trainee: full-time regular Diploma in relevant engineering plus one-year BOAT training (or eligible HSC route with Diploma and BOAT). Equipment Attendant: SSC, HMV driving licence and two years experience. Junior Fireman: SSC, Fireman Certificate, HMV licence and one year industrial firefighting experience.',category:'Government',lastDate:'2026-12-19'},
-   '-P7pxbDUmG4K_u2ZHZ_1':{qualification:'Postgraduate degree in Public Health, Integrated Postgraduate degree, or postgraduate degree in Home Science, Nutrition or Community Science.',category:'Government'},
-   '-P7ql-a_zkxLw1J4WSn9':{qualification:'Post-wise eligibility: Medical Officer—MBBS/MD/DCH/BDS as applicable; Public Health Manager—PG Public Health/MBA/PGDBA/Hospital Management/MSW; NRC Counsellor—graduate in Food & Nutrition/Home Science; Data Assistant/Accountant—Commerce graduate with PGDCA/DCA/OS-CIT; Accountant cum DEO—Commerce graduate, computer knowledge and two years accounting experience; Community Nurse—MBA/PGDBA/PGDBM.',category:'State Government'},
-   '-P7v6nAgj0WMnOlcj0fJ':{category:'Government'}
+   '-P7v95WgCjD0T0OVzyz0':{qualification:'Graduation in any discipline from a recognized University with minimum 55% aggregate marks (45% for SC/ST/PwBD applicants, if the post is reserved for them), OR a Post-Graduation degree in any discipline with pass class.'},
+   '-P7v9O_R1IUnPL5rwq6j':{qualification:'Graduation in any discipline from a recognized University with minimum 55% aggregate marks (45% for SC/ST/PwBD applicants, if the post is reserved for them), OR a Post-Graduation degree in any discipline with pass class.'},
+   '-P7vBAH3PanEAljIMLhj':{qualification:'Graduation in any discipline from a recognized university is mandatory for all five WMS positions. In addition, Senior Relationship Manager: minimum 3 years relevant wealth-management/RM experience and prescribed NISM/IRDA certification; Investment Product Manager: minimum 5 years relevant experience and prescribed certification; Territory Head: minimum 8 years relevant RM experience; Head Investment: minimum 10 years investment experience including 5 years in senior leadership and prescribed certification; Group Head: minimum 12 years relevant RM experience including 5 years as RM Team Lead. This is an experienced-professional contractual recruitment, not for freshers.'},
+   '-P7zzfOW8YA5d71Nsvtq':{qualification:'Graduation in any discipline from a recognized university is mandatory for all five WMS positions. In addition, Senior Relationship Manager: minimum 3 years relevant wealth-management/RM experience and prescribed NISM/IRDA certification; Investment Product Manager: minimum 5 years relevant experience and prescribed certification; Territory Head: minimum 8 years relevant RM experience; Head Investment: minimum 10 years investment experience including 5 years in senior leadership and prescribed certification; Group Head: minimum 12 years relevant RM experience including 5 years as RM Team Lead. This is an experienced-professional contractual recruitment, not for freshers.'},
+   '-P8--A-7Nt-G_v6lIv2n':{qualification:'MTS (including MTS Aaya): Class 10 / Matriculation pass from a recognized board; MTS Aaya is for female candidates. Junior Engineer (Electric/Electrical): Degree or Diploma in Electrical Engineering. Department-specific experience requirements may apply to Diploma holders; check the applicable department conditions in the official notification.',category:'Government'},
+   '-P8-1gyrpvVzrdLbXHov':{qualification:'Eligibility is post-code specific. SI Civil/AR/SPF: Bachelor’s Degree from a recognized university (specified educational concession applies to eligible SC/ST candidates). SI Communications/PTO and technical/scientific posts require the prescribed engineering diploma/degree, technical trade qualification or relevant science degree. Constable, Firemen and Warder posts have separate school-level and post-specific eligibility conditions; candidates must check the detailed notification for their selected post code.'}
   };
   const snap=await get(ref(db,'approvedJobs')),records=snap.val()||{},patch={};let updated=0,notFound=0;
   for(const [id,fields] of Object.entries(fixes)){
    if(!records[id]){notFound++;continue;}
    for(const [field,value] of Object.entries(fields)){
     const old=String(records[id][field]||'').trim();
-    if(!old||((id==='-P7gQOvX5Fr_iUuKBy3x'||id==='-P7v6nAgj0WMnOlcj0fJ')&&field==='category'&&old.toLowerCase()==='bank')){
+    if(!old||((id==='-P7gQOvX5Fr_iUuKBy3x'||id==='-P7v6nAgj0WMnOlcj0fJ'||id==='-P8--A-7Nt-G_v6lIv2n')&&field==='category'&&old.toLowerCase()==='bank')){
      patch['approvedJobs/'+id+'/'+field]=value;updated++;
     }
    }
   }
   if(Object.keys(patch).length)await update(ref(db),patch);
   fullJobsCache=null;
-  $('applyVerifiedJobFixesMsg').textContent='पूरा: '+updated+' fields update हुए। '+notFound+' IDs नहीं मिले। अब Missing information audit दोबारा चलाएँ।';
+  $('applyVerifiedJobFixesMsg').textContent='पूरा: '+updated+' fields update हुए। '+notFound+' IDs नहीं मिले। अब Missing information audit दोबारा चलाएँ। RBI qualification detailed official notification से ली गई है।';
  }catch(err){$('applyVerifiedJobFixesMsg').textContent='Update नहीं हुआ: '+err.message;}
  finally{button.disabled=false;}
 });
