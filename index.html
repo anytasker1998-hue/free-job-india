@@ -660,7 +660,7 @@ const staticLanguageText = {
  }
 };
 function applyStaticLanguage(lang){
- const dict=staticLanguageText[lang]||staticLanguageText.hi;
+ const dict=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(node=>{const key=node.nodeValue.trim();if(dict[key])node.nodeValue=node.nodeValue.replace(key,dict[key]);});
