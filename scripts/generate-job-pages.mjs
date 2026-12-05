@@ -81,8 +81,13 @@ function pageFor(id, job, duplicateOf = "") {
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
-  // Keep the search description concise so the key recruitment details fit typical search snippets.
-  const desc = [title, org, location, details].filter(Boolean).join(" | ").slice(0, 160);
+  // Build a readable, useful meta description from structured fields; never cut raw Markdown mid-word.
+  const qualification = clean(job.qualification || job.qualificationHi);
+  const last = lastDate(job);
+  const descText = [title, org, location, qualification ? "Qualification: " + qualification : "", last ? "Last date: " + last : ""].filter(Boolean).join(" | ");
+  const desc = descText.length > 157
+    ? descText.slice(0, 154).replace(/\\s+\\S*$/, "").trimEnd() + "..."
+    : descText;
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const qualification = clean(job.qualification || job.qualificationHi);
   const district = clean(job.districtName || job.district);
