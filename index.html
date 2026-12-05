@@ -1459,8 +1459,8 @@ if(requestedDistrict){
  const districtAliases={'khordha':['KHORDHA','KHURDA','BHUBANESWAR','BBSR'],'subarnapur':['SUBARNAPUR','SONEPUR'],'balasore':['BALASORE','BALESWAR'],'kaimur':['KAIMUR','BHABUA'],'purnia':['PURNIA','PURNEA'],'east-champaran':['EAST CHAMPARAN','PURBI CHAMPARAN','PURBA CHAMPARAN'],'west-champaran':['WEST CHAMPARAN','PASHCHIM CHAMPARAN','PASCHIM CHAMPARAN'],'sundargarh':['SUNDARGARH','ROURKELA'],'ganjam':['GANJAM','BERHAMPUR','BRAHMAPUR'],'mayurbhanj':['MAYURBHANJ','BARIPADA'],'koraput':['KORAPUT','JEYPORE'],'kalahandi':['KALAHANDI','BHAWANIPATNA'],'jagatsinghpur':['JAGATSINGHPUR','PARADIP'],'keonjhar':['KEONJHAR','KENDUJHAR'],'balangir':['BALANGIR','BOLANGIR'],'jajpur':['JAJPUR','JAJPUR ROAD'],'bargarh':['BARGARH','BARAGARH']};
  const names=districtAliases[requestedDistrict]||[requestedDistrict.replace(/-/g,' ').toUpperCase()];
  items=items.filter(([id,j])=>{
-  const loc=normalizeJobPlace([j.location,j.locationHi,j.district,j.districtName].join(' '));
-  const nationalText=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.details,j.detailsHi].join(' '));
+  const loc=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.title,j.titleHi,j.org,j.orgHi,j.details,j.detailsHi].join(' '));
+  const nationalText=normalizeJobPlace([j.location,j.locationHi].join(' '));
   const national=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(nationalText);
   return national||names.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
  });
