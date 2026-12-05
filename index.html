@@ -911,8 +911,20 @@ setLanguage(savedLanguage);
    function updateInfo(){info.textContent=detail[examSelect.value]||detail.otherCategory;}
    examSelect.value='ctCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
    if(type==='papers'){
-    const note=currentLang==='en'?'No official paper is hosted unless a verified public source is provided. Use the recruiting authority website for released question papers and answer keys.':'यहाँ बिना सत्यापित स्रोत के किसी पेपर को आधिकारिक नहीं बताया गया है। जारी प्रश्नपत्र और उत्तर-कुंजी के लिए भर्ती प्राधिकरण की वेबसाइट देखें।';
-    box.insertAdjacentHTML('beforeend','<p class="resource-intro">'+note+'</p>');
+    const note=currentLang==='en'?'Official starting points only. Public previous-paper availability varies; some links may require candidate login. IBPS and RRB do not provide a verified open archive here.':'केवल आधिकारिक वेबसाइटों के शुरुआती लिंक। पुराने प्रश्नपत्रों की सार्वजनिक उपलब्धता अलग-अलग है; कुछ लिंक के लिए उम्मीदवार लॉगिन जरूरी हो सकता है। IBPS और RRB का खुला आधिकारिक पेपर आर्काइव यहाँ सत्यापित नहीं है।';
+    const heading=currentLang==='en'?'Open official exam websites:':'आधिकारिक परीक्षा वेबसाइट खोलें:';
+    const links=[
+     ['SSC — Archives / Notices','https://ssc.gov.in/home/archives'],
+     ['SSC Southern Region — Notices','https://sscsr.gov.in/'],
+     ['Railway Recruitment — Official portal','https://www.rrbapply.gov.in/'],
+     ['IBPS — Official website','https://www.ibps.in/'],
+     ['Odisha TE & SCERT — Official website','https://scert.odisha.gov.in/']
+    ];
+    const noteEl=document.createElement('p');noteEl.className='resource-intro';noteEl.textContent=note;box.appendChild(noteEl);
+    const headingEl=document.createElement('p');headingEl.className='resource-intro';headingEl.textContent=heading;box.appendChild(headingEl);
+    const list=document.createElement('ul');list.className='resource-intro';
+    links.forEach(([label,url])=>{const li=document.createElement('li');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;li.appendChild(link);list.appendChild(li);});
+    box.appendChild(list);
    }
  }
 
