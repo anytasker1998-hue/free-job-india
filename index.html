@@ -1456,7 +1456,7 @@ if(activeStateCode){
  });
 }
 if(requestedDistrict){
- const districtAliases={'khordha':['KHORDHA','KHURDA'],'subarnapur':['SUBARNAPUR','SONEPUR'],'balasore':['BALASORE','BALESWAR'],'kaimur':['KAIMUR','BHABUA'],'purnia':['PURNIA','PURNEA'],'east-champaran':['EAST CHAMPARAN','PURBI CHAMPARAN','PURBA CHAMPARAN'],'west-champaran':['WEST CHAMPARAN','PASHCHIM CHAMPARAN','PASCHIM CHAMPARAN']};
+ const districtAliases={'khordha':['KHORDHA','KHURDA','BHUBANESWAR','BBSR'],'subarnapur':['SUBARNAPUR','SONEPUR'],'balasore':['BALASORE','BALESWAR'],'kaimur':['KAIMUR','BHABUA'],'purnia':['PURNIA','PURNEA'],'east-champaran':['EAST CHAMPARAN','PURBI CHAMPARAN','PURBA CHAMPARAN'],'west-champaran':['WEST CHAMPARAN','PASHCHIM CHAMPARAN','PASCHIM CHAMPARAN'],'sundargarh':['SUNDARGARH','ROURKELA'],'ganjam':['GANJAM','BERHAMPUR','BRAHMAPUR'],'mayurbhanj':['MAYURBHANJ','BARIPADA'],'koraput':['KORAPUT','JEYPORE'],'kalahandi':['KALAHANDI','BHAWANIPATNA'],'jagatsinghpur':['JAGATSINGHPUR','PARADIP'],'keonjhar':['KEONJHAR','KENDUJHAR'],'balangir':['BALANGIR','BOLANGIR'],'jajpur':['JAJPUR','JAJPUR ROAD'],'bargarh':['BARGARH','BARAGARH']};
  const names=districtAliases[requestedDistrict]||[requestedDistrict.replace(/-/g,' ').toUpperCase()];
  items=items.filter(([id,j])=>{
   const loc=normalizeJobPlace([j.location,j.locationHi,j.district,j.districtName].join(' '));
