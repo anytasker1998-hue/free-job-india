@@ -40,27 +40,30 @@ function lastDate(job) {
 function formatDetails(value) {
   let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
   if (!raw) return "";
-  const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
+  const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","Selection Process & Exam Schedule","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","Eligibility & Qualification (as on 01.11.2026)","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
   raw = raw.replace(/\s*\|\s*/g, "\n");
-  raw = raw.replace(new RegExp("(^|\\s)(" + labels.slice().sort((a,b) => b.length-a.length).join("|") + ")\\s*([:：-])", "gi"), "\n$2$3");
-  raw = raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g, "\n");
+  raw = raw.replace(/(?<!^)\s+(?=[A-Z][A-Za-z0-9 /&().–-]{1,55}[:：])/g, "\n");
+  const labelRe = new RegExp("(^|\\s)(" + labels.slice().sort((a,b) => b.length-a.length).join("|") + ")\\s*[:：]", "gi");
+  raw = raw.replace(labelRe, "\n$2:");
   raw = raw.replace(/\s*[•●▪◆]\s*/g, "\n• ");
-  raw = raw.replace(/([.!?])(?=[A-Z][a-z])/g, "$1\n");
   return raw.split(/\n+/).map(x => x.trim()).filter(Boolean).map(block => {
     const bullet = /^(?:[-*•●▪◆])\s+/.test(block);
+    const numbered = /^\d{1,2}[.)]\s+/.test(block);
     const item = block.replace(/^(?:[-*•●▪◆])\s+/, "");
-    const pair = item.match(/^([^:：-]{2,55})\s*[:：-]\s*(.+)$/);
-    if (labels.some(x => x.toLowerCase() === block.replace(/[:：-]$/,"").trim().toLowerCase()) || /^\d{1,2}[.)]\s+.{3,75}$/.test(block)) {
-      return '<h3 class="detail-heading">' + esc(block.replace(/[:：-]$/,"")) + '</h3>';
+    const pair = !numbered ? item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/) : null;
+    if (labels.some(x => x.toLowerCase() === block.replace(/[:：]$/,"").trim().toLowerCase())) {
+      return '<h3 class="detail-heading">' + esc(block.replace(/[:：]$/,"")) + '</h3>';
     }
     if (pair && labels.some(x => x.toLowerCase() === pair[1].trim().toLowerCase())) {
       return '<h3 class="detail-heading">' + esc(pair[1].trim()) + '</h3><p>' + esc(pair[2].trim()) + '</p>';
     }
     if (pair) return '<p><strong>' + esc(pair[1].trim()) + ':</strong> ' + esc(pair[2].trim()) + '</p>';
     if (bullet) return '<p class="detail-bullet">• ' + esc(item) + '</p>';
-    return '<p>' + esc(item) + '</p>';
+    if (numbered) return '<p class="detail-step">' + esc(block) + '</p>';
+    return '<p>' + esc(block) + '</p>';
   }).join("");
 }
+
 function safeApply(value) {
   try { const u = new URL(String(value ?? "")); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
   catch { return ""; }
