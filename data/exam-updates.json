@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:07:27.981Z",
+  "generatedAt": "2026-12-05T20:43:52.440Z",
   "note": "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
   "sources": [
     {
@@ -69,7 +69,7 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
       "url": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
-      "checkedAt": "2026-12-05T08:07:17.486Z"
+      "checkedAt": "2026-12-05T20:43:41.941Z"
     },
     {
       "id": "9cc8e1794e7395c991f8f9c9",
@@ -78,7 +78,7 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
       "url": "http://ibpsreg.ibps.in/crppoxvijun26/intcla_nove26/login.php?appid=df2c4d47a33e8a7ef438c4057fe33cc1",
-      "checkedAt": "2026-12-05T08:07:17.486Z"
+      "checkedAt": "2026-12-05T20:43:41.941Z"
     },
     {
       "id": "faf4f96f490b5bb08b7713db",
@@ -87,7 +87,7 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
       "url": "https://www.ibps.in/index.php/rural-bank-xv/",
-      "checkedAt": "2026-12-05T08:07:17.486Z"
+      "checkedAt": "2026-12-05T20:43:41.941Z"
     },
     {
       "id": "a26e672cf2014294828488b5",
@@ -96,16 +96,7 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/index.php/crp-updates/",
       "url": "https://www.ibps.in/index.php/management-trainees-xvi/",
-      "checkedAt": "2026-12-05T08:07:17.486Z"
-    },
-    {
-      "id": "ba30e0015c271406339af738",
-      "title": "Download Admission Certificate",
-      "category": "Admit Card",
-      "source": "Odisha Public Service Commission (OPSC)",
-      "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
-      "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=VO/uz97buK3DBoFIVkTEOw==",
-      "checkedAt": "2026-12-05T08:07:15.843Z"
+      "checkedAt": "2026-12-05T20:43:41.941Z"
     },
     {
       "id": "aaba91ca9f60cc50ab4c41a5",
@@ -114,16 +105,16 @@
       "source": "Odisha Public Service Commission (OPSC)",
       "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
       "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=5b9HSNplj2JDUafP+k7rrg==",
-      "checkedAt": "2026-12-05T08:07:15.843Z"
+      "checkedAt": "2026-12-05T20:43:40.637Z"
     },
     {
-      "id": "e3c9a5fa6d742668fbefbd45",
-      "title": "Upcoming Exam",
-      "category": "Exam Dates",
-      "source": "Odisha Staff Selection Commission (OSSC)",
-      "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
-      "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=DGluQTQqZTADRjvTULLIoA==",
-      "checkedAt": "2026-12-05T08:07:12.852Z"
+      "id": "ba30e0015c271406339af738",
+      "title": "Download Admission Certificate",
+      "category": "Admit Card",
+      "source": "Odisha Public Service Commission (OPSC)",
+      "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
+      "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=VO/uz97buK3DBoFIVkTEOw==",
+      "checkedAt": "2026-12-05T20:43:40.636Z"
     },
     {
       "id": "b604f88a5acd852f0168c5d8",
@@ -132,7 +123,7 @@
       "source": "Odisha Staff Selection Commission (OSSC)",
       "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
       "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=KzBCsCQK20H291Qnco6XQQ==",
-      "checkedAt": "2026-12-05T08:07:12.852Z"
+      "checkedAt": "2026-12-05T20:43:37.287Z"
     },
     {
       "id": "69e0193828bd2a04397bdb84",
@@ -141,7 +132,16 @@
       "source": "Odisha Staff Selection Commission (OSSC)",
       "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
       "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=C9b2YKMBT/uqqeRzU3B22A==",
-      "checkedAt": "2026-12-05T08:07:12.852Z"
+      "checkedAt": "2026-12-05T20:43:37.287Z"
+    },
+    {
+      "id": "e3c9a5fa6d742668fbefbd45",
+      "title": "Upcoming Exam",
+      "category": "Exam Dates",
+      "source": "Odisha Staff Selection Commission (OSSC)",
+      "sourceUrl": "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+      "url": "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=DGluQTQqZTADRjvTULLIoA==",
+      "checkedAt": "2026-12-05T20:43:37.286Z"
     }
   ]
 }
