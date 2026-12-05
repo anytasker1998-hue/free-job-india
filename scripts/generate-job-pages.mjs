@@ -20,22 +20,46 @@ const indiaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
 
-function lastDate(job) {
-  const text = String(job.details ?? "");
-  const raw = clean(job.lastDate);
-  const match = raw || text.match(/(?:last\s*date|closing\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\d]{0,35}(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i)?.[1] || "";
-  if (!match) return "";
-  let y, m, d;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(match)) {
-    [y, m, d] = match.split("-").map(Number);
-  } else {
-    const parts = match.split(/[/-]/).map(Number);
-    [d, m, y] = parts;
-    if (String(parts[2]).length === 2) y += 2000;
-  }
+function validIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ""))) return "";
+  const [y, m, d] = String(value).split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));
-  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return "";
-  return String(y) + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0");
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d
+    ? String(value) : "";
+}
+
+function getJobLastDate(job) {
+  const stored = validIsoDate(job.lastDate);
+  if (stored) return stored;
+  const text = [job.details, job.detailsHi].filter(Boolean).join(" ");
+  const label = /(?:last\s*date(?:\s*to\s*apply)?|closing\s*date|application\s+dates?|अंतिम\s+तिथि|आवेदन\s+की\s+अंतिम\s+तिथि|आवेदन\s+की\s+आखिरी\s+तारीख)/ig;
+  let lastIndex = -1, match;
+  while ((match = label.exec(text)) !== null) lastIndex = match.index;
+  if (lastIndex < 0) return "";
+  const segment = text.slice(lastIndex, lastIndex + 240);
+
+  const iso = [...segment.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)];
+  if (iso.length) return validIsoDate(iso[iso.length - 1][1]);
+
+  const numeric = [...segment.matchAll(/\b(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})\b/g)];
+  if (numeric.length) {
+    const [, day, month, yearRaw] = numeric[numeric.length - 1];
+    const year = yearRaw.length === 2 ? "20" + yearRaw : yearRaw;
+    return validIsoDate(year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0"));
+  }
+
+  const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\\s+(" + monthNames + ")\\.?[,]?\\s+(20\\d{2})\\b", "gi"))];
+  if (monthDates.length) {
+    const [, day, monthName, year] = monthDates[monthDates.length - 1];
+    const month = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(monthName.slice(0, 3).toLowerCase()) + 1;
+    return validIsoDate(year + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0"));
+  }
+  return "";
+}
+
+function lastDate(job) {
+  return getJobLastDate(job);
 }
 function formatDetails(value) {
   let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
