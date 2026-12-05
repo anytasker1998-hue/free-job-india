@@ -37,6 +37,30 @@ function lastDate(job) {
   if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return "";
   return String(y) + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0");
 }
+function formatDetails(value) {
+  let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
+  if (!raw) return "";
+  const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
+  raw = raw.replace(/\s*\|\s*/g, "\n");
+  raw = raw.replace(new RegExp("(^|\\s)(" + labels.join("|") + ")\\s*([:：-])", "gi"), "\n$2$3");
+  raw = raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g, "\n");
+  raw = raw.replace(/\s*[•●▪◆]\s*/g, "\n• ");
+  raw = raw.replace(/([.!?])(?=[A-Z][a-z])/g, "$1\n");
+  return raw.split(/\n+/).map(x => x.trim()).filter(Boolean).map(block => {
+    const bullet = /^(?:[-*•●▪◆])\s+/.test(block);
+    const item = block.replace(/^(?:[-*•●▪◆])\s+/, "");
+    const pair = item.match(/^([^:：-]{2,55})\s*[:：-]\s*(.+)$/);
+    if (labels.some(x => x.toLowerCase() === block.replace(/[:：-]$/,"").trim().toLowerCase()) || /^\d{1,2}[.)]\s+.{3,75}$/.test(block)) {
+      return '<h3 class="detail-heading">' + esc(block.replace(/[:：-]$/,"")) + '</h3>';
+    }
+    if (pair && labels.some(x => x.toLowerCase() === pair[1].trim().toLowerCase())) {
+      return '<h3 class="detail-heading">' + esc(pair[1].trim()) + '</h3><p>' + esc(pair[2].trim()) + '</p>';
+    }
+    if (pair) return '<p><strong>' + esc(pair[1].trim()) + ':</strong> ' + esc(pair[2].trim()) + '</p>';
+    if (bullet) return '<p class="detail-bullet">• ' + esc(item) + '</p>';
+    return '<p>' + esc(item) + '</p>';
+  }).join("");
+}
 function safeApply(value) {
   try { const u = new URL(String(value ?? "")); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
   catch { return ""; }
@@ -55,9 +79,7 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   const desc = [title, org, location, details].filter(Boolean).join(" | ").slice(0, 300);
-  const paragraphs = (detailsRaw || "Official notification details have not been provided.")
-    .split(/\n+/).map(line => line.trim()).filter(Boolean)
-    .map(line => `<p>${esc(line)}</p>`).join("");
+  const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const qualification = clean(job.qualification || job.qualificationHi);
   const district = clean(job.districtName || job.district);
   const state = clean(job.stateName || job.state);
@@ -104,6 +126,8 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 <main class="wrap"><article class="job">
 <h1>${esc(title)}</h1><p class="org">${esc(org)}</p><p>📍 ${esc(location)}</p>
 ${salary ? `<p><b>Salary:</b> ${esc(salary)}</p>` : ""}
+${qualification ? `<p><b>Qualification:</b> ${esc(qualification)}</p>` : ""}
+${clean(job.category || job.categoryHi) ? `<p><b>Sector:</b> ${esc(clean(job.category || job.categoryHi))}</p>` : ""}
 ${last ? `<p><b>Last Date:</b> ${esc(last)}</p>` : ""}
 <h2>Job Description</h2><div class="details">${paragraphs}</div>
 ${expired ? '<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>' : apply ? `<p><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website</a></p>` : ""}
