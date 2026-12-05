@@ -30,7 +30,7 @@ function installBrand(){
 }
 function matchesLocation(job){
  if(isIndiaDirectory)return true;
- const loc=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.district,job.districtName,job.title,job.titleHi,job.org,job.orgHi,job.details,job.detailsHi].join(' '));
+ const loc=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.district,job.districtName].join(' '));
  const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
  if(districtSlug){
   const names=districtAliases[districtSlug]||[districtName];
