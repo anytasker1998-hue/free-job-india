@@ -175,7 +175,7 @@ for (const [id, job] of entries) {
   const dir = path.join("jobs", id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page.html, "utf8");
-  if (!page.expired && page.schemaAllowed) urls.push({ url: page.url, lastmod: new Date(Number(job.createdAt)).toISOString().slice(0,10) });
+  // Sitemap eligibility is independent of rich-result eligibility: every active canonical job page should be discoverable, even when optional/required JobPosting schema fields are incomplete.\n  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);\n  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0\n    ? new Date(lastmodValue).toISOString().slice(0,10)\n    : indiaToday;\n  if (!page.expired && !duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
