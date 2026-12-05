@@ -1420,7 +1420,7 @@ async function renderExamUpdates(section){
  }
 }
 $('archiveBack').onclick=()=>showPage('home');
-async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;$('liveJobs').textContent=isHindiSelected()?'नौकरियाँ खोजी जा रही हैं...':'Searching jobs...';try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
+async async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;$('liveJobs').textContent=isHindiSelected()?'नौकरियाँ खोजी जा रही हैं...':'Searching jobs...';try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
 $('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(fullJobFilterTimer);applyFullJobFilters();});
 $('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));clearTimeout(fullJobFilterTimer);if($('homeSearch').value.trim()||hasFilters||activeStateCode){$('liveJobs').textContent='Jobs search हो रहे हैं...';fullJobFilterTimer=setTimeout(()=>applyFullJobFilters(),320);}else{fullJobFilterRequest++;resetToLatestJobs();}});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
