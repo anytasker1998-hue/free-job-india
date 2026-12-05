@@ -1392,25 +1392,22 @@ function jobPostingJsonLd(j,id){
  return data;
 }
 function formatJobDetails(value){
- let raw=String(value||'').replace(/\\r\\n?/g,'\\n').trim();
+ let raw=String(value||'').replace(/\r\n?/g,'\n').trim();
  if(!raw)return '';
  const labels=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Educational Qualification','Qualification','Age Limit','Application Fee','Application Fees','Selection Process','How to Apply Online','How to Apply','Application Process','Documents Required','Salary','Pay Scale','Exam Pattern','Syllabus','Important Links','Important Note','Key Points Candidates Should Check Before Applying','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
- const escaped=labels.slice().sort((a,b)=>b.length-a.length).map(h=>h.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'));
- const labelAlt=escaped.join('|');
- raw=raw.replace(/\\s*\\|\\s*/g,'\\n');
- raw=raw.replace(/([.!?])\\s+(?=(?:'+labelAlt+')\\s*[:：-])/gi,'$1\\n');
- raw=raw.replace(new RegExp('(^|\\\\s)('+labelAlt+')\\\\s*([:：-])','gi'),'\\n$2$3');
- raw=raw.replace(/\\s+(?=\\d{1,2}[.)]\\s+)/g,'\\n');
- raw=raw.replace(/\\s*[•●▪◆]\\s*/g,'\\n• ');
- raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\\n');
- const blocks=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
- const isSection=block=>labels.some(h=>h.toLowerCase()===block.replace(/[:：-]$/,'').trim().toLowerCase());
+ raw=raw.replace(/\s*\|\s*/g,'\n');
+ const labelRe=new RegExp('(^|\\s)('+labels.join('|')+')\\s*([:：-])','gi');
+ raw=raw.replace(labelRe,'\n$2$3');
+ raw=raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g,'\n');
+ raw=raw.replace(/\s*[•●▪◆]\s*/g,'\n• ');
+ raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\n');
+ const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const html=[];
  for(const block of blocks){
-  const bullet=/^(?:[-*•●▪◆])\\s+/.test(block);
-  const item=block.replace(/^(?:[-*•●▪◆])\\s+/,'');
-  const pair=item.match(/^([^:：-]{2,55})\\s*[:：-]\\s*(.+)$/);
-  if(isSection(block)||(/^\\d{1,2}[.)]\\s+.{3,75}$/.test(block)&&!/[.!?]$/.test(block))){
+  const bullet=/^(?:[-*•●▪◆])\s+/.test(block);
+  const item=block.replace(/^(?:[-*•●▪◆])\s+/,'');
+  const pair=item.match(/^([^:：-]{2,55})\s*[:：-]\s*(.+)$/);
+  if(labels.some(h=>h.toLowerCase()===block.replace(/[:：-]$/,'').trim().toLowerCase())||(/^\d{1,2}[.)]\s+.{3,75}$/.test(block)&&!/[.!?]$/.test(block))){
    html.push('<h3 class="detail-heading">'+escapeHtml(block.replace(/[:：-]$/,''))+'</h3>');
   }else if(pair&&labels.some(h=>h.toLowerCase()===pair[1].trim().toLowerCase())){
    html.push('<h3 class="detail-heading">'+escapeHtml(pair[1].trim())+'</h3><p>'+escapeHtml(pair[2].trim())+'</p>');
