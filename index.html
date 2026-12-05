@@ -1603,8 +1603,12 @@ function renderPending(data){
    const edited={...j,apply:getApplyUrl(j)};
    for(const pair of fields){const key=pair[0],label=pair[1],value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
    const validDate=/^\d{4}-\d{2}-\d{2}$/.test(edited.lastDate)&&!Number.isNaN(Date.parse(edited.lastDate));
-   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!edited.category||!validDate||!edited.details||!/^https?:\/\//i.test(edited.apply)){alert('Save नहीं हुआ: सभी जरूरी fields और Official Apply URL भरें।');return;}
-undefined
+   const normalizedDate=validIsoDate(edited.lastDate);
+   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!edited.category||!normalizedDate||normalizedDate<indiaToday()||!edited.details||!/^https?:\/\//i.test(edited.apply)){alert('Save नहीं हुआ: सभी जरूरी fields, भविष्य की Last Date और Official Apply URL भरें।');return;}
+   try{
+    await update(ref(db,'pendingJobs/'+id),{...edited,apply:edited.apply.trim(),applyUrl:edited.apply.trim(),lastDate:normalizedDate,status:'pending'});
+    alert('Pending post update हो गई।');
+   }catch(error){alert('Save error: '+error.message);}
   };
  });
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
