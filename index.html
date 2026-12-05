@@ -446,6 +446,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <h2 data-i18n="postheading">नई नौकरी पोस्ट करें</h2>
         <p class="notice" data-i18n="postnotice">आपकी भेजी गई नौकरी Admin Approval के बाद ही Live Jobs में दिखाई देगी।</p>
         <form id="postForm" class="form-grid">
+          <label class="fji-honeypot" aria-hidden="true" tabindex="-1" style="position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important"><span>Leave this field empty</span><input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off"></label>
           <label class="full"><span data-i18n="jobtitle">Job Title / भर्ती का नाम</span><input id="title" data-i18n-placeholder="jobtitle" placeholder="Job Title / भर्ती का नाम" required maxlength="120"></label>
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
@@ -1941,6 +1942,7 @@ $('qualification').addEventListener('change',()=>{
 });
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
