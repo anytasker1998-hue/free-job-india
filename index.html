@@ -1441,6 +1441,8 @@ if(activeStateCode){
  const code=activeStateCode,fullName=STATE_NAMES[code]||code;
  const aliases={AN:['ANDAMAN AND NICOBAR ISLANDS','ANDAMAN NICOBAR'],AP:['ANDHRA PRADESH'],AR:['ARUNACHAL PRADESH'],AS:['ASSAM'],BR:['BIHAR'],CH:['CHANDIGARH'],CG:['CHHATTISGARH'],DN:['DADRA AND NAGAR HAVELI AND DAMAN AND DIU','DADRA NAGAR HAVELI','DAMAN AND DIU'],DL:['DELHI'],GA:['GOA'],GJ:['GUJARAT'],HP:['HIMACHAL PRADESH'],HR:['HARYANA'],JK:['JAMMU AND KASHMIR','JAMMU KASHMIR'],JH:['JHARKHAND'],KA:['KARNATAKA'],KL:['KERALA'],LA:['LADAKH'],LD:['LAKSHADWEEP'],MH:['MAHARASHTRA'],MN:['MANIPUR'],ML:['MEGHALAYA'],MZ:['MIZORAM'],NL:['NAGALAND'],MP:['MADHYA PRADESH'],OD:['ODISHA','ORISSA','ओडिशा','उड़ीसा','उड़िसा'],PY:['PUDUCHERRY','PONDICHERRY'],PB:['PUNJAB'],RJ:['RAJASTHAN'],SK:['SIKKIM'],TN:['TAMIL NADU'],TS:['TELANGANA'],TR:['TRIPURA'],UK:['UTTARAKHAND','UTTARANCHAL'],UP:['UTTAR PRADESH'],WB:['WEST BENGAL']};
  const stateNames=aliases[code]||[fullName];
+ const stateCityAliases={AN:['PORT BLAIR'],AP:['AMARAVATI','VISAKHAPATNAM','VIJAYAWADA','TIRUPATI'],AR:['ITANAGAR'],AS:['GUWAHATI','DISPUR'],BR:['PATNA'],CH:['CHANDIGARH'],CG:['RAIPUR'],DN:['SILVASSA','DAMAN','DIU'],DL:['DELHI','NEW DELHI'],GA:['PANAJI'],GJ:['AHMEDABAD','GANDHINAGAR','SURAT','VADODARA'],HR:['GURUGRAM','GURGAON','FARIDABAD','HISAR'],HP:['SHIMLA','DHARAMSHALA'],JK:['SRINAGAR','JAMMU'],JH:['RANCHI','JAMSHEDPUR','DHANBAD'],KA:['BENGALURU','BANGALORE','MYSURU','MYSORE'],KL:['THIRUVANANTHAPURAM','TRIVANDRUM','KOCHI','ERNAKULAM'],LA:['LEH','KARGIL'],LD:['KAVARATTI'],MP:['BHOPAL','INDORE','JABALPUR','GWALIOR'],MH:['MUMBAI','PUNE','NAGPUR','THANE'],MN:['IMPHAL'],ML:['SHILLONG'],MZ:['AIZAWL'],NL:['KOHIMA','DIMAPUR'],OD:['BHUBANESWAR','BHUBANESWAR','BBSR','CUTTACK','ROURKELA'],PY:['PUDUCHERRY','PONDICHERRY'],PB:['AMRITSAR','LUDHIANA','JALANDHAR','PATIALA'],RJ:['JAIPUR','JODHPUR','UDAIPUR'],SK:['GANGTOK'],TN:['CHENNAI','COIMBATORE','MADURAI'],TS:['HYDERABAD','SECUNDERABAD'],TR:['AGARTALA'],UP:['LUCKNOW','KANPUR','NOIDA','PRAYAGRAJ','VARANASI'],UK:['DEHRADUN','HARIDWAR','HALDWANI'],WB:['KOLKATA','HOWRAH','SILIGURI','DURGAPUR']};
+ const cityNames=stateCityAliases[code]||[];
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
   const locationRaw=String(j.location||'')+' '+String(j.locationHi||'');
@@ -1450,7 +1452,7 @@ if(activeStateCode){
   const codeAliases=code==='OD'?['OD','OR']:[code];
   const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||codeAliases.some(alias=>explicitState.split(' ').includes(alias));
   const trailingLocationCode=new RegExp('(?:^|[,/])\\s*'+(code==='OD'?'OD|OR':code)+'\\s*$','i').test(locationRaw.trim());
-  return nationalLocation||explicitStateMatch||trailingLocationCode||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
+  return nationalLocation||explicitStateMatch||trailingLocationCode||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||cityNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
  });
 }
 if(requestedDistrict){

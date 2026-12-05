@@ -39,11 +39,13 @@ function matchesLocation(job){
   return national||names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));
 }
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
+ const stateCityAliases={AN:['port blair'],AP:['amaravati','visakhapatnam','vijayawada','tirupati'],AR:['itanagar'],AS:['guwahati','dispur'],BR:['patna'],CH:['chandigarh'],CG:['raipur'],DN:['silvassa','daman','diu'],DL:['delhi','new delhi'],GA:['panaji'],GJ:['ahmedabad','gandhinagar','surat','vadodara'],HR:['gurugram','gurgaon','faridabad','hisar'],HP:['shimla','dharamshala'],JK:['srinagar','jammu'],JH:['ranchi','jamshedpur','dhanbad'],KA:['bengaluru','bangalore','mysuru','mysore'],KL:['thiruvananthapuram','trivandrum','kochi','ernakulam'],LA:['leh','kargil'],LD:['kavaratti'],MP:['bhopal','indore','jabalpur','gwalior'],MH:['mumbai','pune','nagpur','thane'],MN:['imphal'],ML:['shillong'],MZ:['aizawl'],NL:['kohima','dimapur'],OD:['bhubaneswar','bbsr','cuttack','rourkela'],PY:['puducherry','pondicherry'],PB:['amritsar','ludhiana','jalandhar','patiala'],RJ:['jaipur','jodhpur','udaipur'],SK:['gangtok'],TN:['chennai','coimbatore','madurai'],TS:['hyderabad','secunderabad'],TR:['agartala'],UP:['lucknow','kanpur','noida','prayagraj','varanasi'],UK:['dehradun','haridwar','haldwani'],WB:['kolkata','howrah','siliguri','durgapur']};
+ const cityNames=stateCityAliases[stateCode]||[];
  const nationalText=normalize([job.location,job.locationHi].join(' '));
  const nationalLocation=/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(nationalText);
  const stateAliases={OD:['od','or','orissa','odisha']};
  const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode))||(stateAliases[stateCode]||[]).some(alias=>explicitState.split(' ').includes(alias));
- return nationalLocation||explicitStateMatch||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '));
+ return nationalLocation||explicitStateMatch||(' '+loc+' ').includes(' '+normalize(stateName)+' ')||ds.some(d=>(' '+loc+' ').includes(' '+normalize(d)+' '))||cityNames.some(c=>(' '+loc+' ').includes(' '+normalize(c)+' '));
 }
 function normalizedLegacyJob(j){
  const x={...(j||{})};x.applyUrl=String(x.applyUrl||x.apply||'').trim();if(!x.apply)x.apply=x.applyUrl;
