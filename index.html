@@ -1337,20 +1337,24 @@ function applyIncomingJobFilters(){
   resetToLatestJobs();
  }
 }
-function bindFilterLinks(selector,param){
- document.querySelectorAll(selector+' a').forEach(link=>link.addEventListener('click',e=>{
-  e.preventDefault();
-  const target=new URL(link.href);
-  const value=target.searchParams.get(param);
-  const params=new URLSearchParams(location.search);
-  if(value==='All')params.delete(param);else if(value)params.set(param,value);
-  const query=params.toString();
-  history.pushState({},'',SITE_URL+(query?'?'+query:''));
-  applyIncomingJobFilters();
- }));
-}
-bindFilterLinks('#fji-category-nav','fjiCategory');
-bindFilterLinks('#fji-qualification-nav','fjiQualification');
+document.addEventListener('click',e=>{
+ const link=e.target.closest('#fji-category-nav a, #fji-qualification-nav a');
+ if(!link)return;
+ e.preventDefault();
+ const isCategory=!!link.closest('#fji-category-nav');
+ const param=isCategory?'fjiCategory':'fjiQualification';
+ const target=new URL(link.href,location.href);
+ const value=target.searchParams.get(param);
+ const params=new URLSearchParams(location.search);
+ if(value==='All')params.delete(param);
+ else if(value){params.set(param,value);if(isCategory)params.delete('fjiQualification');else params.delete('fjiCategory');}
+ params.delete('fjiState');params.delete('fjiDistrict');
+ const query=params.toString();
+ history.pushState({},'',SITE_URL+(query?'?'+query:''));
+ showPage('home',true);
+ applyIncomingJobFilters();
+ setTimeout(()=>$('liveJobs')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+});
 window.addEventListener('popstate',applyIncomingJobFilters);
 applyIncomingJobFilters();
 
