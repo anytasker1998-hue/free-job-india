@@ -81,12 +81,21 @@ function pageFor(id, job, duplicateOf = "") {
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
-  // Build a readable, useful meta description from structured fields; never cut raw Markdown mid-word.
+  // Build a concise meta description from complete phrases; do not add a misleading ellipsis.
   const qualification = clean(job.qualification || job.qualificationHi);
-  const descText = [title, org, location, qualification ? "Qualification: " + qualification : "", last ? "Last date: " + last : ""].filter(Boolean).join(" | ");
-  const desc = descText.length > 157
-    ? descText.slice(0, 154).replace(/\\s+\\S*$/, "").trimEnd() + "..."
-    : descText;
+  const descParts = [
+    `Apply for ${title}`,
+    org,
+    location ? `Location: ${location}` : "",
+    qualification ? `Qualification: ${qualification}` : "",
+    last ? `Last date: ${last}` : ""
+  ].filter(Boolean);
+  const maxDescriptionLength = 155;
+  let desc = descParts[0].slice(0, maxDescriptionLength).replace(/\\s+\\S*$/, "").trimEnd();
+  for (const part of descParts.slice(1)) {
+    const candidate = desc ? `${desc} | ${part}` : part;
+    if (candidate.length <= maxDescriptionLength) desc = candidate;
+  }
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const district = clean(job.districtName || job.district);
   const state = clean(job.stateName || job.state);
