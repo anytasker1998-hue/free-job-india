@@ -114,7 +114,7 @@ function pageFor(id, job, duplicateOf = "") {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | ${esc(org)} | Free Job India</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="${expired || duplicateOf ? "noindex,follow" : "index,follow"}">
+<meta name="robots" content="${duplicateOf ? "noindex,follow" : "index,follow"}">
 <link rel="canonical" href="${esc(duplicateOf || url)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(title)} | Free Job India">
@@ -175,7 +175,7 @@ for (const [id, job] of entries) {
   const dir = path.join("jobs", id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page.html, "utf8");
-  // Sitemap eligibility is independent of rich-result eligibility: every active canonical job page should be discoverable, even when optional/required JobPosting schema fields are incomplete.\n  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);\n  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0\n    ? new Date(lastmodValue).toISOString().slice(0,10)\n    : indiaToday;\n  if (!page.expired && !duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
+  // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.\n  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);\n  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0\n    ? new Date(lastmodValue).toISOString().slice(0,10)\n    : indiaToday;\n  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
