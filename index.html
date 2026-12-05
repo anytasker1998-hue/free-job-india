@@ -1710,14 +1710,14 @@ function renderPending(data){
 
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
- if(submitButton?.disabled)return;
- if(submitButton)submitButton.disabled=true;
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const normalizedDate=validIsoDate(dateValue);
  if(missing.length||(applyValue&&!/^https?:\/\//i.test(applyValue))||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
+ const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
+ if(submitButton?.disabled)return;
+ if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
   const newRef=push(ref(db,'pendingJobs'));
