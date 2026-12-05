@@ -1477,6 +1477,7 @@ document.addEventListener('click',e=>{
  if(value==='All')params.delete(param);
  else if(value)params.set(param,value);
  // Keep other active filters; state, category and qualification should combine.
+ const query=params.toString();
  history.pushState({},'',SITE_URL+(query?'?'+query:''));
  showPage('home',true);
  applyIncomingJobFilters();
