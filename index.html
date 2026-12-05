@@ -450,7 +450,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
           <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" multiple size="7" aria-describedby="qualificationHelp" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff;min-height:150px"><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option value="Any">Any / All Qualifications</option></select></label>
-          <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुनने के लिए मोबाइल पर Ctrl की जरूरत नहीं—हर विकल्प पर टैप करें।</small>
+          <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुन सकते हैं। “Any / All Qualifications” चुनने पर बाकी विकल्प अपने-आप हट जाएँगे।</small>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
           <label><span>Last Date to Apply (auto-expiry के लिए जरूरी)</span><input id="lastDate" type="date" required></label>
@@ -1719,6 +1719,12 @@ function renderPending(data){
  });
 }
 
+$('qualification').addEventListener('change',()=>{
+ const select=$('qualification'),options=Array.from(select.options),any=options.find(option=>option.value==='Any');
+ if(!any)return;
+ if(any.selected){options.forEach(option=>{if(option!==any)option.selected=false;});}
+ else{any.selected=false;}
+});
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
