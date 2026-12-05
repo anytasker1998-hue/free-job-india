@@ -1443,17 +1443,17 @@ function inferQualification(j){
  return m?m[1].replace(/\s+/g,' ').trim().slice(0,420):'';
 }
 function inferCategory(j){
- const t=[j.title,j.org,j.details,j.titleHi,j.orgHi,j.detailsHi].join(' ');
- if(/\b(railway|railways|rrb|rrc|railway recruitment cell)\b/i.test(t))return 'Railway';
  if(j.category||j.categoryHi)return String(j.category||j.categoryHi);
+ // Infer from the job title and recruiting organisation only; long descriptions often mention unrelated sectors.
+ const t=[j.title,j.org,j.titleHi,j.orgHi].filter(Boolean).join(' ');
  const rules=[
-  ['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard|bank of baroda)\b/i],
   ['Railway',/\b(railway|railways|rrb|rrc|railway recruitment cell)\b/i],
-  ['Teaching',/\b(teacher|teaching|faculty|professor|lecturer|ctet|tet|pgt|tgt)\b/i],
-  ['Police Defence',/\b(police|army|navy|air force|constable|crpf|bsf|cisf|itbp)\b/i],
+  ['Bank',/\b(bank|banking|ibps|sbi|rbi|nabard|bank of baroda)\b/i],
+  ['Teaching',/\b(teacher|teaching|faculty|professor|lecturer|ctet|tet|pgt|tgt|prt)\b/i],
+  ['Police Defence',/\b(police|army|navy|air force|constable|crpf|bsf|cisf|itbp|coast guard)\b/i],
   ['Engineering',/\b(engineer|engineering|technical trainee|bhel)\b/i],
-  ['State Government',/\b(ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|tnpsc|state govt|high court of orissa|orissa high court|cdm\s*&?\s*pho|national health mission)\b/i],
-  ['Government',/\b(upsc|ssc|staff selection|public service commission|government of india|central govt|aiims|svnirtar|ordnance factory|ofbl|rashtriya chemicals|rcf ltd)\b/i]
+  ['State Government',/\b(ossc|osssc|opsc|bpsc|uppsc|mppsc|rpsc|tnpsc|state govt|state government|high court of orissa|orissa high court|cdm\s*&?\s*pho|national health mission)\b/i],
+  ['Government',/\b(upsc|ssc|staff selection|government of india|central govt|aiims|svnirtar|ordnance factory|ofbl|rashtriya chemicals|rcf ltd)\b/i]
  ];
  const found=rules.find(r=>r[1].test(t));return found?found[0]:'';
 }
