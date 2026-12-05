@@ -1419,6 +1419,8 @@ function renderArchive(data){
  const seen=new Set();
  const items=sortedJobs(data).filter(([id,raw])=>{
   const j=normalizeJob(raw);
+  // Archive only jobs whose verified last date is before today's India date.
+  if(!isJobExpired(j))return false;
   const key=[j.title,j.org,j.location].map(v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()).join('|');
   if(!key.replace(/\|/g,''))return true;
   if(seen.has(key))return false;
