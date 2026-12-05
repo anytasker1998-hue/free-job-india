@@ -680,6 +680,48 @@ const staticLanguageText = {
   "आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें":"Read the official notification before applying.",
   "स्थायी लिंक":"Permanent Link",
   "मुख्य मेन्यू":"Main Menu"
+  "Loading job details...":"Loading job details...",
+  "Job details लोड हो रहे हैं...":"Loading job details...",
+  "सरकारी वेबसाइटों से अपडेट लोड हो रहे हैं...":"Loading updates from government websites...",
+  "कुछ सरकारी पोर्टल अभी fetch नहीं हो पाए:":"Some government portals could not be reached:",
+  "इसलिए यह सूची पूरी नहीं हो सकती; नीचे दिए official portals पर भी जाँचें।":"This list may be incomplete; also check the official portals below.",
+  "कृपया आवेदन/तारीख की पुष्टि मूल सरकारी वेबसाइट पर करें।":"Please verify application details and dates on the original government website.",
+  "इस श्रेणी में अभी कोई matching verified official update नहीं मिला। नीचे दिए गए official portals देखें।":"No matching verified official update was found in this category. Check the official portals below.",
+  "Automatic updates अभी लोड नहीं हो पाए। कृपया नीचे दिए गए official portals देखें।":"Automatic updates could not be loaded. Please check the official portals below.",
+  "अभी कोई approved job Archive में उपलब्ध नहीं है।":"No approved jobs are currently available in the archive.",
+  "अगले 7 दिनों में आवेदन की अंतिम तारीख वाली कोई नौकरी नहीं है।":"No jobs have an application deadline within the next 7 days.",
+  "⌛ आवेदन की अंतिम तिथि समाप्त":"⌛ Application deadline passed",
+  "✓ आवेदन स्थिति: जाँचें":"✓ Check application status",
+  "Jobs search हो रहे हैं...":"Searching jobs...",
+  "नौकरियाँ खोजी जा रही हैं...":"Searching jobs...",
+  "Search error:":"Search error:",
+  "अभी कोई नौकरी उपलब्ध नहीं है।":"No jobs are available yet.",
+  "आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।":"Official notification details are not available.",
+  "नोटिफिकेशन में देखें":"See notification",
+  "सभी योग्यताएँ":"All qualifications",
+  "और जानकारी":"More Details",
+  "ऑनलाइन आवेदन करें":"Apply Online",
+  "अंतिम तिथि":"Last date",
+  "भर्ती की मुख्य जानकारी":"Recruitment Overview",
+  "पूरी भर्ती जानकारी":"Detailed Recruitment Information",
+  "आवेदन की अंतिम तिथि समाप्त":"APPLICATION CLOSED",
+  "आवेदन की जानकारी देखें":"APPLICATION DETAILS",
+  "स्थायी लिंक":"Permanent Link",
+  "आधिकारिक वेबसाइट पर आवेदन करें":"Apply on the official website",
+  "आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें।":"Read the official notification before applying.",
+  "यह नौकरी उपलब्ध नहीं है या हटा दी गई है।":"This job is unavailable or has been removed.",
+  "सरकारी और प्राइवेट नौकरी":"Government and private jobs",
+  "नौकरी का विवरण":"Job Details",
+  "आज की प्रेरणा":"Today's Motivation",
+  "आपका दिन मंगलमय हो!":"Have a wonderful day!",
+  "FREE JOB INDIA की ओर से शुभकामनाएँ":"Greetings from FREE JOB INDIA",
+  "राज्य के अनुसार नौकरी":"Jobs by State",
+  "योग्यता के अनुसार नौकरियाँ":"Jobs by Qualification",
+  "नौकरी खोजें":"Search jobs",
+  "खोजें":"Search",
+  "पुरानी posted jobs ko month aur year ke hisab se dekhein.":"Browse previously posted jobs by month and year.",
+  "Archive load ho raha hai...":"Loading archive...",
+  "नौकरियाँ लोड हो रही हैं...":"Loading jobs...",
  },
  hi: {
   "Latest Government & Private Jobs":"नवीनतम सरकारी और निजी नौकरियाँ",
@@ -724,12 +766,16 @@ const staticLanguageText = {
   "Main Menu":"मुख्य मेन्यू"
  }
 };
-function applyStaticLanguage(lang){
+function applyStaticLanguage(lang,root=document.body){
  const dict=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(node=>{const key=node.nodeValue.trim();if(dict[key])node.nodeValue=node.nodeValue.replace(key,dict[key]);});
- document.querySelectorAll("[placeholder]").forEach(el=>{const key=el.getAttribute("placeholder");if(dict[key])el.setAttribute("placeholder",dict[key]);});
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];if(root.nodeType===Node.TEXT_NODE)nodes.push(root);while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{const raw=node.nodeValue,key=raw.trim();if(dict[key])node.nodeValue=raw.replace(key,dict[key]);});
+ if(root===document.body||root.nodeType===Node.ELEMENT_NODE){
+  const fields=root.querySelectorAll?root.querySelectorAll("[placeholder]"):[];
+  fields.forEach(el=>{const key=el.getAttribute("placeholder");if(dict[key])el.setAttribute("placeholder",dict[key]);});
+  if(root.matches&&root.matches("[placeholder]")){const key=root.getAttribute("placeholder");if(dict[key])root.setAttribute("placeholder",dict[key]);}
+ }
 }
 function setLanguage(lang){
   const dict=translations[lang]||translations.hi;
@@ -754,6 +800,14 @@ document.getElementById("langEn").addEventListener("click",()=>setLanguage("en")
 document.getElementById("langHi").addEventListener("click",()=>setLanguage("hi"));
 let savedLanguage="hi";try{savedLanguage=localStorage.getItem("fji-language")||"hi"}catch(e){}
 setLanguage(savedLanguage);
+// Translate UI text added later by job cards, detail pages, quizzes and update feeds.
+const languageObserver=new MutationObserver(records=>{
+ const lang=document.documentElement.lang||"hi";
+ records.forEach(record=>record.addedNodes.forEach(node=>{
+  if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE)applyStaticLanguage(lang,node);
+ }));
+});
+languageObserver.observe(document.body,{childList:true,subtree:true});
 </script>
 
 
