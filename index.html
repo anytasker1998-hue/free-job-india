@@ -1706,9 +1706,9 @@ $('generateJobAuditBtn').addEventListener('click',async()=>{
     'Apply Link: '+(getApplyUrl(j)||'Not available'),
     'Details: '+(j.details||raw.details||'Not available'),
     '----------------------------------------'
-   ].join('\\n'));
+   ].join('\n'));
   }
-  const report='FREE JOB INDIA — MISSING JOB INFORMATION AUDIT\\nTotal approved records: '+Object.keys(records).length+'\\nRecords needing review: '+lines.length+'\\n\\n'+(lines.join('\\n\\n')||'All records have these fields. No missing information found.');
+  const report='FREE JOB INDIA — MISSING JOB INFORMATION AUDIT\nTotal approved records: '+Object.keys(records).length+'\nRecords needing review: '+lines.length+'\n\n'+(lines.join('\n\n')||'All records have these fields. No missing information found.');
   $('jobAuditReport').value=report;
   $('copyJobAuditBtn').disabled=!lines.length;
   $('jobAuditMsg').textContent='Report तैयार: '+lines.length+' Jobs में जानकारी जाँचनी है। इसे Copy करके यहाँ भेजें। Firebase में कोई बदलाव नहीं हुआ।';
