@@ -1754,8 +1754,9 @@ let pendingListenerStarted=false;
 let stopPendingListener=null;
 onAuthStateChanged(auth,user=>{
  const isAdmin=!!user&&user.uid===ADMIN_UID;
- $('loginBox').classList.toggle('hidden',!!user);
+ $('loginBox').classList.toggle('hidden',isAdmin);
  $('adminBox').classList.toggle('hidden',!isAdmin);
+ if(user&&!isAdmin)$('loginMsg').textContent='यह account Admin नहीं है। कृपया Admin account से login करें।';
  if(isAdmin){
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
