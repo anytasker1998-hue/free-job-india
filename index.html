@@ -71,7 +71,7 @@ button.danger{background:#b42318}
 .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .job{border:1px solid #dbe2ec;border-top:4px solid var(--saffron);border-bottom:2px solid var(--green);border-radius:8px;padding:15px;background:#fff}
 .job h3{margin:0 0 9px;color:var(--navy);line-height:1.35;font-size:18px}
-.job .org{font-weight:700;color:#344054}.job p{line-height:1.55;margin:8px 0;overflow-wrap:anywhere}.job .details{white-space:pre-wrap;color:#344054}.job .apply{background:var(--green);margin-top:8px}
+.job .org{font-weight:700;color:#344054}.job p{line-height:1.55;margin:8px 0;overflow-wrap:anywhere}.job .details{white-space:pre-wrap;color:#344054}.formatted-details{line-height:1.75;overflow-wrap:anywhere}.formatted-details p{margin:0 0 12px;white-space:normal}.formatted-details .detail-heading{font-size:16px;color:var(--navy);margin:18px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line);line-height:1.4}.theme-dark .formatted-details p{color:#e3e8ef}.job .apply{background:var(--green);margin-top:8px}
 .job-more{margin:10px 0 4px;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#f8fafc}.job-more summary{cursor:pointer;color:var(--navy);font-weight:700;font-size:13px}.job-more .details{margin-top:10px;white-space:pre-wrap;color:#344054;line-height:1.6;overflow-wrap:anywhere}.theme-dark .job-more{background:#252c36;border-color:#46505e}.theme-dark .job-more summary,.theme-dark .job-more .details{color:#edf0f4}
 .small{font-size:13px;color:var(--muted)}.hidden{display:none!important}
 .notice{background:#fff8ef;border-left:4px solid var(--saffron);padding:11px 12px;border-radius:5px}
@@ -421,7 +421,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
-          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select qualification (optional)</option><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option value="Any">Any / All Qualifications</option></select></label>
+          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" multiple size="7" aria-describedby="qualificationHelp" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff;min-height:150px"><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option value="Any">Any / All Qualifications</option></select></label>
+          <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुनने के लिए मोबाइल पर Ctrl की जरूरत नहीं—हर विकल्प पर टैप करें।</small>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
           <label><span>Last Date to Apply (auto-expiry के लिए जरूरी)</span><input id="lastDate" type="date" required></label>
@@ -1346,7 +1347,7 @@ function jobCard(j,id,admin=false){
  ${j.category?`<p><b>Sector:</b> ${escapeHtml(j.category)}</p>`:'' }
  ${salary?`<p><b>💰 ${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}
  ${last?`<p class="job-meta">${lang==='hi'?'अंतिम तिथि':'Last Date'}: ${escapeHtml(last)}</p>`:''}
- ${details?`<details class="job-more"><summary>${lang==='hi'?'पूरी जानकारी देखें':'View full details'}</summary><div class="details">${escapeHtml(details)}</div></details>`:''}
+ ${details?`<details class="job-more"><summary>${lang==='hi'?'पूरी जानकारी देखें':'View full details'}</summary><div class="details formatted-details">${formatJobDetails(details)}</div></details>`:''}
  ${apply&&!isJobExpired(j)?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें':'Apply Online'}</a>`:`<p><b>Apply / Contact:</b> ${escapeHtml(apply)}</p>`):''}
  ${admin?`<button data-edit="${escapeHtml(id)}" type="button">Edit</button> <button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
  </article>`;
@@ -1387,6 +1388,24 @@ function jobPostingJsonLd(j,id){
   'url':jobDetailUrl(id)
  };
  return data;
+}
+function formatJobDetails(value){
+ let raw=String(value||'').replace(/\\r\\n?/g,'\\n').trim();
+ if(!raw)return '';
+ const headings=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Qualification','Age Limit','Application Fee','Selection Process','How to Apply Online','Step-by-Step Process to Apply Online','Important Note','Key Points Candidates Should Check Before Applying','Documents Required','Salary','Pay Scale','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
+ const escaped=headings.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\function showJobDetail(id,j){'));
+ const headingRe=new RegExp('(' + escaped.join('|') + ')','gi');
+ raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\\n');
+ raw=raw.replace(/(Overview|Schedule|Structure|Criteria|Details|Online)(?=[A-Z])/g,'$1\\n');
+ raw=raw.replace(headingRe,'\\n$1\\n');
+ raw=raw.replace(/(\\d+\\.\\s+)/g,'\\n$1');
+ raw=raw.replace(/\\s*\\|\\s*/g,'\\n');
+ const blocks=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ return blocks.map(block=>{
+  const safe=escapeHtml(block);
+  const isHeading=headings.some(h=>h.toLowerCase()===block.toLowerCase())||/^(\\d+\\.\\s+[^:]{3,90})$/.test(block);
+  return isHeading?'<h3 class="detail-heading">'+safe+'</h3>':'<p>'+safe+'</p>';
+ }).join('');
 }
 function showJobDetail(id,j){
  if(j)j=normalizeJob(j);
@@ -1602,9 +1621,9 @@ function renderPending(data){
    const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL']];
    const edited={...j,apply:getApplyUrl(j)};
    for(const pair of fields){const key=pair[0],label=pair[1],value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
-   const validDate=/^\d{4}-\d{2}-\d{2}$/.test(edited.lastDate)&&!Number.isNaN(Date.parse(edited.lastDate));
+   edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
    const normalizedDate=validIsoDate(edited.lastDate);
-   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!edited.category||!normalizedDate||normalizedDate<indiaToday()||!edited.details||!/^https?:\/\//i.test(edited.apply)){alert('Save नहीं हुआ: सभी जरूरी fields, भविष्य की Last Date और Official Apply URL भरें।');return;}
+   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||normalizedDate<indiaToday()||!edited.details||(edited.apply&&!/^https?:\/\//i.test(edited.apply))){alert('Save नहीं हुआ: Title, Organization, Location, Qualification, Details और भविष्य की सही Last Date जरूरी हैं। Sector और Apply Link वैकल्पिक हैं।');return;}
    try{
     await update(ref(db,'pendingJobs/'+id),{...edited,apply:edited.apply.trim(),applyUrl:edited.apply.trim(),lastDate:normalizedDate,status:'pending'});
     alert('Pending post update हो गई।');
@@ -1615,7 +1634,7 @@ function renderPending(data){
   btn.onclick=async()=>{
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=validIsoDate(j.lastDate);
-   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||validDate<indiaToday()||!j.details||!/^https?:\/\//i.test(String(getApplyUrl(j)||''))){alert('Approval रोक दिया गया: जरूरी जानकारी, सही भविष्य की Last Date और Official Apply URL होना चाहिए। पहले Edit करें।');return;}
+   if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(getApplyUrl(j)&&!/^https?:\/\//i.test(String(getApplyUrl(j))))){alert('Approval रोक दिया गया: Title, Organization, Location, Qualification, Details और सही भविष्य की Last Date जरूरी हैं। Sector और Apply Link वैकल्पिक हैं।');return;}
    try{
     await update(ref(db),{['approvedJobs/'+id]:{...j,apply:getApplyUrl(j),applyUrl:getApplyUrl(j),status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
    }catch(e){alert('Approve error: '+e.message);}
@@ -1633,21 +1652,21 @@ function renderPending(data){
 
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['jobCategory','Category'],['lastDate','Last Date'],['details','Job Details'],['apply','Official Apply URL']];
+ const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details'],['apply','Official Apply URL']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const normalizedDate=validIsoDate(dateValue);
- if(missing.length||!/^https?:\/\//i.test(applyValue)||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, State/District Location, Qualification, Category, सही भविष्य की Last Date, Details और https:// वाला Official Apply URL भरें।';return; }
+ if(missing.length||(applyValue&&!/^https?:\/\//i.test(applyValue))||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
   const newRef=push(ref(db,'pendingJobs'));
   await set(newRef,{
    title:$('title').value.trim(),org:$('org').value.trim(),
-   location:$('location').value.trim(),salary:$('salary').value.trim(),qualification:$('qualification').value.trim(),category:$('jobCategory').value.trim(),
+   location:$('location').value.trim(),salary:$('salary').value.trim(),qualification:Array.from($('qualification').selectedOptions).map(o=>o.value).join(', '),category:$('jobCategory').value.trim(),
    titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
    locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
    detailsHi:$('detailsHi').value.trim(),
-   apply:$('apply').value.trim(),applyUrl:$('apply').value.trim(),lastDate:normalizedDate,details:$('details').value.trim(),
+   apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
    status:'pending',createdAt:Date.now()
   });
   $('postForm').reset();
