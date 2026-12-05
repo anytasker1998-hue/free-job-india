@@ -1190,6 +1190,7 @@ navs.admin.onclick=()=>showPage('admin');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
   const section=btn.dataset.info;
   if(section==='Job Archive'){showPage('archive');$('archiveList').textContent='Archive लोड हो रहा है...';loadAllApprovedJobs().then(renderArchive).catch(err=>$('archiveList').textContent='Archive load error: '+err.message);return;}
+  if(section==='Tools'){document.querySelector('[data-resource="daily"]')?.click();return;}
   activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
   showPage('home');
   if(section==='Jobs by Category'){$('fji-category-nav')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
