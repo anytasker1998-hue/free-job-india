@@ -1409,20 +1409,6 @@ function formatJobDetails(value){
   return isHeading?'<h3 class="detail-heading">'+safe+'</h3>':'<p>'+safe+'</p>';
  }).join('');
 }
-function showJobDetail(id,j){'));
- const headingRe=new RegExp('(' + escaped.join('|') + ')','gi');
- raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\\n');
- raw=raw.replace(/(Overview|Schedule|Structure|Criteria|Details|Online)(?=[A-Z])/g,'$1\\n');
- raw=raw.replace(headingRe,'\\n$1\\n');
- raw=raw.replace(/(\\d+\\.\\s+)/g,'\\n$1');
- raw=raw.replace(/\\s*\\|\\s*/g,'\\n');
- const blocks=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
- return blocks.map(block=>{
-  const safe=escapeHtml(block);
-  const isHeading=headings.some(h=>h.toLowerCase()===block.toLowerCase())||/^(\\d+\\.\\s+[^:]{3,90})$/.test(block);
-  return isHeading?'<h3 class="detail-heading">'+safe+'</h3>':'<p>'+safe+'</p>';
- }).join('');
-}
 function showJobDetail(id,j){
  if(j)j=normalizeJob(j);
  $('homePage').querySelector('.home-hero').classList.add('hidden');
