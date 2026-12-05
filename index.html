@@ -1614,8 +1614,8 @@ function renderPending(data){
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
-   const validDate=/^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate||''))&&!Number.isNaN(Date.parse(j.lastDate));
-   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||!j.details||!/^https?:\/\//i.test(String(getApplyUrl(j)||''))){alert('Approval रोक दिया गया: जरूरी fields अधूरे हैं। पहले Edit करें।');return;}
+   const validDate=validIsoDate(j.lastDate);
+   if(!j.title||!j.org||!j.location||!j.qualification||!j.category||!validDate||validDate<indiaToday()||!j.details||!/^https?:\/\//i.test(String(getApplyUrl(j)||''))){alert('Approval रोक दिया गया: जरूरी जानकारी, सही भविष्य की Last Date और Official Apply URL होना चाहिए। पहले Edit करें।');return;}
    try{
     await update(ref(db),{['approvedJobs/'+id]:{...j,apply:getApplyUrl(j),applyUrl:getApplyUrl(j),status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
    }catch(e){alert('Approve error: '+e.message);}
@@ -1636,7 +1636,8 @@ $('postForm').addEventListener('submit',async e=>{
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['jobCategory','Category'],['lastDate','Last Date'],['details','Job Details'],['apply','Official Apply URL']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
- if(missing.length||!/^https?:\/\//i.test(applyValue)||!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)||dateValue<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, State/District Location, Qualification, Category, सही Last Date, Details और https:// वाला Official Apply URL भरें।';return; }
+ const normalizedDate=validIsoDate(dateValue);
+ if(missing.length||!/^https?:\/\//i.test(applyValue)||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, State/District Location, Qualification, Category, सही भविष्य की Last Date, Details और https:// वाला Official Apply URL भरें।';return; }
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
   const newRef=push(ref(db,'pendingJobs'));
@@ -1646,7 +1647,7 @@ $('postForm').addEventListener('submit',async e=>{
    titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
    locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
    detailsHi:$('detailsHi').value.trim(),
-   apply:$('apply').value.trim(),applyUrl:$('apply').value.trim(),lastDate:$('lastDate').value,details:$('details').value.trim(),
+   apply:$('apply').value.trim(),applyUrl:$('apply').value.trim(),lastDate:normalizedDate,details:$('details').value.trim(),
    status:'pending',createdAt:Date.now()
   });
   $('postForm').reset();
