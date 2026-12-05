@@ -1140,7 +1140,7 @@ function canonicalStateCode(value){
  const normalized=raw.replace(/[_-]+/g,' ').replace(/ +/g,' ').trim();
  return Object.keys(STATE_NAMES).find(code=>STATE_NAMES[code]===normalized)||'';
 }
-function showPage(name){
+function showPage(name,preserveScroll=false){
   const siteLayout=document.querySelector('.site-layout');
   const infoPages=document.getElementById('infoPages');
   if(siteLayout)siteLayout.classList.remove('hidden');
@@ -1154,7 +1154,7 @@ function showPage(name){
   }
   Object.entries(pages).forEach(([key,el])=>el.classList.toggle('hidden',key!==name));
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(!preserveScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
 navs.post.onclick=()=>showPage('post');
@@ -1209,7 +1209,7 @@ document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('cli
   clearTimeout(fullJobFilterTimer);activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);params.delete('fjiDistrict');history.pushState({},'',SITE_URL+'?'+params.toString());
-  showPage('home');$('homeSearch').value='';
+  showPage('home',true);$('homeSearch').value='';
   $('homePage').querySelector('h2').textContent='Latest Jobs — '+(STATE_NAMES[activeStateCode]||activeStateCode);
   applyFullJobFilters();
 }));
@@ -1257,7 +1257,6 @@ function bindFilterLinks(selector,param){
   const query=params.toString();
   history.pushState({},'',SITE_URL+(query?'?'+query:''));
   applyIncomingJobFilters();
-  $('homePage').scrollIntoView({behavior:'smooth',block:'start'});
  }));
 }
 bindFilterLinks('#fji-category-nav','fjiCategory');
