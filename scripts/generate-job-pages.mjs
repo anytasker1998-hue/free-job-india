@@ -45,7 +45,7 @@ function formatDetails(value) {
   raw = raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g, "\n");
   raw = raw.replace(/(?<!&)\s+(?=(?:Detailed Notification & Online Application Start Date|Last Date to Apply Online & Fee Payment|Employment News \/ Rozgar Samachar Date|Online Computer-Based Test \(CBT\) Date|Short Notification Released|Notification Release Date|Eligibility, Qualification, Age Limit & Fee|Selection Process & Exam Schedule|Post-wise Vacancies|Post Name|Cadre & Panel Year|Total Vacancies|Advertisement No\.?|Application Mode|Important Dates & Schedule|Important Dates|Educational Qualification|Category-wise Reservation|Application Fee|Age Cut-Off Date|Age Relaxation|Preferred Qualifications|Contract Terms & Conditions|Contract Period|Exam \/ Interview Date|Selection Process|How to Apply Online|How to Apply|Important Links|Note)\s*[:：])/g, "\n");
   raw = raw.replace(/\s*[•●▪◆]\s*/g, "\n• ");
-  return raw.split(/\n+/).map(x => x.trim()).filter(Boolean).map(block => {
+  return raw.split(/\n+/).map(x => x.trim()).filter(x => x && !/^[-*•●▪◆]$/.test(x)).map(block => {
     const bullet = /^(?:[-*•●▪◆])\s+/.test(block);
     const numbered = /^\d{1,2}[.)]\s+/.test(block);
     const item = block.replace(/^(?:[-*•●▪◆])\s+/, "");
