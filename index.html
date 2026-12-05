@@ -1292,7 +1292,7 @@ async function renderExamUpdates(section){
  }
 }
 $('archiveBack').onclick=()=>showPage('home');
-async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;$('liveJobs').textContent='Jobs search हो रहे हैं...';try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
+async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;$('liveJobs').textContent=isHindiSelected()?'नौकरियाँ खोजी जा रही हैं...':'Searching jobs...';try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
 $('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(fullJobFilterTimer);applyFullJobFilters();});
 $('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));clearTimeout(fullJobFilterTimer);if($('homeSearch').value.trim()||hasFilters||activeStateCode){$('liveJobs').textContent='Jobs search हो रहे हैं...';fullJobFilterTimer=setTimeout(()=>applyFullJobFilters(),320);}else{fullJobFilterRequest++;resetToLatestJobs();}});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1539,7 +1539,7 @@ function showJobDetail(id,j){
  $('jobDetailContent').innerHTML=`<article class="job-detail">
  <header class="job-detail-header"><span class="job-detail-kicker">🇮🇳 FREE JOB INDIA · ${lang==='hi'?'भर्ती सूचना':'RECRUITMENT NOTIFICATION'}</span><h1>${escapeHtml(title)}</h1><p class="job-detail-org">${escapeHtml(org)}</p><p class="job-detail-location">📍 ${escapeHtml(location)}</p><div class="job-detail-status ${expired?'expired':'open'}">${expired?(lang==='hi'?'आवेदन की अंतिम तिथि समाप्त':'APPLICATION CLOSED'):(lang==='hi'?'आवेदन की जानकारी देखें':'APPLICATION DETAILS')}</div></header>
  <section class="job-overview"><h2>${lang==='hi'?'भर्ती की मुख्य जानकारी':'Recruitment Overview'}</h2><div class="job-overview-grid">
- <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification||'Notification में देखें')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification||(lang==='hi'?'नोटिफिकेशन में देखें':'See notification'))}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'विभाग / सेक्टर':'Department / Sector'}</span><strong>${escapeHtml(j.category||'Not specified')}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(last||'Check notification')}</strong></div>
@@ -1689,22 +1689,23 @@ if(requestedDistrict){
  };
  const qualificationPattern=qualificationRules[selectedQualification];
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
-  const j=normalizeJob(entry[1]),explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
+  const j=normalizeJob(entry[1]);
+  const explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
   const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const normalized=normQual(explicit||inferQualification(j));
-  const allText=normQual(fields(entry));
+  // Prefer the actual qualification field. Only infer from title/details when no qualification was saved.
+  const source=explicit||[j.title,j.titleHi,j.details,j.detailsHi].filter(Boolean).join(' ');
+  const normalized=normQual(explicit||inferQualification(j)||source);
   if(/(^| )(all qualifications|any qualification|any qualifications|all eligible candidates|all streams|any stream)( |$)/.test(normalized))return true;
   const wanted=qualificationAliases[selectedQualification.toLowerCase()]||[normQual(selectedQualification)];
   if(wanted.some(a=>a&&(' '+normalized+' ').includes(' '+a+' ')))return true;
-  if(wanted.some(a=>a&&(' '+allText+' ').includes(' '+a+' ')))return true;
-  return qualificationPattern?qualificationPattern.test(fields(entry)):false;
+  return qualificationPattern?qualificationPattern.test(source):false;
  }):categoryFiltered;
 const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
  const start=(liveJobsPage-1)*JOBS_PER_PAGE,pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
- $('liveJobs').innerHTML=filtered.length?pageItems.map(([id,j])=>jobCard(j,id)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ $('liveJobs').innerHTML=filtered.length?pageItems.map(([id,j])=>jobCard(j,id)).join(''):(isHindiSelected()?'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।':'No matching jobs are available. Please check back soon.');
  $('liveJobsPagination').innerHTML=filtered.length>JOBS_PER_PAGE?'<button type="button" id="prevJobsPage" '+(liveJobsPage===1?'disabled':'')+'>Previous</button><span style="font-size:13px">Page '+liveJobsPage+' of '+totalPages+' · '+filtered.length+' Jobs</span><button type="button" id="nextJobsPage" '+(liveJobsPage===totalPages?'disabled':'')+'>Next</button>':'';
  $('prevJobsPage')?.addEventListener('click',()=>{liveJobsPage--;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',()=>{liveJobsPage++;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
@@ -1750,7 +1751,7 @@ async function loadAllApprovedJobs(){
 }
 async function resetToLatestJobs(){
  livePageNumber=1;liveJobsPage=1;fullJobsCache=null;liveMode='paged';
- $('liveJobs').textContent='नौकरियाँ लोड हो रही हैं...';
+ $('liveJobs').textContent=isHindiSelected()?'नौकरियाँ लोड हो रही हैं...':'Loading jobs...';
  try{
   const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)));
   const entries=snapshotEntries(snap).reverse();
