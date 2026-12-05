@@ -1390,10 +1390,24 @@ function jobPostingJsonLd(j,id){
  return data;
 }
 function formatJobDetails(value){
- let raw=String(value||'').replace(/\\r\\n?/g,'\\n').trim();
+ let raw=String(value||'').replace(/\r\n?/g,'\n').trim();
  if(!raw)return '';
  const headings=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Qualification','Age Limit','Application Fee','Selection Process','How to Apply Online','Step-by-Step Process to Apply Online','Important Note','Key Points Candidates Should Check Before Applying','Documents Required','Salary','Pay Scale','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
- const escaped=headings.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\function showJobDetail(id,j){'));
+ const escaped=headings.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^\${}()|[\]\\]/g,'\\$&'));
+ const headingRe=new RegExp('(' + escaped.join('|') + ')','gi');
+ raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\n');
+ raw=raw.replace(/(Overview|Schedule|Structure|Criteria|Details|Online)(?=[A-Z])/g,'$1\n');
+ raw=raw.replace(headingRe,'\n$1\n');
+ raw=raw.replace(/(\d+\.\s+)/g,'\n$1');
+ raw=raw.replace(/\s*\|\s*/g,'\n');
+ const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ return blocks.map(block=>{
+  const safe=escapeHtml(block);
+  const isHeading=headings.some(h=>h.toLowerCase()===block.toLowerCase())||/^(\d+\.\s+[^:]{3,90})$/.test(block);
+  return isHeading?'<h3 class="detail-heading">'+safe+'</h3>':'<p>'+safe+'</p>';
+ }).join('');
+}
+function showJobDetail(id,j){'));
  const headingRe=new RegExp('(' + escaped.join('|') + ')','gi');
  raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\\n');
  raw=raw.replace(/(Overview|Schedule|Structure|Criteria|Details|Online)(?=[A-Z])/g,'$1\\n');
@@ -1652,7 +1666,7 @@ function renderPending(data){
 
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
- const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details'],['apply','Official Apply URL']];
+ const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const normalizedDate=validIsoDate(dateValue);
