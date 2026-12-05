@@ -21,18 +21,21 @@ const indiaToday = new Intl.DateTimeFormat("en-CA", {
 }).format(new Date());
 
 function lastDate(job) {
-  const raw = String(job.lastDate ?? "");
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
   const text = String(job.details ?? "");
-  const match = text.match(/(?:last\s*date|closing\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\d]{0,35}(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})/i);
+  const raw = clean(job.lastDate);
+  const match = raw || text.match(/(?:last\\s*date|closing\\s*date|अंतिम तिथि|आवेदन की अंतिम तिथि)[^\\d]{0,35}(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{4}-\\d{2}-\\d{2})/i)?.[1] || "";
   if (!match) return "";
-  const value = match[1];
-  if (/^\d{4}-/.test(value)) return value;
-  const [d, m, y0] = value.split(/[/-]/);
-  const y = y0.length === 2 ? "20" + y0 : y0;
-  const date = new Date(Number(y), Number(m) - 1, Number(d));
-  if (date.getFullYear() !== Number(y) || date.getMonth() !== Number(m) - 1 || date.getDate() !== Number(d)) return "";
-  return `${y}-${m.padStart(2,"0")}-${d.padStart(2,"0")}`;
+  let y, m, d;
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(match)) {
+    [y, m, d] = match.split("-").map(Number);
+  } else {
+    const parts = match.split(/[/-]/).map(Number);
+    [d, m, y] = parts;
+    if (String(parts[2]).length === 2) y += 2000;
+  }
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return "";
+  return String(y) + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0");
 }
 function safeApply(value) {
   try { const u = new URL(String(value ?? "")); return ["http:", "https:"].includes(u.protocol) ? u.href : ""; }
