@@ -43,8 +43,10 @@ for (const source of sources) {
       if (url.href === source.url || url.hash && url.pathname === new URL(source.url).pathname) continue;
       const anchorText = clean(match[4]);
       const context = clean(html.slice(Math.max(0, match.index - 650), Math.min(html.length, anchors.lastIndex + 350)));
-      const title = (!anchorText || generic.test(anchorText)) ? context.slice(-260) : anchorText;
-      if (title.length < 12 || title.length > 260) continue;
+      const title = clean((!anchorText || generic.test(anchorText)) ? context.slice(-260) : anchorText);
+      // Some recruiting portals expose broken HTML fragments as link text.
+      // Do not publish attribute fragments or markup debris as public notice titles.
+      if (title.length < 12 || title.length > 180 || /["<>]|-->|(?:href|class|style)\s*=|<\/?(?:a|div|span)\b/i.test(title)) continue;
       const matchText = (!anchorText || generic.test(anchorText)) ? context : anchorText;
       const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
