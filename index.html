@@ -1444,7 +1444,7 @@ if(activeStateCode){
  const districtNames=(STATE_DISTRICTS[code]||[]).flatMap(d=>[d.replace(/-/g,' ').toUpperCase()]);
  items=items.filter(([id,j])=>{
   const locationRaw=String(j.location||'')+' '+String(j.locationHi||'');
-  const loc=normalizeJobPlace([locationRaw,j.state,j.stateName,j.stateCode,j.district,j.districtName].join(' '));
+  const loc=normalizeJobPlace([locationRaw,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.title,j.titleHi,j.org,j.orgHi,j.details,j.detailsHi].join(' '));
   const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
   const nationalLocation=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(normalizeJobPlace(locationRaw));
   const codeAliases=code==='OD'?['OD','OR']:[code];
