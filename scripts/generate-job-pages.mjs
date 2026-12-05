@@ -45,7 +45,7 @@ function pageFor(id, job) {
   const detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
-  const apply = safeApply(job.apply);
+  const apply = safeApply(job.applyUrl || job.apply);
   const last = lastDate(job);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
@@ -55,6 +55,9 @@ function pageFor(id, job) {
   const paragraphs = (detailsRaw || "Official notification details have not been provided.")
     .split(/\n+/).map(line => line.trim()).filter(Boolean)
     .map(line => `<p>${esc(line)}</p>`).join("");
+  const qualification = clean(job.qualification || job.qualificationHi);
+  const district = clean(job.districtName || job.district);
+  const state = clean(job.stateName || job.state);
   const schema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -62,14 +65,20 @@ function pageFor(id, job) {
     description: details || title,
     hiringOrganization: { "@type": "Organization", name: org },
     jobLocation: { "@type": "Place", address: {
-      "@type": "PostalAddress", addressLocality: location, addressCountry: "IN"
+      "@type": "PostalAddress",
+      addressLocality: district || location,
+      ...(state ? { addressRegion: state } : {}),
+      addressCountry: "IN"
     } },
+    ...(qualification ? { educationRequirements: qualification } : {}),
+    ...(apply ? { directApply: true } : {}),
     url
   };
   if (posted) schema.datePosted = posted;
   if (last) schema.validThrough = last + "T23:59:00+05:30";
   if (apply) schema.directApply = true;
-  const schemaAllowed = !!(title && org && location && posted && !expired);
+  // JobPosting markup is emitted only when its posting date and application deadline are valid.
+  const schemaAllowed = !!(title && org && location && posted && last && !expired);
   const html = `<!doctype html>
 <html lang="en">
 <head>
