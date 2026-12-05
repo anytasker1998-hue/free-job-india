@@ -43,7 +43,8 @@ function formatDetails(value) {
   const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","Selection Process & Exam Schedule","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","Eligibility & Qualification (as on 01.11.2026)","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
   raw = raw.replace(/\s*\|\s*/g, "\n");
   raw = raw.replace(/(?<!^)\s+(?=[A-Z][A-Za-z0-9 /&().–-]{1,55}[:：](?!\/\/))/g, "\n");
-  const labelRe = new RegExp("(^|\\s)(" + labels.slice().sort((a,b) => b.length-a.length).join("|") + ")\\s*[:：]", "gi");
+  const labelAlt = labels.slice().sort((a,b) => b.length-a.length).map(h => h.replace(/[.*+?^\${}()|[\]\\]/g, "\\  const labelRe = new RegExp("(^|\\s)(" + labels.slice().sort((a,b) => b.length-a.length).join("|") + ")\\s*[:：]", "gi");")).join("|");
+  const labelRe = new RegExp("(^|\\s)(" + labelAlt + ")\\s*[:：]", "gi");
   raw = raw.replace(labelRe, "\n$2:");
   raw = raw.replace(/\s*[•●▪◆]\s*/g, "\n• ");
   return raw.split(/\n+/).map(x => x.trim()).filter(Boolean).map(block => {
