@@ -42,7 +42,7 @@ function formatDetails(value) {
   if (!raw) return "";
   const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
   raw = raw.replace(/\s*\|\s*/g, "\n");
-  raw = raw.replace(new RegExp("(^|\\s)(" + labels.join("|") + ")\\s*([:：-])", "gi"), "\n$2$3");
+  raw = raw.replace(new RegExp("(^|\\s)(" + labels.slice().sort((a,b) => b.length-a.length).join("|") + ")\\s*([:：-])", "gi"), "\n$2$3");
   raw = raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g, "\n");
   raw = raw.replace(/\s*[•●▪◆]\s*/g, "\n• ");
   raw = raw.replace(/([.!?])(?=[A-Z][a-z])/g, "$1\n");
