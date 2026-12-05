@@ -1388,9 +1388,9 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   $('homePage').querySelector('h2').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 async function renderExamUpdates(section){
- const category=section;
- $('homePage').querySelector('h2').textContent=section+' — Official Updates';
- $('liveJobs').innerHTML='<p class="small">सरकारी वेबसाइटों से अपडेट लोड हो रहे हैं...</p>';
+ const category=section,hi=isHindiSelected();
+ $('homePage').querySelector('h2').textContent=section+(hi?' — आधिकारिक अपडेट':' — Official Updates');
+ $('liveJobs').innerHTML='<p class="small">'+(hi?'सरकारी वेबसाइटों से अपडेट लोड हो रहे हैं...':'Loading updates from government websites...')+'</p>';
  $('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
  try{
   const response=await fetch('./data/exam-updates.json?'+Date.now(),{cache:'no-store'});
@@ -1408,14 +1408,14 @@ async function renderExamUpdates(section){
    }catch{return '';}
   };
   const validItems=items.filter(item=>safeOfficialHref(item));
-  const cards=validItems.map(item=>'<article class="job"><h3>'+escapeHtml(item.title)+'</h3><p class="org">'+escapeHtml(item.source)+'</p><p class="job-meta">'+escapeHtml(item.category)+' · Official source</p><p><a class="action" href="'+escapeHtml(safeOfficialHref(item))+'" target="_blank" rel="noopener noreferrer">Official Notice / Open Link</a></p></article>').join('');
-  const checked=feed.generatedAt?'Last checked: '+new Date(feed.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):'Automatic collection is waiting for its first successful run.';
+  const cards=validItems.map(item=>'<article class="job"><h3>'+escapeHtml(item.title)+'</h3><p class="org">'+escapeHtml(item.source)+'</p><p class="job-meta">'+escapeHtml(item.category)+' · '+(hi?'आधिकारिक स्रोत':'Official source')+'</p><p><a class="action" href="'+escapeHtml(safeOfficialHref(item))+'" target="_blank" rel="noopener noreferrer">'+(hi?'आधिकारिक नोटिस / लिंक खोलें':'Official Notice / Open Link')+'</a></p></article>').join('');
+  const checked=feed.generatedAt?(hi?'अंतिम जाँच: ':'Last checked: ')+new Date(feed.generatedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}):(hi?'पहली सफल प्रक्रिया की प्रतीक्षा है।':'Automatic collection is waiting for its first successful run.');
   const errors=Array.isArray(feed.errors)?feed.errors:[];
-  const errorNote=errors.length?'<p class="notice">कुछ सरकारी पोर्टल अभी fetch नहीं हो पाए: '+escapeHtml(errors.map(x=>x.source).join(', '))+'. इसलिए यह सूची पूरी नहीं हो सकती; नीचे दिए official portals पर भी जाँचें।</p>':'';
+  const errorNote=errors.length?'<p class="notice">'+(hi?'कुछ सरकारी पोर्टल अभी उपलब्ध नहीं हो पाए: ':'Some government portals could not be reached: ')+escapeHtml(errors.map(x=>x.source).join(', '))+(hi?'। यह सूची अधूरी हो सकती है; नीचे दिए गए आधिकारिक पोर्टल भी देखें।':'. This list may be incomplete; also check the official portals below.')+'</p>':'';
   const sources=(feed.sources||[]).map(source=>{try{const u=new URL(source.url);if(u.protocol!=='https:')return '';return '<li><a href="'+escapeHtml(u.href)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(source.name)+'</a></li>';}catch{return '';}}).join('');
-  $('liveJobs').innerHTML='<p class="notice">Automatic public-link collection · '+escapeHtml(checked)+'. कृपया आवेदन/तारीख की पुष्टि मूल सरकारी वेबसाइट पर करें।</p>'+errorNote+(cards||'<p class="small">इस श्रेणी में अभी कोई matching verified official update नहीं मिला। नीचे दिए गए official portals देखें।</p>')+'<div class="panel"><h3>Official source websites</h3><ul class="resource-links">'+sources+'</ul></div>';
+  $('liveJobs').innerHTML='<p class="notice">'+(hi?'स्वचालित सार्वजनिक लिंक संग्रह · ':'Automatic public-link collection · ')+escapeHtml(checked)+(hi?'। आवेदन और तारीख की पुष्टि मूल सरकारी वेबसाइट पर करें।':'. Please verify application details and dates on the original government website.')+'</p>'+errorNote+(cards||'<p class="small">'+(hi?'इस श्रेणी में अभी कोई सत्यापित आधिकारिक अपडेट नहीं मिला। नीचे दिए गए आधिकारिक पोर्टल देखें।':'No matching verified official update was found in this category. Check the official portals below.')+'</p>')+'<div class="panel"><h3>'+(hi?'आधिकारिक स्रोत वेबसाइटें':'Official source websites')+'</h3><ul class="resource-links">'+sources+'</ul></div>';
  }catch(error){
-  $('liveJobs').innerHTML='<p class="notice">Automatic updates अभी लोड नहीं हो पाए। कृपया नीचे दिए गए official portals देखें।</p><p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC</a> · <a href="https://www.nta.ac.in/NoticeBoardArchive" target="_blank" rel="noopener">NTA</a> · <a href="https://www.ossc.gov.in/Public/OSSC/Default.aspx" target="_blank" rel="noopener">OSSC</a> · <a href="https://www.osssc.gov.in/Public/OSSSC/Default.aspx" target="_blank" rel="noopener">OSSSC</a> · <a href="https://opsc.gov.in/Public/OPSC/Default.aspx" target="_blank" rel="noopener">OPSC</a></p>';
+  $('liveJobs').innerHTML='<p class="notice">'+(hi?'स्वचालित अपडेट अभी लोड नहीं हो पाए। कृपया नीचे दिए गए आधिकारिक पोर्टल देखें।':'Automatic updates could not be loaded. Please check the official portals below.')+'</p><p><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC</a> · <a href="https://upsc.gov.in/" target="_blank" rel="noopener">UPSC</a> · <a href="https://www.nta.ac.in/NoticeBoardArchive" target="_blank" rel="noopener">NTA</a> · <a href="https://www.ossc.gov.in/Public/OSSC/Default.aspx" target="_blank" rel="noopener">OSSC</a> · <a href="https://www.osssc.gov.in/Public/OSSSC/Default.aspx" target="_blank" rel="noopener">OSSSC</a> · <a href="https://opsc.gov.in/Public/OPSC/Default.aspx" target="_blank" rel="noopener">OPSC</a></p>';
  }
 }
 $('archiveBack').onclick=()=>showPage('home');
