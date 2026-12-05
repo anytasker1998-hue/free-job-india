@@ -91,7 +91,7 @@ function pageFor(id, job, duplicateOf = "") {
     last ? `Last date: ${last}` : ""
   ].filter(Boolean);
   const maxDescriptionLength = 155;
-  let desc = descParts[0].slice(0, maxDescriptionLength).replace(/\\s+\\S*$/, "").trimEnd();
+  let desc = descParts[0].slice(0, maxDescriptionLength).replace(/\s+\S*$/, "").trimEnd();
   for (const part of descParts.slice(1)) {
     const candidate = desc ? `${desc} | ${part}` : part;
     if (candidate.length <= maxDescriptionLength) desc = candidate;
