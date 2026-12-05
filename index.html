@@ -1392,22 +1392,37 @@ function jobPostingJsonLd(j,id){
  return data;
 }
 function formatJobDetails(value){
- let raw=String(value||'').replace(/\r\n?/g,'\n').trim();
+ let raw=String(value||'').replace(/\\r\\n?/g,'\\n').trim();
  if(!raw)return '';
- const headings=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Qualification','Age Limit','Application Fee','Selection Process','How to Apply Online','Step-by-Step Process to Apply Online','Important Note','Key Points Candidates Should Check Before Applying','Documents Required','Salary','Pay Scale','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
- const escaped=headings.slice().sort((a,b)=>b.length-a.length).map(h=>h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
- const headingRe=new RegExp('('+escaped.join('|')+')','gi');
- raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\n');
- raw=raw.replace(/(Overview|Schedule|Structure|Criteria|Details|Online)(?=[A-Z])/g,'$1\n');
- raw=raw.replace(headingRe,'\n$1\n');
- raw=raw.replace(/(\d+\.\s+)/g,'\n$1');
- raw=raw.replace(/\s*\|\s*/g,'\n');
- const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
- return blocks.map(block=>{
-  const safe=escapeHtml(block);
-  const isHeading=headings.some(h=>h.toLowerCase()===block.toLowerCase())||/^(\d+\.\s+[^:]{3,90})$/.test(block);
-  return isHeading?'<h3 class="detail-heading">'+safe+'</h3>':'<p>'+safe+'</p>';
- }).join('');
+ const labels=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Educational Qualification','Qualification','Age Limit','Application Fee','Application Fees','Selection Process','How to Apply Online','How to Apply','Application Process','Documents Required','Salary','Pay Scale','Exam Pattern','Syllabus','Important Links','Important Note','Key Points Candidates Should Check Before Applying','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
+ const escaped=labels.slice().sort((a,b)=>b.length-a.length).map(h=>h.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&'));
+ const labelAlt=escaped.join('|');
+ raw=raw.replace(/\\s*\\|\\s*/g,'\\n');
+ raw=raw.replace(/([.!?])\\s+(?=(?:'+labelAlt+')\\s*[:：-])/gi,'$1\\n');
+ raw=raw.replace(new RegExp('(^|\\\\s)('+labelAlt+')\\\\s*([:：-])','gi'),'\\n$2$3');
+ raw=raw.replace(/\\s+(?=\\d{1,2}[.)]\\s+)/g,'\\n');
+ raw=raw.replace(/\\s*[•●▪◆]\\s*/g,'\\n• ');
+ raw=raw.replace(/([.!?])(?=[A-Z][a-z])/g,'$1\\n');
+ const blocks=raw.split(/\\n+/).map(x=>x.trim()).filter(Boolean);
+ const isSection=block=>labels.some(h=>h.toLowerCase()===block.replace(/[:：-]$/,'').trim().toLowerCase());
+ const html=[];
+ for(const block of blocks){
+  const bullet=/^(?:[-*•●▪◆])\\s+/.test(block);
+  const item=block.replace(/^(?:[-*•●▪◆])\\s+/,'');
+  const pair=item.match(/^([^:：-]{2,55})\\s*[:：-]\\s*(.+)$/);
+  if(isSection(block)||(/^\\d{1,2}[.)]\\s+.{3,75}$/.test(block)&&!/[.!?]$/.test(block))){
+   html.push('<h3 class="detail-heading">'+escapeHtml(block.replace(/[:：-]$/,''))+'</h3>');
+  }else if(pair&&labels.some(h=>h.toLowerCase()===pair[1].trim().toLowerCase())){
+   html.push('<h3 class="detail-heading">'+escapeHtml(pair[1].trim())+'</h3><p>'+escapeHtml(pair[2].trim())+'</p>');
+  }else if(pair){
+   html.push('<p><strong>'+escapeHtml(pair[1].trim())+':</strong> '+escapeHtml(pair[2].trim())+'</p>');
+  }else if(bullet){
+   html.push('<p class="detail-bullet">• '+escapeHtml(item)+'</p>');
+  }else{
+   html.push('<p>'+escapeHtml(item)+'</p>');
+  }
+ }
+ return html.join('');
 }
 function showJobDetail(id,j){
  if(j)j=normalizeJob(j);
@@ -1423,7 +1438,7 @@ function showJobDetail(id,j){
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
- $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
+ $('jobDetailContent').innerHTML=`<article class="job-detail"><h1>${escapeHtml(title)}</h1><p class="org">${escapeHtml(org)}</p><p>📍 ${escapeHtml(location)}</p>${salary?`<p><b>${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}${j.qualification?`<p><b>${lang==='hi'?'योग्यता':'Qualification'}:</b> ${escapeHtml(j.qualification)}</p>`:''}${j.category?`<p><b>${lang==='hi'?'श्रेणी':'Sector'}:</b> ${escapeHtml(j.category)}</p>`:''}${last?`<p><b>${lang==='hi'?'अंतिम तिथि':'Last Date'}:</b> ${escapeHtml(last)}</p>`:''}<h2>${lang==='hi'?'नौकरी का विवरण':'Job Description'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div>${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:(applyUrl?`<p><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें – आधिकारिक वेबसाइट':'Apply Online – Official Website'}</a></p>`:'')}<p class="small">Job ID: ${escapeHtml(id)}</p><p><a href="${url}">${lang==='hi'?'इस नौकरी का स्थायी लिंक':'Permanent job link'}</a></p><p><button type="button" id="shareJobBtn">Share Job / नौकरी शेयर करें</button></p></article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
