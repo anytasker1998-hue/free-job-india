@@ -50,7 +50,7 @@ function formatDetails(value) {
     const bullet = /^(?:[-*•●▪◆])\s+/.test(block);
     const numbered = /^\d{1,2}[.)]\s+/.test(block);
     const item = block.replace(/^(?:[-*•●▪◆])\s+/, "");
-    const pair = !numbered ? item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/) : null;
+    let pair = !numbered ? item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/) : null;
     if (pair && /\bhttps?$/i.test(pair[1].trim())) pair = null;
     if (labels.some(x => x.toLowerCase() === block.replace(/[:：]$/,"").trim().toLowerCase())) {
       return '<h3 class="detail-heading">' + esc(block.replace(/[:：]$/,"")) + '</h3>';
