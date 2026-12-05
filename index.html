@@ -1521,7 +1521,7 @@ const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  $('liveJobsPagination').innerHTML=filtered.length>JOBS_PER_PAGE?'<button type="button" id="prevJobsPage" '+(liveJobsPage===1?'disabled':'')+'>Previous</button><span style="font-size:13px">Page '+liveJobsPage+' of '+totalPages+' · '+filtered.length+' Jobs</span><button type="button" id="nextJobsPage" '+(liveJobsPage===totalPages?'disabled':'')+'>Next</button>':'';
  $('prevJobsPage')?.addEventListener('click',()=>{liveJobsPage--;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',()=>{liveJobsPage++;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
- renderClosingSoon(items);
+ renderClosingSoon(filtered);
 }
 function renderPagedJobs(items){
  liveMode='paged';livePageItems=items||[];
