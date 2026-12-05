@@ -1691,9 +1691,11 @@ function renderPending(data){
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=validIsoDate(j.lastDate);
    if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(getApplyUrl(j)&&!/^https?:\/\//i.test(String(getApplyUrl(j))))){alert('Approval रोक दिया गया: Title, Organization, Location, Qualification, Details और सही भविष्य की Last Date जरूरी हैं। Sector और Apply Link वैकल्पिक हैं।');return;}
+   if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap अगली automation run में अपडेट होंगे।'))return;
+   btn.disabled=true;
    try{
     await update(ref(db),{['approvedJobs/'+id]:{...j,apply:getApplyUrl(j),applyUrl:getApplyUrl(j),status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
-   }catch(e){alert('Approve error: '+e.message);}
+   }catch(e){alert('Approve error: '+e.message);btn.disabled=false;}
   };
  });
  $('pendingJobs').querySelectorAll('[data-delete]').forEach(btn=>{
@@ -1708,6 +1710,9 @@ function renderPending(data){
 
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
+ const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
+ if(submitButton?.disabled)return;
+ if(submitButton)submitButton.disabled=true;
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
@@ -1728,6 +1733,7 @@ $('postForm').addEventListener('submit',async e=>{
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
+ finally{if(submitButton)submitButton.disabled=false;}
 });
 onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){const entries=snapshotEntries(snap).reverse();hasOlderJobsPage=entries.length>JOBS_PER_PAGE;livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
 
