@@ -1475,9 +1475,8 @@ document.addEventListener('click',e=>{
  const value=target.searchParams.get(param);
  const params=new URLSearchParams(location.search);
  if(value==='All')params.delete(param);
- else if(value){params.set(param,value);if(isCategory)params.delete('fjiQualification');else params.delete('fjiCategory');}
- params.delete('fjiState');params.delete('fjiDistrict');
- const query=params.toString();
+ else if(value)params.set(param,value);
+ // Keep other active filters; state, category and qualification should combine.
  history.pushState({},'',SITE_URL+(query?'?'+query:''));
  showPage('home',true);
  applyIncomingJobFilters();
@@ -1752,7 +1751,9 @@ if(activeStateCode){
   const codeAliases=code==='OD'?['OD','OR']:[code];
   const explicitStateMatch=stateNames.some(n=>(' '+explicitState+' ').includes(' '+normalizeJobPlace(n)+' '))||codeAliases.some(alias=>explicitState.split(' ').includes(alias));
   const trailingLocationCode=new RegExp('(?:^|[,/])\\s*'+(code==='OD'?'OD|OR':code)+'\\s*$','i').test(locationRaw.trim());
-  return nationalLocation||explicitStateMatch||trailingLocationCode||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||cityNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
+  const locationTokens=locationRaw.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  const locationCodeMatch=locationTokens.includes(code)||(code==='OD'&&locationTokens.includes('OR'));
+  return nationalLocation||explicitStateMatch||trailingLocationCode||locationCodeMatch||stateNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||districtNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '))||cityNames.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
  });
 }
 if(requestedDistrict){
