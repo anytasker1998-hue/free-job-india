@@ -175,7 +175,12 @@ for (const [id, job] of entries) {
   const dir = path.join("jobs", id);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page.html, "utf8");
-  // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.\n  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);\n  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0\n    ? new Date(lastmodValue).toISOString().slice(0,10)\n    : indiaToday;\n  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
+  // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.
+  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
+  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0
+    ? new Date(lastmodValue).toISOString().slice(0,10)
+    : indiaToday;
+  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -184,4 +189,4 @@ const sitemap = [
   '</urlset>', ''
 ].join("\n");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
-console.log(`Generated ${entries.length} job pages; ${urls.length} active canonical job URLs added to sitemap; ${duplicateOfById.size} duplicate pages set to noindex.`);
+console.log(`Generated ${entries.length} job pages; ${urls.length} canonical job URLs added to sitemap; ${duplicateOfById.size} duplicate pages set to noindex.`);
