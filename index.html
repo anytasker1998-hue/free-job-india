@@ -1398,9 +1398,6 @@ function formatJobDetails(value){
  raw=raw.replace(/\s*\|\s*/g,'\n');
  // Split compact, pasted descriptions at likely field labels, but never at hyphens inside words.
  raw=raw.replace(/(?<!^)\s+(?=[A-Z][A-Za-z0-9 /&().–-]{1,55}[:：](?!\/\/))/g,'\n');
- const labelAlt=labels.slice().sort((a,b)=>b.length-a.length).map(h=>h.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\const labelRe=new RegExp('(^|\\s)('+labels.slice().sort((a,b)=>b.length-a.length).join('|')+')\\s*[:：]','gi');')).join('|');
- const labelRe=new RegExp('(^|\\s)('+labelAlt+')\\s*[:：]','gi');
- raw=raw.replace(labelRe,'\n$2:');
  raw=raw.replace(/\s*[•●▪◆]\s*/g,'\n• ');
  const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
  const html=[];
