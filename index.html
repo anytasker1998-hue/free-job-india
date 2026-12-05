@@ -1407,7 +1407,7 @@ function formatJobDetails(value){
   const bullet=/^(?:[-*•●▪◆])\s+/.test(block);
   const numbered=/^\d{1,2}[.)]\s+/.test(block);
   const item=block.replace(/^(?:[-*•●▪◆])\s+/,'');
-  const pair=!numbered?item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/):null;
+  let pair=!numbered?item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/):null;
   if(pair&&/\bhttps?$/i.test(pair[1].trim()))pair=null;
   if(labels.some(h=>h.toLowerCase()===block.replace(/[:：]$/,'').trim().toLowerCase())){
    html.push('<h3 class="detail-heading">'+escapeHtml(block.replace(/[:：]$/,''))+'</h3>');
