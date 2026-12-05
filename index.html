@@ -1587,7 +1587,7 @@ if(requestedDistrict){
  };
  const fields=([id,raw])=>{const j=normalizeJob(raw);return [j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply,j.applyUrl].join(' ');};
  const categoryPattern=categoryRules[selectedCategory];
- const categoryFiltered=categoryPattern?items.filter(entry=>{const j=entry[1],v=String(j.category||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');const aliases={'bank':['bank','bank jobs','banking','bank government'],'teaching':['teaching','teaching jobs','education','teacher'],'engineering':['engineering','engineering jobs'],'railway':['railway','railways','railway jobs','rrb'],'police defence':['police','defence','defense','police defence','police/defence','army'],'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],'state government':['state government','state govt','state government jobs'],'private':['private','private jobs','private sector']};const chosen=(aliases[selectedCategory.toLowerCase()]||[selectedCategory.toLowerCase()]);if(v){if(chosen.includes(v)||(selectedCategory==='Government'&&/(central|all india)/.test(v)))return true;const known=['bank','bank jobs','banking','teaching','teaching jobs','education','teacher','engineering','engineering jobs','railway','railways','railway jobs','rrb','police','defence','defense','police defence','police/defence','army','government','government jobs','govt','govt jobs','central government','central govt','all india govt','state government','state govt','state government jobs','private','private jobs','private sector'];if(known.includes(v))return false;}return categoryPattern.test(fields(entry));}):items;
+ const categoryFiltered=categoryPattern?items.filter(entry=>{const j=entry[1],v=String(j.category||j.categoryHi||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');const aliases={'bank':['bank','bank jobs','banking','bank government'],'teaching':['teaching','teaching jobs','education','teacher'],'engineering':['engineering','engineering jobs'],'railway':['railway','railways','railway jobs','rrb'],'police defence':['police','defence','defense','police defence','police/defence','army'],'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],'state government':['state government','state govt','state government jobs'],'private':['private','private jobs','private sector']};const chosen=(aliases[selectedCategory.toLowerCase()]||[selectedCategory.toLowerCase()]);const storedMatch=chosen.includes(v)||(selectedCategory==='Government'&&/(central|all india)/.test(v));return storedMatch||categoryPattern.test(fields(entry));}):items;
  const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
  const qualificationRules={
   '8th':/(\b8th\b|\b8 pass\b|class viii|class 8|eighth standard|middle pass)/i,
@@ -1613,12 +1613,13 @@ if(requestedDistrict){
  const qualificationFiltered=selectedQualification&&selectedQualification!=='All'?categoryFiltered.filter(entry=>{
   const j=normalizeJob(entry[1]),explicit=[j.qualification,j.qualificationHi].filter(Boolean).join(' ').trim();
   const normQual=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const qualificationText=explicit||inferQualification(j);
-  const normalized=normQual(qualificationText);
+  const normalized=normQual(explicit||inferQualification(j));
+  const allText=normQual(fields(entry));
   if(/(^| )(all qualifications|any qualification|any qualifications|all eligible candidates|all streams|any stream)( |$)/.test(normalized))return true;
   const wanted=qualificationAliases[selectedQualification.toLowerCase()]||[normQual(selectedQualification)];
   if(wanted.some(a=>a&&(' '+normalized+' ').includes(' '+a+' ')))return true;
-  return qualificationPattern?qualificationPattern.test(qualificationText||fields(entry)):false;
+  if(wanted.some(a=>a&&(' '+allText+' ').includes(' '+a+' ')))return true;
+  return qualificationPattern?qualificationPattern.test(fields(entry)):false;
  }):categoryFiltered;
 const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
