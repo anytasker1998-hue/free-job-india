@@ -1429,22 +1429,27 @@ function jobText(j,key){
 }
 function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
- const apply=getApplyUrl(j);
- const safeUrl=!!apply;
- const last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
+ const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
- return `<article class="job">
- <h3>${admin?escapeHtml(title):`<a href="${useStaticUrl?jobStaticUrl(id):jobDetailUrl(id)}">${escapeHtml(title)}</a>`}</h3>
- <div class="org">${escapeHtml(org)}</div>
- <p>📍 ${escapeHtml(location)}</p>
- ${j.qualification?`<p><b>Qualification:</b> ${escapeHtml(/^any$/i.test(String(j.qualification))?'All Qualifications':j.qualification)}</p>`:'' }
- ${j.category?`<p><b>Sector:</b> ${escapeHtml(j.category)}</p>`:'' }
- ${salary?`<p><b>💰 ${lang==='hi'?'वेतन':'Salary'}:</b> ${escapeHtml(salary)}</p>`:''}
- ${last?`<p class="job-meta">${lang==='hi'?'अंतिम तिथि':'Last Date'}: ${escapeHtml(last)}</p>`:''}
- ${details?`<details class="job-more"><summary>${lang==='hi'?'पूरी जानकारी देखें':'View full details'}</summary><div class="details formatted-details">${formatJobDetails(details)}</div></details>`:''}
- ${apply&&!isJobExpired(j)?(safeUrl?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'ऑनलाइन आवेदन करें':'Apply Online'}</a>`:`<p><b>Apply / Contact:</b> ${escapeHtml(apply)}</p>`):''}
- ${admin?`<button data-edit="${escapeHtml(id)}" type="button">Edit</button> <button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
+ const detailHref=useStaticUrl?jobStaticUrl(id):jobDetailUrl(id);
+ const label=(en,hi)=>lang==='hi'?hi:en;
+ return `<article class="job job-compact">
+  <h3>${admin?escapeHtml(title):`<a href="${detailHref}">${escapeHtml(title)}</a>`}</h3>
+  <div class="org">${escapeHtml(org)}</div>
+  <div class="job-compact-meta">
+   ${location?`<span>📍 ${escapeHtml(location)}</span>`:''}
+   ${j.qualification?`<span>🎓 ${escapeHtml(/^any$/i.test(String(j.qualification))?label('All qualifications','सभी योग्यताएँ'):j.qualification)}</span>`:''}
+   ${j.category?`<span>🏷️ ${escapeHtml(j.category)}</span>`:''}
+   ${salary?`<span>💰 ${escapeHtml(salary)}</span>`:''}
+   ${last?`<span>🗓️ ${label('Last date','अंतिम तिथि')}: ${escapeHtml(last)}</span>`:''}
+  </div>
+  <div class="job-card-actions">
+   ${!admin?`<a class="action job-more-link" href="${detailHref}">${label('More Details','और जानकारी')}</a>`:''}
+   ${apply&&!isJobExpired(j)?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">${label('Apply Online','ऑनलाइन आवेदन करें')}</a>`:''}
+   ${admin?`<button data-edit="${escapeHtml(id)}" type="button">Edit</button> <button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
+  </div>
+  ${admin&&details?`<details class="job-more"><summary>View full details</summary><div class="details formatted-details">${formatJobDetails(details)}</div></details>`:''}
  </article>`;
 }
 const SITE_URL='https://anytasker1998-hue.github.io/free-job-india/';
@@ -1642,7 +1647,25 @@ if(requestedDistrict){
  };
  const fields=([id,raw])=>{const j=normalizeJob(raw);return [j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply,j.applyUrl].join(' ');};
  const categoryPattern=categoryRules[selectedCategory];
- const categoryFiltered=categoryPattern?items.filter(entry=>{const j=entry[1],v=String(j.category||j.categoryHi||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');const aliases={'bank':['bank','bank jobs','banking','bank government'],'teaching':['teaching','teaching jobs','education','teacher'],'engineering':['engineering','engineering jobs'],'railway':['railway','railways','railway jobs','rrb'],'police defence':['police','defence','defense','police defence','police/defence','army'],'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],'state government':['state government','state govt','state government jobs'],'private':['private','private jobs','private sector']};const chosen=(aliases[selectedCategory.toLowerCase()]||[selectedCategory.toLowerCase()]);const storedMatch=chosen.includes(v)||(selectedCategory==='Government'&&/(central|all india)/.test(v));return storedMatch||categoryPattern.test(fields(entry));}):items;
+ // Category matching uses title, organisation and explicit category, not unrelated text deep in a description.
+ const categoryFiltered=categoryPattern?items.filter(entry=>{
+  const j=normalizeJob(entry[1]);
+  const categoryText=String(j.category||j.categoryHi||'').toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  const aliases={
+   'bank':['bank','bank jobs','banking','bank government'],
+   'teaching':['teaching','teaching jobs','education','teacher'],
+   'engineering':['engineering','engineering jobs'],
+   'railway':['railway','railways','railway jobs','rrb'],
+   'police defence':['police','defence','defense','police defence','police/defence','army'],
+   'government':['government','government jobs','govt','govt jobs','central government','central govt','all india govt'],
+   'state government':['state government','state govt','state government jobs'],
+   'private':['private','private jobs','private sector']
+  };
+  const key=selectedCategory.toLowerCase(),chosen=aliases[key]||[key];
+  const explicitMatch=chosen.includes(categoryText);
+  const searchable=[j.title,j.titleHi,j.org,j.orgHi,j.category,j.categoryHi].filter(Boolean).join(' ');
+  return explicitMatch||categoryPattern.test(searchable);
+ }):items;
  const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
  const qualificationRules={
   '8th':/(\b8th\b|\b8 pass\b|class viii|class 8|eighth standard|middle pass)/i,
@@ -2098,5 +2121,21 @@ document.addEventListener('fji-language-change',()=>{
 
 
 
+
+<style>
+/* Compact cards; complete recruitment information opens on its own detail page. */
+.job-compact{padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.job-compact h3{font-size:15px;line-height:1.35;margin:0 0 2px}
+.job-compact .org{font-size:12px;line-height:1.35}
+.job-compact-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;line-height:1.4;color:var(--muted)}
+.job-compact-meta span{overflow-wrap:anywhere}
+.job-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px}
+.job-card-actions .action{font-size:11px;padding:7px 10px;margin:0}
+.job-card-actions .job-more-link{background:#eaf1f8;color:#17365d;border:1px solid #cbd8e6}
+.job-card-actions .apply{background:var(--green);color:#fff}
+.job-compact .job-more{margin-top:6px}
+@media(max-width:600px){.jobs{grid-template-columns:1fr;gap:8px}.job-compact{padding:10px}.job-compact h3{font-size:14px}.job-card-actions .action{min-height:34px}}
+.theme-dark .job-card-actions .job-more-link{background:#263b56;color:#fff;border-color:#465a73}
+</style>
 </body>
 </html>
