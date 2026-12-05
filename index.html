@@ -1947,7 +1947,9 @@ $('postForm').addEventListener('submit',async e=>{
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const normalizedDate=validIsoDate(dateValue);
- if(missing.length||(applyValue&&!/^https?:\/\//i.test(applyValue))||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
+ let validApplyUrl=!applyValue;
+ if(applyValue){try{const parsedApplyUrl=new URL(applyValue);validApplyUrl=['http:','https:'].includes(parsedApplyUrl.protocol)&&!!parsedApplyUrl.hostname&&!parsedApplyUrl.username&&!parsedApplyUrl.password;}catch(_){validApplyUrl=false;}}
+ if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
  if(submitButton)submitButton.disabled=true;
