@@ -636,7 +636,7 @@ setLanguage(savedLanguage);
 <script>
 (function(){
  const body=document.body, themeBtn=document.getElementById('themeToggle');
- function applyTheme(mode){body.classList.toggle('theme-dark',mode==='dark');themeBtn.textContent=mode==='dark'?'◐ White Mode':'◐ Black Mode';try{localStorage.setItem('fji-theme',mode)}catch(e){}}
+ function applyTheme(mode){const dark=mode==='dark';body.classList.toggle('theme-dark',dark);themeBtn.textContent=dark?'◐ Light Mode':'◐ Dark Mode';themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeBtn.setAttribute('aria-pressed',String(dark));themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';try{localStorage.setItem('fji-theme',mode)}catch(e){}}
  let saved='light';try{saved=localStorage.getItem('fji-theme')||'light'}catch(e){} applyTheme(saved);
  themeBtn.addEventListener('click',()=>applyTheme(body.classList.contains('theme-dark')?'light':'dark'));
 
@@ -1122,9 +1122,7 @@ setLanguage(savedLanguage);
   document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');
   document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));
  });
- // Keep the resource panel language in sync with the header selector.
- document.getElementById('langEn').addEventListener('click',()=>{currentLang='en';});
- document.getElementById('langHi').addEventListener('click',()=>{currentLang='hi';});
+ // Resource language is synchronized by the fji-language-change event above.
 })();
 </script>
 <script>
