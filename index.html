@@ -1647,6 +1647,8 @@ function formatJobDetails(value){
  raw=raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g,'\n');
  raw=raw.replace(/(?<!&)\s+(?=(?:Detailed Notification & Online Application Start Date|Last Date to Apply Online & Fee Payment|Employment News \/ Rozgar Samachar Date|Online Computer-Based Test \(CBT\) Date|Short Notification Released|Notification Release Date|Eligibility, Qualification, Age Limit & Fee|Selection Process & Exam Schedule|Post-wise Vacancies|Post Name|Cadre & Panel Year|Total Vacancies|Advertisement No\.?|Application Mode|Important Dates & Schedule|Important Dates|Educational Qualification|Category-wise Reservation|Application Fee|Age Cut-Off Date|Age Relaxation|Preferred Qualifications|Contract Terms & Conditions|Contract Period|Exam \/ Interview Date|Selection Process|How to Apply Online|How to Apply|Important Links|Note)\s*[:：])/g,'\n');
  raw=raw.replace(/\s*[•●▪◆]\s*/g,'\n• ');
+ const englishHeadings={'आवेदन प्रक्रिया':'Application Process','महत्वपूर्ण तिथियां':'Important Dates','महत्वपूर्ण तिथियाँ':'Important Dates','उपलब्ध पद एवं श्रेणीवार विवरण':'Available Posts & Grade Structure','रिक्तियों का विवरण':'Vacancy Details','पद-वार रिक्तियाँ':'Post-wise Vacancies','शैक्षणिक योग्यता':'Educational Qualification','योग्यता':'Eligibility Criteria','आयु सीमा':'Age Limit','आवेदन शुल्क':'Application Fee','चयन प्रक्रिया':'Selection Process','ऑनलाइन आवेदन कैसे करें':'How to Apply Online','आवश्यक दस्तावेज':'Documents Required','वेतन':'Salary','वेतनमान':'Pay Scale','परीक्षा पैटर्न':'Exam Pattern','पाठ्यक्रम':'Syllabus','महत्वपूर्ण लिंक':'Important Links','महत्वपूर्ण सूचना':'Important Note','भर्ती का विवरण':'Recruitment Overview','कुल पद':'Total Vacancies','पद का नाम':'Post Name','आवेदन की अंतिम तिथि':'Last Date to Apply'}; 
+ const displayHeading=value=>!isHindiSelected()?(englishHeadings[String(value||'').trim()]||value):value;
  const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^[-*•●▪◆]$/.test(x));
  const html=[];
  let listType='';
@@ -1667,10 +1669,10 @@ function formatJobDetails(value){
   if(pair&&/\bhttps?$/i.test(pair[1].trim()))pair=null;
   if(markdownHeading||labels.some(h=>h.toLowerCase()===headingText.toLowerCase())){
    flushList();
-   html.push('<h3 class="detail-heading">'+inline(headingText)+'</h3>');
+   html.push('<h3 class="detail-heading">'+inline(displayHeading(headingText))+'</h3>');
   }else if(pair&&labels.some(h=>h.toLowerCase()===pair[1].trim().toLowerCase())){
    flushList();
-   html.push('<h3 class="detail-heading">'+inline(pair[1])+'</h3><p>'+inline(pair[2])+'</p>');
+   html.push('<h3 class="detail-heading">'+inline(displayHeading(pair[1]))+'</h3><p>'+inline(pair[2])+'</p>');
   }else if(bullet||numbered){
    const nextType=numbered?'ol':'ul';
    if(listType!==nextType){flushList();html.push(nextType==='ol'?'<ol class="detail-list">':'<ul class="detail-list">');listType=nextType;}
