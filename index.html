@@ -1976,6 +1976,24 @@ function fjiEmergencyExam(box, type){
   function start(){draw();timer=setInterval(()=>{if(done)return;left=Math.max(0,left-1);const el=box.querySelector('#fjiExamClock');if(el)el.textContent=clock(left);if(left===0)finish();},1000);}
   instructions();
 }
+function fjiRenderResourceFallback(type, box, title){
+  const en=document.documentElement.lang==='en';
+  const labels={daily:en?'Daily Quiz':'डेली क्विज',mock:en?'Free Mock Test':'मुफ्त मॉक टेस्ट',eligibility:en?'Eligibility':'योग्यता',syllabus:en?'Syllabus':'सिलेबस',pattern:en?'Exam Pattern':'परीक्षा पैटर्न',selection:en?'Selection Process':'चयन प्रक्रिया',papers:en?'Previous Papers':'पिछले प्रश्नपत्र'};
+  if(title)title.textContent=labels[type]||labels.mock;
+  if(type==='daily'||type==='mock'){
+    if(typeof fjiEmergencyExam==='function'){fjiEmergencyExam(box,type);return;}
+    box.innerHTML='<p role="alert">'+(en?'Practice test is temporarily unavailable. Please refresh the page.':'अभ्यास टेस्ट अभी उपलब्ध नहीं है। कृपया पेज Refresh करें।')+'</p>';return;
+  }
+  const info={
+    eligibility:en?'Check the age limit, educational qualification, nationality, category relaxation and required certificates in the latest official notification.':'आयु सीमा, शैक्षणिक योग्यता, राष्ट्रीयता, श्रेणी छूट और जरूरी प्रमाणपत्र नवीनतम आधिकारिक नोटिफिकेशन में जाँचें।',
+    syllabus:en?'Prepare reasoning, mathematics, language, general awareness and post-specific subjects as listed in the official syllabus.':'आधिकारिक सिलेबस के अनुसार रीजनिंग, गणित, भाषा, सामान्य जागरूकता और पद-विशिष्ट विषयों की तैयारी करें।',
+    pattern:en?'Confirm question count, duration, marks, negative marking, sections and qualifying stages from the current notification.':'वर्तमान नोटिफिकेशन से प्रश्नों की संख्या, समय, अंक, नेगेटिव मार्किंग, सेक्शन और क्वालिफाइंग चरण की पुष्टि करें।',
+    selection:en?'Selection may include a written/CBT exam, skill or physical test, document verification and medical examination depending on the post.':'पद के अनुसार चयन में लिखित/CBT परीक्षा, स्किल या शारीरिक परीक्षा, दस्तावेज़ सत्यापन और मेडिकल परीक्षण हो सकता है।',
+    papers:en?'Use official exam-authority websites for question papers, response sheets and answer keys. Availability and access periods vary by exam.':'प्रश्नपत्र, Response Sheet और Answer Key के लिए संबंधित परीक्षा प्राधिकरण की आधिकारिक वेबसाइट देखें। उपलब्धता और समय-सीमा परीक्षा के अनुसार बदलती है।'
+  };
+  const links=[['SSC','https://ssc.gov.in/home/archives'],['Railway Recruitment Board','https://rrbbbs.gov.in/notice.php'],['IBPS','https://www.ibps.in/'],['SBI Careers','https://sbi.bank.in/web/careers/current-openings1'],['Odisha D.El.Ed / CT','https://scert.samsodisha.gov.in/']];
+  box.innerHTML='<section class="exam-instructions"><h3>'+labels[type]+'</h3><p>'+info[type]+'</p><p>'+(en?'Always verify details in the latest official notification.':'हमेशा नवीनतम आधिकारिक नोटिफिकेशन से जानकारी की पुष्टि करें।')+'</p>'+(type==='papers'?'<h4>'+(en?'Official resources':'आधिकारिक संसाधन')+'</h4><ul>'+links.map(x=>'<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a></li>').join('')+'</ul>':'')+'</section>';
+}
 document.addEventListener('click',function(event){
   const target=event.target;
   const button=target&&target.closest?target.closest('button[data-resource]'):null;
@@ -1986,24 +2004,17 @@ document.addEventListener('click',function(event){
   const home=document.getElementById('homePage');
   const title=document.getElementById('resourceTitle');
   const body=document.getElementById('resourceBody');
+  if(home)home.classList.add('hidden');
+  document.getElementById('postPage')?.classList.add('hidden');
+  document.getElementById('adminPage')?.classList.add('hidden');
+  if(page)page.classList.remove('hidden');
   try{
-    if(typeof window.__fjiShowResource==='function'){
-      window.__fjiShowResource(button.dataset.resource);
-    }else{
-      if(home)home.classList.add('hidden');
-      document.getElementById('postPage')?.classList.add('hidden');
-      document.getElementById('adminPage')?.classList.add('hidden');
-      if(page)page.classList.remove('hidden');
-      if(title)title.textContent=document.documentElement.lang==='en'?'Free Mock Test':'मुफ्त मॉक टेस्ट';
-      if(body)body.innerHTML='<p role="alert">Mock Test लोड नहीं हो पाया। कृपया पेज Refresh करें।</p>';
-    }
+    if(typeof window.__fjiShowResource==='function')window.__fjiShowResource(button.dataset.resource);
+    else fjiRenderResourceFallback(button.dataset.resource,body,title);
+    if(body&&!body.innerHTML.trim())fjiRenderResourceFallback(button.dataset.resource,body,title);
   }catch(error){
-    if(page)page.classList.remove('hidden');
-    if(title)title.textContent=document.documentElement.lang==='en'?'Free Mock Test':'मुफ्त मॉक टेस्ट';
-    const detail=String(error&&error.message?error.message:error||'Unknown error').slice(0,240);
-    if(body)body.innerHTML='<p role="alert">Mock Test लोड नहीं हुआ। तकनीकी कारण: <code></code></p>';
-    const detailNode=body&&body.querySelector('code');if(detailNode)detailNode.textContent=detail;
-    console.error('Free Job India resource navigation error:',error);
+    console.error('Free Job India resource error:',error);
+    fjiRenderResourceFallback(button.dataset.resource,body,title);
   }
 },true);
 </script>
