@@ -2009,12 +2009,13 @@ function jobStaticUrl(id){return SITE_URL+'jobs/'+encodeURIComponent(id)+'/';}
 function jobPostingJsonLd(j,id){
  j=normalizeJob(j);
  const title=cleanText(j.title),org=cleanText(j.org),location=cleanText(j.location),last=getJobLastDate(j);
- if(!title||!org||!location||!last||isJobExpired(j))return null;
+ const description=formatJobDetails(j.details);
+ if(!title||!org||!location||!description||!last||isJobExpired(j))return null;
  const posted=jobCreatedAt(j)?new Date(jobCreatedAt(j)).toISOString():'';
  if(!posted)return null;
  const data={
   '@context':'https://schema.org/','@type':'JobPosting','title':title,
-  'description':cleanText(j.details)||title,
+  'description':description,
   'datePosted':posted,'validThrough':last+'T23:59:00+05:30',
   'hiringOrganization':{'@type':'Organization','name':org},
   'educationRequirements':cleanText(j.qualification)||undefined,
