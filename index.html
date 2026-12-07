@@ -1800,18 +1800,22 @@ function renderQuiz(box,type){
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const baseTotal=type==='daily'?10:100;
   const examPatterns={
-    sscCglCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CGL Tier-I 2026'},
-    sscChslCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CHSL Tier-I 2026'},
-    sscGdCategory:{questions:80,minutes:60,marksPerQuestion:2,negative:0.25,label:'SSC GD'},
-    sscMtsCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'SSC MTS practice sample (official two-session scoring not yet modelled)'},
-    railNtpcCategory:{questions:100,minutes:90,marksPerQuestion:1,negative:1/3,label:'RRB NTPC CBT-I'},
-    railGroupDCategory:{questions:100,minutes:90,marksPerQuestion:1,negative:1/3,label:'RRB Group D CBT'},
-    railAlpCategory:{questions:75,minutes:60,marksPerQuestion:1,negative:1/3,label:'RRB ALP CBT-I 2026'},
-    ibpsPoCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'IBPS PO Prelims 2026'},
-    ibpsClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'IBPS Clerk Prelims'},
-    sbiPoCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI PO Prelims'},
-    sbiClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI Clerk Prelims'},
-    ctCategory:{questions:90,minutes:90,marksPerQuestion:1,negative:0.25,label:'Odisha CT / D.El.Ed practice'}
+    sscCglCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CGL Tier-I 2026 practice sample; sectional timing not modelled'},
+    sscChslCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CHSL Tier-I 2026 practice sample; sectional timing not modelled'},
+    sscGdCategory:{questions:80,minutes:60,marksPerQuestion:2,negative:0.25,label:'SSC GD practice sample'},
+    sscMtsCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'SSC MTS practice sample; official two-session pattern not modelled'},
+    railNtpcCategory:{questions:100,minutes:90,marksPerQuestion:1,negative:1/3,label:'RRB NTPC CBT-I practice sample'},
+    railGroupDCategory:{questions:100,minutes:90,marksPerQuestion:1,negative:1/3,label:'RRB Group D CBT practice sample'},
+    railAlpCategory:{questions:75,minutes:60,marksPerQuestion:1,negative:1/3,label:'RRB ALP CBT-I practice sample'},
+    railTechnicianCategory:{questions:100,minutes:90,marksPerQuestion:1,negative:1/3,label:'RRB Technician practice sample; check post-specific CEN'},
+    ibpsPoCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'IBPS PO Prelims practice sample; sectional timing not modelled'},
+    ibpsClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'IBPS Clerk Prelims practice sample; sectional timing not modelled'},
+    sbiPoCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI PO Prelims practice sample; sectional timing not modelled'},
+    sbiClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI Clerk Prelims practice sample; sectional timing not modelled'},
+    ctCategory:{questions:90,minutes:90,marksPerQuestion:1,negative:0,label:'Odisha CT / D.El.Ed practice sample; verify current SCERT brochure'},
+    opscPrelimsCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'OPSC practice sample; official paper pattern varies by recruitment'},
+    osscCglCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'OSSC CGL practice sample; verify current recruitment notice'},
+    odishaPoliceCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Odisha Police practice sample; verify current recruitment notice'}
   };
   const getPattern=cat=>examPatterns[cat]||{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Practice sample'};
   const sharedPracticeQuestions=[
@@ -1890,14 +1894,14 @@ function renderQuiz(box,type){
   const getTotal=cat=>Math.min(type==='daily'?10:getPattern(cat).questions,getPool(cat).length);
   box.innerHTML='<p class="resource-intro">'+L.intro+'</p><label>'+t('chooseExam')+' <select id="examCategory">'+opts+'</select></label><div id="examStart" class="exam-instructions"><h3>📋 '+L.rules+'</h3><ul><li>'+(en?'Read each question carefully.':'हर प्रश्न ध्यान से पढ़ें।')+'</li><li>'+(en?'Choose one option for each question.':'हर प्रश्न के लिए एक विकल्प चुनें।')+'</li><li>'+(en?'Use the palette to move between questions.':'Question Palette से प्रश्न बदलें।')+'</li><li>'+(en?'Mark questions for review and return later.':'बाद में देखने के लिए प्रश्न को Review में रखें।')+'</li><li id="examNegativeNote"></li><li>'+(en?'The test auto-submits when time ends.':'समय पूरा होने पर परीक्षा अपने आप जमा होगी।')+'</li></ul><p class="small">'+(en?'Practice only. Check the latest SCERT Odisha 2026–28 admission brochure for the current official pattern.':'यह केवल अभ्यास टेस्ट है। वर्तमान आधिकारिक पैटर्न के लिए SCERT Odisha का नवीनतम 2026–28 प्रवेश ब्रोशर देखें।')+'</p><div class="exam-meta"><div><b id="examQuestionCount">'+baseTotal+'</b>'+L.questions+'</div><div><b id="examTimeCount">'+baseTotal+'</b> min</div><div><b id="examMarkCount">'+baseTotal+'</b>'+L.marks+'</div></div><button id="startQuiz" type="button">'+L.start+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
   document.getElementById('examCategory').value='sscCglCategory';
-  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,p=getPattern(cat),n=getTotal(cat),available=getPool(cat).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examTimeCount').textContent=type==='daily'?10:p.minutes;document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
+  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,p=getPattern(cat),n=getTotal(cat),available=getPool(cat).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=type==='daily'?10:Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
   document.getElementById('examCategory').addEventListener('change',updateExamMeta);updateExamMeta();
   document.getElementById('startQuiz').onclick=()=>{
     const cat=document.getElementById('examCategory').value,pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
     let pool=getPool(cat);
     if(type==='daily'){const day=Math.floor(Date.now()/86400000);pool=pool.slice(day%pool.length).concat(pool.slice(0,day%pool.length));}
     const shuffled=pool.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}const paper=shuffled.slice(0,getTotal(cat)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
-    let idx=0,left=(type==='daily'?10:pattern.minutes)*60,ended=false,timer=null;
+    const allottedMinutes=type==='daily'?10:Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
     const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     document.getElementById('examStart').classList.add('hidden');
