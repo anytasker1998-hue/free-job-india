@@ -143,7 +143,7 @@ function pageFor(id, job, duplicateOf = "") {
   if (last) schema.validThrough = last + "T23:59:00+05:30";
   if (apply) schema.directApply = true;
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
-  const schemaAllowed = !!(title && org && location && posted && last && !expired && !duplicateOf);
+  const schemaAllowed = !!(title && org && location && detailsRaw && posted && last && !expired && !duplicateOf);
   const html = `<!doctype html>
 <html lang="en">
 <head>
