@@ -870,7 +870,7 @@ const staticLanguageText = {
 };
 function applyStaticLanguage(lang,root=document.body){
  const source=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
- const normalize=value=>String(value||"").replace(/\\s+/g," ").trim().toLocaleLowerCase();
+ const normalize=value=>String(value||"").replace(/\s+/g," ").trim().toLocaleLowerCase();
  const dict=new Map(Object.entries(source).map(([key,value])=>[normalize(key),value]));
  const translate=value=>{const key=normalize(value);return dict.has(key)?dict.get(key):null;};
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
