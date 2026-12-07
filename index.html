@@ -1151,8 +1151,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
   {q:"Choose the correct passive voice: 'They completed the work.' | सही कर्मवाच्य चुनें: 'They completed the work.'",o:["The work is completed by them.","The work was completed by them.","The work has completed by them.","The work had been completing by them."],a:1},
   {q:"Which schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha? | भारतीय संविधान की कौन-सी अनुसूची राज्यसभा में सीटों के आवंटन से संबंधित है?",o:["Second Schedule","Fourth Schedule","Fifth Schedule","Seventh Schedule"],a:1},
   {q:"The Battle of Plassey was fought in which year? | प्लासी का युद्ध किस वर्ष लड़ा गया था?",o:["1757","1761","1764","1773"],a:0},
-  {q:"Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस है?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:2}
- ];
+  {q:"Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस है?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:2},
    {q:"A shopkeeper marks an article 25% above cost price and gives a 10% discount. Find the profit percentage. | एक दुकानदार वस्तु का अंकित मूल्य लागत से 25% अधिक रखता है और 10% छूट देता है। लाभ प्रतिशत ज्ञात करें।",o:["10%","12.5%","15%","17.5%"],a:1,e:"Let cost price be 100. Marked price = 125; after 10% discount, selling price = 112.5. Profit = 12.5%."},
   {q:"If the average of five numbers is 28 and four numbers total 106, find the fifth number. | पाँच संख्याओं का औसत 28 है और चार संख्याओं का योग 106 है। पाँचवीं संख्या ज्ञात करें।",o:["32","34","36","38"],a:1,e:"Total of five numbers = 5 × 28 = 140. Fifth number = 140 − 106 = 34."},
   {q:"A train running at 54 km/h crosses a 150 m platform in 20 seconds. Find the train's length. | 54 किमी/घंटा की गति से चलती ट्रेन 150 मीटर के प्लेटफॉर्म को 20 सेकंड में पार करती है। ट्रेन की लंबाई ज्ञात करें।",o:["120 m","140 m","150 m","180 m"],a:2,e:"54 km/h = 15 m/s. Distance in 20 seconds = 15 × 20 = 300 m. Train length = 300 − 150 = 150 m."},
@@ -1165,7 +1164,8 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
   {q:"The 73rd Constitutional Amendment is primarily related to: | 73वाँ संविधान संशोधन मुख्य रूप से किससे संबंधित है?",o:["Municipalities","Panchayati Raj institutions","Fundamental Duties","GST"],a:1,e:"The 73rd Amendment gave constitutional status to Panchayati Raj institutions and added Part IX."},
   {q:"A person buys 12 pens for ₹180 and sells each pen for ₹18. Find the profit percentage. | एक व्यक्ति 12 पेन ₹180 में खरीदता है और प्रत्येक पेन ₹18 में बेचता है। लाभ प्रतिशत ज्ञात करें।",o:["10%","15%","20%","25%"],a:2,e:"Cost per pen = ₹180 ÷ 12 = ₹15. Profit per pen = ₹3. Profit percentage = (3 ÷ 15) × 100 = 20%."},
   {q:"Which of the following is the SI unit of electric current? | विद्युत धारा की SI इकाई क्या है?",o:["Volt","Ohm","Ampere","Watt"],a:2,e:"Electric current is measured in ampere (A), the SI base unit of electric current."},
-const sscChslQuestions=[
+ ];
+ const sscChslQuestions=[
   {q:"Simplify: 36 ÷ 6 × 3. | सरल करें: 36 ÷ 6 × 3।",o:["2","6","18","108"],a:2},
   {q:"Choose the synonym of 'Brief'. | 'Brief' का समानार्थी चुनें।",o:["Short","Long","Late","Wide"],a:0},
   {q:"Which key is used to refresh a webpage? | वेबपेज रीफ्रेश करने के लिए कौन-सी कुंजी उपयोग होती है?",o:["F1","F2","F5","F12"],a:2},
@@ -1175,12 +1175,12 @@ const sscChslQuestions=[
   {q:"Which vitamin is produced in the skin in sunlight? | धूप में त्वचा में कौन-सा विटामिन बनता है?",o:["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],a:3},
   {q:"Complete the series: 2, 6, 12, 20, 30, __ | श्रेणी पूरी करें।",o:["36","40","42","44"],a:2},
   {q:"Who founded the Maurya Empire? | मौर्य साम्राज्य की स्थापना किसने की?",o:["Ashoka","Chandragupta Maurya","Bindusara","Harsha"],a:1},
-  {q:"Choose the correctly punctuated sentence. | सही विराम-चिह्न वाला वाक्य चुनें।",o:["What a beautiful day!","What a beautiful day?","What a beautiful day,","What a beautiful day;"],a:0}
+  {q:"Choose the correctly punctuated sentence. | सही विराम-चिह्न वाला वाक्य चुनें।",o:["What a beautiful day!","What a beautiful day?","What a beautiful day,","What a beautiful day;"],a:0},
    {"q":"Choose the correct synonym of 'Abundant'. | 'Abundant' का सही समानार्थी चुनें।","o":["Scarce","Plentiful","Empty","Limited"],"a":1,"e":"Abundant means available in large quantities; plentiful is its synonym."},
   {"q":"If 3x + 7 = 28, find x. | यदि 3x + 7 = 28, तो x ज्ञात करें।","o":["5","6","7","8"],"a":2,"e":"Subtract 7 from both sides: 3x = 21; divide by 3, so x = 7."},
   {"q":"Find the missing term: 4, 9, 19, 39, __. | लुप्त पद ज्ञात करें।","o":["59","69","79","89"],"a":2,"e":"Each term is multiplied by 2 and then 1 is added: 39 × 2 + 1 = 79."},
   {"q":"The plural of 'criterion' is: | 'Criterion' का बहुवचन क्या है?","o":["Criterions","Criteria","Criterias","Criterion"],"a":1,"e":"Criterion is a Greek-derived noun; its standard plural form is criteria."},
-  {"q":"A sum becomes ₹1,320 at 5% simple interest in 2 years. Find the principal. | 5% साधारण ब्याज से 2 वर्ष बाद राशि ₹1,320 है। मूलधन ज्ञात करें।","o":["₹1,100","₹1,150","₹1,200","₹1,250"],"a":2,"e":"Amount = P(1 + 0.05 × 2) = 1.10P. Therefore P = 1260 ÷ 1.10, approximately ₹1,145.45; none of the options is exact."},
+  {"q":"A sum becomes ₹1,320 at 5% simple interest in 2 years. Find the principal. | 5% साधारण ब्याज से 2 वर्ष बाद राशि ₹1,320 है। मूलधन ज्ञात करें।","o":["₹1,100","₹1,150","₹1,200","₹1,250"],"a":2,"e":"Amount = P(1 + 0.05 × 2) = 1.10P. Therefore P = ₹1,320 ÷ 1.10 = ₹1,200."},
 ];
  const sscMtsQuestions=[
   {q:"How many sides does a hexagon have? | षट्भुज की कितनी भुजाएँ होती हैं?",o:["5","6","7","8"],a:1},
@@ -1192,7 +1192,7 @@ const sscChslQuestions=[
   {q:"Which is the largest ocean? | सबसे बड़ा महासागर कौन-सा है?",o:["Atlantic","Indian","Arctic","Pacific"],a:3},
   {q:"The process by which plants make food is called: | पौधों द्वारा भोजन बनाने की प्रक्रिया कहलाती है:",o:["Respiration","Photosynthesis","Transpiration","Digestion"],a:1},
   {q:"Find the odd one out. | अलग शब्द चुनें।",o:["Apple","Mango","Carrot","Banana"],a:2},
-  {q:"How many minutes are there in 2.5 hours? | 2.5 घंटे में कितने मिनट होते हैं?",o:["120","130","150","180"],a:2}
+  {q:"How many minutes are there in 2.5 hours? | 2.5 घंटे में कितने मिनट होते हैं?",o:["120","130","150","180"],a:2},
    {"q":"Which is the smallest prime number? | सबसे छोटी अभाज्य संख्या कौन-सी है?","o":["0","1","2","3"],"a":2,"e":"2 is the smallest prime number and the only even prime number."},
   {"q":"A clock shows 3:00. What is the angle between its hands? | घड़ी में 3:00 बजे दोनों सुइयों के बीच कोण कितना है?","o":["60°","90°","120°","180°"],"a":1,"e":"At 3:00 the minute hand is at 12 and the hour hand at 3; the angle is 90°."},
   {"q":"Which planet is known as the Red Planet? | किस ग्रह को लाल ग्रह कहा जाता है?","o":["Venus","Mars","Jupiter","Mercury"],"a":1,"e":"Mars appears reddish due to iron oxide on its surface."},
@@ -1427,7 +1427,7 @@ const sscChslQuestions=[
   {q:"Who is known as the Father of the Indian Constitution? | भारतीय संविधान के जनक किसे कहा जाता है?",o:["Mahatma Gandhi","Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],a:1},
   {q:"Choose the synonym of 'Rapid'. | 'Rapid' का समानार्थी चुनें।",o:["Slow","Quick","Weak","Late"],a:1},
   {q:"A person faces north and turns right. Which direction is he facing? | उत्तर की ओर खड़ा व्यक्ति दाएँ मुड़े तो किस दिशा में होगा?",o:["West","South","East","North"],a:2},
-  {q:"What is the chemical symbol of sodium? | सोडियम का रासायनिक संकेत क्या है?",o:["So","Sd","Na","S"],a:2}
+  {q:"What is the chemical symbol of sodium? | सोडियम का रासायनिक संकेत क्या है?",o:["So","Sd","Na","S"],a:2},
    {"q":"A 180 m train crosses a pole in 12 seconds. Its speed is: | 180 मीटर लंबी ट्रेन 12 सेकंड में खंभा पार करती है। गति क्या है?","o":["45 km/h","54 km/h","60 km/h","72 km/h"],"a":1,"e":"Speed = 180/12 = 15 m/s. Converting to km/h: 15 × 18/5 = 54 km/h."},
   {"q":"Which is the largest gland in the human body? | मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?","o":["Pancreas","Thyroid","Liver","Pituitary"],"a":2,"e":"The liver is the largest gland in the human body."},
   {"q":"The headquarters of Indian Railways is in: | भारतीय रेलवे का मुख्यालय कहाँ है?","o":["Mumbai","New Delhi","Kolkata","Chennai"],"a":1,"e":"The Railway Board and Ministry of Railways are headquartered in New Delhi."},
@@ -1444,7 +1444,7 @@ const sscChslQuestions=[
   {q:"Which is the largest planet in our solar system? | सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",o:["Earth","Saturn","Jupiter","Mars"],a:2},
   {q:"A train travels 90 km in 1.5 hours. Speed is: | ट्रेन 1.5 घंटे में 90 किमी चलती है। गति?",o:["45 km/h","50 km/h","60 km/h","75 km/h"],a:2},
   {q:"Which part of the plant absorbs water? | पौधे का कौन-सा भाग पानी सोखता है?",o:["Leaf","Flower","Root","Stem"],a:2},
-  {q:"How many sides does a hexagon have? | षट्भुज की कितनी भुजाएँ होती हैं?",o:["5","6","7","8"],a:1}
+  {q:"How many sides does a hexagon have? | षट्भुज की कितनी भुजाएँ होती हैं?",o:["5","6","7","8"],a:1},
    {"q":"What is the SI unit of force? | बल की SI इकाई क्या है?","o":["Joule","Newton","Watt","Pascal"],"a":1,"e":"Force is measured in newtons (N), named after Isaac Newton."},
   {"q":"Which vitamin deficiency causes scurvy? | किस विटामिन की कमी से स्कर्वी होता है?","o":["Vitamin A","Vitamin B1","Vitamin C","Vitamin D"],"a":2,"e":"Scurvy results from vitamin C deficiency, which affects collagen formation."},
   {"q":"A number is increased by 20% and becomes 240. The original number is: | किसी संख्या में 20% वृद्धि करने पर 240 मिलता है। मूल संख्या क्या है?","o":["180","190","200","220"],"a":2,"e":"Let the original number be x. 1.2x = 240, so x = 200."},
@@ -1461,7 +1461,7 @@ const sscChslQuestions=[
   {q:"Which metal is liquid at room temperature? | कमरे के तापमान पर कौन-सी धातु तरल होती है?",o:["Iron","Mercury","Copper","Aluminium"],a:1},
   {q:"The unit of power is: | शक्ति की इकाई?",o:["Joule","Newton","Watt","Pascal"],a:2},
   {q:"If voltage is 12 V and resistance is 4 Ω, current is: | 12 V वोल्टेज और 4 Ω प्रतिरोध हो तो धारा?",o:["2 A","3 A","4 A","6 A"],a:1},
-  {q:"Which material is a good electrical insulator? | अच्छा विद्युत कुचालक कौन-सा है?",o:["Copper","Aluminium","Rubber","Silver"],a:2}
+  {q:"Which material is a good electrical insulator? | अच्छा विद्युत कुचालक कौन-सा है?",o:["Copper","Aluminium","Rubber","Silver"],a:2},
    {"q":"Ohm is the unit of: | ओम किसकी इकाई है?","o":["Current","Voltage","Resistance","Power"],"a":2,"e":"Electrical resistance is measured in ohms (Ω)."},
   {"q":"Which device converts electrical energy into mechanical energy? | कौन-सा उपकरण विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलता है?","o":["Generator","Electric motor","Transformer","Rectifier"],"a":1,"e":"An electric motor converts electrical energy into mechanical motion."},
   {"q":"The frequency of AC supply in India is: | भारत में AC सप्लाई की आवृत्ति कितनी है?","o":["40 Hz","50 Hz","60 Hz","100 Hz"],"a":1,"e":"The standard mains AC frequency in India is 50 hertz."},
@@ -1478,7 +1478,7 @@ const sscChslQuestions=[
   {q:"Which simple machine is used in a pulley system? | पुली किस सरल मशीन का उदाहरण है?",o:["Lever","Wheel and axle","Pulley","Inclined plane"],a:2},
   {q:"A 100 W bulb uses how much energy in 1 hour? | 100 W बल्ब 1 घंटे में कितनी ऊर्जा उपयोग करता है?",o:["0.01 kWh","0.1 kWh","1 kWh","10 kWh"],a:1},
   {q:"Which instrument measures temperature? | तापमान मापने का यंत्र?",o:["Barometer","Thermometer","Ammeter","Altimeter"],a:1},
-  {q:"What is the full form of AC in electricity? | बिजली में AC का पूरा नाम?",o:["Active Current","Alternating Current","Applied Charge","Automatic Circuit"],a:1}
+  {q:"What is the full form of AC in electricity? | बिजली में AC का पूरा नाम?",o:["Active Current","Alternating Current","Applied Charge","Automatic Circuit"],a:1},
    {"q":"Which component stores electric charge? | कौन-सा घटक विद्युत आवेश संचित करता है?","o":["Resistor","Capacitor","Fuse","Inductor"],"a":1,"e":"A capacitor stores electric charge and energy in an electric field."},
   {"q":"A fuse is connected in which wire of a single-phase circuit? | सिंगल-फेज सर्किट में फ्यूज किस तार में जोड़ा जाता है?","o":["Neutral","Earth","Live","Either wire"],"a":2,"e":"A fuse is placed in the live wire so that it disconnects the supply when it blows."},
   {"q":"The unit of electrical power is: | विद्युत शक्ति की इकाई क्या है?","o":["Ampere","Volt","Watt","Ohm"],"a":2,"e":"Electrical power is measured in watts (W)."},
