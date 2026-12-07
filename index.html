@@ -1322,7 +1322,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     selection:['Selection Process','चयन प्रक्रिया','selectionText'],
     papers:['Previous Papers','पिछले प्रश्नपत्र','papersText']
    };
-   if(type==='mock'||type==='daily'){title.textContent=type==='mock'?t('mockTitle'):t('dailyTitle');renderQuiz(box,type);return;}
+   if(type==='mock'||type==='daily'){title.textContent=labels[currentLang==='en'?'en':'hi'][type];renderQuiz(box,type);return;}
    const item=content[type];
    title.textContent=currentLang==='en'?item[0]:item[1];
    const categories=['ctCategory','sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','policeCategory','teachCategory','pscCategory','odishaCategory','otherCategory'];
@@ -2869,7 +2869,6 @@ document.addEventListener('fji-language-change',()=>{
    ['How do I report incorrect information?','Contact us by Email or WhatsApp with the job title and official notification link.']
   ]
  };
- window.__fjiShowResource=showResource;
 
  function render(){
   const en=document.documentElement.lang==='en';
