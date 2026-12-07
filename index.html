@@ -1781,7 +1781,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
 
 
 function renderQuiz(box,type){
-  const keys=['generalCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','railCategory','bankCategory','policeCategory','teachCategory','pscCategory','odishaCategory','ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','otherCategory'];
+  const keys=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
   const opts=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
   const en=currentLang==='en';
   const L=en?{intro:'Computer-based practice examination',rules:'Candidate Instructions',start:'Start Exam',time:'Time',questions:'Questions',marks:'Total Marks',q:'Question',prev:'Previous',next:'Save & Next',mark:'Mark for Review',unmark:'Remove Review',submit:'Submit Test',confirm:'Submit your test now?',answered:'Answered',blank:'Not Answered',review:'Marked for Review',done:'Test Submitted',correct:'Correct',wrong:'Incorrect',unanswered:'Unanswered',accuracy:'Accuracy',your:'Your answer',right:'Correct answer',none:'Not answered',retry:'Try Again',back:'Back to Resources'}:{intro:'कंप्यूटर आधारित अभ्यास परीक्षा',rules:'परीक्षार्थी के लिए निर्देश',start:'परीक्षा शुरू करें',time:'समय',questions:'प्रश्न',marks:'कुल अंक',q:'प्रश्न',prev:'पिछला',next:'सेव करें और आगे बढ़ें',mark:'Review के लिए रखें',unmark:'Review हटाएँ',submit:'परीक्षा जमा करें',confirm:'क्या आप परीक्षा जमा करना चाहते हैं?',answered:'उत्तर दिए',blank:'बिना उत्तर',review:'Review के लिए चिह्नित',done:'परीक्षा जमा हो गई',correct:'सही',wrong:'गलत',unanswered:'बिना उत्तर',accuracy:'सटीकता',your:'आपका उत्तर',right:'सही उत्तर',none:'उत्तर नहीं दिया',retry:'फिर से प्रयास करें',back:'संसाधनों पर जाएँ'};
@@ -1867,20 +1867,13 @@ function renderQuiz(box,type){
     {q:"If a bank's cash reserve ratio rises, banks generally have: | CRR बढ़ने पर बैंकों के पास सामान्यतः क्या होता है?",o:["More funds to lend","Less funds available to lend","No change in reserves","No deposit liabilities"],a:1},
     {q:"Which document records a company's financial position on a date? | किसी तारीख पर कंपनी की वित्तीय स्थिति कौन-सा विवरण दिखाता है?",o:["Cash book","Balance sheet","Sales invoice","Purchase order"],a:1}
   ];
+  // Each exam uses its own dedicated question bank; no cross-sector mixing.
   const getPool=cat=>{const pools={
-    sscCglCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions,...sharedPracticeQuestions],
-    sscChslCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions,...sharedPracticeQuestions],
-    sscMtsCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions,...sharedPracticeQuestions],
-    sscGdCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions,...sharedPracticeQuestions],
-    railNtpcCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions,...sharedPracticeQuestions],
-    railGroupDCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions,...sharedPracticeQuestions],
-    railAlpCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions,...sharedPracticeQuestions],
-    railTechnicianCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions,...sharedPracticeQuestions],
-    ibpsPoCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions,...sharedPracticeQuestions],
-    ibpsClerkCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions,...sharedPracticeQuestions],
-    sbiPoCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions,...sharedPracticeQuestions],
-    sbiClerkCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions,...sharedPracticeQuestions],
-    ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions
+    sscCglCategory:sscCglQuestions,sscChslCategory:sscChslQuestions,sscMtsCategory:sscMtsQuestions,sscGdCategory:sscGdQuestions,
+    railNtpcCategory:railNtpcQuestions,railGroupDCategory:railGroupDQuestions,railAlpCategory:railAlpQuestions,railTechnicianCategory:railTechnicianQuestions,
+    ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,
+    ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,
+    generalCategory:sharedPracticeQuestions
   };const pool=pools[cat]||questions;const seen=new Set();return pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});};
   const getTotal=cat=>Math.min(type==='daily'?10:getPattern(cat).questions,getPool(cat).length);
   box.innerHTML='<p class="resource-intro">'+L.intro+'</p><label>'+t('chooseExam')+' <select id="examCategory">'+opts+'</select></label><div id="examStart" class="exam-instructions"><h3>📋 '+L.rules+'</h3><ul><li>'+(en?'Read each question carefully.':'हर प्रश्न ध्यान से पढ़ें।')+'</li><li>'+(en?'Choose one option for each question.':'हर प्रश्न के लिए एक विकल्प चुनें।')+'</li><li>'+(en?'Use the palette to move between questions.':'Question Palette से प्रश्न बदलें।')+'</li><li>'+(en?'Mark questions for review and return later.':'बाद में देखने के लिए प्रश्न को Review में रखें।')+'</li><li id="examNegativeNote"></li><li>'+(en?'The test auto-submits when time ends.':'समय पूरा होने पर परीक्षा अपने आप जमा होगी।')+'</li></ul><p class="small">'+(en?'Practice only. Check the latest SCERT Odisha 2026–28 admission brochure for the current official pattern.':'यह केवल अभ्यास टेस्ट है। वर्तमान आधिकारिक पैटर्न के लिए SCERT Odisha का नवीनतम 2026–28 प्रवेश ब्रोशर देखें।')+'</p><div class="exam-meta"><div><b id="examQuestionCount">'+baseTotal+'</b>'+L.questions+'</div><div><b id="examTimeCount">'+baseTotal+'</b> min</div><div><b id="examMarkCount">'+baseTotal+'</b>'+L.marks+'</div></div><button id="startQuiz" type="button">'+L.start+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
