@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" id="metaDescription" content="Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India.">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#17365d">
 <meta property="og:title" id="ogTitle" content="Free Job India | Latest Government & Private Jobs">
 <meta property="og:description" id="ogDescription" content="Government and private job notifications, admit cards, results and employment updates.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Free Job India">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" id="ogUrl" content="https://anytasker1998-hue.github.io/free-job-india/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" id="twitterTitle" content="Free Job India | Latest Government & Private Jobs">
 <meta name="twitter:description" id="twitterDescription" content="Government and private job notifications, admit cards, results and employment updates.">
 <link rel="canonical" id="canonicalUrl" href="https://anytasker1998-hue.github.io/free-job-india/">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://free-job-india-e8971-default-rtdb.firebaseio.com">
+<link rel="dns-prefetch" href="https://free-job-india-e8971.firebaseapp.com">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317365d'/%3E%3Ccircle cx='32' cy='32' r='25' fill='white'/%3E%3Cpath d='M8 22a26 26 0 0 1 48 0H8' fill='%23ff9933'/%3E%3Cpath d='M8 42a26 26 0 0 0 48 0H8' fill='%23138808'/%3E%3Ctext x='32' y='37' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2317365d'%3ESR%3C/text%3E%3C/svg%3E">
 <title>Free Job India | Latest Government & Private Jobs</title>
 <script type="application/ld+json">
@@ -2019,7 +2024,7 @@ function jobPostingJsonLd(j,id){
    'addressRegion':cleanText(j.stateName||j.state)||undefined,
    'addressCountry':'IN'
   }},
-  'url':jobDetailUrl(id)
+  'url':jobStaticUrl(id)
  };
  return data;
 }
@@ -2081,7 +2086,7 @@ function showJobDetail(id,j){
   setSeo('Job Not Found | Free Job India','यह नौकरी उपलब्ध नहीं है।',jobDetailUrl(id),'noindex,follow');return;
  }
  const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id),applyUrl=getApplyUrl(j);
- const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,300);
+ const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,155).replace(/\\s+\\S*$/,'').trimEnd();
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
@@ -2099,7 +2104,7 @@ function showJobDetail(id,j){
  <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ ${lang==='hi'?'नौकरी शेयर करें':'Share Job'}</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
  </article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
- setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
+ setSeo((j.title||'Job Details')+' | Free Job India',description,jobStaticUrl(id),expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
  const schema=jobPostingJsonLd(j,id);
  if(schema){const script=document.createElement('script');script.type='application/ld+json';script.dataset.jobposting='true';script.textContent=JSON.stringify(schema);document.head.appendChild(script);}
@@ -2801,7 +2806,7 @@ document.addEventListener('fji-language-change',()=>{
 .brand .language button{position:relative!important;z-index:1000000!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:36px!important}
 .brand .top-controls{z-index:999998!important}
 .brand .brand-logo-area{pointer-events:none!important}
-@media(max-width:600px){.brand{padding:56px 9px 12px!important}}
+@media(max-width:600px){.brand{padding:56px 9px 12px!important}nav.mainnav button{min-height:44px}.resource-sidebar button{min-height:42px}}
 </style>
 <script>
 /* Capture fallback: language buttons remain functional even if another script changes handlers. */
