@@ -1655,8 +1655,7 @@ function isJobExpired(j){const last=getJobLastDate(j);return !!last&&last<indiaT
 function jobCreatedAt(j){const n=Number(j&&j.createdAt);return Number.isFinite(n)?n:0;}
 function sortedJobs(data){return Object.entries(data||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));}
 function isHindiSelected(){
- const hindiButton=document.getElementById('langHi');
- return !!(hindiButton&&hindiButton.classList.contains('active'));
+ return (document.documentElement.lang||'hi').toLowerCase().startsWith('hi');
 }
 function jobText(j,key){
  const hindi=String(j&&j[key+'Hi']||'').trim();
