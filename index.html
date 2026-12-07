@@ -499,6 +499,10 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <button id="copyJobAuditBtn" type="button" disabled>Copy report</button>
         <p id="jobAuditMsg" role="status"></p>
         <textarea id="jobAuditReport" rows="12" readonly placeholder="Report यहाँ दिखाई देगी..." style="width:100%;box-sizing:border-box"></textarea>
+        <h3>Approved Live Jobs Management</h3>
+        <p class="small">यहाँ से Live Jobs की जानकारी Edit या Delete कर सकते हैं। Delete करने से पहले पुष्टि माँगी जाएगी।</p>
+        <p id="approvedJobsAdminMsg" role="status">Approved Jobs लोड हो रहे हैं...</p>
+        <div id="approvedJobsAdmin" class="jobs"></div>
         <h3>Pending Posts</h3>
         <div id="pendingJobs" class="jobs"></div>
       </div>
@@ -1904,6 +1908,48 @@ async function resetToLatestJobs(){
   livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);
  }catch(err){$('liveJobs').textContent='Jobs load error: '+err.message;}
 }
+function renderApprovedJobsAdmin(data){
+ const container=$('approvedJobsAdmin');
+ if(!container)return;
+ const items=Object.entries(data||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+ $('approvedJobsAdminMsg').textContent='कुल Approved Live Jobs: '+items.length;
+ container.innerHTML=items.length?items.map(([id,j])=>jobCard(j,id)).join(''):'कोई Approved Job नहीं है।';
+ container.querySelectorAll('.job').forEach((card,index)=>{
+  const [id,raw]=items[index],j=normalizeJob(raw),actions=card.querySelector('.job-card-actions');
+  if(!actions)return;
+  const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.dataset.approvedEdit=id;
+  const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Delete';del.dataset.approvedDelete=id;
+  actions.append(edit,del);
+ });
+ container.querySelectorAll('[data-approved-edit]').forEach(btn=>{
+  btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
+   const id=btn.dataset.approvedEdit,raw=data[id];if(!raw)return;
+   const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL']];
+   const edited={...j,apply:getApplyUrl(j)};
+   for(const [key,label] of fields){const value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
+   edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
+   const normalizedDate=validIsoDate(edited.lastDate),apply=String(edited.apply||'').trim();
+   if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||normalizedDate<indiaToday()||!edited.details||(apply&&!/^https?:\/\//i.test(apply))){alert('Save नहीं हुआ: Title, Organization, Location, Qualification, Details और भविष्य की सही Last Date जरूरी हैं। Apply Link वैकल्पिक है।');return;}
+   btn.disabled=true;
+   try{
+    await update(ref(db,'approvedJobs/'+id),{title:edited.title,org:edited.org,location:edited.location,qualification:edited.qualification,category:edited.category,lastDate:normalizedDate,details:edited.details,apply,applyUrl:apply,status:'approved'});
+    alert('Live Job update हो गई।');
+   }catch(error){alert('Update error: '+error.message);}
+   finally{btn.disabled=false;}
+  };
+ });
+ container.querySelectorAll('[data-approved-delete]').forEach(btn=>{
+  btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
+   const id=btn.dataset.approvedDelete,j=normalizeJob(data[id]||{});
+   if(!confirm('क्या आप यह Approved Live Job हमेशा के लिए Delete करना चाहते हैं?\n\n'+(j.title||id)))return;
+   btn.disabled=true;
+   try{await remove(ref(db,'approvedJobs/'+id));alert('Live Job Delete हो गई।');}
+   catch(error){alert('Delete error: '+error.message);btn.disabled=false;}
+  };
+ });
+}
 function renderPending(data){
  const items=Object.entries(data||{});
  $('pendingJobs').innerHTML=items.length?items.map(([id,j])=>jobCard(j,id,true)).join(''):'कोई Pending post नहीं है।';
@@ -2078,6 +2124,8 @@ $('copyJobAuditBtn').addEventListener('click',async()=>{
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
+let approvedAdminListenerStarted=false;
+let stopApprovedAdminListener=null;
 onAuthStateChanged(auth,user=>{
  const isAdmin=!!user&&user.uid===ADMIN_UID;
  $('loginBox').classList.toggle('hidden',isAdmin);
@@ -2089,10 +2137,18 @@ onAuthStateChanged(auth,user=>{
    pendingListenerStarted=true;
    stopPendingListener=onValue(ref(db,'pendingJobs'),snap=>{window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);},err=>$('pendingJobs').textContent='Pending load error: '+err.message);
   }
+  if(!approvedAdminListenerStarted){
+   approvedAdminListenerStarted=true;
+   stopApprovedAdminListener=onValue(ref(db,'approvedJobs'),snap=>{window.__approvedJobsAdminCache=snap.val()||{};renderApprovedJobsAdmin(window.__approvedJobsAdminCache);},err=>$('approvedJobsAdminMsg').textContent='Approved Jobs load error: '+err.message);
+  }
  }else{
   if(stopPendingListener){stopPendingListener();stopPendingListener=null;}
   pendingListenerStarted=false;
+  if(stopApprovedAdminListener){stopApprovedAdminListener();stopApprovedAdminListener=null;}
+  approvedAdminListenerStarted=false;
   $('pendingJobs').innerHTML='';
+  $('approvedJobsAdmin').innerHTML='';
+  $('approvedJobsAdminMsg').textContent='Admin login करें।';
  }
 });
 document.addEventListener('fji-language-change',()=>{
