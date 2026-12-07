@@ -499,6 +499,12 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <button id="copyJobAuditBtn" type="button" disabled>Copy report</button>
         <p id="jobAuditMsg" role="status"></p>
         <textarea id="jobAuditReport" rows="12" readonly placeholder="Report यहाँ दिखाई देगी..." style="width:100%;box-sizing:border-box"></textarea>
+        <h3>Duplicate & Expired Jobs Audit</h3>
+        <p class="small">Duplicate, बीत चुकी Last Date और स्पष्ट Category mismatch के संभावित रिकॉर्ड की रिपोर्ट। यह केवल पढ़ेगा; Firebase में कोई बदलाव या Delete नहीं करेगा।</p>
+        <button id="runDuplicateExpiredAuditBtn" type="button">Run Duplicate & Expired Audit</button>
+        <button id="copyDuplicateExpiredAuditBtn" type="button" disabled>Copy audit report</button>
+        <p id="duplicateExpiredAuditMsg" role="status"></p>
+        <textarea id="duplicateExpiredAuditReport" rows="14" readonly placeholder="Audit report यहाँ दिखाई देगी..." style="width:100%;box-sizing:border-box"></textarea>
         <h3>Approved Live Jobs Management</h3>
         <p class="small">यहाँ से Live Jobs की जानकारी Edit या Delete कर सकते हैं। Delete करने से पहले पुष्टि माँगी जाएगी।</p>
         <p id="approvedJobsAdminMsg" role="status">Approved Jobs लोड हो रहे हैं...</p>
@@ -2120,6 +2126,47 @@ $('copyJobAuditBtn').addEventListener('click',async()=>{
  const field=$('jobAuditReport');if(!field.value)return;
  try{await navigator.clipboard.writeText(field.value);$('jobAuditMsg').textContent='Report copy हो गई। इसे ChatGPT में paste करें।';}
  catch(err){field.focus();field.select();$('jobAuditMsg').textContent='Report select कर दी है। Copy दबाएँ और यहाँ paste करें।';}
+});
+$('runDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('duplicateExpiredAuditMsg').textContent='Admin login जरूरी है।';return;}
+ const button=$('runDuplicateExpiredAuditBtn');button.disabled=true;$('duplicateExpiredAuditMsg').textContent='Approved Jobs का read-only audit चल रहा है...';
+ try{
+  const snap=await get(ref(db,'approvedJobs')),records=snap.val()||{},entries=Object.entries(records),today=indiaToday();
+  const keyText=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+  const groups=new Map(),expired=[],categoryFlags=[];
+  for(const [id,raw] of entries){
+   const j=normalizeJob(raw),title=String(j.title||raw.title||'').trim(),org=String(j.org||raw.org||'').trim();
+   const key=keyText(title)+'|'+keyText(org);
+   if(title&&org){if(!groups.has(key))groups.set(key,[]);groups.get(key).push({id,title,org,lastDate:j.lastDate||'Not available'});}
+   const last=j.lastDate||'';
+   if(last&&last<today)expired.push({id,title,org,last});
+   const source=(title+' '+org).toLowerCase(),category=String(raw.category||'').trim();
+   let expected='';
+   if(/\\b(rrc|rrb|railway|northern railway)\\b/.test(source))expected='Railway';
+   else if(/\\b(staff selection commission|\\bssc\\b|upsc)\\b/.test(source))expected='Government';
+   if(expected&&category&&category.toLowerCase()!==expected.toLowerCase())categoryFlags.push({id,title,org,current:category,suggested:expected});
+  }
+  const duplicates=[...groups.values()].filter(g=>g.length>1);
+  const lines=['FREE JOB INDIA — DUPLICATE & EXPIRED JOBS AUDIT','Audit date (India): '+today,'Total approved records: '+entries.length,'','DUPLICATE CANDIDATES (same normalized title + organization): '+duplicates.length];
+  if(duplicates.length)duplicates.forEach((g,i)=>{lines.push('',(i+1)+'. '+g[0].title,'Organization: '+g[0].org);g.forEach(x=>lines.push('   ID: '+x.id+' | Last date: '+x.lastDate));});
+  else lines.push('No exact title + organization duplicates found.');
+  lines.push('','EXPIRED JOBS (Last Date before today): '+expired.length);
+  if(expired.length)expired.forEach((x,i)=>lines.push((i+1)+'. '+x.title+' | '+x.org+' | Last date: '+x.last+' | ID: '+x.id));
+  else lines.push('No expired records found.');
+  lines.push('','POSSIBLE CATEGORY MISMATCHES (rule-based suggestions; verify before editing): '+categoryFlags.length);
+  if(categoryFlags.length)categoryFlags.forEach((x,i)=>lines.push((i+1)+'. '+x.title+' | Current: '+x.current+' | Suggested: '+x.suggested+' | ID: '+x.id));
+  else lines.push('No obvious category mismatches found.');
+  lines.push('','SAFETY: This report is read-only. No Firebase records were changed or deleted.');
+  $('duplicateExpiredAuditReport').value=lines.join('\\n');
+  $('copyDuplicateExpiredAuditBtn').disabled=false;
+  $('duplicateExpiredAuditMsg').textContent='Audit complete: '+duplicates.length+' duplicate groups, '+expired.length+' expired jobs, '+categoryFlags.length+' possible category mismatches. कोई data change नहीं हुआ।';
+ }catch(err){$('duplicateExpiredAuditMsg').textContent='Audit failed: '+err.message;}
+ finally{button.disabled=false;}
+});
+$('copyDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
+ const field=$('duplicateExpiredAuditReport');if(!field.value)return;
+ try{await navigator.clipboard.writeText(field.value);$('duplicateExpiredAuditMsg').textContent='Audit report copy हो गई। इसे यहाँ भेजें।';}
+ catch(err){field.focus();field.select();$('duplicateExpiredAuditMsg').textContent='Report select है। Copy दबाकर यहाँ paste करें।';}
 });
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
