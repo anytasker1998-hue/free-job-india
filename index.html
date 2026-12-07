@@ -2086,7 +2086,7 @@ function showJobDetail(id,j){
   setSeo('Job Not Found | Free Job India','यह नौकरी उपलब्ध नहीं है।',jobDetailUrl(id),'noindex,follow');return;
  }
  const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id),applyUrl=getApplyUrl(j);
- const description=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | ')).slice(0,155).replace(/\\s+\\S*$/,'').trimEnd();
+ const descriptionText=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | '));const description=descriptionText.length>155?descriptionText.slice(0,155).replace(/\s+\S*$/,'').trimEnd():descriptionText;
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
