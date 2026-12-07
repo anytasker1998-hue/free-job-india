@@ -1666,7 +1666,7 @@ function localizedJobMeta(value,lang,kind){
  const categoryEn={'अखिल भारतीय सरकारी':'All India Government','राज्य सरकारी':'State Government','बैंक':'Banking','शिक्षण':'Teaching','इंजीनियरिंग':'Engineering','रेलवे':'Railway','पुलिस / रक्षा':'Police / Defence','निजी क्षेत्र':'Private Sector','अन्य':'Other'};
  const qualificationEn={'सभी योग्यताएँ':'All Qualifications','8वीं पास':'8th Pass','10वीं पास':'10th Pass','12वीं पास':'12th Pass','स्नातक':'Graduate','बी.ए.':'B.A.','बी.एससी.':'B.Sc.','बी.कॉम.':'B.Com.','आईटीआई':'ITI','डिप्लोमा':'Diploma','बी.टेक.':'B.Tech.','बी.ई.':'B.E.','बी.एड.':'B.Ed.','स्नातकोत्तर':'Postgraduate','एम.ए.':'M.A.','एम.एससी.':'M.Sc.','एम.कॉम.':'M.Com.','एम.बी.ए.':'MBA'};
  const map=kind==='category'?(lang==='hi'?categoryHi:categoryEn):(lang==='hi'?qualificationHi:qualificationEn);
- return raw.split(/([,|/])/).map(part=>map[part.trim()]||part).join('');
+ return raw.split(/([,|/])/).map(part=>{const token=part.trim();if(!token)return part;const normalized=token.replace(/\s+/g,'').toLocaleLowerCase();const key=Object.keys(map).find(k=>k.replace(/\s+/g,'').toLocaleLowerCase()===normalized);return key?map[key]:part;}).join('');
 }
 function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
