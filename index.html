@@ -1904,6 +1904,51 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  addExplanations(ibpsPoQuestions,["At 10% compound interest for 2 years, amount = P × 1.1² = 1.21P; ₹12,100 ÷ 1.21 = ₹10,000. / 2 वर्ष में राशि = P × 1.1² = 1.21P; ₹12,100 ÷ 1.21 = ₹10,000।","The pattern is ×2 + 1; 39 × 2 + 1 = 79. / क्रम ×2 + 1 है; 39 × 2 + 1 = 79।","Combined rate = 1/12 + 1/18 = 5/36 job per day; time = 36/5 = 7.2 days. / संयुक्त दर = 1/12 + 1/18 = 5/36 काम प्रतिदिन; समय = 36/5 = 7.2 दिन।","The RBI regulates payment and settlement systems under the Payment and Settlement Systems Act. / भुगतान और निपटान प्रणाली का नियमन RBI करता है।","A 12.5% loss means selling price is 87.5% of ₹800: ₹700. / 12.5% हानि पर विक्रय मूल्य ₹800 का 87.5%, यानी ₹700 है।","Prudent means careful, wise and sensible. / Prudent का अर्थ सावधान, समझदार और विवेकपूर्ण है।","Simple interest = ₹5,000 × 8 × 3 ÷ 100 = ₹1,200; amount = ₹6,200. / साधारण ब्याज ₹1,200; कुल राशि ₹6,200।","Total persons = 7 + 11 − 1 = 17 (P is counted once). / कुल व्यक्ति = 7 + 11 − 1 = 17 (P को एक बार गिना जाता है)।","A current account is designed for frequent business transactions. / चालू खाता बार-बार होने वाले व्यावसायिक लेन-देन के लिए है।","40% = 240, so the number = 240 ÷ 0.4 = 600. / संख्या = 240 ÷ 0.4 = 600।"]);
 
 
+
+/* Batch 2: original bilingual practice questions with answer explanations. */
+sscChslQuestions.push(
+{q:"Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",o:["Accomodation","Accommodation","Acommodation","Accommadation"],a:1,e:"Accommodation is spelt with double c and double m. / Accommodation में double c और double m आता है।"},
+{q:"A train covers 180 km in 3 hours. Find its average speed. | एक ट्रेन 3 घंटे में 180 किमी चलती है। औसत गति ज्ञात करें।",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"Average speed = 180 ÷ 3 = 60 km/h. / औसत गति = 180 ÷ 3 = 60 किमी/घंटा।"});
+sscMtsQuestions.push(
+{q:"Which computer unit performs arithmetic and logical operations? | कंप्यूटर का कौन-सा भाग अंकगणितीय और तार्किक कार्य करता है?",o:["ALU","Monitor","Keyboard","Printer"],a:0,e:"The Arithmetic Logic Unit (ALU) performs these operations. / Arithmetic Logic Unit (ALU) ये कार्य करता है।"},
+{q:"Find the next number: 5, 10, 20, 40, __. | अगली संख्या ज्ञात करें: 5, 10, 20, 40, __।",o:["45","60","70","80"],a:3,e:"Each term doubles; 40 × 2 = 80. / प्रत्येक पद दोगुना है; 40 × 2 = 80।"});
+sscGdQuestions.push(
+{q:"Which is the largest planet in our Solar System? | हमारे सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",o:["Earth","Jupiter","Saturn","Neptune"],a:1,e:"Jupiter is the largest planet in the Solar System. / बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।"},
+{q:"Which blood cells help the body fight infections? | संक्रमण से लड़ने में कौन-सी रक्त कोशिकाएँ मदद करती हैं?",o:["Red blood cells","White blood cells","Platelets","Plasma"],a:1,e:"White blood cells are key components of the immune system. / श्वेत रक्त कोशिकाएँ प्रतिरक्षा तंत्र का महत्वपूर्ण हिस्सा हैं।"});
+railNtpcQuestions.push(
+{q:"A person travels 150 km in 2.5 hours. What is the average speed? | 2.5 घंटे में 150 किमी चलने पर औसत गति क्या है?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"Speed = 150 ÷ 2.5 = 60 km/h. / गति = 150 ÷ 2.5 = 60 किमी/घंटा।"},
+{q:"Which railway gauge has a track width of 1,676 mm? | किस रेलवे गेज की चौड़ाई 1,676 मिमी होती है?",o:["Narrow gauge","Metre gauge","Broad gauge","Standard gauge"],a:2,e:"Indian broad gauge has a width of 1,676 mm. / भारतीय ब्रॉड गेज की चौड़ाई 1,676 मिमी होती है।"});
+railGroupDQuestions.push(
+{q:"Which instrument measures electric current? | विद्युत धारा मापने के लिए कौन-सा उपकरण उपयोग होता है?",o:["Voltmeter","Ammeter","Barometer","Thermometer"],a:1,e:"An ammeter measures electric current. / एमीटर विद्युत धारा मापता है।"},
+{q:"What is the chemical symbol of iron? | लोहे का रासायनिक प्रतीक क्या है?",o:["Ir","I","Fe","In"],a:2,e:"Iron has the symbol Fe, from the Latin name ferrum. / लोहे का प्रतीक Fe है, जो लैटिन नाम ferrum से आया है।"});
+railAlpQuestions.push(
+{q:"Which device converts electrical energy into mechanical energy? | कौन विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलता है?",o:["Generator","Electric motor","Transformer","Rectifier"],a:1,e:"An electric motor converts electrical energy into mechanical energy. / विद्युत मोटर विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है।"},
+{q:"What is the SI unit of resistance? | प्रतिरोध की SI इकाई क्या है?",o:["Volt","Ampere","Ohm","Watt"],a:2,e:"Electrical resistance is measured in ohms (Ω). / विद्युत प्रतिरोध ओम (Ω) में मापा जाता है।"});
+railTechnicianQuestions.push(
+{q:"Which component protects a circuit from excessive current? | कौन-सा घटक परिपथ को अत्यधिक धारा से बचाता है?",o:["Fuse","Lamp holder","Capacitor","Switchboard"],a:0,e:"A fuse melts and opens the circuit when excessive current flows. / अत्यधिक धारा पर फ्यूज पिघलकर परिपथ तोड़ देता है।"},
+{q:"Which tool accurately measures the diameter of a thin wire? | पतले तार का व्यास सटीक रूप से मापने का उपकरण कौन-सा है?",o:["Hacksaw","Micrometer screw gauge","Spanner","Try square"],a:1,e:"A micrometer screw gauge measures very small dimensions precisely. / माइक्रोमीटर स्क्रू गेज बहुत छोटे माप सटीकता से मापता है।"});
+ibpsPoQuestions.push(
+{q:"A sum becomes ₹12,100 in 2 years at 10% compound interest annually. Find the principal. | 10% वार्षिक चक्रवृद्धि ब्याज पर 2 वर्ष में राशि ₹12,100 है। मूलधन ज्ञात करें।",o:["₹9,000","₹10,000","₹10,500","₹11,000"],a:1,e:"Principal = 12,100 ÷ 1.21 = ₹10,000. / मूलधन = 12,100 ÷ 1.21 = ₹10,000।"},
+{q:"Which institution is responsible for monetary policy in India? | भारत में मौद्रिक नीति के लिए कौन जिम्मेदार है?",o:["SEBI","RBI","NABARD","SIDBI"],a:1,e:"The Reserve Bank of India is responsible for monetary policy. / भारतीय रिज़र्व बैंक मौद्रिक नीति के लिए जिम्मेदार है।"});
+ibpsClerkQuestions.push(
+{q:"Find simple interest on ₹5,000 at 8% per annum for 3 years. | ₹5,000 पर 8% वार्षिक दर से 3 वर्ष का साधारण ब्याज ज्ञात करें।",o:["₹800","₹1,000","₹1,200","₹1,400"],a:2,e:"SI = 5,000 × 8 × 3 ÷ 100 = ₹1,200. / साधारण ब्याज = 5,000 × 8 × 3 ÷ 100 = ₹1,200।"},
+{q:"Which of these is a negotiable instrument? | इनमें से कौन परक्राम्य लिखत है?",o:["Cheque","Aadhaar card","Driving licence","Passport"],a:0,e:"A cheque is a negotiable instrument under Indian law. / भारतीय कानून के अंतर्गत चेक परक्राम्य लिखत है।"});
+sbiPoQuestions.push(
+{q:"A marked price is ₹2,000 and discount is 15%. Find the selling price. | अंकित मूल्य ₹2,000 और छूट 15% है। विक्रय मूल्य ज्ञात करें।",o:["₹1,600","₹1,650","₹1,700","₹1,750"],a:2,e:"Discount = ₹300; selling price = ₹2,000 − ₹300 = ₹1,700. / छूट ₹300; विक्रय मूल्य ₹1,700।"},
+{q:"What does KYC stand for in banking? | बैंकिंग में KYC का पूरा नाम क्या है?",o:["Know Your Customer","Keep Your Cash","Know Your Credit","Key Yield Certificate"],a:0,e:"KYC means Know Your Customer, a customer identity verification process. / KYC का अर्थ Know Your Customer है, यानी ग्राहक की पहचान सत्यापन प्रक्रिया।"});
+sbiClerkQuestions.push(
+{q:"An item bought for ₹800 is sold for ₹920. Find profit percentage. | ₹800 में खरीदी वस्तु ₹920 में बेची गई। लाभ प्रतिशत ज्ञात करें।",o:["10%","12%","15%","20%"],a:2,e:"Profit = ₹120; profit % = 120 ÷ 800 × 100 = 15%. / लाभ ₹120; लाभ प्रतिशत 15% है।"},
+{q:"Which account is designed for frequent business transactions? | बार-बार व्यावसायिक लेन-देन के लिए कौन-सा खाता बनाया गया है?",o:["Fixed deposit","Current account","Recurring deposit","Savings account"],a:1,e:"A current account supports frequent transactions, especially for businesses. / चालू खाता बार-बार लेन-देन, विशेषकर व्यवसायों, के लिए उपयोगी है।"});
+opscPrelimsQuestions.push(
+{q:"The Odisha Legislative Assembly is located in which city? | ओडिशा विधानसभा किस शहर में स्थित है?",o:["Cuttack","Bhubaneswar","Puri","Sambalpur"],a:1,e:"The Odisha Legislative Assembly is located in Bhubaneswar. / ओडिशा विधानसभा भुवनेश्वर में स्थित है।"},
+{q:"Which river is often called the 'Sorrow of Odisha' due to historical floods? | ऐतिहासिक बाढ़ के कारण किस नदी को 'ओडिशा का शोक' कहा जाता है?",o:["Mahanadi","Brahmani","Baitarani","Subarnarekha"],a:2,e:"The Baitarani has historically caused severe floods and is known by this epithet. / बैतरणी में ऐतिहासिक रूप से भीषण बाढ़ आई है और इसे इस उपनाम से जाना जाता है।"});
+osscCglQuestions.push(
+{q:"Hirakud Dam is built across which river? | हीराकुंड बाँध किस नदी पर बना है?",o:["Brahmani","Mahanadi","Baitarani","Rushikulya"],a:1,e:"Hirakud Dam is built across the Mahanadi near Sambalpur. / हीराकुंड बाँध संबलपुर के पास महानदी पर बना है।"},
+{q:"Choose the synonym of 'Abundant'. | 'Abundant' का समानार्थी शब्द चुनें।",o:["Scarce","Plentiful","Brief","Weak"],a:1,e:"Abundant means plentiful or existing in large quantities. / Abundant का अर्थ प्रचुर मात्रा में होना है; Plentiful इसका समानार्थी है।"});
+odishaPoliceQuestions.push(
+{q:"Which constitutional article guarantees equality before the law? | कानून के समक्ष समानता की गारंटी कौन-सा संवैधानिक अनुच्छेद देता है?",o:["Article 14","Article 19","Article 21","Article 32"],a:0,e:"Article 14 guarantees equality before the law and equal protection of laws. / अनुच्छेद 14 कानून के समक्ष समानता और कानूनों के समान संरक्षण की गारंटी देता है।"},
+{q:"What is India's integrated emergency response number? | भारत का एकीकृत आपातकालीन सहायता नंबर क्या है?",o:["100","101","108","112"],a:3,e:"112 is India's pan-India integrated emergency response number. / 112 भारत का अखिल भारतीय एकीकृत आपातकालीन सहायता नंबर है।"});
+
 function renderQuiz(box,type){
   const keys=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
   const opts=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
