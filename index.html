@@ -1702,7 +1702,52 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
   {q:"Which account is generally used by businesses for frequent transactions? | व्यवसायों में बार-बार लेनदेन के लिए सामान्यतः कौन-सा खाता उपयोग होता है?",o:["Savings account / बचत खाता","Current account / चालू खाता","Fixed deposit / सावधि जमा","Recurring deposit / आवर्ती जमा"],a:1},
   {q:"If 40% of a number is 240. Find the number. | किसी संख्या का 40% 240 है। संख्या ज्ञात करें, तो संख्या कितनी है?",o:["480","540","600","640"],a:2}
  );
- function renderQuiz(box,type){
+ 
+ /* Additional original bilingual practice sets for remaining exam categories */
+ railGroupDQuestions.push(
+  {q:"Which instrument is used to measure the speed of a train? | ट्रेन की गति मापने के लिए किस यंत्र का उपयोग होता है?",o:["Speedometer / स्पीडोमीटर","Barometer / बैरोमीटर","Ammeter / एमीटर","Hygrometer / हाइग्रोमीटर"],a:0},
+  {q:"What is 18% of 500? | 500 का 18% कितना है?",o:["80","85","90","95"],a:2},
+  {q:"Which metal is commonly used for railway tracks? | रेलवे पटरियों में सामान्यतः किस धातु का उपयोग होता है?",o:["Copper / ताँबा","Steel / इस्पात","Aluminium / एल्युमिनियम","Lead / सीसा"],a:1},
+  {q:"Find the next number: 3, 6, 12, 24, __ | अगली संख्या ज्ञात करें।",o:["36","42","48","54"],a:2},
+  {q:"Which organ purifies blood in the human body? | मानव शरीर में रक्त को छानने वाला अंग कौन-सा है?",o:["Heart / हृदय","Kidney / गुर्दा","Lungs / फेफड़े","Stomach / पेट"],a:1}
+ );
+ railAlpQuestions.push(
+  {q:"Which device converts electrical energy into mechanical energy? | कौन-सा उपकरण विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलता है?",o:["Generator / जनरेटर","Motor / मोटर","Transformer / ट्रांसफॉर्मर","Rectifier / रेक्टिफायर"],a:1},
+  {q:"The SI unit of electrical resistance is: | विद्युत प्रतिरोध की SI इकाई है:",o:["Volt / वोल्ट","Ampere / एम्पियर","Ohm / ओम","Watt / वाट"],a:2},
+  {q:"Which law states V = IR? | V = IR किस नियम को दर्शाता है?",o:["Ohm's law / ओम का नियम","Newton's law / न्यूटन का नियम","Faraday's law / फैराडे का नियम","Hooke's law / हुक का नियम"],a:0},
+  {q:"A 2 kW appliance runs for 3 hours. Energy consumed is: | 2 kW का उपकरण 3 घंटे चले तो ऊर्जा खपत?",o:["2 kWh","5 kWh","6 kWh","8 kWh"],a:2},
+  {q:"Which component stores electrical charge? | कौन-सा घटक विद्युत आवेश संग्रहित करता है?",o:["Resistor / प्रतिरोधक","Capacitor / संधारित्र","Fuse / फ्यूज","Switch / स्विच"],a:1}
+ );
+ railTechnicianQuestions.push(
+  {q:"Which tool is commonly used to measure voltage? | वोल्टेज मापने के लिए सामान्यतः कौन-सा उपकरण उपयोग होता है?",o:["Voltmeter / वोल्टमीटर","Ammeter / एमीटर","Wattmeter / वाटमीटर","Tachometer / टैकोमीटर"],a:0},
+  {q:"A fuse is connected in which wire of a domestic circuit? | घरेलू परिपथ में फ्यूज किस तार में जोड़ा जाता है?",o:["Neutral / न्यूट्रल","Earth / अर्थ","Live / लाइव","Any wire / कोई भी तार"],a:2},
+  {q:"Which material is a good electrical insulator? | कौन-सा पदार्थ अच्छा विद्युत कुचालक है?",o:["Copper / ताँबा","Aluminium / एल्युमिनियम","Rubber / रबर","Iron / लोहा"],a:2},
+  {q:"What is the frequency of standard AC mains supply in India? | भारत में मानक AC मेन्स सप्लाई की आवृत्ति कितनी है?",o:["25 Hz","50 Hz","60 Hz","100 Hz"],a:1},
+  {q:"Which safety device trips when leakage current is detected? | लीकेज करंट मिलने पर कौन-सा सुरक्षा उपकरण ट्रिप करता है?",o:["RCCB / आरसीसीबी","Resistor / प्रतिरोधक","Capacitor / संधारित्र","Inductor / प्रेरक"],a:0}
+ );
+ ibpsClerkQuestions.push(
+  {q:"What does ATM stand for? | ATM का पूरा नाम क्या है?",o:["Automated Teller Machine","Automatic Transfer Mode","Any Time Money","Account Transaction Method"],a:0},
+  {q:"Which institution regulates banks in India? | भारत में बैंकों का नियमन कौन-सी संस्था करती है?",o:["SEBI","RBI","NABARD only","IRDAI"],a:1},
+  {q:"If the simple interest on ₹2,000 at 5% for 2 years is: | ₹2,000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज?",o:["₹100","₹150","₹200","₹250"],a:2},
+  {q:"Choose the antonym of 'Credit'. | 'Credit' का विलोम चुनें।",o:["Deposit","Debit","Balance","Interest"],a:1},
+  {q:"Which document is commonly used as proof of identity in banking KYC? | बैंक KYC में पहचान प्रमाण के रूप में सामान्यतः कौन-सा दस्तावेज़ उपयोग होता है?",o:["PAN card","Shopping bill","Library card","Bus ticket"],a:0}
+ );
+ sbiPoQuestions.push(
+  {q:"The policy repo rate in India is decided by which body? | भारत में पॉलिसी रेपो रेट कौन-सी संस्था तय करती है?",o:["SEBI Board","Monetary Policy Committee","Finance Commission","NITI Aayog"],a:1},
+  {q:"What is the full form of NEFT? | NEFT का पूरा नाम क्या है?",o:["National Electronic Funds Transfer","New Exchange Finance Tool","National Easy Fund Transaction","Net Enabled Finance Transfer"],a:0},
+  {q:"A sum of ₹5,000 earns 8% simple interest for 1 year. Interest is: | ₹5,000 पर 8% वार्षिक साधारण ब्याज 1 वर्ष का कितना होगा?",o:["₹300","₹350","₹400","₹450"],a:2},
+  {q:"Which financial statement shows a company's assets and liabilities? | कंपनी की संपत्ति और देनदारियाँ कौन-सा वित्तीय विवरण दिखाता है?",o:["Cash memo","Balance sheet","Invoice","Passbook"],a:1},
+  {q:"Choose the word closest in meaning to 'Prudent'. | 'Prudent' के निकट अर्थ वाला शब्द चुनें।",o:["Careless","Wise","Hasty","Wasteful"],a:1}
+ );
+ sbiClerkQuestions.push(
+  {q:"Which number is used for India's unified emergency response? | भारत में एकीकृत आपातकालीन सहायता के लिए कौन-सा नंबर है?",o:["100","101","108","112"],a:3},
+  {q:"What is 12.5% of 800? | 800 का 12.5% कितना है?",o:["80","90","100","120"],a:2},
+  {q:"Which account is generally used by businesses for frequent transactions? | व्यवसायों में नियमित लेन-देन के लिए सामान्यतः कौन-सा खाता उपयोग होता है?",o:["Current account / चालू खाता","Fixed deposit / सावधि जमा","Recurring deposit / आवर्ती जमा","Pension account / पेंशन खाता"],a:0},
+  {q:"Choose the correctly spelt word. | सही वर्तनी चुनें।",o:["Acquisition","Aquisition","Acquisiton","Acquisation"],a:0},
+  {q:"If 5 clerks process 100 forms in 4 hours, forms per clerk per hour are: | 5 क्लर्क 4 घंटे में 100 फॉर्म करते हैं, तो प्रति क्लर्क प्रति घंटे कितने फॉर्म?",o:["4","5","6","8"],a:1}
+ );
+
+function renderQuiz(box,type){
   const keys=['generalCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','railCategory','bankCategory','policeCategory','teachCategory','pscCategory','odishaCategory','ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','otherCategory'];
   const opts=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
   const en=currentLang==='en';
