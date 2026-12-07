@@ -2132,7 +2132,7 @@ $('runDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
  const button=$('runDuplicateExpiredAuditBtn');button.disabled=true;$('duplicateExpiredAuditMsg').textContent='Approved Jobs का read-only audit चल रहा है...';
  try{
   const snap=await get(ref(db,'approvedJobs')),records=snap.val()||{},entries=Object.entries(records),today=indiaToday();
-  const keyText=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+  const keyText=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
   const groups=new Map(),expired=[],categoryFlags=[];
   for(const [id,raw] of entries){
    const j=normalizeJob(raw),title=String(j.title||raw.title||'').trim(),org=String(j.org||raw.org||'').trim();
@@ -2142,8 +2142,8 @@ $('runDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
    if(last&&last<today)expired.push({id,title,org,last});
    const source=(title+' '+org).toLowerCase(),category=String(raw.category||'').trim();
    let expected='';
-   if(/\\b(rrc|rrb|railway|northern railway)\\b/.test(source))expected='Railway';
-   else if(/\\b(staff selection commission|\\bssc\\b|upsc)\\b/.test(source))expected='Government';
+   if(/\b(rrc|rrb|railway|northern railway)\b/.test(source))expected='Railway';
+   else if(/\b(staff selection commission|\bssc\b|upsc)\b/.test(source))expected='Government';
    if(expected&&category&&category.toLowerCase()!==expected.toLowerCase())categoryFlags.push({id,title,org,current:category,suggested:expected});
   }
   const duplicates=[...groups.values()].filter(g=>g.length>1);
@@ -2157,7 +2157,7 @@ $('runDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
   if(categoryFlags.length)categoryFlags.forEach((x,i)=>lines.push((i+1)+'. '+x.title+' | Current: '+x.current+' | Suggested: '+x.suggested+' | ID: '+x.id));
   else lines.push('No obvious category mismatches found.');
   lines.push('','SAFETY: This report is read-only. No Firebase records were changed or deleted.');
-  $('duplicateExpiredAuditReport').value=lines.join('\\n');
+  $('duplicateExpiredAuditReport').value=lines.join('\n');
   $('copyDuplicateExpiredAuditBtn').disabled=false;
   $('duplicateExpiredAuditMsg').textContent='Audit complete: '+duplicates.length+' duplicate groups, '+expired.length+' expired jobs, '+categoryFlags.length+' possible category mismatches. कोई data change नहीं हुआ।';
  }catch(err){$('duplicateExpiredAuditMsg').textContent='Audit failed: '+err.message;}
