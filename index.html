@@ -1642,23 +1642,23 @@ function formatJobDetails(value){
  let raw=String(value||'').replace(/\r\n?/g,'\n').trim();
  if(!raw)return '';
  const labels=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Educational Qualification','Qualification','Age Limit','Application Fee','Application Fees','Selection Process','Selection Process & Exam Schedule','How to Apply Online','How to Apply','Application Process','Documents Required','Salary','Pay Scale','Exam Pattern','Syllabus','Important Links','Important Note','Key Points Candidates Should Check Before Applying','Eligibility & Qualification (as on 01.11.2026)','Eligibility, Qualification, Age Limit & Fee','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','योग्यता','आयु सीमा','चयन प्रक्रिया'];
- raw=raw.replace(/^\\s*[-*_]{3,}\\s*$/gm,'');
- raw=raw.replace(/\\s*\\|\\s*/g,'\\n');
- raw=raw.replace(/\\s+(?=\\d{1,2}[.)]\\s+)/g,'\\n');
+ raw=raw.replace(/^\s*[-*_]{3,}\s*$/gm,'');
+ raw=raw.replace(/\s*\|\s*/g,'\n');
+ raw=raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g,'\n');
  // Split compact, pasted descriptions at likely field labels, but never at hyphens inside words.
- raw=raw.replace(/(?<!&)\\s+(?=(?:Detailed Notification & Online Application Start Date|Last Date to Apply Online & Fee Payment|Employment News \\/ Rozgar Samachar Date|Online Computer-Based Test \\(CBT\\) Date|Short Notification Released|Notification Release Date|Eligibility, Qualification, Age Limit & Fee|Selection Process & Exam Schedule|Post-wise Vacancies|Post Name|Cadre & Panel Year|Total Vacancies|Advertisement No\\.?|Application Mode|Important Dates & Schedule|Important Dates|Educational Qualification|Category-wise Reservation|Application Fee|Age Cut-Off Date|Age Relaxation|Preferred Qualifications|Contract Terms & Conditions|Contract Period|Exam \\/ Interview Date|Selection Process|How to Apply Online|How to Apply|Important Links|Note)\\s*[:：])/g,'\\n');
- raw=raw.replace(/\\s*[•●▪◆]\\s*/g,'\\n• ');
- const blocks=raw.split(/\\n+/).map(x=>x.trim()).filter(x=>x&&!/^[-*•●▪◆]$/.test(x));
+ raw=raw.replace(/(?<!&)\s+(?=(?:Detailed Notification & Online Application Start Date|Last Date to Apply Online & Fee Payment|Employment News \/ Rozgar Samachar Date|Online Computer-Based Test \(CBT\) Date|Short Notification Released|Notification Release Date|Eligibility, Qualification, Age Limit & Fee|Selection Process & Exam Schedule|Post-wise Vacancies|Post Name|Cadre & Panel Year|Total Vacancies|Advertisement No\.?|Application Mode|Important Dates & Schedule|Important Dates|Educational Qualification|Category-wise Reservation|Application Fee|Age Cut-Off Date|Age Relaxation|Preferred Qualifications|Contract Terms & Conditions|Contract Period|Exam \/ Interview Date|Selection Process|How to Apply Online|How to Apply|Important Links|Note)\s*[:：])/g,'\n');
+ raw=raw.replace(/\s*[•●▪◆]\s*/g,'\n• ');
+ const blocks=raw.split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^[-*•●▪◆]$/.test(x));
  const html=[];
  for(const block of blocks){
-  const markdownHeading=/^#{1,6}\\s+/.test(block);
-  const headingText=block.replace(/^#{1,6}\\s+/,'').replace(/[:：]$/,'').trim();
-  const clean=value=>String(value||'').replace(/\\*\\*(.*?)\\*\\*/g,'$1').replace(/(^|[^*])\\*([^*]+)\\*(?!\\*)/g,'$1$2').trim();
-  const bullet=/^(?:[-*•●▪◆])\\s+/.test(block);
-  const numbered=/^\\d{1,2}[.)]\\s+/.test(block);
-  const item=clean(block.replace(/^(?:[-*•●▪◆])\\s+/, '').replace(/^#{1,6}\\s+/, ''));
-  let pair=!numbered?item.match(/^([^:：]{2,65})\\s*[:：]\\s*(.+)$/):null;
-  if(pair&&/\\bhttps?$/i.test(pair[1].trim()))pair=null;
+  const markdownHeading=/^#{1,6}\s+/.test(block);
+  const headingText=block.replace(/^#{1,6}\s+/,'').replace(/[:：]$/,'').trim();
+  const clean=value=>String(value||'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/(^|[^*])\*([^*]+)\*(?!\*)/g,'$1$2').trim();
+  const bullet=/^(?:[-*•●▪◆])\s+/.test(block);
+  const numbered=/^\d{1,2}[.)]\s+/.test(block);
+  const item=clean(block.replace(/^(?:[-*•●▪◆])\s+/, '').replace(/^#{1,6}\s+/, ''));
+  let pair=!numbered?item.match(/^([^:：]{2,65})\s*[:：]\s*(.+)$/):null;
+  if(pair&&/\bhttps?$/i.test(pair[1].trim()))pair=null;
   if(markdownHeading||labels.some(h=>h.toLowerCase()===headingText.toLowerCase())){
    html.push('<h3 class="detail-heading">'+escapeHtml(clean(headingText))+'</h3>');
   }else if(pair&&labels.some(h=>h.toLowerCase()===pair[1].trim().toLowerCase())){
