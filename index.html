@@ -798,6 +798,31 @@ const staticLanguageText = {
   ,"ईमेल से भेजें":"Prepare Email"
   ,"ईमेल करें":"Email us"
   ,"यह स्वचालित FAQ सहायता है, लाइव AI एजेंट नहीं। व्यक्तिगत जानकारी, पासवर्ड या OTP साझा न करें।":"This is automated FAQ support, not a live AI agent. Do not share personal information, passwords or OTPs."
+  ,"🌟 आज की प्रेरणा":"🌟 Today’s Motivation"
+  ,"✨ आज की मेहनत, कल की सफलता बनेगी।":"✨ Today’s effort builds tomorrow’s success."
+  ,"आज की मेहनत, कल की सफलता बनेगी।":"Today’s effort builds tomorrow’s success."
+  ,"आपका दिन मंगलमय हो!":"Have a wonderful day!"
+  ,"FREE JOB INDIA की ओर से शुभकामनाएँ":"Best wishes from FREE JOB INDIA"
+  ,"🇮🇳 नौकरी की जानकारी सबके लिए":"🇮🇳 Job information for everyone"
+  ,"अंतिम तारीख:":"Last Date:"
+  ,"अंतिम तारीख नजदीक":"Closing Soon"
+  ,"अखिल भारतीय सरकारी":"All India Government"
+  ,"राज्य सरकारी":"State Government"
+  ,"बैंक":"Banking"
+  ,"शिक्षण":"Teaching"
+  ,"इंजीनियरिंग":"Engineering"
+  ,"रेलवे":"Railway"
+  ,"पुलिस / रक्षा":"Police / Defence"
+  ,"अन्य":"Other"
+  ,"सभी योग्यताएँ":"All Qualifications"
+  ,"स्नातकोत्तर":"Postgraduate"
+  ,"स्नातक":"Graduate"
+  ,"एम.ए.":"M.A."
+  ,"एम.एससी.":"M.Sc."
+  ,"एम.कॉम.":"M.Com."
+  ,"माह":"per month"
+  ,"नवीनतम सरकारी और निजी नौकरियाँ":"Latest Government & Private Jobs"
+  ,"राज्यवार सरकारी और निजी नौकरियाँ":"State-wise Government & Private Jobs"
   ,"💬 सहायता / Help":"💬 Help / सहायता"
  },
  hi: {
@@ -1635,10 +1660,12 @@ function jobText(j,key){
  return isHindiSelected()&&hindi?hindi:String(j&&j[key]||'');
 }
 function localizedJobMeta(value,lang,kind){
- const raw=String(value||'').trim();if(!raw||lang!=='hi')return raw;
- const categoryMap={'Government':'अखिल भारतीय सरकारी','State Government':'राज्य सरकारी','Bank':'बैंक','Teaching':'शिक्षण','Engineering':'इंजीनियरिंग','Railway':'रेलवे','Police Defence':'पुलिस / रक्षा','Private':'निजी क्षेत्र','Other':'अन्य'};
- const qualificationMap={'Any':'सभी योग्यताएँ','8th':'8वीं पास','10th':'10वीं पास','12th':'12वीं पास','Graduation':'स्नातक','BA':'बी.ए.','BSc':'बी.एससी.','BCom':'बी.कॉम.','BBA':'बी.बी.ए.','BCA':'बी.सी.ए.','ITI':'आईटीआई','Diploma':'डिप्लोमा','BTech':'बी.टेक.','BE':'बी.ई.','BEd':'बी.एड.','DElEd':'डी.एल.एड.','Postgraduate':'स्नातकोत्तर','MA':'एम.ए.','MSc':'एम.एससी.','MCom':'एम.कॉम.','MBA':'एम.बी.ए.','MCA':'एम.सी.ए.','PhD':'पीएचडी'};
- const map=kind==='category'?categoryMap:qualificationMap;
+ const raw=String(value||'').trim();if(!raw)return raw;
+ const categoryHi={'Government':'अखिल भारतीय सरकारी','State Government':'राज्य सरकारी','Bank':'बैंक','Teaching':'शिक्षण','Engineering':'इंजीनियरिंग','Railway':'रेलवे','Police Defence':'पुलिस / रक्षा','Private':'निजी क्षेत्र','Other':'अन्य'};
+ const qualificationHi={'Any':'सभी योग्यताएँ','8th':'8वीं पास','10th':'10वीं पास','12th':'12वीं पास','Graduation':'स्नातक','BA':'बी.ए.','BSc':'बी.एससी.','BCom':'बी.कॉम.','BBA':'बी.बी.ए.','BCA':'बी.सी.ए.','ITI':'आईटीआई','Diploma':'डिप्लोमा','BTech':'बी.टेक.','BE':'बी.ई.','BEd':'बी.एड.','DElEd':'डी.एल.एड.','Postgraduate':'स्नातकोत्तर','MA':'एम.ए.','MSc':'एम.एससी.','MCom':'एम.कॉम.','MBA':'एम.बी.ए.','MCA':'एम.सी.ए.','PhD':'पीएचडी'};
+ const categoryEn={'अखिल भारतीय सरकारी':'All India Government','राज्य सरकारी':'State Government','बैंक':'Banking','शिक्षण':'Teaching','इंजीनियरिंग':'Engineering','रेलवे':'Railway','पुलिस / रक्षा':'Police / Defence','निजी क्षेत्र':'Private Sector','अन्य':'Other'};
+ const qualificationEn={'सभी योग्यताएँ':'All Qualifications','8वीं पास':'8th Pass','10वीं पास':'10th Pass','12वीं पास':'12th Pass','स्नातक':'Graduate','बी.ए.':'B.A.','बी.एससी.':'B.Sc.','बी.कॉम.':'B.Com.','आईटीआई':'ITI','डिप्लोमा':'Diploma','बी.टेक.':'B.Tech.','बी.ई.':'B.E.','बी.एड.':'B.Ed.','स्नातकोत्तर':'Postgraduate','एम.ए.':'M.A.','एम.एससी.':'M.Sc.','एम.कॉम.':'M.Com.','एम.बी.ए.':'MBA'};
+ const map=kind==='category'?(lang==='hi'?categoryHi:categoryEn):(lang==='hi'?qualificationHi:qualificationEn);
  return raw.split(/([,|/])/).map(part=>map[part.trim()]||part).join('');
 }
 function jobCard(j,id,admin=false,useStaticUrl=false){
