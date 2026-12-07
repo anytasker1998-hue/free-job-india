@@ -1429,21 +1429,21 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
     const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
     const links=[
-     ['SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
-     ['RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
-     ['IBPS — Official website and exam information','https://www.ibps.in/'],
-     ['SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-openings1'],
-     ['Odisha D.El.Ed Entrance — Official Entrance Syllabus (PDF)','https://scert.samsodisha.gov.in/PDF/DElEd_Syllabus.pdf'],
-     ['SCERT Odisha — D.El.Ed Course Syllabus','https://scert.odisha.gov.in/d-el-ed-syllabus/'],
-     ['OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
-     ['OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
-     ['Odisha Police — Official recruitment notices and rules','https://police.odisha.gov.in/en/sun/recruitment']
+     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
+     [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
+     [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official website and exam information','https://www.ibps.in/'],
+     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-openings1'],
+     [['ctCategory'],'Odisha D.El.Ed Entrance — Official Entrance Syllabus (PDF)','https://scert.samsodisha.gov.in/PDF/DElEd_Syllabus.pdf'],
+     [['ctCategory'],'SCERT Odisha — D.El.Ed Course Syllabus','https://scert.odisha.gov.in/d-el-ed-syllabus/'],
+     [['opscPrelimsCategory'],'OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
+     [['osscCglCategory'],'OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
+     [['odishaPoliceCategory'],'Odisha Police — Official recruitment notices and rules','https://police.odisha.gov.in/en/sun/recruitment']
     ];
     const studyHeading=currentLang==='en'?'Study plan for selected exam':'चुनी हुई परीक्षा की तैयारी योजना';
     const noteEl=document.createElement('p');noteEl.className='resource-intro';noteEl.textContent=note;box.appendChild(noteEl);
     const headingEl=document.createElement('h3');headingEl.textContent=heading;box.appendChild(headingEl);
     const list=document.createElement('ul');list.className='resource-intro';
-    links.forEach(([label,url])=>{const li=document.createElement('li');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;li.appendChild(link);list.appendChild(li);});box.appendChild(list);
+    function updatePaperLinks(){list.innerHTML='';const selected=examSelect.value;links.filter(([exams])=>exams.includes(selected)).forEach(([,label,url])=>{const li=document.createElement('li');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;li.appendChild(link);list.appendChild(li);});if(!list.children.length){const li=document.createElement('li');li.textContent=currentLang==='en'?'No dedicated official archive link is listed yet. Check the exam authority notification.':'अभी इस परीक्षा का अलग आधिकारिक आर्काइव लिंक उपलब्ध नहीं है। परीक्षा प्राधिकरण का नोटिफिकेशन देखें।';list.appendChild(li);}}updatePaperLinks();examSelect.addEventListener('change',updatePaperLinks);box.appendChild(list);
     const studyTitle=document.createElement('h3');studyTitle.textContent=studyHeading;box.appendChild(studyTitle);
     const plan=document.createElement('p');plan.className='resource-intro';plan.textContent=detail[examSelect.value]||detail.otherCategory;box.appendChild(plan);
     examSelect.addEventListener('change',()=>{plan.textContent=detail[examSelect.value]||detail.otherCategory;});
