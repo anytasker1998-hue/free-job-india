@@ -1838,7 +1838,50 @@ function renderQuiz(box,type){
 })();
 </script>
 <script>
-/* Reliable delegated navigation for Free Job India resource buttons. */
+/* Reliable delegated navigation and emergency exam fallback. */
+function fjiEmergencyExam(box, type){
+  const en=document.documentElement.lang==='en';
+  const Q=[
+    {h:"भारत का संविधान कब लागू हुआ?",e:"When did the Constitution of India come into effect?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],oe:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,x:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
+    {h:"ओडिशा की राजधानी क्या है?",e:"What is the capital of Odisha?",o:["कटक","पुरी","भुवनेश्वर","संबलपुर"],oe:["Cuttack","Puri","Bhubaneswar","Sambalpur"],a:2,x:"ओडिशा की राजधानी भुवनेश्वर है।"},
+    {h:"भारत की मुद्रा कौन-सी है?",e:"What is the currency of India?",o:["डॉलर","रुपया","यूरो","येन"],oe:["Dollar","Rupee","Euro","Yen"],a:1,x:"भारत की मुद्रा भारतीय रुपया है।"},
+    {h:"12 × 8 का मान कितना है?",e:"What is 12 × 8?",o:["86","92","96","108"],oe:["86","92","96","108"],a:2,x:"12 × 8 = 96."},
+    {h:"श्रृंखला पूरी करें: 2, 4, 8, 16, __",e:"Complete the series: 2, 4, 8, 16, __",o:["18","24","30","32"],oe:["18","24","30","32"],a:3,x:"हर पद पिछले पद का दोगुना है; अगला पद 32 है।"},
+    {h:"भारतीय संसद के कितने सदन हैं?",e:"How many Houses does the Indian Parliament have?",o:["एक","दो","तीन","चार"],oe:["One","Two","Three","Four"],a:1,x:"भारतीय संसद के दो सदन हैं—लोकसभा और राज्यसभा।"},
+    {h:"CPU का पूरा नाम क्या है?",e:"What is the full form of CPU?",o:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],oe:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],a:0,x:"CPU का पूरा नाम Central Processing Unit है।"},
+    {h:"भारत का राष्ट्रीय पशु कौन है?",e:"What is the national animal of India?",o:["शेर","हाथी","बाघ","मोर"],oe:["Lion","Elephant","Tiger","Peacock"],a:2,x:"भारत का राष्ट्रीय पशु बाघ है।"},
+    {h:"एक किलोमीटर में कितने मीटर होते हैं?",e:"How many metres are there in one kilometre?",o:["100","500","1,000","10,000"],oe:["100","500","1,000","10,000"],a:2,x:"1 किलोमीटर = 1,000 मीटर।"},
+    {h:"भारत का स्वतंत्रता दिवस कब मनाया जाता है?",e:"When is India's Independence Day celebrated?",o:["26 जनवरी","15 अगस्त","2 अक्टूबर","14 नवंबर"],oe:["26 January","15 August","2 October","14 November"],a:1,x:"भारत का स्वतंत्रता दिवस 15 अगस्त को मनाया जाता है।"}
+  ];
+  let answers=Array(Q.length).fill(-1), marked=Array(Q.length).fill(false), index=0, left=600, timer=null, done=false;
+  const T=en?{title:type==='mock'?'Free Mock Test':'Daily Quiz',intro:'Computer-based practice examination',rules:'Candidate Instructions',duration:'10 minutes',count:'10 Questions',marks:'10 Marks',note:'Each question carries 1 mark. Select one answer. You can move between questions and mark questions for review.',start:'Start Exam',prev:'Previous',next:'Save & Next',mark:'Mark for Review',unmark:'Remove Review',submit:'Submit Test',confirm:'Submit your test now?',time:'Time Left',answered:'Answered',unanswered:'Not Answered',review:'Review',result:'Exam Result',score:'Your Score',correct:'Correct',wrong:'Incorrect',skip:'Unanswered',restart:'Retake Test',home:'Back to Resources',explain:'Answer Explanation'}:{title:type==='mock'?'मुफ्त मॉक टेस्ट':'डेली क्विज',intro:'कंप्यूटर आधारित अभ्यास परीक्षा',rules:'परीक्षा निर्देश',duration:'10 मिनट',count:'10 प्रश्न',marks:'10 अंक',note:'हर प्रश्न 1 अंक का है। एक उत्तर चुनें। आप प्रश्नों के बीच जा सकते हैं और प्रश्न को रिव्यू के लिए मार्क कर सकते हैं।',start:'परीक्षा शुरू करें',prev:'पिछला',next:'सेव करें और आगे बढ़ें',mark:'रिव्यू के लिए मार्क करें',unmark:'मार्क हटाएँ',submit:'परीक्षा जमा करें',confirm:'क्या आप अभी परीक्षा जमा करना चाहते हैं?',time:'बचा हुआ समय',answered:'उत्तर दिए',unanswered:'उत्तर नहीं दिए',review:'रिव्यू',result:'परीक्षा परिणाम',score:'आपका स्कोर',correct:'सही',wrong:'गलत',skip:'अनुत्तरित',restart:'फिर से टेस्ट दें',home:'रिसोर्स पर वापस जाएँ',explain:'उत्तर की व्याख्या'};
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  function instructions(){
+    box.innerHTML='<div class="fji-exam" style="max-width:900px;margin:18px auto;padding:clamp(14px,3vw,28px);border:1px solid #d7dee8;border-radius:16px;background:var(--panel,#fff);color:var(--text,inherit)"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><span style="font-weight:800;color:#16834a">FREE JOB INDIA</span><span style="padding:6px 12px;border-radius:20px;background:#e8f5ee;color:#16834a;font-weight:700">ONLINE EXAM</span></div><h2 style="margin:18px 0 6px">'+T.title+'</h2><p>'+T.intro+'</p><h3>'+T.rules+'</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0"><div style="padding:14px;background:#f1f5f9;border-radius:10px"><b>'+T.duration+'</b><div>Duration</div></div><div style="padding:14px;background:#f1f5f9;border-radius:10px"><b>'+T.count+'</b><div>Questions</div></div><div style="padding:14px;background:#f1f5f9;border-radius:10px"><b>'+T.marks+'</b><div>Total Marks</div></div></div><p>'+T.note+'</p><button id="fjiExamStart" style="width:100%;padding:14px;border:0;border-radius:10px;background:#16834a;color:white;font-size:17px;font-weight:800">'+T.start+'</button></div>';
+    box.querySelector('#fjiExamStart').onclick=start;
+  }
+  function draw(){
+    if(done)return;
+    const q=Q[index],opts=en?q.oe:q.o;
+    box.innerHTML='<div style="max-width:1000px;margin:16px auto;color:var(--text,inherit)"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px;border-radius:12px;background:#123b32;color:white"><b>FREE JOB INDIA · '+esc(T.title)+'</b><span>'+T.time+': <strong id="fjiExamClock">'+clock(left)+'</strong></span></div><div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(190px,1fr);gap:14px;margin-top:14px"><section style="border:1px solid #d7dee8;border-radius:12px;padding:18px"><div style="display:flex;justify-content:space-between;gap:8px"><b>Question '+(index+1)+' / '+Q.length+'</b><span>'+T.marks+'</span></div><div style="height:7px;background:#e5e7eb;border-radius:9px;margin:12px 0"><div style="height:7px;width:'+((index+1)/Q.length*100)+'%;background:#16834a;border-radius:9px"></div></div><h3 style="line-height:1.5">'+esc(en?q.e:q.h)+'</h3><div id="fjiExamOptions">'+opts.map((o,i)=>'<button data-answer="'+i+'" style="display:flex;align-items:center;text-align:left;gap:10px;width:100%;margin:9px 0;padding:13px;border:2px solid '+(answers[index]===i?'#16834a':'#d7dee8')+';border-radius:10px;background:'+(answers[index]===i?'#e8f5ee':'transparent')+';color:inherit"><b>'+String.fromCharCode(65+i)+'.</b> '+esc(o)+'</button>').join('')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button id="fjiPrev" '+(index===0?'disabled':'')+'>'+T.prev+'</button><button id="fjiMark">'+(marked[index]?T.unmark:T.mark)+'</button><button id="fjiNext" style="background:#16834a;color:white">'+(index===Q.length-1?T.submit:T.next)+'</button></div></section><aside style="border:1px solid #d7dee8;border-radius:12px;padding:14px"><b>Question Palette</b><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0">'+Q.map((_,i)=>'<button data-jump="'+i+'" style="min-height:38px;border:0;border-radius:8px;background:'+(i===index?'#174ea6':answers[i]!==-1?'#16834a':marked[i]?'#b7791f':'#e5e7eb')+';color:'+(i===index||answers[i]!==-1||marked[i]?'white':'#111')+'">'+(i+1)+'</button>').join('')+'</div><p style="font-size:13px">🟩 '+T.answered+': '+answers.filter(x=>x!==-1).length+'<br>⬜ '+T.unanswered+': '+answers.filter(x=>x===-1).length+'<br>🟨 '+T.review+': '+marked.filter(Boolean).length+'</p><button id="fjiSubmit" style="width:100%;padding:11px;background:#b42318;color:white;border:0;border-radius:9px;font-weight:700">'+T.submit+'</button></aside></div></div>';
+    box.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{answers[index]=Number(b.dataset.answer);draw();});
+    box.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.jump);draw();});
+    box.querySelector('#fjiPrev').onclick=()=>{if(index>0){index--;draw();}};
+    box.querySelector('#fjiMark').onclick=()=>{marked[index]=!marked[index];draw();};
+    box.querySelector('#fjiNext').onclick=()=>{if(index===Q.length-1){if(confirm(T.confirm))finish();}else{index++;draw();}};
+    box.querySelector('#fjiSubmit').onclick=()=>{if(confirm(T.confirm))finish();};
+  }
+  function finish(){
+    if(done)return;done=true;if(timer)clearInterval(timer);
+    const correct=answers.filter((a,i)=>a===Q[i].a).length,wrong=answers.filter((a,i)=>a!==-1&&a!==Q[i].a).length,skip=answers.filter(a=>a===-1).length;
+    box.innerHTML='<div style="max-width:900px;margin:18px auto;padding:20px;border:1px solid #d7dee8;border-radius:14px;color:var(--text,inherit)"><h2>'+T.result+'</h2><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center"><div style="padding:12px;background:#e8f5ee;border-radius:9px"><b>'+correct+'</b><br>'+T.correct+'</div><div style="padding:12px;background:#fce8e6;border-radius:9px"><b>'+wrong+'</b><br>'+T.wrong+'</div><div style="padding:12px;background:#f1f5f9;border-radius:9px"><b>'+skip+'</b><br>'+T.skip+'</div><div style="padding:12px;background:#e8f0fe;border-radius:9px"><b>'+correct*10+'%</b><br>'+T.score+'</div></div><h3>'+T.score+': '+correct+' / '+Q.length+'</h3><div>'+Q.map((q,i)=>'<div style="padding:12px;margin:9px 0;border:1px solid #d7dee8;border-radius:9px"><b>'+(i+1)+'. '+esc(en?q.e:q.h)+'</b><p>Your answer: '+(answers[i]===-1?T.skip:esc((en?q.oe:q.o)[answers[i]]))+'</p><p>Correct answer: <b>'+esc((en?q.oe:q.o)[q.a])+'</b></p><small>'+esc(q.x)+'</small></div>').join('')+'</div><button id="fjiRetake" style="padding:12px 18px;background:#16834a;color:white;border:0;border-radius:9px">'+T.restart+'</button> <button id="fjiBack" style="padding:12px 18px">'+T.home+'</button></div>';
+    box.querySelector('#fjiRetake').onclick=()=>{answers=Array(Q.length).fill(-1);marked=Array(Q.length).fill(false);index=0;left=600;done=false;instructions();};
+    box.querySelector('#fjiBack').onclick=()=>{document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');};
+  }
+  function start(){draw();timer=setInterval(()=>{if(done)return;left=Math.max(0,left-1);const el=box.querySelector('#fjiExamClock');if(el)el.textContent=clock(left);if(left===0)finish();},1000);}
+  instructions();
+}
 document.addEventListener('click',function(event){
   const target=event.target;
   const button=target&&target.closest?target.closest('button[data-resource]'):null;
@@ -1848,17 +1891,19 @@ document.addEventListener('click',function(event){
   if(typeof window.__fjiShowResource==='function'){
     window.__fjiShowResource(button.dataset.resource);
   }else{
-    const page=document.getElementById('resourcePage');
-    const home=document.getElementById('homePage');
-    if(page&&home){
-      home.classList.add('hidden');
-      document.getElementById('postPage')?.classList.add('hidden');
-      document.getElementById('adminPage')?.classList.add('hidden');
-      page.classList.remove('hidden');
-      const title=document.getElementById('resourceTitle');
-      const body=document.getElementById('resourceBody');
+    const page=document.getElementById('resourcePage'),home=document.getElementById('homePage');
+    if(!page||!home)return;
+    home.classList.add('hidden');
+    document.getElementById('postPage')?.classList.add('hidden');
+    document.getElementById('adminPage')?.classList.add('hidden');
+    page.classList.remove('hidden');
+    const title=document.getElementById('resourceTitle'),body=document.getElementById('resourceBody');
+    if(button.dataset.resource==='mock'||button.dataset.resource==='daily'){
+      if(title)title.textContent=document.documentElement.lang==='en'?(button.dataset.resource==='mock'?'Free Mock Test':'Daily Quiz'):(button.dataset.resource==='mock'?'मुफ्त मॉक टेस्ट':'डेली क्विज');
+      if(body)fjiEmergencyExam(body,button.dataset.resource);
+    }else{
       if(title)title.textContent=button.textContent.trim();
-      if(body)body.textContent='Resource is loading. Please refresh the page and try again.';
+      if(body)body.textContent='यह संसाधन लोड हो रहा है। कृपया कुछ क्षण बाद पुनः प्रयास करें।';
     }
   }
 },true);
