@@ -156,7 +156,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .theme-dark .quiz-result{background:#203528;color:#d9f7df}
 .theme-dark #sitePolicies{background:#1b2028}
 @media(max-width:850px){.site-layout{grid-template-columns:1fr}.resource-sidebar{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.sidebar-heading,.sidebar-note{grid-column:1/-1}.resource-sidebar button{margin:0}.top-controls{left:10px}.brand{padding-top:55px}}
-@media(max-width:430px){.resource-sidebar{grid-template-columns:1fr 1fr}.language{top:10px}.top-controls{top:10px}}
+@media(max-width:430px){.resource-sidebar{grid-template-columns:1fr 1fr}.brand{padding:58px 10px 12px}.language{top:10px;right:10px;gap:3px}.language button{padding:6px 7px;font-size:11px}.top-controls{top:10px;left:10px}.top-controls button{padding:6px 7px;font-size:11px}.fji-premium-mark{gap:5px}.fji-logo-icon{width:88px;height:88px}.fji-logo-wordmark{font-size:18px;padding:8px 7px}}
 
 
 .team-section{max-width:1100px;margin:30px auto;padding:26px 18px;text-align:center}.team-section h2{font-size:26px;color:#17365d;margin:0 0 8px}.team-intro{color:#526173;margin:0 0 24px}.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:760px;margin:auto}.team-card{background:#fff;border:1px solid #e1e8f0;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(18,61,117,.08);padding:20px}.team-card img{width:170px;height:190px;object-fit:cover;object-position:center top;border-radius:14px;border:3px solid #e6eef8}.team-card h3{margin:14px 0 5px;color:#123d75;font-size:20px}.team-card p{margin:4px 0;color:#526173;font-size:14px}.team-role{font-weight:bold;color:#123d75!important}
@@ -1559,6 +1559,13 @@ function jobText(j,key){
  const hindi=String(j&&j[key+'Hi']||'').trim();
  return isHindiSelected()&&hindi?hindi:String(j&&j[key]||'');
 }
+function localizedJobMeta(value,lang,kind){
+ const raw=String(value||'').trim();if(!raw||lang!=='hi')return raw;
+ const categoryMap={'Government':'अखिल भारतीय सरकारी','State Government':'राज्य सरकारी','Bank':'बैंक','Teaching':'शिक्षण','Engineering':'इंजीनियरिंग','Railway':'रेलवे','Police Defence':'पुलिस / रक्षा','Private':'निजी क्षेत्र','Other':'अन्य'};
+ const qualificationMap={'Any':'सभी योग्यताएँ','8th':'8वीं पास','10th':'10वीं पास','12th':'12वीं पास','Graduation':'स्नातक','BA':'बी.ए.','BSc':'बी.एससी.','BCom':'बी.कॉम.','BBA':'बी.बी.ए.','BCA':'बी.सी.ए.','ITI':'आईटीआई','Diploma':'डिप्लोमा','BTech':'बी.टेक.','BE':'बी.ई.','BEd':'बी.एड.','DElEd':'डी.एल.एड.','Postgraduate':'स्नातकोत्तर','MA':'एम.ए.','MSc':'एम.एससी.','MCom':'एम.कॉम.','MBA':'एम.बी.ए.','MCA':'एम.सी.ए.','PhD':'पीएचडी'};
+ const map=kind==='category'?categoryMap:qualificationMap;
+ return raw.split(/([,|/])/).map(part=>map[part.trim()]||part).join('');
+}
 function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
  const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
@@ -1571,8 +1578,8 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
   <div class="org">${escapeHtml(org)}</div>
   <div class="job-compact-meta">
    ${location?`<span>📍 ${escapeHtml(location)}</span>`:''}
-   ${j.qualification?`<span>🎓 ${escapeHtml(/^any$/i.test(String(j.qualification))?label('All qualifications','सभी योग्यताएँ'):j.qualification)}</span>`:''}
-   ${j.category?`<span>🏷️ ${escapeHtml(j.category)}</span>`:''}
+   ${j.qualification?`<span>🎓 ${escapeHtml(/^any$/i.test(String(j.qualification))?label('All qualifications','सभी योग्यताएँ'):localizedJobMeta(j.qualification,lang,'qualification'))}</span>`:''}
+   ${j.category?`<span>🏷️ ${escapeHtml(localizedJobMeta(j.category,lang,'category'))}</span>`:''}
    ${salary?`<span>💰 ${escapeHtml(salary)}</span>`:''}
    ${last?`<span>🗓️ ${label('Last date','अंतिम तिथि')}: ${escapeHtml(last)}</span>`:''}
   </div>
@@ -1671,15 +1678,15 @@ function showJobDetail(id,j){
  $('jobDetailContent').innerHTML=`<article class="job-detail">
  <header class="job-detail-header"><span class="job-detail-kicker">🇮🇳 FREE JOB INDIA · ${lang==='hi'?'भर्ती सूचना':'RECRUITMENT NOTIFICATION'}</span><h1>${escapeHtml(title)}</h1><p class="job-detail-org">${escapeHtml(org)}</p><p class="job-detail-location">📍 ${escapeHtml(location)}</p><div class="job-detail-status ${expired?'expired':'open'}">${expired?(lang==='hi'?'आवेदन की अंतिम तिथि समाप्त':'APPLICATION CLOSED'):(lang==='hi'?'आवेदन की जानकारी देखें':'APPLICATION DETAILS')}</div></header>
  <section class="job-overview"><h2>${lang==='hi'?'भर्ती की मुख्य जानकारी':'Recruitment Overview'}</h2><div class="job-overview-grid">
- <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification||(lang==='hi'?'नोटिफिकेशन में देखें':'See notification'))}</strong></div>
- <div class="job-overview-item"><span>${lang==='hi'?'विभाग / सेक्टर':'Department / Sector'}</span><strong>${escapeHtml(j.category||'Not specified')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification?localizedJobMeta(j.qualification,lang,'qualification'):(lang==='hi'?'नोटिफिकेशन में देखें':'See notification'))}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'विभाग / सेक्टर':'Department / Sector'}</span><strong>${escapeHtml(j.category?localizedJobMeta(j.category,lang,'category'):(lang==='hi'?'निर्दिष्ट नहीं':'Not specified'))}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(last||'Check notification')}</strong></div>
  </div></section>
  ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
  <section class="job-description-section"><h2>${lang==='hi'?'पूरी भर्ती जानकारी':'Detailed Recruitment Information'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div></section>
  ${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:''}
- <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ Share Job</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
+ <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ ${lang==='hi'?'नौकरी शेयर करें':'Share Job'}</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
  </article>`;
  const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,url,expired?'noindex,follow':'index,follow');
