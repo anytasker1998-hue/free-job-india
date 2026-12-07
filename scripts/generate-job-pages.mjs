@@ -64,7 +64,7 @@ function lastDate(job) {
 function formatDetails(value) {
   let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
   if (!raw) return "";
-  raw = raw.replace(/^\\s*#{1,6}\\s*/gm, "").replace(/\\*\\*(.*?)\\*\\*/g, "$1").replace(/__(.*?)__/g, "$1");
+  raw = raw.replace(/^\s*#{1,6}\s*/gm, "").replace(/\*\*(.*?)\*\*/g, "$1").replace(/__(.*?)__/g, "$1");
   const labels = ["Recruitment Overview","Overview","Important Dates & Schedule","Important Dates","Available Posts & Grade Structure","Vacancy Details","Post-wise Eligibility & Experience Criteria","Eligibility Criteria","Educational Qualification","Qualification","Age Limit","Application Fee","Application Fees","Selection Process","Selection Process & Exam Schedule","How to Apply Online","How to Apply","Application Process","Documents Required","Salary","Pay Scale","Exam Pattern","Syllabus","Important Links","Important Note","Key Points Candidates Should Check Before Applying","Eligibility & Qualification (as on 01.11.2026)","Eligibility, Qualification, Age Limit & Fee","आवेदन प्रक्रिया","महत्वपूर्ण तिथियां","योग्यता","आयु सीमा","चयन प्रक्रिया"];
   raw = raw.replace(/\s*\|\s*/g, "\n");
   raw = raw.replace(/\s+(?=\d{1,2}[.)]\s+)/g, "\n");
