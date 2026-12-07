@@ -1390,6 +1390,8 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     const dailyTip=document.createElement('p');dailyTip.className='resource-intro';dailyTip.textContent=currentLang==='en'?'Suggested routine: 2 focused study sessions, 1 short revision session and 20–30 minutes of timed practice. Adjust the duration to your available time.':'सुझाया गया दैनिक रूटीन: 2 एकाग्र अध्ययन सत्र, 1 छोटा रिवीजन सत्र और 20–30 मिनट समय-सीमा वाला अभ्यास। समय अपनी सुविधा के अनुसार रखें।';box.appendChild(dailyTip);
    }
  }
+ // Export only after showResource is defined; this script runs inside its own closure.
+ window.__fjiShowResource=showResource;
 
  const railNtpcQuestions=[
   {q:"Which organization conducts RRB NTPC recruitment? | RRB NTPC भर्ती कौन आयोजित करता है?",o:["UPSC","Railway Recruitment Board","SSC","IBPS"],a:1},
