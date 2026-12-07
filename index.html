@@ -1378,10 +1378,25 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     otherCategory:currentLang==='en'?'Choose the exact exam authority and read its latest notification before using a generic preparation plan.':'सामान्य तैयारी योजना अपनाने से पहले संबंधित परीक्षा प्राधिकरण का नवीनतम नोटिफिकेशन पढ़ें।'
    };
    const select='<div class="quiz-toolbar"><label>'+selectLabel+' <select id="resourceExam">'+categories.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('')+'</select></label></div><div id="resourceExamInfo" class="resource-intro"></div>';
-   box.innerHTML='<p class="resource-intro">'+t(item[2])+'</p>'+select+'<p class="resource-intro">'+guidance+'</p>';
+   box.innerHTML='<p class="resource-intro">'+t(item[2])+'</p>'+select+'<p id="resourceExamCount" class="resource-intro"></p><p class="resource-intro">'+guidance+'</p><button type="button" id="resourceStartPractice" class="primary-button">'+(currentLang==='en'?'Practice this exam':'इस परीक्षा का अभ्यास करें')+'</button>';
    const examSelect=document.getElementById('resourceExam'), info=document.getElementById('resourceExamInfo');
-   function updateInfo(){info.textContent=detail[examSelect.value]||detail.otherCategory;}
+   const bankMap={sscCglCategory:sscCglQuestions,sscChslCategory:sscChslQuestions,sscMtsCategory:sscMtsQuestions,sscGdCategory:sscGdQuestions,railNtpcCategory:railNtpcQuestions,railGroupDCategory:railGroupDQuestions,railAlpCategory:railAlpQuestions,railTechnicianCategory:railTechnicianQuestions,ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,ctCategory:ctQuestions,generalCategory:sharedPracticeQuestions};
+   const resourceCount=cat=>{const list=bankMap[cat]||[];return new Set(list.map(q=>String(q.q||'').trim().toLowerCase())).size;};
+   const countLabel=currentLang==='en'?'Available practice questions: ':'उपलब्ध अभ्यास प्रश्न: ';
+   function updateInfo(){
+     const cat=examSelect.value;
+     info.textContent=detail[cat]||detail.otherCategory;
+     const count=document.getElementById('resourceExamCount');
+     if(count)count.textContent=countLabel+resourceCount(cat);
+     window.__fjiSelectedResourceExam=cat;
+   }
    examSelect.value='sscCglCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
+   document.getElementById('resourceStartPractice').onclick=()=>{
+     const selected=examSelect.value;
+     showResource('mock');
+     const mockSelect=document.getElementById('examCategory');
+     if(mockSelect){mockSelect.value=selected;mockSelect.dispatchEvent(new Event('change'));}
+   };
    if(type==='papers'){
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
     const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
