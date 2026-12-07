@@ -2521,5 +2521,24 @@ document.addEventListener('click',function(event){
 },true);
 </script>
 
+
+<style id="fji-language-final-fix">
+.language{position:fixed!important;top:8px!important;right:8px!important;z-index:2147483000!important;display:flex!important;gap:6px!important;pointer-events:auto!important}
+.language button{position:relative!important;z-index:2147483001!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;min-width:66px!important;padding:9px 12px!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+.brand .brand-logo-area{pointer-events:none!important}
+</style>
+<script>
+window.fjiChooseLanguage=function(lang){
+ if(typeof window.setLanguage==='function'){window.setLanguage(lang);return;}
+ document.documentElement.lang=lang;
+ try{localStorage.setItem('fji-language',lang)}catch(e){}
+ location.reload();
+};
+document.addEventListener('click',function(event){
+ var button=event.target&&event.target.closest?event.target.closest('#langEn,#langHi'):null;
+ if(button){event.preventDefault();event.stopPropagation();window.fjiChooseLanguage(button.id==='langEn'?'en':'hi');}
+},true);
+</script>
+
 </body>
 </html>
