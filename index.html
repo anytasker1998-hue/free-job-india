@@ -869,14 +869,17 @@ const staticLanguageText = {
  }
 };
 function applyStaticLanguage(lang,root=document.body){
- const dict=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
+ const source=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
+ const normalize=value=>String(value||"").replace(/\\s+/g," ").trim().toLocaleLowerCase();
+ const dict=new Map(Object.entries(source).map(([key,value])=>[normalize(key),value]));
+ const translate=value=>{const key=normalize(value);return dict.has(key)?dict.get(key):null;};
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];if(root.nodeType===Node.TEXT_NODE)nodes.push(root);while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(node=>{const raw=node.nodeValue,key=raw.trim();if(dict[key])node.nodeValue=raw.replace(key,dict[key]);});
+ nodes.forEach(node=>{const raw=node.nodeValue;if(!raw.trim())return;const value=translate(raw);if(value!==null)node.nodeValue=raw.replace(raw.trim(),value);});
  if(root===document.body||root.nodeType===Node.ELEMENT_NODE){
   const fields=root.querySelectorAll?root.querySelectorAll("[placeholder]"):[];
-  fields.forEach(el=>{const key=el.getAttribute("placeholder");if(dict[key])el.setAttribute("placeholder",dict[key]);});
-  if(root.matches&&root.matches("[placeholder]")){const key=root.getAttribute("placeholder");if(dict[key])root.setAttribute("placeholder",dict[key]);}
+  fields.forEach(el=>{const raw=el.getAttribute("placeholder"),value=translate(raw);if(value!==null)el.setAttribute("placeholder",value);});
+  if(root.matches&&root.matches("[placeholder]")){const raw=root.getAttribute("placeholder"),value=translate(raw);if(value!==null)root.setAttribute("placeholder",value);}
  }
 }
 function setLanguage(lang){
