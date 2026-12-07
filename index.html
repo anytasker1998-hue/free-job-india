@@ -302,6 +302,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 
 <script>
 (function(){
+ // Publish the hoisted resource handler immediately, before other setup can fail.
+ window.__fjiShowResource=showResource;
  const quotes=['छोटे कदम भी बड़े लक्ष्य तक पहुँचाते हैं।','आज की मेहनत कल की सफलता बनेगी।','हार मत मानिए, तैयारी जारी रखिए।','अपने सपनों के लिए रोज़ थोड़ा आगे बढ़ें।','अवसर उन्हीं को मिलता है जो तैयारी करते हैं।','हर दिन सीखिए, हर दिन आगे बढ़िए।','सफलता का रास्ता लगातार कोशिश से बनता है।'];
  let quoteIndex=0;
  const motivation=document.getElementById('motivationText');
