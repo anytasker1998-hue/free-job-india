@@ -211,7 +211,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <div class="flag-strip" aria-hidden="true"></div>
   <div class="brand">
     <div class="top-controls"><button id="themeToggle" type="button" aria-label="Toggle black and white theme">◐ Black / White</button></div>
-    <div class="language" aria-label="Choose language"><button id="langEn" type="button">English</button><button id="langHi" class="active" type="button">हिंदी</button></div>
+    <div class="language" aria-label="Choose language"><button id="langEn" type="button" onclick="setLanguage('en')">English</button><button id="langHi" class="active" type="button" onclick="setLanguage('hi')">हिंदी</button></div>
     <div class="brand-logo-area" id="fjiBrandLogoArea">
       <div class="fji-premium-mark" role="img" aria-label="Free Job India circular tricolour logo">
         <svg class="fji-logo-icon" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
@@ -2503,5 +2503,23 @@ document.addEventListener('fji-language-change',()=>{
 @media(max-width:600px){.jobs{grid-template-columns:1fr;gap:8px}.job-compact{padding:10px}.job-compact h3{font-size:14px}.job-card-actions .action{min-height:34px}}
 .theme-dark .job-card-actions .job-more-link{background:#263b56;color:#fff;border-color:#465a73}
 </style>
+
+<style id="fji-language-control-fix">
+/* Keep the language selector in its own clear tap area on phones. */
+.brand .language{position:absolute!important;top:8px!important;right:10px!important;z-index:999999!important;display:flex!important;pointer-events:auto!important}
+.brand .language button{position:relative!important;z-index:1000000!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:36px!important}
+.brand .top-controls{z-index:999998!important}
+.brand .brand-logo-area{pointer-events:none!important}
+@media(max-width:600px){.brand{padding:56px 9px 12px!important}}
+</style>
+<script>
+/* Capture fallback: language buttons remain functional even if another script changes handlers. */
+document.addEventListener('click',function(event){
+ const button=event.target&&event.target.closest?event.target.closest('#langEn,#langHi'):null;
+ if(!button||typeof setLanguage!=='function')return;
+ setLanguage(button.id==='langEn'?'en':'hi');
+},true);
+</script>
+
 </body>
 </html>
