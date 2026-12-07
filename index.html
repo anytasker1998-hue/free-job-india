@@ -1801,7 +1801,21 @@ function renderQuiz(box,type){
     ctCategory:{questions:90,minutes:90,marksPerQuestion:1,negative:0.25,label:'Odisha CT / D.El.Ed practice'}
   };
   const getPattern=cat=>examPatterns[cat]||{questions:100,minutes:100,marksPerQuestion:1,negative:0,label:'Practice test'};
-  const getPool=cat=>{const pool=({ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,sscCglCategory:sscCglQuestions,sscChslCategory:sscChslQuestions,sscMtsCategory:sscMtsQuestions,sscGdCategory:sscGdQuestions,railNtpcCategory:railNtpcQuestions,railGroupDCategory:railGroupDQuestions,railAlpCategory:railAlpQuestions,railTechnicianCategory:railTechnicianQuestions,ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions})[cat]||questions;const seen=new Set();return pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});};
+  const getPool=cat=>{const pools={
+    sscCglCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions],
+    sscChslCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions],
+    sscMtsCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions],
+    sscGdCategory:[...sscCglQuestions,...sscChslQuestions,...sscMtsQuestions,...sscGdQuestions],
+    railNtpcCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions],
+    railGroupDCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions],
+    railAlpCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions],
+    railTechnicianCategory:[...railNtpcQuestions,...railGroupDQuestions,...railAlpQuestions,...railTechnicianQuestions],
+    ibpsPoCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions],
+    ibpsClerkCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions],
+    sbiPoCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions],
+    sbiClerkCategory:[...ibpsPoQuestions,...ibpsClerkQuestions,...sbiPoQuestions,...sbiClerkQuestions],
+    ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions
+  };const pool=pools[cat]||questions;const seen=new Set();return pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase();if(seen.has(key))return false;seen.add(key);return true;});};
   const getTotal=cat=>{const practiceSize=type==='daily'?10:cat==='ctCategory'?90:cat==='sscCglCategory'?50:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'].includes(cat)?30:20;return Math.min(practiceSize,getPool(cat).length);};
   box.innerHTML='<p class="resource-intro">'+L.intro+'</p><label>'+t('chooseExam')+' <select id="examCategory">'+opts+'</select></label><div id="examStart" class="exam-instructions"><h3>📋 '+L.rules+'</h3><ul><li>'+(en?'Read each question carefully.':'हर प्रश्न ध्यान से पढ़ें।')+'</li><li>'+(en?'Choose one option for each question.':'हर प्रश्न के लिए एक विकल्प चुनें।')+'</li><li>'+(en?'Use the palette to move between questions.':'Question Palette से प्रश्न बदलें।')+'</li><li>'+(en?'Mark questions for review and return later.':'बाद में देखने के लिए प्रश्न को Review में रखें।')+'</li><li id="examNegativeNote"></li><li>'+(en?'The test auto-submits when time ends.':'समय पूरा होने पर परीक्षा अपने आप जमा होगी।')+'</li></ul><p class="small">'+(en?'Practice only. Check the latest SCERT Odisha 2026–28 admission brochure for the current official pattern.':'यह केवल अभ्यास टेस्ट है। वर्तमान आधिकारिक पैटर्न के लिए SCERT Odisha का नवीनतम 2026–28 प्रवेश ब्रोशर देखें।')+'</p><div class="exam-meta"><div><b id="examQuestionCount">'+baseTotal+'</b>'+L.questions+'</div><div><b id="examTimeCount">'+baseTotal+'</b> min</div><div><b id="examMarkCount">'+baseTotal+'</b>'+L.marks+'</div></div><button id="startQuiz" type="button">'+L.start+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
   document.getElementById('examCategory').value='sscCglCategory';
