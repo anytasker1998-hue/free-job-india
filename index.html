@@ -1323,18 +1323,29 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    if(type==='mock'||type==='daily'){title.textContent=type==='mock'?t('mockTitle'):t('dailyTitle');renderQuiz(box,type);return;}
    const item=content[type];
    title.textContent=currentLang==='en'?item[0]:item[1];
-   const categories=['ctCategory','sscCategory','railCategory','bankCategory','policeCategory','teachCategory','pscCategory','odishaCategory','otherCategory'];
+   const categories=['ctCategory','sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','policeCategory','teachCategory','pscCategory','odishaCategory','otherCategory'];
    const selectLabel=currentLang==='en'?'Select exam:':'परीक्षा चुनें:';
    const guidance=currentLang==='en'?'This is a general preparation guide. Exact rules, syllabus, marks and stages can change. Always verify the current official notification.':'यह सामान्य तैयारी मार्गदर्शिका है। सही नियम, सिलेबस, अंक और चरण बदल सकते हैं। हमेशा नवीनतम आधिकारिक नोटिफिकेशन से पुष्टि करें।';
    const detail={
-    ctCategory:currentLang==='en'?'Odisha D.El.Ed / CT: practise language, teaching aptitude, reasoning, mathematics and general awareness. Confirm the current SCERT Odisha prospectus for exact eligibility and paper structure.':'ओडिशा D.El.Ed / CT: भाषा, शिक्षण अभिरुचि, रीजनिंग, गणित और सामान्य जागरूकता का अभ्यास करें। सही योग्यता और पेपर संरचना के लिए SCERT Odisha का नवीनतम प्रॉस्पेक्टस देखें।',
-    sscCategory:currentLang==='en'?'SSC exams commonly test reasoning, quantitative aptitude, English and general awareness. Check the specific SSC exam notice for the exact syllabus and stages.':'SSC परीक्षाओं में सामान्यतः रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और सामान्य जागरूकता पूछी जाती है। सही सिलेबस और चरण के लिए संबंधित SSC नोटिफिकेशन देखें।',
-    railCategory:currentLang==='en'?'Railway exam subjects and stages depend on the post and RRB notification. Verify the current CEN notice before applying.':'रेलवे परीक्षा के विषय और चरण पद तथा RRB नोटिफिकेशन पर निर्भर करते हैं। आवेदन से पहले नवीनतम CEN नोटिस देखें।',
-    bankCategory:currentLang==='en'?'Banking exams may include reasoning, quantitative aptitude, English and banking/general awareness. Check the exact IBPS or SBI notification.':'बैंकिंग परीक्षाओं में रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और बैंकिंग/सामान्य जागरूकता हो सकती है। संबंधित IBPS या SBI नोटिफिकेशन देखें।',
+    ctCategory:currentLang==='en'?'Odisha D.El.Ed / CT: practise English, Odia, education and general awareness, logical reasoning, teaching aptitude, mathematics, social science and science. Follow the current SCERT/SAMS admission prospectus for the applicable entrance pattern.':'ओडिशा D.El.Ed / CT: अंग्रेज़ी, ओड़िया, शिक्षा व सामान्य जागरूकता, तार्किक क्षमता, शिक्षण अभिरुचि, गणित, सामाजिक विज्ञान और विज्ञान का अभ्यास करें। लागू प्रवेश पैटर्न के लिए नवीनतम SCERT/SAMS प्रॉस्पेक्टस देखें।',
+    sscCglCategory:currentLang==='en'?'SSC CGL: quantitative aptitude, reasoning, English comprehension, general awareness and applicable computer/statistical subjects.':'SSC CGL: गणितीय क्षमता, रीजनिंग, अंग्रेज़ी, सामान्य जागरूकता और लागू होने पर कंप्यूटर/सांख्यिकी विषय।',
+    sscChslCategory:currentLang==='en'?'SSC CHSL: arithmetic, basic algebra and geometry, reasoning, English, general awareness and prescribed typing/skill-test practice.':'SSC CHSL: अंकगणित, बुनियादी बीजगणित व ज्यामिति, रीजनिंग, अंग्रेज़ी, सामान्य जागरूकता और निर्धारित टाइपिंग/स्किल टेस्ट।',
+    sscMtsCategory:currentLang==='en'?'SSC MTS: numerical and mathematical ability, reasoning, general awareness and English.':'SSC MTS: संख्यात्मक/गणितीय क्षमता, रीजनिंग, सामान्य जागरूकता और अंग्रेज़ी।',
+    sscGdCategory:currentLang==='en'?'SSC GD: general intelligence and reasoning, general knowledge, elementary mathematics, English or Hindi, plus separate physical-test preparation.':'SSC GD: सामान्य बुद्धिमत्ता व रीजनिंग, सामान्य ज्ञान, प्रारंभिक गणित, अंग्रेज़ी या हिंदी और अलग से शारीरिक परीक्षा की तैयारी।',
+    railNtpcCategory:currentLang==='en'?'RRB NTPC: mathematics, general intelligence and reasoning, general awareness and current affairs.':'RRB NTPC: गणित, सामान्य बुद्धिमत्ता व रीजनिंग, सामान्य जागरूकता और करेंट अफेयर्स।',
+    railGroupDCategory:currentLang==='en'?'RRB Group D: mathematics, reasoning, general science, general awareness and prescribed PET preparation.':'RRB Group D: गणित, रीजनिंग, सामान्य विज्ञान, सामान्य जागरूकता और निर्धारित PET की तैयारी।',
+    railAlpCategory:currentLang==='en'?'RRB ALP: mathematics, reasoning, basic science and engineering, general awareness and trade-specific technical subjects.':'RRB ALP: गणित, रीजनिंग, बुनियादी विज्ञान व इंजीनियरिंग, सामान्य जागरूकता और ट्रेड-विशिष्ट तकनीकी विषय।',
+    ibpsPoCategory:currentLang==='en'?'IBPS PO: English, quantitative aptitude, reasoning, banking/economy awareness and applicable computer/descriptive sections.':'IBPS PO: अंग्रेज़ी, गणितीय क्षमता, रीजनिंग, बैंकिंग/अर्थव्यवस्था जागरूकता और लागू कंप्यूटर/वर्णनात्मक भाग।',
+    ibpsClerkCategory:currentLang==='en'?'IBPS Clerk: English, numerical ability, reasoning and applicable local-language requirements.':'IBPS Clerk: अंग्रेज़ी, संख्यात्मक क्षमता, रीजनिंग और लागू स्थानीय भाषा संबंधी नियम।',
+    sbiPoCategory:currentLang==='en'?'SBI PO: English, quantitative aptitude, reasoning, data analysis, banking/economic awareness and descriptive communication as notified.':'SBI PO: अंग्रेज़ी, गणितीय क्षमता, रीजनिंग, डेटा विश्लेषण, बैंकिंग/आर्थिक जागरूकता और नोटिफिकेशन के अनुसार वर्णनात्मक संचार।',
+    sbiClerkCategory:currentLang==='en'?'SBI Clerk: English, numerical ability, reasoning, general/financial awareness and local-language proficiency where required.':'SBI Clerk: अंग्रेज़ी, संख्यात्मक क्षमता, रीजनिंग, सामान्य/वित्तीय जागरूकता और जहाँ जरूरी हो स्थानीय भाषा दक्षता।',
+    sscCategory:currentLang==='en'?'SSC exams commonly test reasoning, quantitative aptitude, English and general awareness. Check the exam-specific notice.':'SSC परीक्षाओं में सामान्यतः रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और सामान्य जागरूकता पूछी जाती है। परीक्षा-विशिष्ट नोटिस देखें।',
+    railCategory:currentLang==='en'?'Railway exam subjects and stages depend on the post and RRB notification. Verify the current CEN.':'रेलवे परीक्षा के विषय और चरण पद तथा RRB नोटिफिकेशन पर निर्भर हैं। नवीनतम CEN देखें।',
+    bankCategory:currentLang==='en'?'Banking exams may include reasoning, quantitative aptitude, English and banking/general awareness. Check the exact IBPS or SBI notice.':'बैंकिंग परीक्षाओं में रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और बैंकिंग/सामान्य जागरूकता हो सकती है। IBPS या SBI का नोटिस देखें।',
     policeCategory:currentLang==='en'?'Police recruitment may include a written exam, physical standards/test and document verification. Requirements vary by state and post.':'पुलिस भर्ती में लिखित परीक्षा, शारीरिक माप/दक्षता परीक्षा और दस्तावेज़ सत्यापन हो सकता है। नियम राज्य और पद के अनुसार बदलते हैं।',
     teachCategory:currentLang==='en'?'Teaching exams may assess child development, pedagogy, language and subject knowledge. Check the relevant board notification.':'शिक्षक परीक्षाओं में बाल विकास, शिक्षाशास्त्र, भाषा और विषय ज्ञान की जाँच हो सकती है। संबंधित बोर्ड का नोटिफिकेशन देखें।',
     pscCategory:currentLang==='en'?'UPSC and State PSC exams have exam-specific stages and syllabi. Use the official commission syllabus and notification.':'UPSC और State PSC की परीक्षाओं के चरण और सिलेबस अलग-अलग होते हैं। आधिकारिक आयोग का सिलेबस और नोटिफिकेशन देखें।',
-    odishaCategory:currentLang==='en'?'Odisha recruitment rules differ by department and post. Use the official Odisha recruitment notice for eligibility and selection details.':'ओडिशा की भर्तियों के नियम विभाग और पद के अनुसार अलग होते हैं। योग्यता और चयन की जानकारी आधिकारिक भर्ती नोटिस से देखें।',
+    odishaCategory:currentLang==='en'?'Odisha recruitment rules differ by department and post. Use the official Odisha recruitment notice.':'ओडिशा की भर्तियों के नियम विभाग और पद के अनुसार अलग होते हैं। आधिकारिक भर्ती नोटिस देखें।',
     otherCategory:currentLang==='en'?'Choose the exact exam authority and read its latest notification before using a generic preparation plan.':'सामान्य तैयारी योजना अपनाने से पहले संबंधित परीक्षा प्राधिकरण का नवीनतम नोटिफिकेशन पढ़ें।'
    };
    const select='<div class="quiz-toolbar"><label>'+selectLabel+' <select id="resourceExam">'+categories.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('')+'</select></label></div><div id="resourceExamInfo" class="resource-intro"></div>';
@@ -1343,20 +1354,25 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    function updateInfo(){info.textContent=detail[examSelect.value]||detail.otherCategory;}
    examSelect.value='ctCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
    if(type==='papers'){
-    const note=currentLang==='en'?'Official starting points only. Public previous-paper availability varies; some links may require candidate login. IBPS and RRB do not provide a verified open archive here.':'केवल आधिकारिक वेबसाइटों के शुरुआती लिंक। पुराने प्रश्नपत्रों की सार्वजनिक उपलब्धता अलग-अलग है; कुछ लिंक के लिए उम्मीदवार लॉगिन जरूरी हो सकता है। IBPS और RRB का खुला आधिकारिक पेपर आर्काइव यहाँ सत्यापित नहीं है।';
-    const heading=currentLang==='en'?'Open official exam websites:':'आधिकारिक परीक्षा वेबसाइट खोलें:';
+    const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
+    const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
     const links=[
-     ['SSC — Archives / Notices','https://ssc.gov.in/home/archives'],
-     ['SSC Southern Region — Notices','https://sscsr.gov.in/'],
-     ['RRB — Official Application Portal','https://www.rrbapply.gov.in/'],
-     ['IBPS — Official FAQ (question-paper policy)','https://www.ibps.in/index.php/faq/'],
-     ['Odisha D.El.Ed — SCERT official department','https://scert.odisha.gov.in/departments/pre-service-education/']
+     ['SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
+     ['RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
+     ['IBPS — Official website and exam information','https://www.ibps.in/'],
+     ['SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-openings1'],
+     ['Odisha D.El.Ed Entrance — Official Entrance Syllabus (PDF)','https://scert.samsodisha.gov.in/PDF/DElEd_Syllabus.pdf'],
+     ['SCERT Odisha — D.El.Ed Course Syllabus','https://scert.odisha.gov.in/d-el-ed-syllabus/']
     ];
+    const studyHeading=currentLang==='en'?'Study plan for selected exam':'चुनी हुई परीक्षा की तैयारी योजना';
     const noteEl=document.createElement('p');noteEl.className='resource-intro';noteEl.textContent=note;box.appendChild(noteEl);
-    const headingEl=document.createElement('p');headingEl.className='resource-intro';headingEl.textContent=heading;box.appendChild(headingEl);
+    const headingEl=document.createElement('h3');headingEl.textContent=heading;box.appendChild(headingEl);
     const list=document.createElement('ul');list.className='resource-intro';
-    links.forEach(([label,url])=>{const li=document.createElement('li');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;li.appendChild(link);list.appendChild(li);});
-    box.appendChild(list);
+    links.forEach(([label,url])=>{const li=document.createElement('li');const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;li.appendChild(link);list.appendChild(li);});box.appendChild(list);
+    const studyTitle=document.createElement('h3');studyTitle.textContent=studyHeading;box.appendChild(studyTitle);
+    const plan=document.createElement('p');plan.className='resource-intro';plan.textContent=detail[examSelect.value]||detail.otherCategory;box.appendChild(plan);
+    examSelect.addEventListener('change',()=>{plan.textContent=detail[examSelect.value]||detail.otherCategory;});
+    const practiceNote=document.createElement('p');practiceNote.className='resource-intro';practiceNote.textContent=currentLang==='en'?'Free Job India practice questions are original practice material, not official previous-year papers. Always match preparation to the latest official notification.':'Free Job India के अभ्यास प्रश्न स्वयं तैयार किए गए अभ्यास प्रश्न हैं, आधिकारिक पुराने प्रश्नपत्र नहीं। तैयारी नवीनतम आधिकारिक नोटिफिकेशन के अनुसार करें।';box.appendChild(practiceNote);
    }
  }
 
