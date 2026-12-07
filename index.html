@@ -1347,7 +1347,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    if(type==='mock'||type==='daily'){title.textContent=labels[currentLang==='en'?'en':'hi'][type];renderQuiz(box,type);return;}
    const item=content[type];
    title.textContent=currentLang==='en'?item[0]:item[1];
-   const categories=['ctCategory','sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','policeCategory','teachCategory','pscCategory','odishaCategory','otherCategory'];
+   const categories=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
    const selectLabel=currentLang==='en'?'Select exam:':'परीक्षा चुनें:';
    const guidance=currentLang==='en'?'This is a general preparation guide. Exact rules, syllabus, marks and stages can change. Always verify the current official notification.':'यह सामान्य तैयारी मार्गदर्शिका है। सही नियम, सिलेबस, अंक और चरण बदल सकते हैं। हमेशा नवीनतम आधिकारिक नोटिफिकेशन से पुष्टि करें।';
    const detail={
@@ -1363,6 +1363,11 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     ibpsClerkCategory:currentLang==='en'?'IBPS Clerk: English, numerical ability, reasoning and applicable local-language requirements.':'IBPS Clerk: अंग्रेज़ी, संख्यात्मक क्षमता, रीजनिंग और लागू स्थानीय भाषा संबंधी नियम।',
     sbiPoCategory:currentLang==='en'?'SBI PO: English, quantitative aptitude, reasoning, data analysis, banking/economic awareness and descriptive communication as notified.':'SBI PO: अंग्रेज़ी, गणितीय क्षमता, रीजनिंग, डेटा विश्लेषण, बैंकिंग/आर्थिक जागरूकता और नोटिफिकेशन के अनुसार वर्णनात्मक संचार।',
     sbiClerkCategory:currentLang==='en'?'SBI Clerk: English, numerical ability, reasoning, general/financial awareness and local-language proficiency where required.':'SBI Clerk: अंग्रेज़ी, संख्यात्मक क्षमता, रीजनिंग, सामान्य/वित्तीय जागरूकता और जहाँ जरूरी हो स्थानीय भाषा दक्षता।',
+    railTechnicianCategory:currentLang==='en'?'RRB Technician: mathematics, reasoning, general science, general awareness and post/grade-specific technical knowledge.':'RRB Technician: गणित, रीजनिंग, सामान्य विज्ञान, सामान्य जागरूकता और पद/ग्रेड के अनुसार तकनीकी ज्ञान।',
+    opscPrelimsCategory:currentLang==='en'?'OPSC Prelims: general studies including history, geography, polity, economy, environment, science and current affairs; follow the specific OPSC notification.':'OPSC प्रारंभिक परीक्षा: इतिहास, भूगोल, राजव्यवस्था, अर्थव्यवस्था, पर्यावरण, विज्ञान और करेंट अफेयर्स सहित सामान्य अध्ययन; संबंधित OPSC नोटिफिकेशन देखें।',
+    osscCglCategory:currentLang==='en'?'OSSC CGL: arithmetic, reasoning, English, Odia, general awareness and computer knowledge as prescribed for the post.':'OSSC CGL: पद के अनुसार अंकगणित, रीजनिंग, अंग्रेज़ी, ओड़िया, सामान्य जागरूकता और कंप्यूटर ज्ञान।',
+    odishaPoliceCategory:currentLang==='en'?'Odisha Police: arithmetic, reasoning, general awareness, English/Odia and post-specific physical or skill requirements.':'Odisha Police: अंकगणित, रीजनिंग, सामान्य जागरूकता, अंग्रेज़ी/ओड़िया और पद के अनुसार शारीरिक या कौशल संबंधी आवश्यकताएँ।',
+    generalCategory:currentLang==='en'?'General practice: mixed foundational questions for revision. This is separate from the dedicated exam banks.':'सामान्य अभ्यास: दोहराव के लिए बुनियादी मिश्रित प्रश्न। यह अलग-अलग परीक्षा प्रश्न-बैंकों से अलग है।',
     sscCategory:currentLang==='en'?'SSC exams commonly test reasoning, quantitative aptitude, English and general awareness. Check the exam-specific notice.':'SSC परीक्षाओं में सामान्यतः रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और सामान्य जागरूकता पूछी जाती है। परीक्षा-विशिष्ट नोटिस देखें।',
     railCategory:currentLang==='en'?'Railway exam subjects and stages depend on the post and RRB notification. Verify the current CEN.':'रेलवे परीक्षा के विषय और चरण पद तथा RRB नोटिफिकेशन पर निर्भर हैं। नवीनतम CEN देखें।',
     bankCategory:currentLang==='en'?'Banking exams may include reasoning, quantitative aptitude, English and banking/general awareness. Check the exact IBPS or SBI notice.':'बैंकिंग परीक्षाओं में रीजनिंग, गणितीय क्षमता, अंग्रेज़ी और बैंकिंग/सामान्य जागरूकता हो सकती है। IBPS या SBI का नोटिस देखें।',
@@ -1376,7 +1381,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    box.innerHTML='<p class="resource-intro">'+t(item[2])+'</p>'+select+'<p class="resource-intro">'+guidance+'</p>';
    const examSelect=document.getElementById('resourceExam'), info=document.getElementById('resourceExamInfo');
    function updateInfo(){info.textContent=detail[examSelect.value]||detail.otherCategory;}
-   examSelect.value=type==='papers'?'sscCglCategory':'ctCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
+   examSelect.value='sscCglCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
    if(type==='papers'){
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
     const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
