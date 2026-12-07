@@ -1352,7 +1352,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    box.innerHTML='<p class="resource-intro">'+t(item[2])+'</p>'+select+'<p class="resource-intro">'+guidance+'</p>';
    const examSelect=document.getElementById('resourceExam'), info=document.getElementById('resourceExamInfo');
    function updateInfo(){info.textContent=detail[examSelect.value]||detail.otherCategory;}
-   examSelect.value='ctCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
+   examSelect.value=type==='papers'?'sscCglCategory':'ctCategory';examSelect.addEventListener('change',updateInfo);updateInfo();
    if(type==='papers'){
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
     const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
