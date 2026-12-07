@@ -2000,7 +2000,9 @@ document.addEventListener('click',function(event){
   }catch(error){
     if(page)page.classList.remove('hidden');
     if(title)title.textContent=document.documentElement.lang==='en'?'Free Mock Test':'मुफ्त मॉक टेस्ट';
-    if(body)body.innerHTML='<p role="alert">Mock Test शुरू करने में तकनीकी समस्या आई। कृपया पेज Refresh करें।</p>';
+    const detail=String(error&&error.message?error.message:error||'Unknown error').slice(0,240);
+    if(body)body.innerHTML='<p role="alert">Mock Test लोड नहीं हुआ। तकनीकी कारण: <code></code></p>';
+    const detailNode=body&&body.querySelector('code');if(detailNode)detailNode.textContent=detail;
     console.error('Free Job India resource navigation error:',error);
   }
 },true);
