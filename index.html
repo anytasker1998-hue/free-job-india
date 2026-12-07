@@ -1836,13 +1836,28 @@ function renderQuiz(box,type){
 <script>
 /* Reliable delegated navigation for Free Job India resource buttons. */
 document.addEventListener('click',function(event){
-  const button=event.target.closest('[data-resource]');
+  const target=event.target;
+  const button=target&&target.closest?target.closest('button[data-resource]'):null;
   if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
   if(typeof window.__fjiShowResource==='function'){
-    event.preventDefault();
     window.__fjiShowResource(button.dataset.resource);
+  }else{
+    const page=document.getElementById('resourcePage');
+    const home=document.getElementById('homePage');
+    if(page&&home){
+      home.classList.add('hidden');
+      document.getElementById('postPage')?.classList.add('hidden');
+      document.getElementById('adminPage')?.classList.add('hidden');
+      page.classList.remove('hidden');
+      const title=document.getElementById('resourceTitle');
+      const body=document.getElementById('resourceBody');
+      if(title)title.textContent=button.textContent.trim();
+      if(body)body.textContent='Resource is loading. Please refresh the page and try again.';
+    }
   }
-});
+},true);
 </script>
 
 <script type="module">
@@ -2850,6 +2865,8 @@ document.addEventListener('fji-language-change',()=>{
    ['How do I report incorrect information?','Contact us by Email or WhatsApp with the job title and official notification link.']
   ]
  };
+ window.__fjiShowResource=showResource;
+
  function render(){
   const en=document.documentElement.lang==='en';
   const data=faq[en?'en':'hi'];
