@@ -127,7 +127,7 @@ function pageFor(id, job, duplicateOf = "") {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title,
-    description: details || title,
+    description: paragraphs || `<p>${esc(title)}</p>`,
     hiringOrganization: { "@type": "Organization", name: org },
     jobLocation: { "@type": "Place", address: {
       "@type": "PostalAddress",
