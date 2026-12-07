@@ -2032,7 +2032,7 @@ function jobPostingJsonLd(j,id){
 function formatJobDetails(value){
  let raw=String(value||'').replace(/\r\n?/g,'\n').trim();
  if(!raw)return '';
- raw=raw.replace(/^\\s*#{1,6}\\s*/gm,'').replace(/\\*\\*(.*?)\\*\\*/g,'$1').replace(/__(.*?)__/g,'$1');
+ raw=raw.replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/__(.*?)__/g,'$1');
  const labels=['Recruitment Overview','Overview','Important Dates & Schedule','Important Dates','Available Posts & Grade Structure','Vacancy Details','Post-wise Eligibility & Experience Criteria','Eligibility Criteria','Educational Qualification','Qualification','Age Limit','Application Fee','Application Fees','Selection Process','Selection Process & Exam Schedule','How to Apply Online','How to Apply','Application Process','Documents Required','Salary','Pay Scale','Exam Pattern','Syllabus','Important Links','Important Note','Key Points Candidates Should Check Before Applying','Eligibility & Qualification (as on 01.11.2026)','Eligibility, Qualification, Age Limit & Fee','आवेदन प्रक्रिया','महत्वपूर्ण तिथियां','महत्वपूर्ण तिथियाँ','उपलब्ध पद एवं श्रेणीवार विवरण','रिक्तियों का विवरण','पद-वार रिक्तियाँ','शैक्षणिक योग्यता','योग्यता','आयु सीमा','आवेदन शुल्क','चयन प्रक्रिया','ऑनलाइन आवेदन कैसे करें','आवश्यक दस्तावेज','वेतन','वेतनमान','परीक्षा पैटर्न','पाठ्यक्रम','महत्वपूर्ण लिंक','महत्वपूर्ण सूचना','भर्ती का विवरण','कुल पद','पद का नाम','आवेदन की अंतिम तिथि'];
  raw=raw.replace(/^\s*[-*_]{3,}\s*$/gm,'');
  raw=raw.replace(/\s*\|\s*/g,'\n');
