@@ -123,6 +123,7 @@ function pageFor(id, job, duplicateOf = "") {
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const district = clean(job.districtName || job.district);
   const state = clean(job.stateName || job.state);
+  // Structured-data descriptions use the same escaped HTML as the visible job details.
   const schema = {
     "@context": "https://schema.org",
     "@type": "JobPosting",
