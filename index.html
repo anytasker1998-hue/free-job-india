@@ -1373,6 +1373,26 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
     const plan=document.createElement('p');plan.className='resource-intro';plan.textContent=detail[examSelect.value]||detail.otherCategory;box.appendChild(plan);
     examSelect.addEventListener('change',()=>{plan.textContent=detail[examSelect.value]||detail.otherCategory;});
     const practiceNote=document.createElement('p');practiceNote.className='resource-intro';practiceNote.textContent=currentLang==='en'?'Free Job India practice questions are original practice material, not official previous-year papers. Always match preparation to the latest official notification.':'Free Job India के अभ्यास प्रश्न स्वयं तैयार किए गए अभ्यास प्रश्न हैं, आधिकारिक पुराने प्रश्नपत्र नहीं। तैयारी नवीनतम आधिकारिक नोटिफिकेशन के अनुसार करें।';box.appendChild(practiceNote);
+    const weeklyTitle=document.createElement('h3');weeklyTitle.textContent=currentLang==='en'?'7-day study cycle':'7 दिन का अध्ययन चक्र';box.appendChild(weeklyTitle);
+    const weeklyItems=currentLang==='en'?[
+     'Day 1: Study the first major subject from the official syllabus and make short notes.',
+     'Day 2: Practise topic-wise questions and review every incorrect answer.',
+     'Day 3: Study the second subject and revise Day 1 notes.',
+     'Day 4: Practise reasoning / mathematics or the exam-specific technical section.',
+     'Day 5: Cover general awareness and current affairs; verify facts from reliable sources.',
+     'Day 6: Take one timed mock test and analyse weak topics.',
+     'Day 7: Revise formulas, vocabulary and error notes; plan the next cycle.'
+    ]:[
+     'दिन 1: आधिकारिक सिलेबस का पहला मुख्य विषय पढ़ें और छोटे नोट्स बनाएँ।',
+     'दिन 2: विषयवार प्रश्न हल करें और हर गलत उत्तर का कारण समझें।',
+     'दिन 3: दूसरा विषय पढ़ें और दिन 1 के नोट्स दोहराएँ।',
+     'दिन 4: रीजनिंग / गणित या परीक्षा का तकनीकी भाग अभ्यास करें।',
+     'दिन 5: सामान्य जागरूकता और करेंट अफेयर्स पढ़ें; तथ्यों की विश्वसनीय स्रोत से पुष्टि करें।',
+     'दिन 6: समय-सीमा में एक मॉक टेस्ट दें और कमजोर विषय पहचानें।',
+     'दिन 7: सूत्र, शब्दावली और गलतियों के नोट्स दोहराएँ; अगले सप्ताह की योजना बनाएँ।'
+    ];
+    const weeklyList=document.createElement('ol');weeklyList.className='resource-intro';weeklyItems.forEach(item=>{const li=document.createElement('li');li.textContent=item;weeklyList.appendChild(li);});box.appendChild(weeklyList);
+    const dailyTip=document.createElement('p');dailyTip.className='resource-intro';dailyTip.textContent=currentLang==='en'?'Suggested routine: 2 focused study sessions, 1 short revision session and 20–30 minutes of timed practice. Adjust the duration to your available time.':'सुझाया गया दैनिक रूटीन: 2 एकाग्र अध्ययन सत्र, 1 छोटा रिवीजन सत्र और 20–30 मिनट समय-सीमा वाला अभ्यास। समय अपनी सुविधा के अनुसार रखें।';box.appendChild(dailyTip);
    }
  }
 
