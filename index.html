@@ -923,6 +923,8 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
 
 <script>
 (function(){
+ // Function declarations are hoisted within this IIFE; export the handler before UI setup.
+ window.__fjiShowResource=showResource;
  const body=document.body, themeBtn=document.getElementById('themeToggle');
  function applyTheme(mode){const dark=mode==='dark';body.classList.toggle('theme-dark',dark);themeBtn.textContent=dark?'◐ Light Mode':'◐ Dark Mode';themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeBtn.setAttribute('aria-pressed',String(dark));themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';try{localStorage.setItem('fji-theme',mode)}catch(e){}}
  let saved='light';try{saved=localStorage.getItem('fji-theme')||'light'}catch(e){} applyTheme(saved);
