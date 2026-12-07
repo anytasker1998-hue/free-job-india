@@ -2351,6 +2351,11 @@ document.addEventListener('fji-language-change',()=>{
 .theme-dark .fji-support-contact a{background:#263b56;color:#fff}
 @media(max-width:600px){#fjiSupportWidget{right:10px;bottom:10px}#fjiSupportToggle{padding:12px 14px;font-size:13px}}
 
+/* Keep language controls tappable above the brand logo on mobile and desktop. */
+.language,.top-controls{z-index:20}
+.brand-logo-area{pointer-events:none}
+@media(max-width:600px){.brand{padding:52px 9px 12px}}
+
 /* Mobile-first main navigation: compact two-column tap targets */
 @media(max-width:600px){
  nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
