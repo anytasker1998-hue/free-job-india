@@ -106,21 +106,26 @@ function pageFor(id, job, duplicateOf = "") {
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
-  // Build a concise meta description from complete phrases; do not add a misleading ellipsis.
+  // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(job.qualification || job.qualificationHi);
+  const shorten = (value, limit) => {
+    const text = clean(value);
+    if (text.length <= limit) return text;
+    const clipped = text.slice(0, limit - 1).replace(/\\s+\\S*$/, "").trimEnd();
+    return (clipped || text.slice(0, limit - 1).trimEnd()) + "…";
+  };
   const descParts = [
-    `Apply for ${title}`,
-    org,
-    location ? `Location: ${location}` : "",
-    qualification ? `Qualification: ${qualification}` : "",
-    last ? `Last date: ${last}` : ""
+    "Apply: " + shorten(title, 65),
+    org ? "Org: " + shorten(org, 30) : "",
+    location ? "Location: " + shorten(location, 18) : "",
+    last ? "Last date: " + last : ""
   ].filter(Boolean);
-  const maxDescriptionLength = 155;
-  let desc = descParts[0].slice(0, maxDescriptionLength).replace(/\s+\S*$/, "").trimEnd();
-  for (const part of descParts.slice(1)) {
-    const candidate = desc ? `${desc} | ${part}` : part;
-    if (candidate.length <= maxDescriptionLength) desc = candidate;
+  let desc = "";
+  for (const part of descParts) {
+    const candidate = desc ? desc + " | " + part : part;
+    if (candidate.length <= 155) desc = candidate;
   }
+  if (!desc) desc = "Free Job India recruitment update: " + shorten(title, 125);
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const district = clean(job.districtName || job.district);
   const state = clean(job.stateName || job.state);
