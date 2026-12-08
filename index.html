@@ -2300,13 +2300,13 @@ function fjiAdvancedExamFallback(box,type){
   const pool=window.__fjiGetExamPool?.(cat)||[];
   if(!pool.length){alert(en?'No questions are available for this exam yet.':'इस परीक्षा के लिए अभी प्रश्न उपलब्ध नहीं हैं।');return;}
   const pattern=window.__fjiGetExamPattern?.(cat)||{questions:pool.length,minutes:30,marksPerQuestion:1,negative:0};
-  const wanted=type==='daily'?Math.min(10,pool.length):Math.min(pattern.questions||pool.length,pool.length);
-  const key=type+':'+cat,seen=used[key]||(used[key]=new Set());
+  const wanted=Math.min(pattern.questions||pool.length,pool.length);
+  const key=type+':'+cat;let saved=[];try{saved=JSON.parse(localStorage.getItem('fji_seen_fallback_'+key)||'[]');}catch(_){}const seen=used[key]||(used[key]=new Set(saved));
   const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
   let fresh=shuffle(pool.filter(q=>!seen.has(qKey(q))));
   if(fresh.length<wanted){seen.clear();fresh=shuffle(pool);}
-  const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(qKey(q)));
-  let idx=0,left=type==='daily'?600:Math.max(1,Math.ceil((pattern.minutes||30)*wanted/(pattern.questions||wanted)))*60,answers=Array(wanted).fill(null),timer;
+  const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(qKey(q)));try{localStorage.setItem('fji_seen_fallback_'+key,JSON.stringify([...seen]));}catch(_){}
+  let idx=0,left=Math.max(1,Math.ceil((pattern.minutes||30)*wanted/(pattern.questions||wanted)))*60,answers=Array(wanted).fill(null),timer;
   const optionOrders=paper.map(q=>shuffle(q.o.map((_,i)=>i)));
   const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
   function finish(){clearInterval(timer);const right=answers.filter((a,i)=>a===paper[i].a).length,wrong=answers.filter((a,i)=>a!==null&&a!==paper[i].a).length,blank=wanted-right-wrong,penalty=type==='daily'?0:wrong*(pattern.negative||0),score=right*(type==='daily'?1:(pattern.marksPerQuestion||1))-penalty,max=wanted*(type==='daily'?1:(pattern.marksPerQuestion||1));box.innerHTML='<section class="exam-instructions"><h2>'+(en?'Test Result':'टेस्ट परिणाम')+'</h2><p>'+(en?'Correct: ':'सही: ')+right+' · '+(en?'Wrong: ':'गलत: ')+wrong+' · '+(en?'Unanswered: ':'बिना उत्तर: ')+blank+'</p><h3>'+(en?'Score: ':'अंक: ')+score+'/'+max+'</h3>'+paper.map((q,i)=>'<div class="exam-review '+(answers[i]===q.a?'good':'bad')+'"><b>'+(i+1)+'. '+esc(q.q.split('|')[en?0:1]||q.q)+'</b><p>'+(en?'Correct answer: ':'सही उत्तर: ')+esc(q.o[q.a])+'</p><p>'+esc(q.e||'')+'</p></div>').join('')+'<button id="fbRetry">'+(en?'New Test':'नया टेस्ट')+'</button> <button id="fbBack">'+(en?'Back':'वापस')+'</button></section>';box.querySelector('#fbRetry').onclick=()=>renderSetup(cat.startsWith('ct')?'teaching':cat.startsWith('odisha')?'police':cat.startsWith('opsc')||cat.startsWith('ossc')?'odisha':cat.startsWith('rail')?'railway':cat.startsWith('ibps')||cat.startsWith('sbi')?'banking':cat.startsWith('ssc')?'ssc':'general',cat);box.querySelector('#fbBack').onclick=()=>renderSetup(); }
