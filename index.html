@@ -2071,14 +2071,17 @@ function renderQuiz(box,type){
   const selectedSection=()=>examSelect.value==='ctCategory'&&ctSubject?ctSubject.value:'all';
   function filterExamsForSector(){
     const group=sectorGroups[sectorSelect.value]||sectorGroups.ssc;
-    Array.from(examSelect.options).forEach(option=>{option.hidden=!group.includes(option.value);option.disabled=!group.includes(option.value);});
-    if(!group.includes(examSelect.value))examSelect.value=group[0];
+    const selected=examSelect.value;
+    // Rebuild the native select with only this sector's exams. This is more
+    // reliable on Android browsers than hiding individual <option> elements.
+    examSelect.innerHTML=group.map(key=>'<option value="'+key+'">'+t(key)+'</option>').join('');
+    examSelect.value=group.includes(selected)?selected:group[0];
     updateExamMeta();
   }
   sectorSelect.value='odisha';examSelect.value='ctCategory';
   sectorSelect.addEventListener('change',filterExamsForSector);
   const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=type==='daily'?10:Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
-  examSelect.addEventListener('change',()=>{if(ctSubject)ctSubject.value='all';updateExamMeta();});if(ctSubject)ctSubject.addEventListener('change',updateExamMeta);updateExamMeta();
+  examSelect.addEventListener('change',()=>{if(ctSubject)ctSubject.value='all';updateExamMeta();});if(ctSubject)ctSubject.addEventListener('change',updateExamMeta);filterExamsForSector();
   document.getElementById('startQuiz').onclick=()=>{
     const cat=document.getElementById('examCategory').value,section=selectedSection(),pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
     let pool=getPool(cat,section);
