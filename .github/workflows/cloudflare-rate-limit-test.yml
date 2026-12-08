@@ -34,7 +34,7 @@ jobs:
                 body: JSON.stringify({ ...base, title: base.title + " #" + i })
               });
               const body = await response.text();
-              const expected = i <= 3 ? 200 : 429;
+              const expected = i <= 3 ? 201 : 429;
               console.log("Request " + i + ": HTTP " + response.status + " (expected " + expected + ")");
               if (response.status !== expected) {
                 console.error(body);
