@@ -2907,9 +2907,22 @@ $('qualification').addEventListener('change',()=>{
  if(any.selected){options.forEach(option=>{if(option!==any)option.selected=false;});}
  else{any.selected=false;}
 });
+const postFormOpenedAt=Date.now();
+const POST_COOLDOWN_MS=60*1000;
+const POST_DUPLICATE_TTL_MS=24*60*60*1000;
+function postFingerprint(title,org){
+ return (String(title||'').trim().toLowerCase().replace(/\\s+/g,' ')+'|'+String(org||'').trim().toLowerCase().replace(/\\s+/g,' ')).slice(0,400);
+}
+function readPostGuard(){
+ try{return JSON.parse(localStorage.getItem('fjiPostGuard')||'{}')||{};}catch(_){return {};}
+}
+function writePostGuard(value){
+ try{localStorage.setItem('fjiPostGuard',JSON.stringify(value));}catch(_){}
+}
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
+ if(Date.now()-postFormOpenedAt<3000){$('postMsg').textContent='कृपया फॉर्म ध्यान से भरें और कुछ सेकंड बाद Submit करें।';return;}
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
@@ -2919,6 +2932,14 @@ $('postForm').addEventListener('submit',async e=>{
  if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
+ const now=Date.now(),guard=readPostGuard(),fingerprint=postFingerprint($('title').value,$('org').value);
+ if(guard.lastSubmittedAt&&now-guard.lastSubmittedAt<POST_COOLDOWN_MS){
+  const wait=Math.ceil((POST_COOLDOWN_MS-(now-guard.lastSubmittedAt))/1000);
+  $('postMsg').textContent='कृपया अगली पोस्ट भेजने से पहले '+wait+' सेकंड प्रतीक्षा करें।';return;
+ }
+ if(guard.fingerprint===fingerprint&&guard.fingerprintAt&&now-guard.fingerprintAt<POST_DUPLICATE_TTL_MS){
+  $('postMsg').textContent='इसी Job Title और Organization की पोस्ट इस ब्राउज़र से हाल ही में भेजी गई है। Duplicate पोस्ट न भेजें।';return;
+ }
  if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
@@ -2932,6 +2953,7 @@ $('postForm').addEventListener('submit',async e=>{
    apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
    status:'pending',createdAt:Date.now()
   });
+  writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
