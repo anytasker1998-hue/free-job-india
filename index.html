@@ -3077,16 +3077,25 @@ $('postForm').addEventListener('submit',async e=>{
  if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
-  const newRef=push(ref(db,'pendingJobs'));
-  await set(newRef,{
-   title:$('title').value.trim(),org:$('org').value.trim(),
-   location:$('location').value.trim(),salary:$('salary').value.trim(),qualification:Array.from($('qualification').selectedOptions).map(o=>o.value).join(', '),category:$('jobCategory').value.trim(),
-   titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
-   locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
-   detailsHi:$('detailsHi').value.trim(),
-   apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
-   status:'pending',createdAt:Date.now()
+  const workerResponse=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    title:$('title').value.trim(),org:$('org').value.trim(),
+    location:$('location').value.trim(),salary:$('salary').value.trim(),
+    qualification:Array.from($('qualification').selectedOptions).map(o=>o.value).join(', '),
+    category:$('jobCategory').value.trim(),
+    titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
+    locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
+    detailsHi:$('detailsHi').value.trim(),
+    apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
+    companyWebsite:$('companyWebsite')?.value||'',formOpenedAt:postFormOpenedAt
+   })
   });
+  const workerResult=await workerResponse.json().catch(()=>({}));
+  if(!workerResponse.ok||!workerResult.ok){
+   throw new Error(workerResult.error||('Server rejected the submission ('+workerResponse.status+'). Please try again later.'));
+  }
   writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
