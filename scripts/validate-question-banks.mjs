@@ -9,7 +9,7 @@ const banks = [
 ];
 
 function extractArray(name) {
-  const re = new RegExp("(?:const|let|var)\\s+" + name + "\\s*=\\s*\\[");
+  const re = new RegExp("(?:const|let|var)\s+" + name + "\s*=\s*\[");
   const match = re.exec(source);
   if (!match) throw new Error("Missing question bank: " + name);
   const open = source.indexOf("[", match.index);
@@ -18,7 +18,7 @@ function extractArray(name) {
     const c = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (c === "\\") escaped = true;
+      else if (c === "\") escaped = true;
       else if (c === quote) quote = null;
       continue;
     }
@@ -36,7 +36,7 @@ function splitTopLevel(text) {
     const c = text[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (c === "\\") escaped = true;
+      else if (c === "\") escaped = true;
       else if (c === quote) quote = null;
       continue;
     }
@@ -52,8 +52,8 @@ function splitTopLevel(text) {
 let failed = false;
 for (const name of banks) {
   const body = extractArray(name);
-  const objects = body.match(/\{\\s*q\\s*:/g) || [];
-  const prompts = [...body.matchAll(/\\bq\\s*:\\s*(["'`])([\\s\\S]*?)\\1\\s*,\\s*o\\s*:\\s*\\[([\\s\\S]*?)\\]\\s*,\\s*a\\s*:\\s*(\\d+)/g)];
+  const objects = body.match(/\{\s*q\s*:/g) || [];
+  const prompts = [...body.matchAll(/\bq\s*:\s*(["'`])([\s\S]*?)\1\s*,\s*o\s*:\s*\[([\s\S]*?)\]\s*,\s*a\s*:\s*(\d+)/g)];
   const errors = [];
   if (objects.length !== prompts.length) errors.push("could not fully parse every question object");
   const seen = new Set();
