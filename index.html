@@ -2092,8 +2092,8 @@ ctQuestions.push(
 function renderQuiz(box,type){
   const keys=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
   const en=currentLang==='en';
-  const sectorGroups={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],odisha:['ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],general:['generalCategory']};
-  const sectorNames=en=>en?{ssc:'SSC',railway:'Railway',banking:'Banking',odisha:'Odisha State Exams',general:'General Practice'}:{ssc:'SSC परीक्षाएँ',railway:'रेलवे परीक्षाएँ',banking:'बैंकिंग परीक्षाएँ',odisha:'ओडिशा राज्य परीक्षाएँ',general:'सामान्य अभ्यास'};
+  const sectorGroups={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],teaching:['ctCategory'],police:['odishaPoliceCategory'],odisha:['opscPrelimsCategory','osscCglCategory'],general:['generalCategory']};
+  const sectorNames=en=>en?{ssc:'Central Government — SSC',railway:'Railway',banking:'Banking',teaching:'Teaching — CT / D.El.Ed',police:'Police',odisha:'Odisha State Government',general:'General Practice'}:{ssc:'केंद्र सरकार — SSC',railway:'रेलवे',banking:'बैंकिंग',teaching:'शिक्षा — CT / D.El.Ed',police:'पुलिस',odisha:'ओडिशा राज्य सरकार',general:'सामान्य अभ्यास'};
   const opts=keys.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
   const sectorOptions=Object.entries(sectorGroups).map(([key])=>'<option value="'+key+'">'+sectorNames(en)[key]+'</option>').join('');
   const L=en?{intro:'Computer-based practice examination',rules:'Candidate Instructions',start:'Start Exam',time:'Time',questions:'Questions',marks:'Total Marks',q:'Question',prev:'Previous',next:'Save & Next',mark:'Mark for Review',unmark:'Remove Review',submit:'Submit Test',confirm:'Submit your test now?',answered:'Answered',blank:'Not Answered',review:'Marked for Review',done:'Test Submitted',correct:'Correct',wrong:'Incorrect',unanswered:'Unanswered',accuracy:'Accuracy',your:'Your answer',right:'Correct answer',none:'Not answered',retry:'Try Again',back:'Back to Resources'}:{intro:'कंप्यूटर आधारित अभ्यास परीक्षा',rules:'परीक्षार्थी के लिए निर्देश',start:'परीक्षा शुरू करें',time:'समय',questions:'प्रश्न',marks:'कुल अंक',q:'प्रश्न',prev:'पिछला',next:'सेव करें और आगे बढ़ें',mark:'Review के लिए रखें',unmark:'Review हटाएँ',submit:'परीक्षा जमा करें',confirm:'क्या आप परीक्षा जमा करना चाहते हैं?',answered:'उत्तर दिए',blank:'बिना उत्तर',review:'Review के लिए चिह्नित',done:'परीक्षा जमा हो गई',correct:'सही',wrong:'गलत',unanswered:'बिना उत्तर',accuracy:'सटीकता',your:'आपका उत्तर',right:'सही उत्तर',none:'उत्तर नहीं दिया',retry:'फिर से प्रयास करें',back:'संसाधनों पर जाएँ'};
@@ -2277,8 +2277,8 @@ function renderQuiz(box,type){
 /* Reliable delegated navigation and emergency exam fallback. */
 function fjiAdvancedExamFallback(box,type){
  const en=document.documentElement.lang==='en';
- const sectors={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],odisha:['ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],general:['generalCategory']};
- const names={ssc:en?'SSC':'SSC परीक्षाएँ',railway:en?'Railway':'रेलवे',banking:en?'Banking':'बैंकिंग',odisha:en?'Odisha State Exams':'ओडिशा राज्य परीक्षाएँ',general:en?'General Practice':'सामान्य अभ्यास'};
+ const sectors={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],teaching:['ctCategory'],police:['odishaPoliceCategory'],odisha:['opscPrelimsCategory','osscCglCategory'],general:['generalCategory']};
+ const names={ssc:en?'Central Government — SSC':'केंद्र सरकार — SSC',railway:en?'Railway':'रेलवे',banking:en?'Banking':'बैंकिंग',teaching:en?'Teaching — CT / D.El.Ed':'शिक्षा — CT / D.El.Ed',police:en?'Police':'पुलिस',odisha:en?'Odisha State Government':'ओडिशा राज्य सरकार',general:en?'General Practice':'सामान्य अभ्यास'};
  const examNames={sscCglCategory:'SSC CGL',sscChslCategory:'SSC CHSL',sscMtsCategory:'SSC MTS',sscGdCategory:'SSC GD',railNtpcCategory:'Railway NTPC',railGroupDCategory:'Railway Group D',railAlpCategory:'Railway ALP',railTechnicianCategory:'Railway Technician',ibpsPoCategory:'IBPS PO',ibpsClerkCategory:'IBPS Clerk',sbiPoCategory:'SBI PO',sbiClerkCategory:'SBI Clerk',ctCategory:'Odisha CT / D.El.Ed',opscPrelimsCategory:'OPSC',osscCglCategory:'OSSC CGL',odishaPoliceCategory:'Odisha Police',generalCategory:'General Practice'};
  const used=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3007,7 +3007,6 @@ let latestJobsCacheAt=0,latestJobsRefreshPromise=null;
 async function resetToLatestJobs(forceRefresh=false){
  livePageNumber=1;liveJobsPage=1;liveMode='paged';
  if(livePageItems.length&&!forceRefresh){
-  hasOlderJobsPage=livePageItems.length>JOBS_PER_PAGE;
   renderPagedJobs(livePageItems.slice(0,JOBS_PER_PAGE));
   if(Date.now()-latestJobsCacheAt<60000)return;
  }else if(!livePageItems.length){
