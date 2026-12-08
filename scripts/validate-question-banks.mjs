@@ -18,7 +18,7 @@ function extractArray(name) {
     const c = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (c === "\\\\") escaped = true;
+      else if (c === "\\") escaped = true;
       else if (c === quote) quote = null;
       continue;
     }
@@ -36,7 +36,7 @@ function splitTopLevel(text) {
     const c = text[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (c === "\\\\") escaped = true;
+      else if (c === "\\") escaped = true;
       else if (c === quote) quote = null;
       continue;
     }
