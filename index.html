@@ -1147,14 +1147,14 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
   {q:"Odisha became separate province in? | ओडिशा अलग प्रांत कब बना?",o:["1936","1947","1950","1956"],a:0,e:"ओडिशा 1 अप्रैल 1936 को भाषाई आधार पर अलग प्रांत बना; इसलिए सही वर्ष 1936 है। / Odisha became a separate province in 1936."}
  ];
  const sscCglQuestions=[
-  {q:"What is 25% of 480? | 480 का 25% कितना है?",o:["100","110","120","125"],a:2},
-  {q:"Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",o:["Accomodation","Accommodation","Acommodation","Accommmodation"],a:1},
-  {q:"Find the next number: 5, 11, 23, 47, __ | अगली संख्या ज्ञात करें।",o:["89","93","95","97"],a:2},
-  {q:"Who was the first President of India? | भारत के प्रथम राष्ट्रपति कौन थे?",o:["Dr. Rajendra Prasad","Dr. S. Radhakrishnan","Zakir Husain","V. V. Giri"],a:0},
-  {q:"A train 120 m long crosses a pole in 6 seconds. Find its speed. | 120 मीटर लंबी ट्रेन खंभे को 6 सेकंड में पार करती है। गति ज्ञात करें।",o:["60 km/h","72 km/h","80 km/h","90 km/h"],a:1},
-  {q:"Which Article deals with equality before law? | कानून के समक्ष समानता किस अनुच्छेद में है?",o:["Article 14","Article 19","Article 21","Article 32"],a:0},
-  {q:"Choose the antonym of 'Expand'. | 'Expand' का विलोम चुनें।",o:["Extend","Increase","Contract","Enlarge"],a:2},
-  {q:"The average of 12, 18, 20 and 30 is: | 12, 18, 20 और 30 का औसत क्या है?",o:["18","20","22","24"],a:1},
+  {q:"What is 25% of 480? | 480 का 25% कितना है?",o:["100","110","120","125"],a:2,e:"25% means one quarter. 480 ÷ 4 = 120. / 25% का अर्थ एक-चौथाई है। 480 ÷ 4 = 120।"},
+  {q:"Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",o:["Accomodation","Accommodation","Acommodation","Accommmodation"],a:1,e:"The correct spelling is Accommodation, with double c and double m. / सही वर्तनी Accommodation है, जिसमें c और m दोनों दो-दो बार आते हैं।"},
+  {q:"Find the next number: 5, 11, 23, 47, __ | अगली संख्या ज्ञात करें।",o:["89","93","95","97"],a:2,e:"Each term is twice the previous term plus 1: 5×2+1=11, 11×2+1=23, 23×2+1=47; therefore 47×2+1=95. / हर अगली संख्या पिछली संख्या का दोगुना करके 1 जोड़ने से मिलती है; इसलिए 47×2+1=95।"},
+  {q:"Who was the first President of India? | भारत के प्रथम राष्ट्रपति कौन थे?",o:["Dr. Rajendra Prasad","Dr. S. Radhakrishnan","Zakir Husain","V. V. Giri"],a:0,e:"Dr. Rajendra Prasad was the first President of independent India, serving from 1950 to 1962. / डॉ. राजेंद्र प्रसाद स्वतंत्र भारत के प्रथम राष्ट्रपति थे। उन्होंने 1950 से 1962 तक पद संभाला।"},
+  {q:"A train 120 m long crosses a pole in 6 seconds. Find its speed. | 120 मीटर लंबी ट्रेन खंभे को 6 सेकंड में पार करती है। गति ज्ञात करें।",o:["60 km/h","72 km/h","80 km/h","90 km/h"],a:1,e:"Speed = 120 m ÷ 6 s = 20 m/s. Converting to km/h: 20 × 3.6 = 72 km/h. / गति = 120 मीटर ÷ 6 सेकंड = 20 मीटर/सेकंड। किमी/घंटा में: 20 × 3.6 = 72 किमी/घंटा।"},
+  {q:"Which Article deals with equality before law? | कानून के समक्ष समानता किस अनुच्छेद में है?",o:["Article 14","Article 19","Article 21","Article 32"],a:0,e:"Article 14 of the Constitution guarantees equality before the law and equal protection of the laws. / संविधान का अनुच्छेद 14 कानून के समक्ष समानता और कानूनों के समान संरक्षण की गारंटी देता है।"},
+  {q:"Choose the antonym of 'Expand'. | 'Expand' का विलोम चुनें।",o:["Extend","Increase","Contract","Enlarge"],a:2,e:"Expand means to become larger; its antonym is contract, meaning to become smaller. / Expand का अर्थ फैलना या बढ़ना है; इसका विलोम Contract है, जिसका अर्थ सिकुड़ना है।"},
+  {q:"The average of 12, 18, 20 and 30 is: | 12, 18, 20 और 30 का औसत क्या है?",o:["18","20","22","24"],a:1,e:"Average = (12 + 18 + 20 + 30) ÷ 4 = 80 ÷ 4 = 20. / औसत = (12 + 18 + 20 + 30) ÷ 4 = 80 ÷ 4 = 20।"},
   {q:"Which river is known as the 'Sorrow of Bihar'? | किस नदी को 'बिहार का शोक' कहा जाता है?",o:["Damodar","Kosi","Son","Gandak"],a:1},
   {q:"If the cost price is ₹800 and selling price is ₹920, find the profit percentage. | क्रय मूल्य ₹800 और विक्रय मूल्य ₹920 हो, तो लाभ प्रतिशत ज्ञात करें।",o:["10%","12%","15%","20%"],a:2},
   {q:"A can complete a work in 12 days and B in 18 days. How long will they take together? | A काम 12 दिन में और B 18 दिन में करता है। दोनों मिलकर कितने दिन लेंगे?",o:["6 days","7.2 days","8 days","9 days"],a:1},
