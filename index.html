@@ -2231,7 +2231,9 @@ function renderQuiz(box,type){
     const seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set(savedSeen));
     const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
     let fresh=pool.filter(q=>!seen.has(qKey(q)));
-    if(fresh.length<getTotal(cat,section)){seen.clear();fresh=pool.slice();}
+    // Use the remaining unseen questions first. Reset the cycle only when every
+    // question in this exam/subject bank has already been attempted.
+    if(!fresh.length){seen.clear();fresh=pool.slice();}
     const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
     const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{seen.add(qKey(q));const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
     try{localStorage.setItem('fji_seen_exam_'+usageKey,JSON.stringify([...seen]));}catch(_){};
@@ -2304,7 +2306,9 @@ function fjiAdvancedExamFallback(box,type){
   const key=type+':'+cat;let saved=[];try{saved=JSON.parse(localStorage.getItem('fji_seen_fallback_'+key)||'[]');}catch(_){}const seen=used[key]||(used[key]=new Set(saved));
   const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
   let fresh=shuffle(pool.filter(q=>!seen.has(qKey(q))));
-  if(fresh.length<wanted){seen.clear();fresh=shuffle(pool);}
+  // Do not restart the question cycle just because fewer unseen questions
+  // remain than a full paper; use all remaining questions before repeating.
+  if(!fresh.length){seen.clear();fresh=shuffle(pool);}
   const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(qKey(q)));try{localStorage.setItem('fji_seen_fallback_'+key,JSON.stringify([...seen]));}catch(_){}
   let idx=0,left=Math.max(1,Math.ceil((pattern.minutes||30)*wanted/(pattern.questions||wanted)))*60,answers=Array(wanted).fill(null),timer;
   const optionOrders=paper.map(q=>shuffle(q.o.map((_,i)=>i)));
