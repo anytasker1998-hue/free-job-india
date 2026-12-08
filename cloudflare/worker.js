@@ -106,6 +106,7 @@ function validDate(value) {
     date.toISOString().slice(0, 10) === value;
 }
 
+// Enforce a maximum of three accepted submissions per IP in each rolling hour.
 async function reserveIpSlot(env, accessToken, ip) {
   // Store only a one-way hash of the visitor IP, never the raw address.
   const key = await sha256(ip);
