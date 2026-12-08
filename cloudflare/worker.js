@@ -196,9 +196,16 @@ export default {
       const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
       const formOpenedAt = Number(payload.formOpenedAt || 0);
 
+      const todayIndia = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+
       if (!title || !org || !location || !qualification ||
-          !details || !validDate(lastDate)) {
-        return json({ ok: false, error: "Please complete all required job fields." }, 400, origin);
+          !details || !validDate(lastDate) || lastDate < todayIndia) {
+        return json({ ok: false, error: "Please complete all required fields and enter a valid future last date." }, 400, origin);
       }
       if (formOpenedAt && (Date.now() - formOpenedAt < 3000 ||
           Date.now() - formOpenedAt > 24 * 60 * 60 * 1000)) {
