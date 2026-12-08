@@ -1,12 +1,12 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // If Firebase cannot be read, fail before changing the generated output.
 const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
-const DB_URL = "https://free-job-india-e8971-default-rtdb.firebaseio.com/approvedJobs.json";
+const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const response = await fetch(DB_URL, { headers: { accept: "application/json" } });
-if (!response.ok) throw new Error(`Firebase read failed: HTTP ${response.status}`);
+const response = await fetch(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
+if (!response.ok) throw new Error(`Approved jobs API read failed: HTTP ${response.status}`);
 const jobs = await response.json();
 if (!jobs || typeof jobs !== "object" || Array.isArray(jobs)) {
   throw new Error("Firebase approvedJobs returned no job object; refusing to replace sitemap.");
