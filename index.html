@@ -2098,7 +2098,7 @@ function renderQuiz(box,type){
   const sectorOptions=Object.entries(sectorGroups).map(([key])=>'<option value="'+key+'">'+sectorNames(en)[key]+'</option>').join('');
   const L=en?{intro:'Computer-based practice examination',rules:'Candidate Instructions',start:'Start Exam',time:'Time',questions:'Questions',marks:'Total Marks',q:'Question',prev:'Previous',next:'Save & Next',mark:'Mark for Review',unmark:'Remove Review',submit:'Submit Test',confirm:'Submit your test now?',answered:'Answered',blank:'Not Answered',review:'Marked for Review',done:'Test Submitted',correct:'Correct',wrong:'Incorrect',unanswered:'Unanswered',accuracy:'Accuracy',your:'Your answer',right:'Correct answer',none:'Not answered',retry:'Try Again',back:'Back to Resources'}:{intro:'कंप्यूटर आधारित अभ्यास परीक्षा',rules:'परीक्षार्थी के लिए निर्देश',start:'परीक्षा शुरू करें',time:'समय',questions:'प्रश्न',marks:'कुल अंक',q:'प्रश्न',prev:'पिछला',next:'सेव करें और आगे बढ़ें',mark:'Review के लिए रखें',unmark:'Review हटाएँ',submit:'परीक्षा जमा करें',confirm:'क्या आप परीक्षा जमा करना चाहते हैं?',answered:'उत्तर दिए',blank:'बिना उत्तर',review:'Review के लिए चिह्नित',done:'परीक्षा जमा हो गई',correct:'सही',wrong:'गलत',unanswered:'बिना उत्तर',accuracy:'सटीकता',your:'आपका उत्तर',right:'सही उत्तर',none:'उत्तर नहीं दिया',retry:'फिर से प्रयास करें',back:'संसाधनों पर जाएँ'};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const baseTotal=type==='daily'?10:100;
+  const baseTotal=100;
   const examPatterns={
     sscCglCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CGL Tier-I 2026 practice sample; sectional timing not modelled'},
     sscChslCategory:{questions:100,minutes:60,marksPerQuestion:2,negative:0.5,label:'SSC CHSL Tier-I 2026 practice sample; sectional timing not modelled'},
@@ -2201,7 +2201,7 @@ function renderQuiz(box,type){
     ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,
     generalCategory:sharedPracticeQuestions
   };const pool=pools[cat]||questions;const seen=new Set();const unique=pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase()+'|'+(Array.isArray(q.o)?q.o.map(x=>String(x).trim().toLowerCase()).join('|'):'');if(seen.has(key))return false;seen.add(key);return true;});return cat==='ctCategory'&&section!=='all'?unique.filter(q=>q.practiceSection===section):unique;};
-  const getTotal=(cat,section='all')=>Math.min(type==='daily'?10:getPattern(cat).questions,getPool(cat,section).length);
+  const getTotal=(cat,section='all')=>Math.min(getPattern(cat).questions,getPool(cat,section).length);
   // Share the existing dedicated exam banks with the emergency UI; never replace them with a fixed demo set.
   window.__fjiGetExamPool=(cat,section='all')=>getPool(cat,section);
   window.__fjiGetExamPattern=cat=>getPattern(cat);
@@ -2219,20 +2219,23 @@ function renderQuiz(box,type){
   }
   sectorSelect.value='odisha';examSelect.value='ctCategory';
   sectorSelect.addEventListener('change',filterExamsForSector);
-  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=type==='daily'?10:Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
+  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
   examSelect.addEventListener('change',()=>{if(ctSubject)ctSubject.value='all';updateExamMeta();});if(ctSubject)ctSubject.addEventListener('change',updateExamMeta);filterExamsForSector();
   document.getElementById('startQuiz').onclick=()=>{
     const cat=document.getElementById('examCategory').value,section=selectedSection(),pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
     let pool=getPool(cat,section);
     if(!pool.length){alert(en?'No questions are available in this selection yet. Please choose another exam or subject.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं। कृपया दूसरी परीक्षा या विषय चुनें।');return;}
     const seenByExam=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
-    const usageKey=type+':'+cat+':'+section,seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set());
+    const usageKey=type+':'+cat+':'+section;
+    let savedSeen=[];try{savedSeen=JSON.parse(localStorage.getItem('fji_seen_exam_'+usageKey)||'[]');}catch(_){}
+    const seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set(savedSeen));
     const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
     let fresh=pool.filter(q=>!seen.has(qKey(q)));
     if(fresh.length<getTotal(cat,section)){seen.clear();fresh=pool.slice();}
     const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
     const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{seen.add(qKey(q));const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
-    const allottedMinutes=type==='daily'?10:Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
+    try{localStorage.setItem('fji_seen_exam_'+usageKey,JSON.stringify([...seen]));}catch(_){};
+    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
     const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     document.getElementById('examStart').classList.add('hidden');
@@ -2457,7 +2460,7 @@ function showPage(name,preserveScroll=false){
   }
   Object.entries(pages).forEach(([key,el])=>el.classList.toggle('hidden',key!==name));
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
-  if(!preserveScroll)window.scrollTo({top:0,behavior:'smooth'});
+  if(!preserveScroll)window.scrollTo({top:0,behavior:'instant'});
 }
 navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
 navs.post.onclick=()=>showPage('post');
