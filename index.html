@@ -1297,16 +1297,16 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  sscChslQuestions.push(
   {q:"What is 3/5 of 250? | 250 का 3/5 कितना है?",o:["125","140","150","175"],a:2,e:"3/5 of 250 = (250 ÷ 5) × 3 = 50 × 3 = 150. | 250 का 3/5 = (250 ÷ 5) × 3 = 50 × 3 = 150।"},
   {q:"Which planet is known as the Red Planet? | किस ग्रह को लाल ग्रह कहा जाता है?",o:["Venus / शुक्र","Mars / मंगल","Jupiter / बृहस्पति","Mercury / बुध"],a:1,e:"Mars appears reddish because iron minerals in its surface dust and rocks have oxidized, giving it a rusty color. | मंगल की सतह की धूल और चट्टानों में लौह खनिजों के ऑक्सीकरण के कारण यह लाल दिखाई देता है।"},
-  {q:"Choose the correctly spelt word. | सही वर्तनी चुनें।",o:["Environment","Enviroment","Envirnoment","Environmant"],a:0},
-  {q:"The square root of 1,444 is: | 1,444 का वर्गमूल है:",o:["36","37","38","39"],a:2},
-  {q:"Who is the ex-officio Chairperson of the Rajya Sabha? | राज्यसभा का पदेन सभापति कौन होता है?",o:["President / राष्ट्रपति","Vice-President / उपराष्ट्रपति","Prime Minister / प्रधानमंत्री","Speaker / अध्यक्ष"],a:1}
+  {q:"Choose the correctly spelt word. | सही वर्तनी चुनें।",o:["Environment","Enviroment","Envirnoment","Environmant"],a:0,e:"“Environment” is the correct spelling. It refers to the natural world and the surroundings in which living things exist. | “Environment” की वर्तनी सही है। इसका अर्थ प्राकृतिक संसार और हमारे आसपास का परिवेश है।"},
+  {q:"The square root of 1,444 is: | 1,444 का वर्गमूल है:",o:["36","37","38","39"],a:2,e:"38 × 38 = 1,444, so the square root of 1,444 is 38. | 38 × 38 = 1,444 होता है, इसलिए 1,444 का वर्गमूल 38 है।"},
+  {q:"Who is the ex-officio Chairperson of the Rajya Sabha? | राज्यसभा का पदेन सभापति कौन होता है?",o:["President / राष्ट्रपति","Vice-President / उपराष्ट्रपति","Prime Minister / प्रधानमंत्री","Speaker / अध्यक्ष"],a:1,e:"The Vice-President of India is the ex-officio Chairperson of the Rajya Sabha. | भारत के उपराष्ट्रपति राज्यसभा के पदेन सभापति होते हैं।"}
  );
  sscMtsQuestions.push(
-  {q:"How many sides does a hexagon have? | षट्भुज की कितनी भुजाएँ होती हैं?",o:["5","6","7","8"],a:1},
-  {q:"Which gas do plants absorb during photosynthesis? | प्रकाश संश्लेषण के दौरान पौधे कौन-सी गैस लेते हैं?",o:["Oxygen / ऑक्सीजन","Carbon dioxide / कार्बन डाइऑक्साइड","Nitrogen / नाइट्रोजन","Hydrogen / हाइड्रोजन"],a:1},
-  {q:"Find 15% of 200. | 200 का 15% ज्ञात करें।",o:["20","25","30","35"],a:2},
-  {q:"The opposite of 'Victory' is: | 'Victory' का विलोम है:",o:["Success / सफलता","Defeat / हार","Courage / साहस","Reward / पुरस्कार"],a:1},
-  {q:"Which is the smallest continent by area? | क्षेत्रफल के अनुसार सबसे छोटा महाद्वीप कौन-सा है?",o:["Europe / यूरोप","Australia / ऑस्ट्रेलिया","South America / दक्षिण अमेरिका","Antarctica / अंटार्कटिका"],a:1}
+  {q:"How many sides does a hexagon have? | षट्भुज की कितनी भुजाएँ होती हैं?",o:["5","6","7","8"],a:1,e:"A hexagon is a polygon with six sides and six angles. | षट्भुज ऐसी बहुभुज आकृति है जिसकी छह भुजाएँ और छह कोण होते हैं।"},
+  {q:"Which gas do plants absorb during photosynthesis? | प्रकाश संश्लेषण के दौरान पौधे कौन-सी गैस लेते हैं?",o:["Oxygen / ऑक्सीजन","Carbon dioxide / कार्बन डाइऑक्साइड","Nitrogen / नाइट्रोजन","Hydrogen / हाइड्रोजन"],a:1,e:"Plants absorb carbon dioxide during photosynthesis and use it, along with water and light, to make sugars. | प्रकाश संश्लेषण के दौरान पौधे कार्बन डाइऑक्साइड लेते हैं और पानी व प्रकाश की सहायता से शर्करा बनाते हैं।"},
+  {q:"Find 15% of 200. | 200 का 15% ज्ञात करें।",o:["20","25","30","35"],a:2,e:"15% of 200 = (15 ÷ 100) × 200 = 30. | 200 का 15% = (15 ÷ 100) × 200 = 30 होता है।"},
+  {q:"The opposite of 'Victory' is: | 'Victory' का विलोम है:",o:["Success / सफलता","Defeat / हार","Courage / साहस","Reward / पुरस्कार"],a:1,e:"Victory means winning; its opposite is defeat, which means losing. | Victory का अर्थ जीत है। इसका विलोम Defeat है, जिसका अर्थ हार है।"},
+  {q:"Which is the smallest continent by area? | क्षेत्रफल के अनुसार सबसे छोटा महाद्वीप कौन-सा है?",o:["Europe / यूरोप","Australia / ऑस्ट्रेलिया","South America / दक्षिण अमेरिका","Antarctica / अंटार्कटिका"],a:1,e:"Australia is the smallest continent by land area in the commonly used seven-continent model. | सामान्य सात-महाद्वीप मॉडल में क्षेत्रफल के अनुसार ऑस्ट्रेलिया सबसे छोटा महाद्वीप है।"}
  );
  sscGdQuestions.push(
   {q:"The BSF primarily guards which of India's borders? | BSF मुख्य रूप से भारत की किन सीमाओं की रक्षा करता है?",o:["Pakistan and Bangladesh borders / पाकिस्तान और बांग्लादेश सीमा","Nepal and Bhutan borders / नेपाल और भूटान सीमा","China border only / केवल चीन सीमा","Coastal waters only / केवल समुद्री तट"],a:0},
