@@ -234,8 +234,9 @@ export default {
           !details || !validDate(lastDate) || lastDate < todayIndia) {
         return json({ ok: false, error: "Please complete all required fields and enter a valid future last date." }, 400, origin);
       }
-      if (formOpenedAt && (Date.now() - formOpenedAt < 3000 ||
-          Date.now() - formOpenedAt > 24 * 60 * 60 * 1000)) {
+      if (!Number.isFinite(formOpenedAt) || formOpenedAt <= 0 ||
+          Date.now() - formOpenedAt < 3000 ||
+          Date.now() - formOpenedAt > 24 * 60 * 60 * 1000) {
         return json({ ok: false, error: "Please review the form and try again." }, 400, origin);
       }
 
