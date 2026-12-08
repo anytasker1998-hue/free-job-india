@@ -2194,6 +2194,7 @@ function renderQuiz(box,type){
   document.getElementById('startQuiz').onclick=()=>{
     const cat=document.getElementById('examCategory').value,section=selectedSection(),pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
     let pool=getPool(cat,section);
+    if(!pool.length){alert(en?'No questions are available in this selection yet. Please choose another exam or subject.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं। कृपया दूसरी परीक्षा या विषय चुनें।');return;}
     if(type==='daily'){const day=Math.floor(Date.now()/86400000);pool=pool.slice(day%pool.length).concat(pool.slice(0,day%pool.length));}
     const shuffled=pool.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
     const allottedMinutes=type==='daily'?10:Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
