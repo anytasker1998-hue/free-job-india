@@ -1,6 +1,9 @@
 name: Cloudflare Rate Limit Test
 
 on:
+  push:
+    paths:
+      - ".github/workflows/cloudflare-rate-limit-test.yml"
   workflow_dispatch:
 
 jobs:
