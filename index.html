@@ -2217,7 +2217,7 @@ function renderQuiz(box,type){
     examSelect.value=group.includes(selected)?selected:group[0];
     updateExamMeta();
   }
-  sectorSelect.value='odisha';examSelect.value='ctCategory';
+  sectorSelect.value='teaching';examSelect.value='ctCategory';
   sectorSelect.addEventListener('change',filterExamsForSector);
   const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):''));};
   examSelect.addEventListener('change',()=>{if(ctSubject)ctSubject.value='all';updateExamMeta();});if(ctSubject)ctSubject.addEventListener('change',updateExamMeta);filterExamsForSector();
@@ -2288,12 +2288,12 @@ function fjiAdvancedExamFallback(box,type){
  const used=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
- function renderSetup(sector='odisha',exam='ctCategory'){
+ function renderSetup(sector='teaching',exam='ctCategory'){
   const keys=sectors[sector]||sectors.odisha;
   if(!keys.includes(exam))exam=keys[0];
   box.innerHTML='<section class="exam-instructions"><p>'+(en?'Choose the exam you are preparing for.':'जिस परीक्षा की तैयारी कर रहे हैं, उसे चुनें।')+'</p><div class="quiz-toolbar"><label>'+(en?'Choose sector:':'सेक्टर चुनें:')+'<select id="fbSector">'+Object.keys(sectors).map(k=>'<option value="'+k+'" '+(k===sector?'selected':'')+'>'+names[k]+'</option>').join('')+'</select></label><label>'+(en?'Choose exam:':'परीक्षा चुनें:')+'<select id="fbExam">'+keys.map(k=>'<option value="'+k+'" '+(k===exam?'selected':'')+'>'+examNames[k]+'</option>').join('')+'</select></label></div><p id="fbCount"></p><button id="fbStart">'+(en?'Start Test':'टेस्ट शुरू करें')+'</button></section>';
   const sectorEl=box.querySelector('#fbSector'),examEl=box.querySelector('#fbExam'),count=box.querySelector('#fbCount');
-  const update=()=>{const p=window.__fjiGetExamPool?.(examEl.value)||[];const n=type==='daily'?Math.min(10,p.length):Math.min((window.__fjiGetExamPattern?.(examEl.value)?.questions)||p.length,p.length);count.textContent=(en?'Available unique questions: ':'उपलब्ध अलग-अलग प्रश्न: ')+p.length+' · '+(en?'This test: ':'इस टेस्ट में: ')+n+' · '+(en?'Marks: ':'अंक: ')+n;};
+  const update=()=>{const p=window.__fjiGetExamPool?.(examEl.value)||[];const n=Math.min((window.__fjiGetExamPattern?.(examEl.value)?.questions)||p.length,p.length);count.textContent=(en?'Available unique questions: ':'उपलब्ध अलग-अलग प्रश्न: ')+p.length+' · '+(en?'This test: ':'इस टेस्ट में: ')+n+' · '+(en?'Marks: ':'अंक: ')+n;};
   sectorEl.onchange=()=>{const list=sectors[sectorEl.value]||sectors.odisha;examEl.innerHTML=list.map(k=>'<option value="'+k+'">'+examNames[k]+'</option>').join('');update();};
   examEl.onchange=update;update();
   box.querySelector('#fbStart').onclick=()=>start(examEl.value);
