@@ -1,0 +1,51 @@
+name: Cloudflare Rate Limit Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rate-limit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify three submissions allowed and fourth blocked
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          node <<'NODE'
+          const endpoint = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job";
+          const origin = "https://anytasker1998-hue.github.io";
+          const base = {
+            title: "AUTOMATED SECURITY TEST - DELETE",
+            org: "Free Job India Security Test",
+            location: "Test only",
+            qualification: "Test only",
+            details: "Temporary automated rate-limit test record. Please delete after test. Run " + process.env.GITHUB_RUN_ID,
+            lastDate: "2099-12-31",
+            formOpenedAt: Date.now() - 5000
+          };
+          (async () => {
+            for (let i = 1; i <= 4; i++) {
+              const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { Origin: origin, "Content-Type": "application/json" },
+                body: JSON.stringify({ ...base, title: base.title + " #" + i })
+              });
+              const body = await response.text();
+              const expected = i <= 3 ? 200 : 429;
+              console.log("Request " + i + ": HTTP " + response.status + " (expected " + expected + ")");
+              if (response.status !== expected) {
+                console.error(body);
+                process.exitCode = 1;
+                break;
+              }
+              if (i <= 3) {
+                try {
+                  const parsed = JSON.parse(body);
+                  console.log("Temporary Pending Job ID: " + (parsed.id || "not returned"));
+                } catch {}
+              } else {
+                console.log("Fourth request correctly blocked.");
+              }
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
