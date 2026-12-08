@@ -2202,6 +2202,9 @@ function renderQuiz(box,type){
     generalCategory:sharedPracticeQuestions
   };const pool=pools[cat]||questions;const seen=new Set();const unique=pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase()+'|'+(Array.isArray(q.o)?q.o.map(x=>String(x).trim().toLowerCase()).join('|'):'');if(seen.has(key))return false;seen.add(key);return true;});return cat==='ctCategory'&&section!=='all'?unique.filter(q=>q.practiceSection===section):unique;};
   const getTotal=(cat,section='all')=>Math.min(type==='daily'?10:getPattern(cat).questions,getPool(cat,section).length);
+  // Share the existing dedicated exam banks with the emergency UI; never replace them with a fixed demo set.
+  window.__fjiGetExamPool=(cat,section='all')=>getPool(cat,section);
+  window.__fjiGetExamPattern=cat=>getPattern(cat);
   box.innerHTML='<p class="resource-intro">'+L.intro+'</p><div class="quiz-toolbar"><label>'+(en?'Choose sector:':'सेक्टर चुनें:')+' <select id="examSector">'+sectorOptions+'</select></label><label>'+t('chooseExam')+' <select id="examCategory">'+opts+'</select></label><label id="ctSubjectWrap" hidden>'+(en?'CT / D.El.Ed subject:':'CT / D.El.Ed विषय:')+' <select id="ctSubject"><option value="all">'+(en?'All subjects — full mock':'सभी विषय — पूर्ण मॉक')+'</option><option value="pedagogy">'+(en?'Child Development & Pedagogy':'बाल विकास एवं शिक्षाशास्त्र')+'</option><option value="odia">'+(en?'Odia Language':'ओड़िया भाषा')+'</option><option value="english">'+(en?'English Language':'अंग्रेज़ी भाषा')+'</option><option value="math">'+(en?'Mathematics':'गणित')+'</option><option value="evs">'+(en?'Science & EVS':'विज्ञान एवं पर्यावरण')+'</option><option value="social">'+(en?'Odisha GK & Social Science':'ओडिशा सामान्य ज्ञान एवं सामाजिक विज्ञान')+'</option><option value="reasoning">'+(en?'Reasoning':'तर्कशक्ति')+'</option></select></label></div><div id="examStart" class="exam-instructions"><h3>📋 '+L.rules+'</h3><ul><li>'+(en?'Read each question carefully.':'हर प्रश्न ध्यान से पढ़ें।')+'</li><li>'+(en?'Choose one option for each question.':'हर प्रश्न के लिए एक विकल्प चुनें।')+'</li><li>'+(en?'Use the palette to move between questions.':'Question Palette से प्रश्न बदलें।')+'</li><li>'+(en?'Mark questions for review and return later.':'बाद में देखने के लिए प्रश्न को Review में रखें।')+'</li><li id="examNegativeNote"></li><li>'+(en?'The test auto-submits when time ends.':'समय पूरा होने पर परीक्षा अपने आप जमा होगी।')+'</li></ul><p class="small">'+(en?'Practice only. Check the latest SCERT Odisha 2026–28 admission brochure for the current official pattern.':'यह केवल अभ्यास टेस्ट है। वर्तमान आधिकारिक पैटर्न के लिए SCERT Odisha का नवीनतम 2026–28 प्रवेश ब्रोशर देखें।')+'</p><div class="exam-meta"><div><b id="examQuestionCount">'+baseTotal+'</b>'+L.questions+'</div><div><b id="examTimeCount">'+baseTotal+'</b> min</div><div><b id="examMarkCount">'+baseTotal+'</b>'+L.marks+'</div></div><button id="startQuiz" type="button">'+L.start+'</button></div><div id="quizQuestions"></div><div id="quizFeedback" aria-live="polite"></div>';
   const sectorSelect=document.getElementById('examSector'),examSelect=document.getElementById('examCategory'),ctSubject=document.getElementById('ctSubject'),ctSubjectWrap=document.getElementById('ctSubjectWrap');
   const selectedSection=()=>examSelect.value==='ctCategory'&&ctSubject?ctSubject.value:'all';
@@ -2825,11 +2828,20 @@ if(activeStateCode){
 if(requestedDistrict){
  const districtAliases={'khordha':['KHORDHA','KHURDA','BHUBANESWAR','BBSR'],'subarnapur':['SUBARNAPUR','SONEPUR'],'balasore':['BALASORE','BALESWAR'],'kaimur':['KAIMUR','BHABUA'],'purnia':['PURNIA','PURNEA'],'east-champaran':['EAST CHAMPARAN','PURBI CHAMPARAN','PURBA CHAMPARAN'],'west-champaran':['WEST CHAMPARAN','PASHCHIM CHAMPARAN','PASCHIM CHAMPARAN'],'sundargarh':['SUNDARGARH','ROURKELA'],'ganjam':['GANJAM','BERHAMPUR','BRAHMAPUR'],'mayurbhanj':['MAYURBHANJ','BARIPADA'],'koraput':['KORAPUT','JEYPORE'],'kalahandi':['KALAHANDI','BHAWANIPATNA'],'jagatsinghpur':['JAGATSINGHPUR','PARADIP'],'keonjhar':['KEONJHAR','KENDUJHAR'],'balangir':['BALANGIR','BOLANGIR'],'jajpur':['JAJPUR','JAJPUR ROAD'],'bargarh':['BARGARH','BARAGARH']};
  const names=districtAliases[requestedDistrict]||[requestedDistrict.replace(/-/g,' ').toUpperCase()];
+ const districtState=activeStateCode||canonicalStateCode(new URLSearchParams(location.search).get('fjiState')||'');
+ const stateLabel=STATE_NAMES[districtState]||'';
  items=items.filter(([id,j])=>{
   const loc=normalizeJobPlace([j.location,j.locationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName].join(' '));
   const nationalText=normalizeJobPlace([j.location,j.locationHi].join(' '));
   const national=/(^| )(ALL INDIA|ACROSS INDIA|PAN INDIA|NATIONWIDE|ANYWHERE IN INDIA|CENTRAL GOVERNMENT|CENTRAL GOVT|GOVERNMENT OF INDIA|GOVT OF INDIA)( |$)/.test(nationalText);
-  return national||names.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
+  const explicitDistrict=normalizeJobPlace([j.district,j.districtName].join(' '));
+  const explicitState=normalizeJobPlace([j.state,j.stateName,j.stateCode].join(' '));
+  const stateWide=!explicitDistrict&&districtState&&(
+   explicitState.split(' ').includes(districtState)||
+   (!!stateLabel&&explicitState.includes(normalizeJobPlace(stateLabel)))||
+   (!!stateLabel&&nationalText.includes(normalizeJobPlace(stateLabel)))
+  );
+  return national||stateWide||names.some(n=>(' '+loc+' ').includes(' '+normalizeJobPlace(n)+' '));
  });
 }
  const selectedCategory=new URLSearchParams(location.search).get('fjiCategory')||'';
