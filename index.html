@@ -2225,8 +2225,13 @@ function renderQuiz(box,type){
     const cat=document.getElementById('examCategory').value,section=selectedSection(),pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
     let pool=getPool(cat,section);
     if(!pool.length){alert(en?'No questions are available in this selection yet. Please choose another exam or subject.':'इस चयन में अभी प्रश्न उपलब्ध नहीं हैं। कृपया दूसरी परीक्षा या विषय चुनें।');return;}
-    if(type==='daily'){const day=Math.floor(Date.now()/86400000);pool=pool.slice(day%pool.length).concat(pool.slice(0,day%pool.length));}
-    const shuffled=pool.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
+    const seenByExam=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
+    const usageKey=type+':'+cat+':'+section,seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set());
+    const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
+    let fresh=pool.filter(q=>!seen.has(qKey(q)));
+    if(fresh.length<getTotal(cat,section)){seen.clear();fresh=pool.slice();}
+    const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
+    const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{seen.add(qKey(q));const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
     const allottedMinutes=type==='daily'?10:Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
     const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
@@ -2294,9 +2299,10 @@ function fjiAdvancedExamFallback(box,type){
   const pattern=window.__fjiGetExamPattern?.(cat)||{questions:pool.length,minutes:30,marksPerQuestion:1,negative:0};
   const wanted=type==='daily'?Math.min(10,pool.length):Math.min(pattern.questions||pool.length,pool.length);
   const key=type+':'+cat,seen=used[key]||(used[key]=new Set());
-  let fresh=shuffle(pool.filter(q=>!seen.has(q.q)));
+  const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
+  let fresh=shuffle(pool.filter(q=>!seen.has(qKey(q))));
   if(fresh.length<wanted){seen.clear();fresh=shuffle(pool);}
-  const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(q.q));
+  const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(qKey(q)));
   let idx=0,left=type==='daily'?600:Math.max(1,Math.ceil((pattern.minutes||30)*wanted/(pattern.questions||wanted)))*60,answers=Array(wanted).fill(null),timer;
   const optionOrders=paper.map(q=>shuffle(q.o.map((_,i)=>i)));
   const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
@@ -2997,15 +3003,27 @@ async function loadAllApprovedJobs(){
  fullJobsCache=snap.val()||{};
  return fullJobsCache;
 }
-async function resetToLatestJobs(){
- livePageNumber=1;liveJobsPage=1;fullJobsCache=null;liveMode='paged';
- $('liveJobs').textContent=isHindiSelected()?'नौकरियाँ लोड हो रही हैं...':'Loading jobs...';
- try{
-  const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)));
-  const entries=snapshotEntries(snap).reverse();
-  hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
-  livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);
- }catch(err){$('liveJobs').textContent='Jobs load error: '+err.message;}
+let latestJobsCacheAt=0,latestJobsRefreshPromise=null;
+async function resetToLatestJobs(forceRefresh=false){
+ livePageNumber=1;liveJobsPage=1;liveMode='paged';
+ if(livePageItems.length&&!forceRefresh){
+  hasOlderJobsPage=livePageItems.length>JOBS_PER_PAGE;
+  renderPagedJobs(livePageItems.slice(0,JOBS_PER_PAGE));
+  if(Date.now()-latestJobsCacheAt<60000)return;
+ }else if(!livePageItems.length){
+  $('liveJobs').textContent=isHindiSelected()?'नौकरियाँ लोड हो रही हैं...':'Loading jobs...';
+ }
+ if(latestJobsRefreshPromise)return latestJobsRefreshPromise;
+ latestJobsRefreshPromise=(async()=>{
+  try{
+   const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)));
+   const entries=snapshotEntries(snap).reverse();
+   hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+   livePageItems=entries.slice(0,JOBS_PER_PAGE);latestJobsCacheAt=Date.now();renderPagedJobs(livePageItems);
+  }catch(err){if(!livePageItems.length)$('liveJobs').textContent='Jobs load error: '+err.message;}
+  finally{latestJobsRefreshPromise=null;}
+ })();
+ return latestJobsRefreshPromise;
 }
 function renderApprovedJobsAdmin(data){
  const container=$('approvedJobsAdmin');
