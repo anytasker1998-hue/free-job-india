@@ -1,10 +1,6 @@
 name: Cloudflare Spam Protection Smoke Test
 
 on:
-  push:
-    paths:
-      - ".github/workflows/cloudflare-spam-smoke-test.yml"
-      - "cloudflare/worker.js"
   workflow_dispatch:
 
 jobs:
