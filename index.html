@@ -210,6 +210,28 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 @media(max-width:600px){.job-detail-header{padding:17px 14px}.job-overview,.job-description-section{padding:13px}.job-overview-grid{grid-template-columns:1fr 1fr;gap:7px}.job-overview-item{padding:9px}.job-overview-item strong{font-size:12px}.job-detail-footer{align-items:flex-start;flex-direction:column}.job-detail-applybar{align-items:flex-start}}
 
 </style>
+<style>
+/* Mobile usability hardening: single-column content, readable controls and touch targets */
+@media(max-width:760px){
+ .site-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .resource-sidebar{position:static;top:auto}
+ .exam-workspace{grid-template-columns:minmax(0,1fr)}
+ .quiz-toolbar{align-items:stretch}
+ .quiz-toolbar select,.quiz-toolbar button{width:100%;min-width:0;max-width:100%}
+ .exam-head{align-items:flex-start;flex-wrap:wrap}
+ .exam-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .job-overview-grid{grid-template-columns:minmax(0,1fr)}
+ .panel,.home-hero,.job-detail-header,.job-overview,.job-description-section{min-width:0;overflow-wrap:anywhere}
+ input,select,textarea{max-width:100%;font-size:16px}
+ button,.action,.resource-sidebar button,.statebar button{min-height:42px;touch-action:manipulation}
+}
+@media(max-width:380px){
+ main{padding-left:8px;padding-right:8px}
+ .exam-meta{grid-template-columns:minmax(0,1fr)}
+ .exam-question-palette{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .job-overview-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 <header>
