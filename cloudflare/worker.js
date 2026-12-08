@@ -1,5 +1,6 @@
 const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
 const DB_URL = "https://free-job-india-e8971-default-rtdb.firebaseio.com";
+
 let cachedAccessToken = null;
 let cachedAccessTokenExpiry = 0;
 
@@ -12,125 +13,258 @@ function corsHeaders(origin) {
     "Vary": "Origin"
   };
 }
+
 function json(data, status, origin) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(origin) }
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...corsHeaders(origin)
+    }
   });
 }
+
 function b64url(bytesOrText) {
-  const bytes = typeof bytesOrText === "string" ? new TextEncoder().encode(bytesOrText) : bytesOrText;
+  const bytes = typeof bytesOrText === "string"
+    ? new TextEncoder().encode(bytesOrText)
+    : bytesOrText;
   let binary = "";
   for (const b of bytes) binary += String.fromCharCode(b);
   return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
+
 async function googleAccessToken(env) {
   const now = Math.floor(Date.now() / 1000);
-  if (cachedAccessToken && cachedAccessTokenExpiry > now + 60) return cachedAccessToken;
-  const sa = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON);
+  if (cachedAccessToken && cachedAccessTokenExpiry > now + 60) {
+    return cachedAccessToken;
+  }
+
+  const serviceAccount = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claims = b64url(JSON.stringify({
-    iss: sa.client_email,
+    iss: serviceAccount.client_email,
     scope: "https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600
   }));
   const unsigned = header + "." + claims;
-  const pem = sa.private_key.replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g, "");
-  const binary = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey("pkcs8", binary, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
-  const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned));
+  const pem = serviceAccount.private_key.replace(
+    /-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----|\s/g,
+    ""
+  );
+  const keyBytes = Uint8Array.from(atob(pem), c => c.charCodeAt(0));
+  const privateKey = await crypto.subtle.importKey(
+    "pkcs8",
+    keyBytes,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signature = await crypto.subtle.sign(
+    "RSASSA-PKCS1-v1_5",
+    privateKey,
+    new TextEncoder().encode(unsigned)
+  );
   const assertion = unsigned + "." + b64url(new Uint8Array(signature));
+
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion })
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion
+    })
   });
   if (!response.ok) throw new Error("Firebase service authentication failed");
+
   const token = await response.json();
   cachedAccessToken = token.access_token;
   cachedAccessTokenExpiry = now + Number(token.expires_in || 3600);
   return cachedAccessToken;
 }
-async function verifyTurnstile(token, ip, secret) {
-  const body = new FormData();
-  body.append("secret", secret);
-  body.append("response", token);
-  if (ip) body.append("remoteip", ip);
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  if (!response.ok) return false;
-  const result = await response.json();
-  return result.success === true && (!result.hostname || result.hostname === "anytasker1998-hue.github.io");
+
+async function sha256(value) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(value)
+  );
+  return [...new Uint8Array(digest)]
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
 }
-async function hash(value) {
-  const data = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return [...new Uint8Array(data)].map(x => x.toString(16).padStart(2, "0")).join("");
+
+function clean(value, max) {
+  return String(value ?? "").trim().slice(0, max);
 }
-function clean(value, max) { return String(value ?? "").trim().slice(0, max); }
+
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value;
+}
+
+async function reserveIpSlot(env, accessToken, ip) {
+  // Store only a one-way hash of the visitor IP, never the raw address.
+  const key = await sha256(ip);
+  const endpoint = DB_URL + "/submissionRateLimits/" + key + ".json";
+  const now = Date.now();
+
+  // ETag + If-Match makes increments safe against simultaneous submissions.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const read = await fetch(endpoint, {
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "X-Firebase-ETag": "true"
+      }
+    });
+    if (!read.ok) throw new Error("Could not read submission rate limit");
+
+    const etag = read.headers.get("ETag") || "null_etag";
+    const previous = await read.json();
+    const inWindow = previous &&
+      Number.isFinite(Number(previous.windowStart)) &&
+      now - Number(previous.windowStart) < 60 * 60 * 1000;
+    const count = inWindow ? Number(previous.count || 0) : 0;
+
+    if (count >= 3) return false;
+
+    const next = {
+      count: count + 1,
+      windowStart: inWindow ? Number(previous.windowStart) : now,
+      updatedAt: now
+    };
+    const write = await fetch(endpoint, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "Content-Type": "application/json",
+        "If-Match": etag
+      },
+      body: JSON.stringify(next)
+    });
+
+    if (write.status === 412) continue;
+    if (!write.ok) throw new Error("Could not update submission rate limit");
+    return true;
+  }
+  throw new Error("Submission rate limit was busy; retry");
+}
 
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(origin) });
-    if (origin !== SITE_ORIGIN) return json({ ok: false, error: "Origin not allowed" }, 403, origin);
-    const url = new URL(request.url);
-    if (request.method !== "POST" || url.pathname !== "/submit-job") return json({ ok: false, error: "Not found" }, 404, origin);
-    if (!env.RATE_LIMITS || !env.TURNSTILE_SECRET || !env.FIREBASE_SERVICE_ACCOUNT_JSON) {
-      return json({ ok: false, error: "Worker setup incomplete" }, 503, origin);
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders(origin)
+      });
     }
-    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (origin !== SITE_ORIGIN) {
+      return json({ ok: false, error: "Origin not allowed" }, 403, origin);
+    }
+
+    const url = new URL(request.url);
+    if (request.method !== "POST" || url.pathname !== "/submit-job") {
+      return json({ ok: false, error: "Not found" }, 404, origin);
+    }
+    if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+      return json({ ok: false, error: "Firebase service secret is missing" }, 503, origin);
+    }
+
+    const contentLength = Number(request.headers.get("Content-Length") || 0);
+    if (contentLength > 30000) {
+      return json({ ok: false, error: "Submission is too large" }, 413, origin);
+    }
+
     try {
       const payload = await request.json();
-      const token = clean(payload.turnstileToken, 4096);
-      if (!token || !(await verifyTurnstile(token, ip, env.TURNSTILE_SECRET))) {
-        return json({ ok: false, error: "Human verification failed. Refresh and try again." }, 400, origin);
-      }
-      const key = "post:" + await hash(ip);
-      const current = Number(await env.RATE_LIMITS.get(key) || "0");
-      if (current >= 3) return json({ ok: false, error: "Posting limit reached. Please try again later." }, 429, origin);
-      await env.RATE_LIMITS.put(key, String(current + 1), { expirationTtl: 3600 });
 
-      const title = clean(payload.title, 180);
-      const org = clean(payload.org, 180);
-      const location = clean(payload.location, 180);
+      // Server-side honeypot. Real visitors must leave this field empty.
+      if (clean(payload.companyWebsite || payload.website, 200)) {
+        return json({ ok: false, error: "Submission rejected" }, 400, origin);
+      }
+
+      const title = clean(payload.title, 120);
+      const org = clean(payload.org, 160);
+      const location = clean(payload.location, 120);
       const qualification = clean(payload.qualification, 500);
       const details = clean(payload.details, 10000);
       const lastDate = clean(payload.lastDate, 10);
       const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
-      if (!title || !org || !location || !qualification || !details || !/^\d{4}-\d{2}-\d{2}$/.test(lastDate)) {
+      const formOpenedAt = Number(payload.formOpenedAt || 0);
+
+      if (!title || !org || !location || !qualification ||
+          !details || !validDate(lastDate)) {
         return json({ ok: false, error: "Please complete all required job fields." }, 400, origin);
       }
+      if (formOpenedAt && (Date.now() - formOpenedAt < 3000 ||
+          Date.now() - formOpenedAt > 24 * 60 * 60 * 1000)) {
+        return json({ ok: false, error: "Please review the form and try again." }, 400, origin);
+      }
+
       if (applyUrl) {
         let parsed;
-        try { parsed = new URL(applyUrl); } catch { return json({ ok: false, error: "Invalid application URL." }, 400, origin); }
-        if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) {
+        try {
+          parsed = new URL(applyUrl);
+        } catch {
+          return json({ ok: false, error: "Invalid application URL." }, 400, origin);
+        }
+        if (!["http:", "https:"].includes(parsed.protocol) ||
+            parsed.username || parsed.password) {
           return json({ ok: false, error: "Only a valid official http/https link is allowed." }, 400, origin);
         }
       }
+
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      const accessToken = await googleAccessToken(env);
+      const allowed = await reserveIpSlot(env, accessToken, ip);
+      if (!allowed) {
+        return json({ ok: false, error: "Posting limit reached. Please try again after one hour." }, 429, origin);
+      }
+
       const record = {
-        title, org, location, qualification, details, lastDate,
+        title,
+        org,
+        location,
         salary: clean(payload.salary, 100),
+        qualification,
         category: clean(payload.category, 80),
-        titleHi: clean(payload.titleHi, 180),
-        orgHi: clean(payload.orgHi, 180),
-        locationHi: clean(payload.locationHi, 180),
+        titleHi: clean(payload.titleHi, 120),
+        orgHi: clean(payload.orgHi, 160),
+        locationHi: clean(payload.locationHi, 120),
         salaryHi: clean(payload.salaryHi, 100),
         detailsHi: clean(payload.detailsHi, 10000),
-        apply: applyUrl, applyUrl, status: "pending", createdAt: Date.now()
+        apply: applyUrl,
+        applyUrl,
+        lastDate,
+        details,
+        status: "pending",
+        createdAt: Date.now()
       };
-      const accessToken = await googleAccessToken(env);
-      const response = await fetch(DB_URL + "/pendingJobs.json?auth=" + encodeURIComponent(accessToken), {
+
+      const savedResponse = await fetch(DB_URL + "/pendingJobs.json", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Authorization": "Bearer " + accessToken,
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify(record)
       });
-      if (!response.ok) {
-        cachedAccessToken = null; cachedAccessTokenExpiry = 0;
+      if (!savedResponse.ok) {
+        cachedAccessToken = null;
+        cachedAccessTokenExpiry = 0;
         return json({ ok: false, error: "Could not save the job. Please try again later." }, 502, origin);
       }
-      const saved = await response.json();
-      return json({ ok: true, id: saved.name, message: "Job submitted for admin review." }, 201, origin);
+
+      const saved = await savedResponse.json();
+      return json({
+        ok: true,
+        id: saved.name,
+        message: "Job submitted for admin review."
+      }, 201, origin);
     } catch (error) {
       return json({ ok: false, error: "Submission could not be processed." }, 400, origin);
     }
