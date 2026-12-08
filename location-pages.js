@@ -40,9 +40,11 @@ function matchesLocation(job){
   const stateAliases={OD:['od','or','orissa','odisha']};
   const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode))||(stateAliases[stateCode]||[]).some(alias=>explicitState.split(' ').includes(alias));
   const stateMentioned=(' '+nationalText+' ').includes(' '+normalize(stateName)+' ');
-  // Show state-wide vacancies on every district page only when no district is assigned.
-  const stateWide=!jobDistrict&&(explicitStateMatch||stateMentioned);
-  return national||stateWide||names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));
+  const districtMentioned=names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));
+  // Keep a district-tagged/location-matched job exclusive to that district.
+  // Only genuinely state-level jobs without a district match are shared.
+  const stateWide=!jobDistrict&&!districtMentioned&&(explicitStateMatch||stateMentioned);
+  return national||stateWide||districtMentioned;
 }
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
  const stateCityAliases={AN:['port blair'],AP:['amaravati','visakhapatnam','vijayawada','tirupati'],AR:['itanagar'],AS:['guwahati','dispur'],BR:['patna'],CH:['chandigarh'],CG:['raipur'],DN:['silvassa','daman','diu'],DL:['delhi','new delhi'],GA:['panaji'],GJ:['ahmedabad','gandhinagar','surat','vadodara'],HR:['gurugram','gurgaon','faridabad','hisar'],HP:['shimla','dharamshala'],JK:['srinagar','jammu'],JH:['ranchi','jamshedpur','dhanbad'],KA:['bengaluru','bangalore','mysuru','mysore'],KL:['thiruvananthapuram','trivandrum','kochi','ernakulam'],LA:['leh','kargil'],LD:['kavaratti'],MP:['bhopal','indore','jabalpur','gwalior'],MH:['mumbai','pune','nagpur','thane'],MN:['imphal'],ML:['shillong'],MZ:['aizawl'],NL:['kohima','dimapur'],OD:['bhubaneswar','bbsr','cuttack','rourkela'],PY:['puducherry','pondicherry'],PB:['amritsar','ludhiana','jalandhar','patiala'],RJ:['jaipur','jodhpur','udaipur'],SK:['gangtok'],TN:['chennai','coimbatore','madurai'],TS:['hyderabad','secunderabad'],TR:['agartala'],UP:['lucknow','kanpur','noida','prayagraj','varanasi'],UK:['dehradun','haridwar','haldwani'],WB:['kolkata','howrah','siliguri','durgapur']};
