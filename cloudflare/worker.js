@@ -7,7 +7,7 @@ let cachedAccessTokenExpiry = 0;
 function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin === SITE_ORIGIN ? SITE_ORIGIN : "null",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
@@ -162,11 +162,38 @@ export default {
         headers: corsHeaders(origin)
       });
     }
+    const url = new URL(request.url);
+
+    // Public SEO export: return only approved jobs, using the server-side
+    // service account so GitHub Actions never needs Firebase credentials.
+    // Requests from browsers are restricted by CORS to the official site.
+    if (request.method === "GET" && url.pathname === "/approved-jobs") {
+      if (origin && origin !== SITE_ORIGIN) {
+        return json({ ok: false, error: "Origin not allowed" }, 403, origin);
+      }
+      if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+        return json({ ok: false, error: "Firebase service secret is missing" }, 503, origin);
+      }
+      try {
+        const accessToken = await googleAccessToken(env);
+        const response = await fetch(DB_URL + "/approvedJobs.json", {
+          headers: { "Authorization": "Bearer " + accessToken }
+        });
+        if (!response.ok) {
+          cachedAccessToken = null;
+          cachedAccessTokenExpiry = 0;
+          return json({ ok: false, error: "Could not load approved jobs" }, 502, origin);
+        }
+        const jobs = await response.json();
+        return json(jobs && typeof jobs === "object" ? jobs : {}, 200, origin);
+      } catch {
+        return json({ ok: false, error: "Approved jobs could not be loaded" }, 502, origin);
+      }
+    }
+
     if (origin !== SITE_ORIGIN) {
       return json({ ok: false, error: "Origin not allowed" }, 403, origin);
     }
-
-    const url = new URL(request.url);
     if (request.method !== "POST" || url.pathname !== "/submit-job") {
       return json({ ok: false, error: "Not found" }, 404, origin);
     }
