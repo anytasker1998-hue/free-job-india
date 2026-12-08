@@ -1,0 +1,48 @@
+name: Cloudflare Spam Protection Smoke Test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cloudflare-spam-smoke-test.yml"
+      - "cloudflare/worker.js"
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test server-side rejection rules without creating jobs
+        run: |
+          node <<'NODE'
+          const endpoint = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job";
+          const base = {
+            title: "Security test",
+            org: "Security test",
+            location: "Test",
+            qualification: "Test",
+            details: "Automated negative security test",
+            lastDate: "2099-12-31",
+            formOpenedAt: Date.now() - 5000
+          };
+          async function check(name, origin, body, expected) {
+            const response = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Origin": origin, "Content-Type": "application/json" },
+              body: JSON.stringify(body)
+            });
+            const text = await response.text();
+            console.log(name + ": HTTP " + response.status + " (expected " + expected + ")");
+            if (response.status !== expected) {
+              console.error(text);
+              process.exitCode = 1;
+            }
+          }
+          (async () => {
+            await check("Wrong Origin", "https://evil.example", base, 403);
+            await check("Honeypot filled", "https://anytasker1998-hue.github.io",
+              { ...base, companyWebsite: "spam.example" }, 400);
+            const { formOpenedAt, ...missingTimestamp } = base;
+            await check("Missing form timestamp", "https://anytasker1998-hue.github.io",
+              missingTimestamp, 400);
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
