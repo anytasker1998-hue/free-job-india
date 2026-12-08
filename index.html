@@ -1417,7 +1417,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
      if(count)count.textContent=countLabel+resourceCount(cat);
      window.__fjiSelectedResourceExam=cat;
    }
-   function filterResourceExams(){const group=resourceSectors[sectorSelect.value]||resourceSectors.odisha;Array.from(examSelect.options).forEach(option=>{option.hidden=!group.includes(option.value);option.disabled=!group.includes(option.value);});if(!group.includes(examSelect.value))examSelect.value=group[0];updateInfo();}
+   function filterResourceExams(){const group=resourceSectors[sectorSelect.value]||resourceSectors.odisha;const selected=examSelect.value;examSelect.innerHTML=group.map(key=>'<option value="'+key+'">'+t(key)+'</option>').join('');examSelect.value=group.includes(selected)?selected:group[0];updateInfo();}
    sectorSelect.value='odisha';examSelect.value='ctCategory';sectorSelect.addEventListener('change',filterResourceExams);examSelect.addEventListener('change',updateInfo);filterResourceExams();
    document.getElementById('resourceStartPractice').onclick=()=>{
      const selected=examSelect.value;
