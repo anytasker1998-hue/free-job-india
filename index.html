@@ -2270,7 +2270,44 @@ function renderQuiz(box,type){
 </script>
 <script>
 /* Reliable delegated navigation and emergency exam fallback. */
+function fjiAdvancedExamFallback(box,type){
+ const en=document.documentElement.lang==='en';
+ const sectors={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],odisha:['ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],general:['generalCategory']};
+ const names={ssc:en?'SSC':'SSC परीक्षाएँ',railway:en?'Railway':'रेलवे',banking:en?'Banking':'बैंकिंग',odisha:en?'Odisha State Exams':'ओडिशा राज्य परीक्षाएँ',general:en?'General Practice':'सामान्य अभ्यास'};
+ const examNames={sscCglCategory:'SSC CGL',sscChslCategory:'SSC CHSL',sscMtsCategory:'SSC MTS',sscGdCategory:'SSC GD',railNtpcCategory:'Railway NTPC',railGroupDCategory:'Railway Group D',railAlpCategory:'Railway ALP',railTechnicianCategory:'Railway Technician',ibpsPoCategory:'IBPS PO',ibpsClerkCategory:'IBPS Clerk',sbiPoCategory:'SBI PO',sbiClerkCategory:'SBI Clerk',ctCategory:'Odisha CT / D.El.Ed',opscPrelimsCategory:'OPSC',osscCglCategory:'OSSC CGL',odishaPoliceCategory:'Odisha Police',generalCategory:'General Practice'};
+ const used=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+ function renderSetup(sector='odisha',exam='ctCategory'){
+  const keys=sectors[sector]||sectors.odisha;
+  if(!keys.includes(exam))exam=keys[0];
+  box.innerHTML='<section class="exam-instructions"><p>'+(en?'Choose the exam you are preparing for.':'जिस परीक्षा की तैयारी कर रहे हैं, उसे चुनें।')+'</p><div class="quiz-toolbar"><label>'+(en?'Choose sector:':'सेक्टर चुनें:')+'<select id="fbSector">'+Object.keys(sectors).map(k=>'<option value="'+k+'" '+(k===sector?'selected':'')+'>'+names[k]+'</option>').join('')+'</select></label><label>'+(en?'Choose exam:':'परीक्षा चुनें:')+'<select id="fbExam">'+keys.map(k=>'<option value="'+k+'" '+(k===exam?'selected':'')+'>'+examNames[k]+'</option>').join('')+'</select></label></div><p id="fbCount"></p><button id="fbStart">'+(en?'Start Test':'टेस्ट शुरू करें')+'</button></section>';
+  const sectorEl=box.querySelector('#fbSector'),examEl=box.querySelector('#fbExam'),count=box.querySelector('#fbCount');
+  const update=()=>{const p=window.__fjiGetExamPool?.(examEl.value)||[];const n=type==='daily'?Math.min(10,p.length):Math.min((window.__fjiGetExamPattern?.(examEl.value)?.questions)||p.length,p.length);count.textContent=(en?'Available unique questions: ':'उपलब्ध अलग-अलग प्रश्न: ')+p.length+' · '+(en?'This test: ':'इस टेस्ट में: ')+n+' · '+(en?'Marks: ':'अंक: ')+n;};
+  sectorEl.onchange=()=>{const list=sectors[sectorEl.value]||sectors.odisha;examEl.innerHTML=list.map(k=>'<option value="'+k+'">'+examNames[k]+'</option>').join('');update();};
+  examEl.onchange=update;update();
+  box.querySelector('#fbStart').onclick=()=>start(examEl.value);
+ }
+ function start(cat){
+  const pool=window.__fjiGetExamPool?.(cat)||[];
+  if(!pool.length){alert(en?'No questions are available for this exam yet.':'इस परीक्षा के लिए अभी प्रश्न उपलब्ध नहीं हैं।');return;}
+  const pattern=window.__fjiGetExamPattern?.(cat)||{questions:pool.length,minutes:30,marksPerQuestion:1,negative:0};
+  const wanted=type==='daily'?Math.min(10,pool.length):Math.min(pattern.questions||pool.length,pool.length);
+  const key=type+':'+cat,seen=used[key]||(used[key]=new Set());
+  let fresh=shuffle(pool.filter(q=>!seen.has(q.q)));
+  if(fresh.length<wanted){seen.clear();fresh=shuffle(pool);}
+  const paper=fresh.slice(0,wanted);paper.forEach(q=>seen.add(q.q));
+  let idx=0,left=type==='daily'?600:Math.max(1,Math.ceil((pattern.minutes||30)*wanted/(pattern.questions||wanted)))*60,answers=Array(wanted).fill(null),timer;
+  const optionOrders=paper.map(q=>shuffle(q.o.map((_,i)=>i)));
+  const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  function finish(){clearInterval(timer);const right=answers.filter((a,i)=>a===paper[i].a).length,wrong=answers.filter((a,i)=>a!==null&&a!==paper[i].a).length,blank=wanted-right-wrong,penalty=type==='daily'?0:wrong*(pattern.negative||0),score=right*(type==='daily'?1:(pattern.marksPerQuestion||1))-penalty,max=wanted*(type==='daily'?1:(pattern.marksPerQuestion||1));box.innerHTML='<section class="exam-instructions"><h2>'+(en?'Test Result':'टेस्ट परिणाम')+'</h2><p>'+(en?'Correct: ':'सही: ')+right+' · '+(en?'Wrong: ':'गलत: ')+wrong+' · '+(en?'Unanswered: ':'बिना उत्तर: ')+blank+'</p><h3>'+(en?'Score: ':'अंक: ')+score+'/'+max+'</h3>'+paper.map((q,i)=>'<div class="exam-review '+(answers[i]===q.a?'good':'bad')+'"><b>'+(i+1)+'. '+esc(q.q.split('|')[en?0:1]||q.q)+'</b><p>'+(en?'Correct answer: ':'सही उत्तर: ')+esc(q.o[q.a])+'</p><p>'+esc(q.e||'')+'</p></div>').join('')+'<button id="fbRetry">'+(en?'New Test':'नया टेस्ट')+'</button> <button id="fbBack">'+(en?'Back':'वापस')+'</button></section>';box.querySelector('#fbRetry').onclick=()=>renderSetup(cat.startsWith('ct')||cat.startsWith('opsc')||cat.startsWith('ossc')||cat.startsWith('odisha')?'odisha':cat.startsWith('rail')?'railway':cat.startsWith('ibps')||cat.startsWith('sbi')?'banking':cat.startsWith('ssc')?'ssc':'general',cat);box.querySelector('#fbBack').onclick=()=>renderSetup(); }
+  function draw(){const q=paper[idx],prompt=(q.q.includes('|')?q.q.split('|')[en?0:1]:q.q);box.innerHTML='<div class="exam-workspace"><section class="exam-main"><div class="exam-head"><b>'+(en?'Question ':'प्रश्न ')+(idx+1)+' / '+wanted+'</b><span class="exam-timer">'+clock(left)+'</span></div><p class="exam-question">'+esc(prompt)+'</p>'+optionOrders[idx].map((oi,j)=>'<label class="exam-option"><input type="radio" name="fbAnswer" value="'+oi+'" '+(answers[idx]===oi?'checked':'')+'><span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(q.o[oi])+'</span></label>').join('')+'<div class="exam-actions"><button id="fbPrev" '+(!idx?'disabled':'')+'>'+(en?'Previous':'पिछला')+'</button><button id="fbNext">'+(idx===wanted-1?(en?'Submit':'जमा करें'):(en?'Next':'अगला'))+'</button></div></section></div>';box.querySelectorAll('[name="fbAnswer"]').forEach(el=>el.onchange=()=>answers[idx]=Number(el.value));box.querySelector('#fbPrev').onclick=()=>{if(idx){idx--;draw();}};box.querySelector('#fbNext').onclick=()=>{if(idx===wanted-1){if(confirm(en?'Submit test?':'टेस्ट जमा करें?'))finish();}else{idx++;draw();}};}
+  draw();timer=setInterval(()=>{left=Math.max(0,left-1);if(left===0)finish();else{const el=box.querySelector('.exam-timer');if(el)el.textContent=clock(left);}},1000);
+ }
+ renderSetup();
+}
 function fjiEmergencyExam(box, type){
+  if(typeof window.__fjiGetExamPool==='function'){fjiAdvancedExamFallback(box,type);return;}
   const en=document.documentElement.lang==='en';
   const Q=[
     {h:"भारत का संविधान कब लागू हुआ?",e:"When did the Constitution of India come into effect?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],oe:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,x:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
