@@ -1365,11 +1365,11 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
   {q:"Choose the word opposite in meaning to 'Candid'. | 'Candid' का विलोम चुनें।",o:["Frank / स्पष्टवादी","Honest / ईमानदार","Deceitful / कपटी","Open / खुला"],a:2,e:"Candid means truthful, frank or open. “Deceitful” means dishonest or misleading, so it is the opposite. | Candid का अर्थ स्पष्टवादी, सच्चा या खुला होता है। Deceitful का अर्थ कपटी या धोखेबाज़ है, इसलिए यह विलोम है।"}
  );
  sbiClerkQuestions.push(
-  {q:"What is 22% of 450? | 450 का 22% कितना है?",o:["89","94","99","104"],a:2},
-  {q:"A product marked at ₹1,200 is sold at 15% discount. Selling price is: | ₹1,200 अंकित मूल्य पर 15% छूट के बाद विक्रय मूल्य?",o:["₹980","₹1,000","₹1,020","₹1,050"],a:2},
-  {q:"Which payment system is designed for immediate 24x7 bank transfers in India? | भारत में तत्काल 24x7 बैंक हस्तांतरण के लिए कौन-सी प्रणाली है?",o:["NEFT","RTGS","IMPS","Cheque"],a:2},
-  {q:"Find the missing term: 3, 6, 12, 24, __ | रिक्त पद ज्ञात करें।",o:["36","42","48","54"],a:2},
-  {q:"Choose the correct plural of 'analysis'. | 'Analysis' का सही बहुवचन चुनें।",o:["Analysises","Analyses","Analysis","Analys"],a:1}
+  {q:"What is 22% of 450? | 450 का 22% कितना है?",o:["89","94","99","104"],a:2,e:"English: 22% of 450 = (22/100) × 450 = 99, so option 3 is correct. Hindi: 450 का 22% = (22/100) × 450 = 99। इसलिए विकल्प 3 सही है।"},
+  {q:"A product marked at ₹1,200 is sold at 15% discount. Selling price is: | ₹1,200 अंकित मूल्य पर 15% छूट के बाद विक्रय मूल्य?",o:["₹980","₹1,000","₹1,020","₹1,050"],a:2,e:"English: Discount = 15% of ₹1,200 = ₹180. Selling price = ₹1,200 − ₹180 = ₹1,020, so option 3 is correct. Hindi: छूट = ₹1,200 का 15% = ₹180। विक्रय मूल्य = ₹1,200 − ₹180 = ₹1,020। इसलिए विकल्प 3 सही है।"},
+  {q:"Which payment system is designed for immediate 24x7 bank transfers in India? | भारत में तत्काल 24x7 बैंक हस्तांतरण के लिए कौन-सी प्रणाली है?",o:["NEFT","RTGS","IMPS","Cheque"],a:2,e:"English: IMPS (Immediate Payment Service) supports instant, round-the-clock interbank transfers in India. Therefore, option 3 is correct. Hindi: IMPS (Immediate Payment Service) भारत में तुरंत और 24×7 बैंक-से-बैंक धन हस्तांतरण की सुविधा देता है। इसलिए विकल्प 3 सही है।"},
+  {q:"Find the missing term: 3, 6, 12, 24, __ | रिक्त पद ज्ञात करें।",o:["36","42","48","54"],a:2,e:"English: Each term is double the previous term: 3, 6, 12, 24, 48. Therefore, option 3 is correct. Hindi: हर अगली संख्या पिछली संख्या की दोगुनी है: 3, 6, 12, 24, 48। इसलिए विकल्प 3 सही है।"},
+  {q:"Choose the correct plural of 'analysis'. | 'Analysis' का सही बहुवचन चुनें।",o:["Analysises","Analyses","Analysis","Analys"],a:1,e:"English: The plural of “analysis” is “analyses”; the spelling changes from -is to -es. Therefore, option 2 is correct. Hindi: “Analysis” का सही बहुवचन “Analyses” होता है। इसमें -is बदलकर -es हो जाता है। इसलिए विकल्प 2 सही है।"}
  );
 
  const labels={en:{daily:"Daily Quiz",mock:"Free Mock Test"},hi:{daily:"डेली क्विज",mock:"मुफ्त मॉक टेस्ट"}};
@@ -1492,9 +1492,9 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  window.__fjiShowResource=showResource;
 
  const railNtpcQuestions=[
-  {q:"Which organization conducts RRB NTPC recruitment? | RRB NTPC भर्ती कौन आयोजित करता है?",o:["UPSC","Railway Recruitment Board","SSC","IBPS"],a:1},
-  {q:"A train covers 180 km in 3 hours. What is its average speed? | ट्रेन 3 घंटे में 180 किमी चलती है। औसत गति?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2},
-  {q:"Find the next number: 4, 9, 19, 39, __ | अगली संख्या ज्ञात करें।",o:["69","79","89","99"],a:1},
+  {q:"Which organization conducts RRB NTPC recruitment? | RRB NTPC भर्ती कौन आयोजित करता है?",o:["UPSC","Railway Recruitment Board","SSC","IBPS"],a:1,e:"English: RRB NTPC recruitment is conducted by the Railway Recruitment Boards (RRBs) for various non-technical popular categories in Indian Railways. Therefore, option 2 is correct. Hindi: भारतीय रेलवे के विभिन्न Non-Technical Popular Categories पदों के लिए भर्ती Railway Recruitment Boards (RRBs) आयोजित करते हैं। इसलिए विकल्प 2 सही है।"},
+  {q:"A train covers 180 km in 3 hours. What is its average speed? | ट्रेन 3 घंटे में 180 किमी चलती है। औसत गति?",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"English: Average speed = distance ÷ time = 180 km ÷ 3 hours = 60 km/h. Therefore, option 3 is correct. Hindi: औसत गति = दूरी ÷ समय = 180 किमी ÷ 3 घंटे = 60 किमी/घंटा। इसलिए विकल्प 3 सही है।"},
+  {q:"Find the next number: 4, 9, 19, 39, __ | अगली संख्या ज्ञात करें।",o:["69","79","89","99"],a:1,e:"English: Each term is multiplied by 2 and then 1 is added: 4×2+1=9, 9×2+1=19, 19×2+1=39, so 39×2+1=79. Therefore, option 2 is correct. Hindi: हर बार संख्या को 2 से गुणा करके 1 जोड़ते हैं: 4×2+1=9, 9×2+1=19, 19×2+1=39, इसलिए अगली संख्या 39×2+1=79 होगी। विकल्प 2 सही है।"},
   {q:"The headquarters of Indian Railways is in: | भारतीय रेलवे का मुख्यालय कहाँ है?",o:["Mumbai","Kolkata","New Delhi","Chennai"],a:2},
   {q:"Which vitamin is mainly produced in the skin by sunlight? | सूर्य के प्रकाश से त्वचा में मुख्यतः कौन-सा विटामिन बनता है?",o:["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],a:3},
   {q:"If 15% of a number is 45, the number is: | किसी संख्या का 15% = 45 है, संख्या क्या है?",o:["250","275","300","325"],a:2},
