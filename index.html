@@ -127,6 +127,11 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .resource-intro{color:var(--muted);font-size:14px;line-height:1.6}
 .quiz-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .quiz-toolbar select{padding:10px;border:1px solid #ccd4df;border-radius:6px;min-width:220px}
+/* Keep sector and exam selectors prominent and usable on narrow Android screens. */
+.quiz-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}
+.quiz-toolbar label{display:flex;flex-direction:column;align-items:stretch;gap:6px;width:100%;min-width:0;font-weight:700}
+.quiz-toolbar select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;background:#fff;color:#172033;font-size:16px}
+
 .quiz-question{border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}
 .quiz-question h3{font-size:16px;margin:0 0 10px}
 .quiz-option{display:block;margin:8px 0;padding:9px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
