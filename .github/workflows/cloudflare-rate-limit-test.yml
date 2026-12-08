@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/cloudflare-rate-limit-test.yml"
+      - "cloudflare/worker.js"
   workflow_dispatch:
 
 jobs:
