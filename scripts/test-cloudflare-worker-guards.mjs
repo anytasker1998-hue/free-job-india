@@ -51,8 +51,12 @@ for (const [buttonId, nextMarker] of [
 assert.match(frontend,
   /onAuthStateChanged\(auth,user=>\{[\s\S]*?if\(stopPendingListener\)\{stopPendingListener\(\);stopPendingListener=null;\}[\s\S]*?if\(stopApprovedAdminListener\)\{stopApprovedAdminListener\(\);stopApprovedAdminListener=null;\}/,
   "Admin database listeners must be stopped when the signed-in user is not Admin");
+assert.match(frontend,
+  /window\.__pendingJobsCache=null;[\s\S]*?window\.__approvedJobsAdminCache=null;/,
+  "Admin-only job caches must be cleared for non-admin sessions");
 console.log("PASS: Admin maintenance writes are UID-gated");
 console.log("PASS: Pending and Approved admin listeners are stopped for non-admin sessions");
+console.log("PASS: Admin-only job caches are cleared for non-admin sessions");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
 const worker = workerFactory();
