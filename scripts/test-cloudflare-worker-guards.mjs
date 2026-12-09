@@ -403,6 +403,11 @@ assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?onValue\(ref\(db,'pendingJobs
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
   "Pending listener must stop and cached pending data must clear for non-Admin sessions");
 console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
+const archiveBlock = frontend.slice(frontend.indexOf("function renderArchive(data){"), frontend.indexOf("function renderClosingSoon(items){"));
+assert.match(archiveBlock, /normalize\(\"NFKC\"\)/, "Archive duplicate matching must normalize Unicode text");
+assert.match(archiveBlock, /\\p\{L\}.*\\p\{N\}/, "Archive duplicate matching must preserve Hindi and other Unicode letters and numbers");
+assert.match(archiveBlock, /timeZone:\s*\"Asia\\/Kolkata\"/, "Archive month grouping must use India time, not the visitor's device timezone");
+console.log("PASS: job archive deduplicates Hindi/Unicode titles and groups months in India time");
 
 const applyUrlBlock = frontend.split("\n").find(line => line.includes("function getApplyUrl(j)")) || "";
 assert.match(applyUrlBlock, /new URL\(v\)/, "Apply links must be parsed as URLs before display");
