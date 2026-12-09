@@ -62,6 +62,40 @@ try {
   );
   assert.equal(foreignOrigin.status, 403);
 
+  // Unsupported methods are rejected before any external request.
+  const wrongMethod = await worker.fetch(
+    new Request(WORKER_URL + "/submit-job", {
+      method: "PUT",
+      headers: { Origin: SITE_ORIGIN }
+    }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(wrongMethod.status, 404);
+
+  // Enforce the 30 KB cap using actual streamed bytes even without Content-Length.
+  const oversized = await worker.fetch(
+    makeRequest({ payload: validPayload({ details: "x".repeat(31000) }) }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(oversized.status, 413);
+
+  // Malformed JSON and non-HTTP(S) application links are rejected before external calls.
+  const malformedJson = await worker.fetch(
+    new Request(WORKER_URL + "/submit-job", {
+      method: "POST",
+      headers: { Origin: SITE_ORIGIN, "Content-Type": "application/json" },
+      body: "{"
+    }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(malformedJson.status, 400);
+
+  const unsafeApplyUrl = await worker.fetch(
+    makeRequest({ payload: validPayload({ applyUrl: "javascript:alert(1)" }) }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(unsafeApplyUrl.status, 400);
+
   // A filled honeypot is rejected before CAPTCHA verification or database writes.
   const honeypot = await worker.fetch(
     makeRequest({ payload: validPayload({ companyWebsite: "spam.example" }) }),
@@ -99,6 +133,10 @@ try {
   assert.equal(outboundFetches, 0, "guard failures must not call external services");
   console.log("PASS: CORS preflight for official site");
   console.log("PASS: foreign origin rejected");
+  console.log("PASS: unsupported methods rejected");
+  console.log("PASS: actual streamed request body capped at 30 KB");
+  console.log("PASS: malformed JSON rejected");
+  console.log("PASS: unsafe application URLs rejected");
   console.log("PASS: honeypot rejected before external calls");
   console.log("PASS: missing Turnstile secret fails closed");
   console.log("PASS: missing Turnstile token rejected before Firebase");
