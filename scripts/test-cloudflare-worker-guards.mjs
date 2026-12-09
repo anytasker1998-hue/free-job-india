@@ -101,7 +101,7 @@ const examFeedUiEnd = frontend.indexOf("$('archiveBack').onclick", examFeedUiSta
 const examFeedUi = frontend.slice(examFeedUiStart, examFeedUiEnd);
 assert.ok(examFeedUiStart >= 0 && examFeedUiEnd > examFeedUiStart,
   "Exam updates renderer must exist");
-assert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
+assert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx"),\n  "OSSSC collector must use its verified official recruitment portal page");\nassert.ok(examCollector.includes("https://www.rrbcdg.gov.in/employment-notices.php"),\n  "RRB Chandigarh collector must use the official employment notices page");\nassert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
   "Exam collector must keep notice links on each configured official host");
 assert.match(examFeedUi, /escapeHtml\(item\.title\)/,
   "Exam notice titles must be HTML-escaped");
