@@ -2,6 +2,10 @@ name: Fetch official exam updates
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/fetch-exam-updates.mjs"
+      - ".github/workflows/fetch-exam-updates.yml"
   schedule:
     - cron: "23 */6 * * *"
 
