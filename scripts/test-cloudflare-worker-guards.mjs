@@ -5,6 +5,36 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
+const frontend = readFileSync(resolve(root, "index.html"), "utf8");
+
+// Static authorization regression checks for Admin UI actions.
+// Firebase Rules remain the actual security boundary; these checks prevent
+// accidental removal of the extra client-side admin checks and safe move flow.
+const approvedAdminBlock = frontend.slice(
+  frontend.indexOf("function renderApprovedJobsAdmin(data){"),
+  frontend.indexOf("function renderPending(data){")
+);
+const pendingAdminBlock = frontend.slice(
+  frontend.indexOf("function renderPending(data){"),
+  frontend.indexOf("$('qualification').addEventListener")
+);
+assert.ok(approvedAdminBlock.length > 0 && pendingAdminBlock.length > 0,
+  "Admin management handlers must exist");
+const adminGuard = /if\(!auth\.currentUser\|\|auth\.currentUser\.uid!==ADMIN_UID\)/g;
+assert.equal((approvedAdminBlock.match(adminGuard) || []).length, 2,
+  "Approved Job edit and delete handlers must both check Admin UID");
+assert.equal((pendingAdminBlock.match(adminGuard) || []).length, 3,
+  "Pending edit, approve and delete handlers must all check Admin UID");
+assert.match(pendingAdminBlock,
+  /update\(ref\(db\),\{\['approvedJobs\/'\+id\]:\{[\s\S]*?\['pendingJobs\/'\+id\]:null\}\)/,
+  "Approval must atomically move a job from pendingJobs to approvedJobs");
+assert.match(pendingAdminBlock, /remove\(ref\(db,'pendingJobs\/'\+id\)\)/,
+  "Pending delete must target only the selected pending record");
+assert.match(approvedAdminBlock, /remove\(ref\(db,'approvedJobs\/'\+id\)\)/,
+  "Approved delete must target only the selected approved record");
+console.log("PASS: Admin UID guards exist on all five Admin edit/approve/delete handlers");
+console.log("PASS: approval atomically moves the job from pendingJobs to approvedJobs");
+console.log("PASS: delete handlers target only their selected database path");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
 const worker = workerFactory();
