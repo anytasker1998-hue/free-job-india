@@ -122,7 +122,11 @@ console.log("PASS: exam collector enforces streamed response size cap and offici
 
 assert.match(examCollector, /"--proto",\s*"=https",\s*"--proto-redir",\s*"=https"/,
   "curl fallback must prohibit non-HTTPS initial requests and redirects");
-assert.match(examCollector, /"--retry",\s*"2"[\s\S]*?"--retry-delay",\s*"2"[\s\S]*?"--retry-max-time",\s*"90"/,\n  "curl fallback must retry transient official-source network failures with a bounded retry window");\nassert.match(examCollector, /"--connect-timeout",\s*"15"[\s\S]*?"--max-time",\s*"45"/,\n  "curl fallback must use bounded connection and total timeouts");\nassert.match(examCollector, /"--max-filesize",\s*String\(MAX_SOURCE_BYTES\)/,
+assert.match(examCollector, /"--retry",\s*"2"[\s\S]*?"--retry-delay",\s*"2"[\s\S]*?"--retry-max-time",\s*"90"/,
+  "curl fallback must retry transient official-source network failures with a bounded retry window");
+assert.match(examCollector, /"--connect-timeout",\s*"15"[\s\S]*?"--max-time",\s*"45"/,
+  "curl fallback must use bounded connection and total timeouts");
+assert.match(examCollector, /"--max-filesize",\s*String\(MAX_SOURCE_BYTES\)/,
   "curl fallback must apply the configured maximum source file size");
 assert.ok(examCollector.includes('"--write-out", marker + "%{url_effective}"'),
   "curl fallback must capture its final redirect URL");
