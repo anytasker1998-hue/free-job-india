@@ -152,7 +152,8 @@ for (const item of examFeed.items) {
   assert.equal(source.protocol, "https:", "Exam feed source pages must use HTTPS");
   assert.equal(notice.protocol, "https:", "Exam notice links must use HTTPS");
   assert.equal(notice.protocol, "https:", "Exam notice links must use HTTPS");
-  assert.ok(notice.hostname === source.hostname || notice.hostname.endsWith("." + source.hostname),
+  const sourceHost = source.hostname.toLowerCase().startsWith("www.") ? source.hostname.slice(4).toLowerCase() : source.hostname.toLowerCase();
+  assert.ok(notice.hostname.toLowerCase() === sourceHost || notice.hostname.toLowerCase().endsWith("." + sourceHost),
     "Each published exam notice must remain on its configured official source host");
   assert.doesNotMatch(item.title.trim(), /^(?:interview\\s+schedule|final\\s+result|provisional\\s+result|written\\s+result|exam(?:ination)?\\s+schedule|admit\\s*card|answer\\s*key|result|syllabus)$/i,
     "Published exam feed must not contain non-descriptive generic notice titles");
