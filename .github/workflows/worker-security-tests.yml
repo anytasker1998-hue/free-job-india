@@ -1,0 +1,34 @@
+name: Worker security guard tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cloudflare/worker.js'
+      - 'scripts/test-cloudflare-worker-guards.mjs'
+      - '.github/workflows/worker-security-tests.yml'
+  pull_request:
+    paths:
+      - 'cloudflare/worker.js'
+      - 'scripts/test-cloudflare-worker-guards.mjs'
+      - '.github/workflows/worker-security-tests.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-security-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Worker security guard tests
+        run: node scripts/test-cloudflare-worker-guards.mjs
