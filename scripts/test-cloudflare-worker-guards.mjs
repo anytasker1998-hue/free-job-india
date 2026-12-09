@@ -83,9 +83,9 @@ try {
   );
   assert.equal(missingToken.status, 403);
 
-  // Invalid date and too-fast form submissions are rejected before external calls.
+  // Invalid future-shaped calendar date and too-fast form submissions are rejected before external calls.
   const invalidDate = await worker.fetch(
-    makeRequest({ payload: validPayload({ lastDate: "2026-02-31" }) }),
+    makeRequest({ payload: validPayload({ lastDate: "2027-02-31" }) }),
     { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
   );
   assert.equal(invalidDate.status, 400);
