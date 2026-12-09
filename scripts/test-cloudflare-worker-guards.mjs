@@ -124,7 +124,7 @@ assert.match(examCollector, /"--proto",\s*"=https",\s*"--proto-redir",\s*"=https
   "curl fallback must prohibit non-HTTPS initial requests and redirects");
 assert.match(examCollector, /"--max-filesize",\s*String\(MAX_SOURCE_BYTES\)/,
   "curl fallback must apply the configured maximum source file size");
-assert.match(examCollector, /--write-out[\\s\\S]*?%\{url_effective\}/,
+assert.ok(examCollector.includes('"--write-out", marker + "%{url_effective}"'),
   "curl fallback must capture its final redirect URL");
 assert.match(examCollector, /Fallback redirect left the configured official HTTPS host/,
   "curl fallback must reject redirects outside the configured official HTTPS host");
