@@ -132,6 +132,31 @@ assert.match(examCollector, /response\.url[\s\S]*?isOfficialHost\(finalUrl\.host
   "Fetch redirects must remain on the configured official HTTPS host");
 console.log("PASS: exam collector enforces streamed response size cap and official-host redirect validation");
 
+const examFeed = JSON.parse(readFileSync(resolve(root, "data/exam-updates.json"), "utf8"));
+assert.ok(Number.isFinite(Date.parse(examFeed.generatedAt)),
+  "Published exam feed must have a valid collection timestamp");
+assert.ok(Array.isArray(examFeed.items) && Array.isArray(examFeed.sources),
+  "Published exam feed must contain items and configured official sources");
+const feedUrls = new Set();
+const feedIds = new Set();
+for (const item of examFeed.items) {
+  assert.ok(item.id && item.title && item.source && item.sourceUrl && item.url && item.category,
+    "Every published exam feed item must include its required metadata");
+  assert.ok(!feedUrls.has(item.url), "Published exam feed must not contain duplicate notice URLs");
+  assert.ok(!feedIds.has(item.id), "Published exam feed must not contain duplicate notice IDs");
+  feedUrls.add(item.url);
+  feedIds.add(item.id);
+  const source = new URL(item.sourceUrl);
+  const notice = new URL(item.url);
+  assert.equal(source.protocol, "https:", "Exam feed source pages must use HTTPS");
+  assert.equal(notice.protocol, "https:", "Exam notice links must use HTTPS");
+  assert.ok(notice.hostname === source.hostname || notice.hostname.endsWith("." + source.hostname),
+    "Each published exam notice must remain on its configured official source host");
+  assert.doesNotMatch(item.title.trim(), /^(?:interview\\s+schedule|final\\s+result|provisional\\s+result|written\\s+result|exam(?:ination)?\\s+schedule|admit\\s*card|answer\\s*key|result|syllabus)$/i,
+    "Published exam feed must not contain non-descriptive generic notice titles");
+}
+console.log("PASS: published exam feed has valid metadata, unique IDs/URLs and official HTTPS notice links");
+
 assert.match(examCollector, /"--proto",\s*"=https",\s*"--proto-redir",\s*"=https"/,
   "curl fallback must prohibit non-HTTPS initial requests and redirects");
 assert.match(examCollector, /"--retry",\s*"2"[\s\S]*?"--retry-delay",\s*"2"[\s\S]*?"--retry-max-time",\s*"90"/,
