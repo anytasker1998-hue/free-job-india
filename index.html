@@ -3345,6 +3345,9 @@ onAuthStateChanged(auth,user=>{
   pendingListenerStarted=false;
   if(stopApprovedAdminListener){stopApprovedAdminListener();stopApprovedAdminListener=null;}
   approvedAdminListenerStarted=false;
+  // Remove cached Admin-only records as soon as the session is not Admin.
+  window.__pendingJobsCache=null;
+  window.__approvedJobsAdminCache=null;
   $('pendingJobs').innerHTML='';
   $('approvedJobsAdmin').innerHTML='';
   $('approvedJobsAdminMsg').textContent='Admin login करें।';
