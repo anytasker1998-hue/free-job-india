@@ -98,7 +98,7 @@ for (const source of sources) {
         const marker = "__FJI_FINAL_URL__:"
         const output = execFileSync("curl", [
           "--location", "--fail", "--silent", "--show-error", "--compressed",
-          "--max-time", "30", "--max-redirs", "5", "--max-filesize", String(MAX_SOURCE_BYTES),
+          "--connect-timeout", "15", "--max-time", "45", "--max-redirs", "5", "--retry", "2", "--retry-delay", "2", "--retry-max-time", "90", "--retry-connrefused", "--max-filesize", String(MAX_SOURCE_BYTES),
           "--proto", "=https", "--proto-redir", "=https",
           "--write-out", marker + "%{url_effective}",
           "--user-agent", "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1)",
