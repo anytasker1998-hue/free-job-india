@@ -229,6 +229,32 @@ try {
   console.log("PASS: invalid calendar date rejected");
   console.log("PASS: form submitted too quickly rejected");
   console.log("PASS: no external requests or Firebase writes on rejected requests");
+
+// Firebase App Check must initialize before any Firebase service is created.
+const appCheckInit = frontend.indexOf("initializeAppCheck(app,{");
+const databaseInit = frontend.indexOf("getDatabase(app)");
+const authInit = frontend.indexOf("getAuth(app)");
+assert.ok(frontend.includes("initializeAppCheck") &&
+  frontend.includes("ReCaptchaEnterpriseProvider"),
+  "Firebase App Check SDK and Enterprise provider must be initialized");
+assert.ok(appCheckInit >= 0 && databaseInit > appCheckInit && authInit > appCheckInit,
+  "App Check must initialize before Database and Authentication services");
+assert.match(frontend.slice(appCheckInit, databaseInit),
+  /isTokenAutoRefreshEnabled:true/,
+  "App Check token auto-refresh must remain enabled");
+console.log("PASS: Firebase App Check initializes before Database/Auth with token auto-refresh");
+
+// Pending job reads must remain inside the authenticated Admin-only branch.
+const authListenerStart = frontend.indexOf("onAuthStateChanged(auth,user=>{");
+const authListenerEnd = frontend.indexOf("document.addEventListener('fji-language-change'", authListenerStart);
+const authListener = frontend.slice(authListenerStart, authListenerEnd);
+assert.ok(authListenerStart >= 0 && authListenerEnd > authListenerStart,
+  "Firebase auth-state listener must exist");
+assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?onValue\(ref\(db,'pendingJobs'\)/,
+  "Pending jobs listener must be started only within the Admin branch");
+assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
+  "Pending listener must stop and cached pending data must clear for non-Admin sessions");
+console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
 } finally {
   globalThis.fetch = originalFetch;
 }
