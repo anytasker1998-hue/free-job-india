@@ -9,11 +9,11 @@ const sources = [
   { name: "Union Public Service Commission (UPSC)", url: "https://cms.upsc.gov.in/active-examinations/", host: "cms.upsc.gov.in" },
   { name: "National Testing Agency (NTA)", url: "https://www.nta.gov.in/NoticeBoardArchive", host: "nta.gov.in" },
   { name: "Odisha Staff Selection Commission (OSSC)", url: "https://www.ossc.gov.in/Public/OSSC/Default.aspx", host: "ossc.gov.in" },
-  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://osssc.gov.in/", host: "osssc.gov.in" },
+  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://www.osssc.gov.in/Applicant/Default.aspx", host: "www.osssc.gov.in" },
   { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" },
   { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/crp-updates/", host: "ibps.in" },
   { name: "State Bank of India (SBI)", url: "https://sbi.bank.in/web/careers/current-Openings", host: "sbi.bank.in" },
-  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://rrbcdg.gov.in/index.php", host: "rrbcdg.gov.in" }
+  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/employment-notices.php", host: "www.rrbcdg.gov.in" }
 ];
 const categories = [
   ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit|e-call\s*letter|call\s*letter/i],
