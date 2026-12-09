@@ -5,7 +5,6 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
-const examCollector = readFileSync(resolve(root, "scripts/fetch-exam-updates.mjs"), "utf8");
 const frontend = readFileSync(resolve(root, "index.html"), "utf8");
 
 // Static authorization regression checks for Admin UI actions.
