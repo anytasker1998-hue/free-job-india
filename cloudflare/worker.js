@@ -106,7 +106,30 @@ function validDate(value) {
     date.toISOString().slice(0, 10) === value;
 }
 
-// Enforce a maximum of three accepted submissions per IP in each rolling hour.
+// Return timestamps still inside the previous 60 minutes.
+function recentSubmissionTimes(previous, now) {
+  const hour = 60 * 60 * 1000;
+  if (previous && Array.isArray(previous.timestamps)) {
+    return previous.timestamps
+      .map(Number)
+      .filter(time => Number.isFinite(time) && time > now - hour && time <= now)
+      .sort((a, b) => a - b);
+  }
+
+  // One-time, conservative migration from the older fixed-window record.
+  // Its individual timestamps are unknown, so count them as recent now.
+  const start = Number(previous && previous.windowStart);
+  const rawCount = Number(previous && previous.count || 0);
+  const count = Number.isFinite(rawCount)
+    ? Math.min(3, Math.max(0, Math.floor(rawCount)))
+    : 0;
+  if (count && Number.isFinite(start) && now >= start && now - start < hour) {
+    return Array.from({ length: count }, () => now);
+  }
+  return [];
+}
+
+// Enforce a maximum of three accepted submissions per IP in any rolling 60-minute period.
 async function reserveIpSlot(env, accessToken, ip) {
   // Store only a one-way hash of the visitor IP, never the raw address.
   const key = await sha256(ip);
@@ -125,16 +148,15 @@ async function reserveIpSlot(env, accessToken, ip) {
 
     const etag = read.headers.get("ETag") || "null_etag";
     const previous = await read.json();
-    const inWindow = previous &&
-      Number.isFinite(Number(previous.windowStart)) &&
-      now - Number(previous.windowStart) < 60 * 60 * 1000;
-    const count = inWindow ? Number(previous.count || 0) : 0;
+    const recent = recentSubmissionTimes(previous, now);
 
-    if (count >= 3) return false;
+    if (recent.length >= 3) return false;
 
+    const timestamps = [...recent, now];
     const next = {
-      count: count + 1,
-      windowStart: inWindow ? Number(previous.windowStart) : now,
+      count: timestamps.length,
+      windowStart: timestamps[0],
+      timestamps,
       updatedAt: now
     };
     const write = await fetch(endpoint, {
@@ -258,7 +280,7 @@ export default {
       const accessToken = await googleAccessToken(env);
       const allowed = await reserveIpSlot(env, accessToken, ip);
       if (!allowed) {
-        return json({ ok: false, error: "Posting limit reached. Please try again after one hour." }, 429, origin);
+        return json({ ok: false, error: "Posting limit reached. Please wait until an earlier submission is more than one hour old." }, 429, origin);
       }
 
       const record = {
