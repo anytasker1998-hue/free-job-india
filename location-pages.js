@@ -92,6 +92,9 @@ async function loadApprovedJobsFallback(){
   if(!response.ok)throw new Error('Worker API HTTP '+response.status);
   const data=await response.json();
   if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Worker API returned invalid data');
+  // An empty Worker payload is not proof that the public database is empty.
+  // Treat it as a failed primary read so the Firebase listener can try next.
+  if(Object.keys(data).length===0)throw new Error('Worker API returned an empty approvedJobs feed');
   showApprovedJobs(data);
   return true;
  }catch(error){
