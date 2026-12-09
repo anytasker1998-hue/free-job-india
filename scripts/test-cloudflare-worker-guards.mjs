@@ -20,10 +20,10 @@ const pendingAdminBlock = frontend.slice(
 );
 assert.ok(approvedAdminBlock.length > 0 && pendingAdminBlock.length > 0,
   "Admin management handlers must exist");
-const adminGuard = /if\(!auth\.currentUser\|\|auth\.currentUser\.uid!==ADMIN_UID\)/g;
-assert.equal((approvedAdminBlock.match(adminGuard) || []).length, 2,
+const adminGuard = /if\(!auth\.currentUser\|\|auth\.currentUser\.uid!==ADMIN_UID\)/;
+assert.equal((approvedAdminBlock.match(new RegExp(adminGuard.source, "g")) || []).length, 2,
   "Approved Job edit and delete handlers must both check Admin UID");
-assert.equal((pendingAdminBlock.match(adminGuard) || []).length, 3,
+assert.equal((pendingAdminBlock.match(new RegExp(adminGuard.source, "g")) || []).length, 3,
   "Pending edit, approve and delete handlers must all check Admin UID");
 assert.match(pendingAdminBlock,
   /update\(ref\(db\),\{\['approvedJobs\/'\+id\]:\{[\s\S]*?\['pendingJobs\/'\+id\]:null\}\)/,
