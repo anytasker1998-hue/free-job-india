@@ -2214,7 +2214,23 @@ function renderQuiz(box,type){
     /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini/.test(v)?'social':'reasoning';
   });
   // Each exam uses its own dedicated question bank; no cross-sector mixing.
-  const getPool=(cat,section='all')=>{const pools={
+  // Original replacements for repeated question-and-option sets; keeps each bank's usable size unchanged.
+sscChslQuestions.push(
+ {q:"A shopkeeper marks an item at ₹500 and gives a 10% discount. What is the selling price? | दुकानदार ₹500 अंकित मूल्य पर 10% छूट देता है। विक्रय मूल्य क्या होगा?",o:["₹400","₹450","₹475","₹490"],a:1,e:"Selling price = marked price − discount = ₹500 − 10% of ₹500 = ₹500 − ₹50 = ₹450. | विक्रय मूल्य = अंकित मूल्य − छूट = ₹500 − ₹500 का 10% = ₹500 − ₹50 = ₹450।"}
+);
+sscMtsQuestions.push(
+ {q:"Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस है?",o:["Oxygen / ऑक्सीजन","Nitrogen / नाइट्रोजन","Carbon dioxide / कार्बन डाइऑक्साइड","Argon / आर्गन"],a:1,e:"Nitrogen makes up about 78% of Earth's atmosphere, making it the most abundant gas. | पृथ्वी के वायुमंडल में लगभग 78% नाइट्रोजन होती है, इसलिए यह सबसे अधिक मात्रा वाली गैस है।"},
+ {q:"Complete the series: 2, 6, 12, 20, 30, __ | श्रृंखला पूरी करें: 2, 6, 12, 20, 30, __",o:["36","40","42","44"],a:2,e:"The terms are products of consecutive numbers: 1×2, 2×3, 3×4, 4×5, 5×6. The next is 6×7 = 42. | पद लगातार संख्याओं के गुणनफल हैं: 1×2, 2×3, 3×4, 4×5, 5×6। अगला पद 6×7 = 42 होगा।"},
+ {q:"Which is the largest ocean on Earth? | पृथ्वी का सबसे बड़ा महासागर कौन-सा है?",o:["Atlantic Ocean / अटलांटिक महासागर","Indian Ocean / हिंद महासागर","Arctic Ocean / आर्कटिक महासागर","Pacific Ocean / प्रशांत महासागर"],a:3,e:"The Pacific Ocean is the largest and deepest ocean on Earth. | प्रशांत महासागर पृथ्वी का सबसे बड़ा और सबसे गहरा महासागर है।"}
+);
+railNtpcQuestions.push(
+ {q:"What is the full form of RPF? | RPF का पूरा नाम क्या है?",o:["Railway Protection Force / रेलवे सुरक्षा बल","Railway Police Force / रेलवे पुलिस बल","Rail Passenger Facility / रेल यात्री सुविधा","Regional Passenger Force / क्षेत्रीय यात्री बल"],a:0,e:"RPF stands for Railway Protection Force, which is responsible for protecting railway property and passenger security within its mandate. | RPF का पूरा नाम Railway Protection Force (रेलवे सुरक्षा बल) है। इसके अधिकार क्षेत्र में रेलवे संपत्ति और यात्रियों की सुरक्षा शामिल है।"},
+ {q:"What is the main purpose of a railway signal? | रेलवे सिग्नल का मुख्य उद्देश्य क्या है?",o:["To control safe train movement / ट्रेनों की सुरक्षित आवाजाही नियंत्रित करना","To measure train speed / ट्रेन की गति मापना","To issue tickets / टिकट जारी करना","To weigh goods / माल का वजन करना"],a:0,e:"Railway signals give instructions to train drivers and help maintain safe spacing and movement of trains. | रेलवे सिग्नल ट्रेन चालकों को निर्देश देते हैं और ट्रेनों के बीच सुरक्षित दूरी तथा आवाजाही बनाए रखने में मदद करते हैं।"}
+);
+ibpsClerkQuestions.push(
+ {q:"A bank pays 4% simple interest on ₹5,000 for 2 years. How much interest is earned? | बैंक ₹5,000 पर 2 वर्ष के लिए 4% साधारण ब्याज देता है। ब्याज कितना होगा?",o:["₹200","₹300","₹400","₹500"],a:2,e:"Simple Interest = (Principal × Rate × Time) ÷ 100 = (₹5,000 × 4 × 2) ÷ 100 = ₹400. | साधारण ब्याज = (मूलधन × दर × समय) ÷ 100 = (₹5,000 × 4 × 2) ÷ 100 = ₹400।"}
+);
+const getPool=(cat,section='all')=>{const pools={
     sscCglCategory:sscCglQuestions,sscChslCategory:sscChslQuestions,sscMtsCategory:sscMtsQuestions,sscGdCategory:sscGdQuestions,
     railNtpcCategory:railNtpcQuestions,railGroupDCategory:railGroupDQuestions,railAlpCategory:railAlpQuestions,railTechnicianCategory:railTechnicianQuestions,
     ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,
