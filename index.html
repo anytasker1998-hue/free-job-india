@@ -2543,6 +2543,7 @@ document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('cli
   $('homePage').querySelector('h2').textContent='Latest Jobs — '+(STATE_NAMES[activeStateCode]||activeStateCode);
   applyFullJobFilters();
 }));
+let latestJobsCacheAt=0,latestJobsRefreshPromise=null;
 function applyIncomingJobFilters(){
  const params=new URLSearchParams(location.search);
  const requestedState=params.get('fjiState')||'';
@@ -3029,7 +3030,7 @@ async function loadAllApprovedJobs(){
  fullJobsCache=snap.val()||{};
  return fullJobsCache;
 }
-let latestJobsCacheAt=0,latestJobsRefreshPromise=null;
+
 async function resetToLatestJobs(forceRefresh=false){
  livePageNumber=1;liveJobsPage=1;liveMode='paged';
  if(livePageItems.length&&!forceRefresh){
