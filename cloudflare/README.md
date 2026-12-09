@@ -27,7 +27,7 @@ The browser sends JSON fields:
 - Optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
 - Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
-The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, and forms opened less than three seconds or more than 24 hours earlier. It allows at most three accepted submissions per IP in a rolling 60-minute window. It stores a SHA-256 hash of the IP, not the raw IP address.
+The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. It allows at most three accepted submissions per IP in a rolling 60-minute window. It stores a SHA-256 hash of the IP, not the raw IP address.
 
 Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only the admin approval flow should move a job into public `approvedJobs`.
 
