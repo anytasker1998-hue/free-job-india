@@ -276,6 +276,39 @@ export default {
         }
       }
 
+      // Verify Turnstile before rate-limit reservation or any Firebase write.
+      if (!env.TURNSTILE_SECRET) {
+        return json({ ok: false, error: "Security verification is temporarily unavailable. Please try again later." }, 503, origin);
+      }
+      const turnstileToken = clean(payload.turnstileToken, 2048);
+      if (!turnstileToken) {
+        return json({ ok: false, error: "Please complete the security verification." }, 403, origin);
+      }
+      let turnstileResult;
+      try {
+        const verifyResponse = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          signal: AbortSignal.timeout(10000),
+          body: new URLSearchParams({
+            secret: env.TURNSTILE_SECRET,
+            response: turnstileToken,
+            remoteip: request.headers.get("CF-Connecting-IP") || ""
+          })
+        });
+        if (!verifyResponse.ok) throw new Error("Turnstile verification unavailable");
+        turnstileResult = await verifyResponse.json();
+      } catch {
+        return json({ ok: false, error: "Security verification failed. Please try again." }, 403, origin);
+      }
+      if (
+        turnstileResult.success !== true ||
+        turnstileResult.action !== "job_submission" ||
+        turnstileResult.hostname !== "anytasker1998-hue.github.io"
+      ) {
+        return json({ ok: false, error: "Security verification failed. Please try again." }, 403, origin);
+      }
+
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       const accessToken = await googleAccessToken(env);
       const allowed = await reserveIpSlot(env, accessToken, ip);
