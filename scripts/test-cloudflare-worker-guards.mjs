@@ -68,6 +68,26 @@ assert.match(publicJobsListener, /onValue\(query\(ref\(db,'approvedJobs'\)/,
 assert.doesNotMatch(publicJobsListener, /pendingJobs/,
   "Public live jobs listener must not read private pendingJobs");
 console.log("PASS: public live-jobs listener reads approvedJobs only");
+
+// Automatically collected exam notices must stay constrained to official hosts
+// and be escaped before insertion into the public page.
+const examCollector = readFileSync(resolve(root, "scripts/fetch-exam-updates.mjs"), "utf8");
+const examFeedUiStart = frontend.indexOf("async function renderExamUpdates(section){");
+const examFeedUiEnd = frontend.indexOf("$('archiveBack').onclick", examFeedUiStart);
+const examFeedUi = frontend.slice(examFeedUiStart, examFeedUiEnd);
+assert.ok(examFeedUiStart >= 0 && examFeedUiEnd > examFeedUiStart,
+  "Exam updates renderer must exist");
+assert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
+  "Exam collector must keep notice links on each configured official host");
+assert.match(examFeedUi, /escapeHtml\(item\.title\)/,
+  "Exam notice titles must be HTML-escaped");
+assert.match(examFeedUi, /escapeHtml\(item\.source\)/,
+  "Exam source labels must be HTML-escaped");
+assert.match(examFeedUi, /u\.protocol!=='https:'[\s\S]*?u\.hostname===sourceHost/,
+  "Exam notice links must be HTTPS and match their configured source host");
+assert.match(examFeedUi, /target="_blank" rel="noopener noreferrer"/,
+  "External exam notice links must use safe new-tab relationship attributes");
+console.log("PASS: exam notice feed restricts official hosts, validates HTTPS links and escapes rendered text");
 console.log("PASS: Admin-only job caches are cleared for non-admin sessions");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
