@@ -81,5 +81,51 @@ function showApprovedJobs(data){
  const css=document.getElementById('fji-location-css');if(!css){const st=document.createElement('style');st.id='fji-location-css';st.textContent='.fji-location-job{border:1px solid #dce3eb;border-radius:9px;padding:14px;margin:12px 0;background:#fff}.fji-location-job h3{margin:0 0 8px;font-size:18px}.fji-location-job p{margin:6px 0}';document.head.append(st);}
 }
 installBrand();
-async function loadApprovedJobsFallback(){try{const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});if(!response.ok)throw new Error('Worker API HTTP '+response.status);const data=await response.json();if(!data||typeof data!=='object')throw new Error('Worker API returned invalid data');showApprovedJobs(data);return true;}catch(error){console.error('Free Job India approvedJobs fallback failed:',error);return false;}}
-if(!isJobPage){try{const app=initializeApp(config,'fji-location-'+stateSlug+'-'+districtSlug);const db=getDatabase(app);onValue(ref(db,'approvedJobs'),async snap=>{const data=snap.val();if(data&&Object.keys(data).length){showApprovedJobs(data);}else{const ok=await loadApprovedJobsFallback();if(!ok)showApprovedJobs({});}},async err=>{console.error('Free Job India approvedJobs listener failed:',err);const ok=await loadApprovedJobsFallback();if(!ok){let target=document.getElementById('fjiLocationJobs');if(!target){const main=document.querySelector('main');if(main){target=document.createElement('section');target.id='fjiLocationJobs';target.className='card';const first=main.querySelector('.card');if(first)first.insertAdjacentElement('afterend',target);else main.prepend(target);}}if(target)target.innerHTML='<h2>Latest Approved Jobs</h2><p class="note">Firebase और वैकल्पिक Jobs सेवा दोनों से डेटा लोड नहीं हो पाया। कृपया कुछ देर बाद पुनः प्रयास करें।</p>';}});}catch(e){console.error(e);loadApprovedJobsFallback();}}
+async function loadApprovedJobsFallback(){
+ try{
+  const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Worker API HTTP '+response.status);
+  const data=await response.json();
+  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Worker API returned invalid data');
+  showApprovedJobs(data);
+  return true;
+ }catch(error){
+  console.error('Free Job India approvedJobs Worker load failed:',error);
+  return false;
+ }
+}
+function showLocationLoadError(){
+ let target=document.getElementById('fjiLocationJobs');
+ if(!target){
+  const main=document.querySelector('main');
+  if(main){
+   target=document.createElement('section');target.id='fjiLocationJobs';target.className='card';
+   const first=main.querySelector('.card');if(first)first.insertAdjacentElement('afterend',target);else main.prepend(target);
+  }
+ }
+ if(target)target.innerHTML='<h2>Latest Approved Jobs</h2><p class="note">Jobs डेटा लोड नहीं हो पाया। कृपया कुछ देर बाद पुनः प्रयास करें।</p>';
+}
+if(!isJobPage){
+ (async()=>{
+  // Use the same server-side approvedJobs feed as the SEO generator first.
+  // Firebase client access is only a fallback, so a stale/empty client read
+  // cannot hide jobs that the server can read.
+  const workerLoaded=await loadApprovedJobsFallback();
+  if(workerLoaded)return;
+  try{
+   const app=initializeApp(config,'fji-location-'+stateSlug+'-'+districtSlug);
+   const db=getDatabase(app);
+   onValue(ref(db,'approvedJobs'),snap=>{
+    const data=snap.val();
+    if(data&&Object.keys(data).length)showApprovedJobs(data);
+    else showApprovedJobs({});
+   },err=>{
+    console.error('Free Job India approvedJobs Firebase fallback failed:',err);
+    showLocationLoadError();
+   });
+  }catch(error){
+   console.error('Free Job India location jobs initialization failed:',error);
+   showLocationLoadError();
+  }
+ })();
+}
