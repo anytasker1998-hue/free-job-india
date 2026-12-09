@@ -88,6 +88,14 @@ assert.match(examFeedUi, /u\.protocol!=='https:'[\s\S]*?u\.hostname===sourceHost
 assert.match(examFeedUi, /target="_blank" rel="noopener noreferrer"/,
   "External exam notice links must use safe new-tab relationship attributes");
 console.log("PASS: exam notice feed restricts official hosts, validates HTTPS links and escapes rendered text");
+
+assert.match(examFeedUi, /feedAgeMs[\s\S]*?36\*60\*60\*1000/,
+  "Exam feed must calculate age against a 36-hour freshness window");
+assert.match(examFeedUi, /feedStale[\s\S]*?staleNote/,
+  "Exam feed must display a warning when collection is stale or its timestamp is invalid");
+assert.match(examFeedUi, /staleNote\+errorNote/,
+  "Staleness and official-source fetch warnings must both be shown");
+console.log("PASS: visitors are warned when automatic exam updates are older than 36 hours");
 console.log("PASS: Admin-only job caches are cleared for non-admin sessions");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
