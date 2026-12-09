@@ -2435,6 +2435,8 @@ let livePageItems=[];
 let livePageNumber=1;
 let hasOlderJobsPage=false;
 let fullJobsCache=null;
+let fullJobsCacheAt=0;
+let fullJobsCachePromise=null;
 let fullJobFilterTimer=null;
 let fullJobFilterRequest=0;
 let liveMode='paged';
@@ -3008,10 +3010,16 @@ async function loadAdjacentJobsPage(direction){
 }
 function snapshotEntries(snap){return Object.entries(snap.val()||{});}
 async function loadAllApprovedJobs(){
- if(fullJobsCache)return fullJobsCache;
- const snap=await get(ref(db,'approvedJobs'));
- fullJobsCache=snap.val()||{};
- return fullJobsCache;
+ if(fullJobsCache&&Date.now()-fullJobsCacheAt<30000)return fullJobsCache;
+ if(fullJobsCachePromise)return fullJobsCachePromise;
+ fullJobsCachePromise=(async()=>{
+  const snap=await get(ref(db,'approvedJobs'));
+  fullJobsCache=snap.val()||{};
+  fullJobsCacheAt=Date.now();
+  return fullJobsCache;
+ })();
+ try{return await fullJobsCachePromise;}
+ finally{fullJobsCachePromise=null;}
 }
 
 async function resetToLatestJobs(forceRefresh=false){
