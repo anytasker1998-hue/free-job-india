@@ -406,7 +406,7 @@ console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin 
 const archiveBlock = frontend.slice(frontend.indexOf("function renderArchive(data){"), frontend.indexOf("function renderClosingSoon(items){"));
 assert.match(archiveBlock, /normalize\(["']NFKC["']\)/, "Archive duplicate matching must normalize Unicode text");
 assert.match(archiveBlock, /\\p\{L\}.*\\p\{N\}/, "Archive duplicate matching must preserve Hindi and other Unicode letters and numbers");
-assert.match(archiveBlock, /timeZone:\s*["']Asia\\/Kolkata["']/, "Archive month grouping must use India time, not the visitor's device timezone");
+assert.match(archiveBlock, /timeZone:\s*["']Asia\/Kolkata["']/, "Archive month grouping must use India time, not the visitor's device timezone");
 console.log("PASS: job archive deduplicates Hindi/Unicode titles and groups months in India time");
 
 const applyUrlBlock = frontend.split("\n").find(line => line.includes("function getApplyUrl(j)")) || "";
