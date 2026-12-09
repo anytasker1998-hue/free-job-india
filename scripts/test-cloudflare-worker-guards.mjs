@@ -120,6 +120,18 @@ assert.match(examCollector, /response\.url[\s\S]*?isOfficialHost\(finalUrl\.host
   "Fetch redirects must remain on the configured official HTTPS host");
 console.log("PASS: exam collector enforces streamed response size cap and official-host redirect validation");
 
+assert.match(examCollector, /"--proto",\s*"=https",\s*"--proto-redir",\s*"=https"/,
+  "curl fallback must prohibit non-HTTPS initial requests and redirects");
+assert.match(examCollector, /"--max-filesize",\s*String\(MAX_SOURCE_BYTES\)/,
+  "curl fallback must apply the configured maximum source file size");
+assert.match(examCollector, /--write-out[\\s\\S]*?%\{url_effective\}/,
+  "curl fallback must capture its final redirect URL");
+assert.match(examCollector, /Fallback redirect left the configured official HTTPS host/,
+  "curl fallback must reject redirects outside the configured official HTTPS host");
+assert.match(examCollector, /Buffer\.byteLength\(html,\s*"utf8"\)\s*>\s*MAX_SOURCE_BYTES/,
+  "curl fallback must independently enforce the 5 MB response byte cap");
+console.log("PASS: curl fallback enforces HTTPS-only redirects, official-host allowlist and 5 MB byte cap");
+
 assert.match(examFeedUi, /feedAgeMs[\s\S]*?36\*60\*60\*1000/,
   "Exam feed must calculate age against a 36-hour freshness window");
 assert.match(examFeedUi, /feedStale[\s\S]*?staleNote/,
