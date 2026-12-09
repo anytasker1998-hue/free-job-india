@@ -159,6 +159,17 @@ function pageFor(id, job, duplicateOf = "") {
 <title>${esc(title)} | ${esc(org)} | Free Job India</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${duplicateOf ? "noindex,follow" : "index,follow,max-image-preview:large"}">
+<!-- Google Analytics 4: basic measurement only; advertising signals disabled. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9BD370Z2PW', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
 <link rel="canonical" href="${esc(duplicateOf || url)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Free Job India">
