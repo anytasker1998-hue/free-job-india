@@ -113,6 +113,7 @@ assert.match(examCollector, /if \(source\.manualOnly\) return;/,
   "Manual-only official portals must not be reported as failed automatic fetches");
 assert.match(examCollector, /genericNoticeTitle[\s\S]*?if \(genericNoticeTitle\.test\(title\)\) continue;/,
   "Exam collector must suppress non-descriptive generic labels such as bare interview schedules and final results");
+assert.match(examCollector, /if \(url\.protocol === "http:"\) url\.protocol = "https:";[\s\S]*?url\.protocol !== "https:"/, "Collector must upgrade legacy HTTP notice links to HTTPS and reject other schemes");
 assert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
   "Exam collector must keep notice links on each configured official host");
 assert.match(examFeedUi, /escapeHtml\(item\.title\)/,
