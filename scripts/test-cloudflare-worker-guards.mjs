@@ -56,6 +56,18 @@ assert.match(frontend,
   "Admin-only job caches must be cleared for non-admin sessions");
 console.log("PASS: Admin maintenance writes are UID-gated");
 console.log("PASS: Pending and Approved admin listeners are stopped for non-admin sessions");
+
+// The always-on public live-jobs listener must read approvedJobs only.
+const publicJobsListenerStart = frontend.indexOf("onValue(query(ref(db,'approvedJobs')");
+const publicJobsListenerEnd = frontend.indexOf("$('loginBtn').addEventListener", publicJobsListenerStart);
+assert.ok(publicJobsListenerStart >= 0 && publicJobsListenerEnd > publicJobsListenerStart,
+  "Public approved jobs listener must exist before Admin-only handlers");
+const publicJobsListener = frontend.slice(publicJobsListenerStart, publicJobsListenerEnd);
+assert.match(publicJobsListener, /onValue\(query\(ref\(db,'approvedJobs'\)/,
+  "Public live jobs listener must read approvedJobs");
+assert.doesNotMatch(publicJobsListener, /pendingJobs/,
+  "Public live jobs listener must not read private pendingJobs");
+console.log("PASS: public live-jobs listener reads approvedJobs only");
 console.log("PASS: Admin-only job caches are cleared for non-admin sessions");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
