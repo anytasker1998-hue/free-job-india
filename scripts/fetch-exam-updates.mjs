@@ -95,15 +95,30 @@ for (const source of sources) {
     // It still requests only the configured official source URL.
     if (!html) {
       try {
-        html = execFileSync("curl", [
+        const marker = "\\n__FJI_FINAL_URL__";
+        const output = execFileSync("curl", [
           "--location", "--fail", "--silent", "--show-error", "--compressed",
-          "--max-time", "30",
+          "--max-time", "30", "--max-redirs", "5", "--max-filesize", String(MAX_SOURCE_BYTES),
+          "--proto", "=https", "--proto-redir", "=https",
+          "--write-out", marker + "%{url_effective}",
           "--user-agent", "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1)",
           "--header", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
           source.url
         ], { encoding: "utf8", maxBuffer: 6 * 1024 * 1024 });
-      } catch {
-        throw lastFetchError || new Error("Official source request failed through fetch and curl");
+        const markerAt = output.lastIndexOf(marker);
+        if (markerAt < 0) throw new Error("Could not verify final URL from official source fallback");
+        html = output.slice(0, markerAt);
+        const finalUrl = new URL(output.slice(markerAt + marker.length).trim());
+        if (finalUrl.protocol !== "https:" || !isOfficialHost(finalUrl.hostname, source.host)) {
+          throw new Error("Fallback redirect left the configured official HTTPS host");
+        }
+        if (Buffer.byteLength(html, "utf8") > MAX_SOURCE_BYTES) {
+          throw new Error("Official source page exceeded 5 MB limit");
+        }
+      } catch (error) {
+        throw error instanceof Error && /official|5 MB|final URL|redirect/i.test(error.message)
+          ? error
+          : (lastFetchError || new Error("Official source request failed through fetch and curl"));
       }
     }
     if (!html.trim()) throw lastFetchError || new Error("Official source returned an empty page");
