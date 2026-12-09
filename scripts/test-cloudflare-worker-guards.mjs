@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const frontend = readFileSync(resolve(root, "index.html"), "utf8");
+const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 const sitemapIndex = readFileSync(resolve(root, "sitemap.xml"), "utf8");
@@ -29,6 +30,12 @@ for (const location of sitemapLocations) {
     `Child sitemap XML must have a recognized root and closing tag: ${relativePath}`);
 }
 console.log(`PASS: sitemap index references ${sitemapLocations.length} existing child sitemaps on the canonical site origin`);
+const seoApplyBlock = seoGenerator.split("\n").filter(line => line.includes("function safeApply(value)") || line.includes("u.username") || line.includes("u.password") || line.includes("u.hostname"));
+assert.ok(seoApplyBlock.some(line => line.includes("!u.username") && line.includes("!u.password")),
+  "SEO job-page generation must reject apply URLs containing embedded credentials");
+assert.ok(seoApplyBlock.some(line => line.includes("!!u.hostname")),
+  "SEO job-page generation must reject URLs without a hostname");
+console.log("PASS: generated SEO pages reject credential-bearing or hostless apply URLs");
 
 
 // Static authorization regression checks for Admin UI actions.
