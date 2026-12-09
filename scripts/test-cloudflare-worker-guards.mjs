@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
+const examCollector = readFileSync(resolve(root, "scripts/fetch-exam-updates.mjs"), "utf8");
 const frontend = readFileSync(resolve(root, "index.html"), "utf8");
 
 // Static authorization regression checks for Admin UI actions.
@@ -88,6 +89,13 @@ assert.match(examFeedUi, /u\.protocol!=='https:'[\s\S]*?u\.hostname===sourceHost
 assert.match(examFeedUi, /target="_blank" rel="noopener noreferrer"/,
   "External exam notice links must use safe new-tab relationship attributes");
 console.log("PASS: exam notice feed restricts official hosts, validates HTTPS links and escapes rendered text");
+assert.match(examCollector, /MAX_SOURCE_BYTES\s*=\s*5_000_000/,
+  "Official exam source responses must have a fixed 5 MB byte limit");
+assert.match(examCollector, /getReader\(\)[\s\S]*?total\s*>\s*limit[\s\S]*?reader\.cancel/,
+  "Official exam source body must be byte-counted while streaming and cancelled over limit");
+assert.match(examCollector, /response\.url[\s\S]*?isOfficialHost\(finalUrl\.hostname,\s*source\.host\)/,
+  "Fetch redirects must remain on the configured official HTTPS host");
+console.log("PASS: exam collector enforces streamed response size cap and official-host redirect validation");
 
 assert.match(examFeedUi, /feedAgeMs[\s\S]*?36\*60\*60\*1000/,
   "Exam feed must calculate age against a 36-hour freshness window");
