@@ -105,6 +105,8 @@ assert.match(examCollector, /await Promise\.all\(sources\.map\(async source => \
   "Official source collection must run concurrently so slow sites do not block the whole feed");
 assert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx") && examCollector.includes('host: "www.osssc.gov.in", manualOnly: true'),
   "OSSSC must remain a visible official manual link while the Actions runner cannot validate its TLS certificate");
+assert.ok(examFeedUi.includes("https://www.osssc.gov.in/Applicant/Default.aspx") && !examFeedUi.includes("https://www.osssc.gov.in/Public/OSSSC/Default.aspx"),
+  "Exam feed load-error fallback must point to the same current official OSSSC Applicant portal URL");
 assert.ok(examCollector.includes("https://rrb.indianrailways.gov.in/") && examCollector.includes("manualOnly: true"),
   "RRB unified portal must remain visible as an official manual link when Actions cannot reach its host");
 assert.match(examCollector, /if \(source\.manualOnly\) return;/,
