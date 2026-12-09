@@ -95,7 +95,7 @@ for (const source of sources) {
     // It still requests only the configured official source URL.
     if (!html) {
       try {
-        const marker = "\\n__FJI_FINAL_URL__";
+        const marker = "__FJI_FINAL_URL__:"
         const output = execFileSync("curl", [
           "--location", "--fail", "--silent", "--show-error", "--compressed",
           "--max-time", "30", "--max-redirs", "5", "--max-filesize", String(MAX_SOURCE_BYTES),
