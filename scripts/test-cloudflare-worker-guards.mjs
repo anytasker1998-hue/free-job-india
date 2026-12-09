@@ -78,6 +78,23 @@ assert.doesNotMatch(source, /fetch\(DB_URL\s*\+\s*"\/approvedJobs\.json"\s*,\s*\
 console.log("PASS: Worker pendingJobs record matches required Firebase fields");
 console.log("PASS: public submissions cannot publish directly to approvedJobs");
 
+// Frontend submission must route through the protected Worker and include
+// the browser-issued one-time Turnstile token; no direct public DB write.
+const postSubmitStart = frontend.indexOf("$('postForm').addEventListener('submit'");
+const postSubmitEnd = frontend.indexOf("onValue(query(ref(db,'approvedJobs')", postSubmitStart);
+const postSubmitHandler = frontend.slice(postSubmitStart, postSubmitEnd);
+assert.ok(postSubmitStart >= 0 && postSubmitEnd > postSubmitStart,
+  "Public Post Job submit handler must exist");
+assert.match(postSubmitHandler, /fetch\(['"]https:\/\/[^'"]+\/submit-job['"]/,
+  "Public Post Job form must submit through the protected Worker endpoint");
+assert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
+  "Public Post Job form must send its Turnstile token to the Worker");
+assert.match(postSubmitHandler, /window\.fjiResetTurnstile\?\.\(\)/,
+  "Turnstile challenge must reset after each submission attempt");
+assert.doesNotMatch(postSubmitHandler, /(?:set|push)\(ref\(db,\s*['"]pendingJobs/,
+  "Public Post Job form must not write directly to Firebase pendingJobs");
+console.log("PASS: frontend submissions use Worker + Turnstile, never direct pendingJobs writes");
+
 const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
 const WORKER_URL = "https://worker.example.workers.dev";
 const originalFetch = globalThis.fetch;
