@@ -25,6 +25,35 @@ const categories = [
 const decode = s => String(s).replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
 const clean = s => decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
 const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now|new|click)$/i;
+const MAX_SOURCE_BYTES = 5_000_000;
+async function readResponseLimited(response, limit = MAX_SOURCE_BYTES) {
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > limit) {
+        await reader.cancel("Official source page exceeded size limit");
+        throw new Error("Official source page exceeded 5 MB limit");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder("utf-8").decode(bytes);
+}
+function isOfficialHost(hostname, expectedHost) {
+  return hostname === expectedHost || hostname.endsWith("." + expectedHost);
+}
+
 const items = [];
 const errors = [];
 for (const source of sources) {
@@ -53,8 +82,13 @@ for (const source of sources) {
     }
     let html = "";
     if (response?.ok) {
-      try { html = await response.text(); }
-      catch (error) { lastFetchError = error; }
+      try {
+        const finalUrl = new URL(response.url || source.url);
+        if (!isOfficialHost(finalUrl.hostname, source.host) || finalUrl.protocol !== "https:") {
+          throw new Error("Official source redirected outside its HTTPS host allowlist");
+        }
+        html = await readResponseLimited(response);
+      } catch (error) { lastFetchError = error; }
     }
     // Curl is a transport fallback for older government portals whose TLS or
     // redirect handling is incompatible with Node's fetch implementation.
@@ -73,7 +107,6 @@ for (const source of sources) {
       }
     }
     if (!html.trim()) throw lastFetchError || new Error("Official source returned an empty page");
-    html = html.slice(0, 5_000_000);
     const anchors = /<a\b([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
     let match, added = 0;
     while ((match = anchors.exec(html)) && added < 35) {
