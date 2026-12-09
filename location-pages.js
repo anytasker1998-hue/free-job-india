@@ -39,8 +39,11 @@ function matchesLocation(job){
  if(nationalPattern.test(allText))return true;
 
  const stateNameTerm=normalize(stateName);
- const explicitStateCode=explicitState.split(' ').includes(stateCode.toLowerCase());
+ const explicitStateTokens=explicitState.split(' ');
+ const explicitStateCode=explicitStateTokens.includes(stateCode.toLowerCase())||(stateCode==='OD'&&explicitStateTokens.includes('or'));
  const explicitStateMatch=!!stateNameTerm&&(' '+explicitState+' ').includes(' '+stateNameTerm+' ');
+ const explicitOtherState=Object.entries(STATE_NAMES).some(([code,name])=>code!==stateCode&&(explicitStateTokens.includes(code.toLowerCase())||(' '+explicitState+' ').includes(' '+normalize(name)+' ')));
+ if(explicitOtherState)return false;
  const locationStateMatch=!!stateNameTerm&&(' '+locationText+' ').includes(' '+stateNameTerm+' ');
  const locationCodeMatch=locationText.split(' ').includes(stateCode.toLowerCase());
  const districtSlugs=STATE_DISTRICTS[stateSlug]||[];
