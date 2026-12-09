@@ -103,10 +103,12 @@ assert.ok(examFeedUiStart >= 0 && examFeedUiEnd > examFeedUiStart,
   "Exam updates renderer must exist");
 assert.match(examCollector, /await Promise\.all\(sources\.map\(async source => \{/ ,
   "Official source collection must run concurrently so slow sites do not block the whole feed");
-assert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx"),
-  "OSSSC collector must use its verified official recruitment portal page");
-assert.ok(examCollector.includes("https://rrb.indianrailways.gov.in/"),
-  "RRB collector must use the unified official Railway Recruitment Boards portal");
+assert.ok(examCollector.includes("https://osssc.gov.in/"),
+  "OSSSC collector must use the official portal root that was reachable in prior runs");
+assert.ok(examCollector.includes("https://rrb.indianrailways.gov.in/") && examCollector.includes("manualOnly: true"),
+  "RRB unified portal must remain visible as an official manual link when Actions cannot reach its host");
+assert.match(examCollector, /if \(source\.manualOnly\) return;/,
+  "Manual-only official portals must not be reported as failed automatic fetches");
 assert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
   "Exam collector must keep notice links on each configured official host");
 assert.match(examFeedUi, /escapeHtml\(item\.title\)/,
