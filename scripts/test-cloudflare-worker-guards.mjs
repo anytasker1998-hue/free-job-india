@@ -1,11 +1,33 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const frontend = readFileSync(resolve(root, "index.html"), "utf8");
+
+const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
+const sitemapIndex = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+assert.match(robots, /^Sitemap: https:\/\/anytasker1998-hue\.github\.io\/free-job-india\/sitemap\.xml$/m,
+  "robots.txt must advertise the canonical XML sitemap index");
+assert.match(sitemapIndex, /<sitemapindex[\\s\\S]*<\\/sitemapindex>/,
+  "Root sitemap must be a sitemap index");
+const sitemapLocations = [...sitemapIndex.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+assert.ok(sitemapLocations.length > 0, "Sitemap index must contain child sitemap locations");
+for (const location of sitemapLocations) {
+  const url = new URL(location);
+  assert.equal(url.origin, "https://anytasker1998-hue.github.io",
+    "Child sitemap URLs must use the canonical GitHub Pages origin");
+  const relativePath = url.pathname.replace(/^\\/free-job-india\\//, "");
+  assert.ok(relativePath && !relativePath.includes(".."), "Child sitemap path must stay inside the site");
+  assert.ok(existsSync(resolve(root, relativePath)), `Sitemap child file is missing: ${relativePath}`);
+  const child = readFileSync(resolve(root, relativePath), "utf8");
+  assert.match(child, /<(?:urlset|sitemapindex)[\\s\\S]*<\\/(?:urlset|sitemapindex)>/,
+    `Child sitemap XML must have a recognized root and closing tag: ${relativePath}`);
+}
+console.log(`PASS: sitemap index references ${sitemapLocations.length} existing child sitemaps on the canonical site origin`);
+
 
 // Static authorization regression checks for Admin UI actions.
 // Firebase Rules remain the actual security boundary; these checks prevent
