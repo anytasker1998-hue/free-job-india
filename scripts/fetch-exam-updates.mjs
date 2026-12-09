@@ -2,17 +2,18 @@
 // This is a best-effort public-page monitor; every item links back to its official source.
 import { writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const sources = [
   { name: "Staff Selection Commission (SSC)", url: "https://ssc.gov.in/", host: "ssc.gov.in" },
-  { name: "Union Public Service Commission (UPSC)", url: "https://www.upsc.gov.in/active-examinations/", host: "upsc.gov.in" },
+  { name: "Union Public Service Commission (UPSC)", url: "https://cms.upsc.gov.in/active-examinations/", host: "cms.upsc.gov.in" },
   { name: "National Testing Agency (NTA)", url: "https://www.nta.gov.in/NoticeBoardArchive", host: "nta.gov.in" },
   { name: "Odisha Staff Selection Commission (OSSC)", url: "https://www.ossc.gov.in/Public/OSSC/Default.aspx", host: "ossc.gov.in" },
-  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://www.osssc.gov.in/", host: "osssc.gov.in" },
+  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://osssc.gov.in/", host: "osssc.gov.in" },
   { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" },
   { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/crp-updates/", host: "ibps.in" },
   { name: "State Bank of India (SBI)", url: "https://sbi.bank.in/web/careers/current-Openings", host: "sbi.bank.in" },
-  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/index.php", host: "rrbcdg.gov.in" }
+  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://rrbcdg.gov.in/index.php", host: "rrbcdg.gov.in" }
 ];
 const categories = [
   ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit|e-call\s*letter|call\s*letter/i],
@@ -50,8 +51,29 @@ for (const source of sources) {
       }
       if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 900 * (attempt + 1)));
     }
-    if (!response?.ok) throw lastFetchError || new Error("Source request failed");
-    const html = (await response.text()).slice(0, 5_000_000);
+    let html = "";
+    if (response?.ok) {
+      try { html = await response.text(); }
+      catch (error) { lastFetchError = error; }
+    }
+    // Curl is a transport fallback for older government portals whose TLS or
+    // redirect handling is incompatible with Node's fetch implementation.
+    // It still requests only the configured official source URL.
+    if (!html) {
+      try {
+        html = execFileSync("curl", [
+          "--location", "--fail", "--silent", "--show-error", "--compressed",
+          "--max-time", "30",
+          "--user-agent", "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1)",
+          "--header", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          source.url
+        ], { encoding: "utf8", maxBuffer: 6 * 1024 * 1024 });
+      } catch {
+        throw lastFetchError || new Error("Official source request failed through fetch and curl");
+      }
+    }
+    if (!html.trim()) throw lastFetchError || new Error("Official source returned an empty page");
+    html = html.slice(0, 5_000_000);
     const anchors = /<a\b([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
     let match, added = 0;
     while ((match = anchors.exec(html)) && added < 35) {
