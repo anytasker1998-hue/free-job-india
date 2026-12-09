@@ -1391,7 +1391,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
    box.innerHTML='<p class="resource-intro">'+t(item[2])+'</p>'+select+'<p id="resourceExamCount" class="resource-intro"></p><p class="resource-intro">'+guidance+'</p><button type="button" id="resourceStartPractice" class="primary-button">'+(currentLang==='en'?'Practice this exam':'इस परीक्षा का अभ्यास करें')+'</button>';
    const examSelect=document.getElementById('resourceExam'), sectorSelect=document.getElementById('resourceSector'), info=document.getElementById('resourceExamInfo');
    const bankMap={sscCglCategory:sscCglQuestions,sscChslCategory:sscChslQuestions,sscMtsCategory:sscMtsQuestions,sscGdCategory:sscGdQuestions,railNtpcCategory:railNtpcQuestions,railGroupDCategory:railGroupDQuestions,railAlpCategory:railAlpQuestions,railTechnicianCategory:railTechnicianQuestions,ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,ctCategory:ctQuestions,generalCategory:sharedPracticeQuestions};
-   const resourceCount=cat=>{const list=bankMap[cat]||[];return new Set(list.map(q=>String(q.q||'').trim().toLowerCase())).size;};
+   const resourceCount=cat=>{const list=bankMap[cat]||[];return new Set(list.map(quizQuestionKey)).size;};
    const countLabel=currentLang==='en'?'Available practice questions: ':'उपलब्ध अभ्यास प्रश्न: ';
    function updateInfo(){
      const cat=examSelect.value;
@@ -2108,6 +2108,7 @@ ctQuestions.push(
 {q:"In child development, 'individual differences' means children: | बाल विकास में 'व्यक्तिगत भिन्नता' का अर्थ है कि बच्चे:",o:["Develop at exactly the same rate / समान गति से विकसित होते हैं","Differ in abilities, interests and pace / क्षमता, रुचि और गति में भिन्न होते हैं","Cannot learn together / साथ नहीं सीख सकते","Have identical learning needs / उनकी सीखने की जरूरतें समान होती हैं"],a:1,e:"Children vary in development, interests, abilities and learning pace. / बच्चों के विकास, रुचि, क्षमता और सीखने की गति में अंतर होता है।"}
 );
 
+function quizQuestionKey(q){const question=String(q&&q.q||'').trim().toLowerCase().replace(/\\s+/g,' ');const options=Array.isArray(q&&q.o)?q.o.map(x=>String(x).trim().toLowerCase().replace(/\\s+/g,' ')).sort().join('|'):'';return question+'|'+options;}
 function renderQuiz(box,type){
   const keys=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
   const en=currentLang==='en';
@@ -2219,7 +2220,7 @@ function renderQuiz(box,type){
     ibpsPoCategory:ibpsPoQuestions,ibpsClerkCategory:ibpsClerkQuestions,sbiPoCategory:sbiPoQuestions,sbiClerkCategory:sbiClerkQuestions,
     ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,
     generalCategory:sharedPracticeQuestions
-  };const pool=pools[cat]||questions;const seen=new Set();const unique=pool.filter(q=>{const key=String(q.q||'').trim().toLowerCase()+'|'+(Array.isArray(q.o)?q.o.map(x=>String(x).trim().toLowerCase()).join('|'):'');if(seen.has(key))return false;seen.add(key);return true;});return cat==='ctCategory'&&section!=='all'?unique.filter(q=>q.practiceSection===section):unique;};
+  };const pool=pools[cat]||questions;const seen=new Set();const unique=pool.filter(q=>{const key=quizQuestionKey(q);if(seen.has(key))return false;seen.add(key);return true;});return cat==='ctCategory'&&section!=='all'?unique.filter(q=>q.practiceSection===section):unique;};
   const getTotal=(cat,section='all')=>Math.min(getPattern(cat).questions,getPool(cat,section).length);
   // Share the existing dedicated exam banks with the emergency UI; never replace them with a fixed demo set.
   window.__fjiGetExamPool=(cat,section='all')=>getPool(cat,section);
