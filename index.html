@@ -3077,6 +3077,7 @@ function renderPending(data){
  $('pendingJobs').innerHTML=items.length?items.map(([id,j])=>jobCard(j,id,true)).join(''):'कोई Pending post नहीं है।';
  $('pendingJobs').querySelectorAll('[data-edit]').forEach(btn=>{
   btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.edit,j=normalizeJob(data[id]);if(!j)return;
    const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL']];
    const edited={...j,apply:getApplyUrl(j)};
@@ -3092,6 +3093,7 @@ function renderPending(data){
  });
  $('pendingJobs').querySelectorAll('[data-approve]').forEach(btn=>{
   btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=validIsoDate(j.lastDate);
    if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(getApplyUrl(j)&&!/^https?:\/\//i.test(String(getApplyUrl(j))))){alert('Approval रोक दिया गया: Title, Organization, Location, Qualification, Details और सही भविष्य की Last Date जरूरी हैं। Sector और Apply Link वैकल्पिक हैं।');return;}
@@ -3104,6 +3106,7 @@ function renderPending(data){
  });
  $('pendingJobs').querySelectorAll('[data-delete]').forEach(btn=>{
   btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.delete;
    if(confirm('इस पोस्ट को Delete करें?')){
     try{await remove(ref(db,'pendingJobs/'+id));}catch(e){alert('Delete error: '+e.message);}
