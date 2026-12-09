@@ -64,7 +64,7 @@ function matchesLocation(job){
  const statewideMarker=/(^| )(statewide|state wide|all districts|every district|entire state|throughout (the )?state)( |$)/.test(allText);
  const districtFieldIsState=!!stateNameTerm&&(explicitDistrict===stateNameTerm||explicitDistrict===stateCode.toLowerCase());
  const explicitDistrictIsGeneric=!explicitDistrict||districtFieldIsState||/(^| )(state|statewide|all districts|every district|entire state)( |$)/.test(explicitDistrict);
- if(statewideMarker)return true;
+ if(statewideMarker)return explicitStateMatch||explicitStateCode||locationStateMatch||locationCodeMatch;
  if(!explicitDistrictIsGeneric)return false;
  // A state-only vacancy belongs on every district page in that state.
  return explicitStateMatch||explicitStateCode||locationStateMatch||locationCodeMatch;
