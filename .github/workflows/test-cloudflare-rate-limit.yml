@@ -1,10 +1,11 @@
-name: Cloudflare Rate Limit Unit Test
+name: Cloudflare Security and Rate Limit Tests
 
 on:
   push:
     paths:
       - "cloudflare/worker.js"
       - "scripts/test-cloudflare-rate-limit.mjs"
+      - "scripts/test-cloudflare-worker-guards.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  rate-limit-unit-test:
+  worker-security-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,5 +22,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test rate-limit logic with an isolated mock database
+      - name: Test rolling per-IP rate limit with an isolated mock database
         run: node scripts/test-cloudflare-rate-limit.mjs
+      - name: Test Worker request guards without external services
+        run: node scripts/test-cloudflare-worker-guards.mjs
