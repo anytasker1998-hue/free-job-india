@@ -28,16 +28,27 @@ jobs:
           node-version: "20"
       - name: Collect public links from official exam authorities
         run: node scripts/fetch-exam-updates.mjs
-      - name: Commit updated exam feed
+      - name: Commit updated exam feed safely alongside website updates
         run: |
-          if [[ -n "$(git status --porcelain data/exam-updates.json)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep the newly collected feed outside the worktree while syncing main.
+          cp data/exam-updates.json "$RUNNER_TEMP/exam-updates.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/exam-updates.json" data/exam-updates.json
+            if git diff --quiet -- data/exam-updates.json; then
+              echo "No exam feed changes."
+              exit 0
+            fi
             git add data/exam-updates.json
             git commit -m "Update automatic official exam notices"
-            # Rebase over any website commits made while the collector was running.
-            git pull --rebase origin main
-            git push
-          else
-            echo "No exam feed changes."
-          fi
+            if git push origin HEAD:main; then
+              echo "Exam feed committed successfully."
+              exit 0
+            fi
+            echo "Push raced with another website update; retrying from latest main (attempt $attempt)."
+          done
+          echo "Could not publish exam feed after three safe retries."
+          exit 1
