@@ -1,45 +1,50 @@
 # Free Job India — Cloudflare Worker
 
-This Worker is a server-side endpoint for public job submissions. It uses the Firebase service-account secret already created in Cloudflare and stores per-IP rate-limit counters in a private Realtime Database path.
+This Worker is the server-side gateway for public job submissions. It verifies Cloudflare Turnstile, validates submitted job fields, applies a per-IP rate limit, and writes accepted submissions to Firebase Realtime Database `pendingJobs`. It does not publish jobs to `approvedJobs`.
 
-## Required Cloudflare setup
+## Worker and secrets
 
-Worker name:
-`steep-brook-6285free-job-india-spam-protection`
+Worker name: `steep-brook-6285free-job-india-spam-protection`
 
-Required secret:
-- Name: `FIREBASE_SERVICE_ACCOUNT_JSON`
-- Value: the complete Firebase Admin SDK service-account JSON file for project `free-job-india-e8971`.
+Required Cloudflare Worker secrets:
+- `FIREBASE_SERVICE_ACCOUNT_JSON`: Firebase Admin SDK service-account JSON for project `free-job-india-e8971`.
+- `TURNSTILE_SECRET`: the secret for the existing Cloudflare Turnstile widget.
 
-This version deliberately does **not** require Turnstile or a Workers KV binding, so the mobile-dashboard setup steps for those features can be skipped.
+Keep both values only in Cloudflare Worker Secrets. Never commit them to GitHub or send them in chat. Do not create a Workers KV binding; rate-limit records are stored in the private Firebase `submissionRateLimits` path.
 
-Do not create a `TURNSTILE_SECRET` or `RATE_LIMITS` binding for this version.
+The website uses the public Turnstile site key in its frontend. The Worker independently verifies the submitted token with Cloudflare Siteverify and requires action `job_submission` and hostname `anytasker1998-hue.github.io`. A green browser challenge alone is not proof that the Worker accepted the submission.
 
-## Endpoint
+## Endpoints
 
+Public approved-job read:
+`GET https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs`
+
+Job submission:
 `POST https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job`
 
-The browser must send the following fields as JSON:
-- `title`, `org`, `location`, `qualification`, `lastDate` (YYYY-MM-DD), `details`
-- optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`
-- `companyWebsite`: honeypot field; must remain empty
-- `formOpenedAt`: form-open timestamp in milliseconds
+The browser sends JSON fields:
+- Required: `title`, `org`, `location`, `qualification`, `lastDate` (YYYY-MM-DD), `details`, `formOpenedAt`, `turnstileToken`.
+- Optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
+- Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
-The Worker validates fields and URLs, rejects filled honeypots, and allows at most three accepted submissions per IP in a rolling one-hour window. It stores only a SHA-256 hash of the IP in `submissionRateLimits`, not the raw IP address.
+The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, and forms opened less than three seconds or more than 24 hours earlier. It allows at most three accepted submissions per IP in a rolling 60-minute window. It stores a SHA-256 hash of the IP, not the raw IP address.
 
-## Safe rollout — do not skip
+Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only the admin approval flow should move a job into public `approvedJobs`.
 
-1. Replace the Worker code with `worker.js` and save/deploy it.
-2. Test a valid submission and verify one new record appears in Firebase `pendingJobs`.
-3. Test an invalid/missing required field and verify it is rejected.
-4. Test the IP limit in a controlled way and verify HTTP 429 after three accepted submissions in one hour.
-5. Only after these tests pass, change the website form to POST to this Worker.
-6. Only after the website successfully submits through the Worker, remove public unauthenticated write access from Firebase `pendingJobs`. Keep admin access and public read access to `approvedJobs` as currently designed.
+## Safe verification checklist
 
-Never lock public writes before the Worker and website cutover are confirmed, or public job posting will stop working.
+1. Confirm both required secrets exist in Worker Settings without exposing their values.
+2. Submit a clearly labelled test job through the live website and verify the Worker returns HTTP 201 and exactly one corresponding record appears in Firebase `pendingJobs`.
+3. Verify that the same test job does not appear in public Live Jobs before admin approval.
+4. Verify a request with a missing required field or missing Turnstile token is rejected and creates no Firebase job record.
+5. In a controlled test environment, verify the rate limiter returns HTTP 429 after three accepted submissions from the same IP within one hour.
+6. Approve the test record through the admin workflow only if you intentionally want it published; otherwise delete the test record from the admin interface.
 
-## Important limitations and maintenance
+Do not re-enable unauthenticated client writes to `pendingJobs`. The intended access model is admin-only client read/write for `pendingJobs`, public read and admin-only write for `approvedJobs`, and no client access to `submissionRateLimits`. The Worker uses its server-side service account.
 
-- The IP limit is server-side, but without Turnstile it is not a full bot challenge. It is a meaningful improvement over browser-only limits, not a guarantee against distributed bots or proxy rotation.
-- Firebase Realtime Database has no automatic TTL for these rate-limit records. The `submissionRateLimits` path may need periodic cleanup of records whose `updatedAt` is older than a day.
-- The service account must have permission to write to the project's Realtime Database. Keep its JSON only in Cloudflare Worker Secrets; never commit it to GitHub or send it in chat.
+## Operations and maintenance
+
+- CORS is restricted to the GitHub Pages site origin.
+- The Worker fails closed if the Turnstile secret or valid token is missing.
+- Firebase Realtime Database does not automatically expire rate-limit records. Periodically review and clean old `submissionRateLimits` records using a controlled admin process.
+- Unit tests in `scripts/test-cloudflare-rate-limit.mjs` exercise rate-limit logic with an isolated mock database. They do not replace a live Turnstile-to-Firebase end-to-end test.
