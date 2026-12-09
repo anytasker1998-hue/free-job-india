@@ -95,6 +95,8 @@ function safeApply(value) {
     return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password ? u.href : "";
   } catch { return ""; }
 }
+function pageFor(id, job, duplicateOf = "") {
+  const title = clean(job.title) || "Job Details";
   const org = clean(job.org);
   const location = clean(job.location);
   const detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
