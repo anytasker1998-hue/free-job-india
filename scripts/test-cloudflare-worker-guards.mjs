@@ -150,6 +150,7 @@ for (const item of examFeed.items) {
   const notice = new URL(item.url);
   assert.equal(source.protocol, "https:", "Exam feed source pages must use HTTPS");
   assert.equal(notice.protocol, "https:", "Exam notice links must use HTTPS");
+  assert.equal(notice.protocol, "https:", "Exam notice links must use HTTPS");
   assert.ok(notice.hostname === source.hostname || notice.hostname.endsWith("." + source.hostname),
     "Each published exam notice must remain on its configured official source host");
   assert.doesNotMatch(item.title.trim(), /^(?:interview\\s+schedule|final\\s+result|provisional\\s+result|written\\s+result|exam(?:ination)?\\s+schedule|admit\\s*card|answer\\s*key|result|syllabus)$/i,
