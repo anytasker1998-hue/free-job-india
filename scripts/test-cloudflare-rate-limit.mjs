@@ -6,7 +6,7 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workerSource = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const helperStart = workerSource.indexOf("async function sha256(value) {");
-const helperEnd = workerSource.indexOf("\nfunction clean(value, max) {", helperStart);
+const helperEnd = workerSource.indexOf("\nasync function googleAccessToken", helperStart);
 assert.ok(helperStart >= 0 && helperEnd > helperStart, "rate-limit helpers must exist in worker.js");
 
 const helperSource = workerSource.slice(helperStart, helperEnd);
