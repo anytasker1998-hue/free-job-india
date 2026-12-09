@@ -9,6 +9,23 @@ assert.match(source, /export default\s*\{/, "Worker default handler must exist")
 const workerFactory = new Function(source.replace("export default {", "return {"));
 const worker = workerFactory();
 
+// Contract check: Worker submissions must match the required Firebase pendingJobs
+// fields and must never publish directly into approvedJobs.
+const recordMatch = source.match(/const record = \{([\s\S]*?)\n      \};/);
+assert.ok(recordMatch, "Worker pending job record must exist");
+for (const field of [
+  "title", "org", "location", "salary", "qualification", "category",
+  "titleHi", "orgHi", "locationHi", "salaryHi", "detailsHi",
+  "apply", "applyUrl", "lastDate", "details", "status", "createdAt"
+]) {
+  assert.match(recordMatch[1], new RegExp("\\b" + field + "\\s*:"), `Pending job record must include ${field}`);
+}
+assert.match(recordMatch[1], /status:\s*"pending"/, "New submissions must remain pending");
+assert.match(source, /fetch\(DB_URL\s*\+\s*"\/pendingJobs\.json"/, "Submissions must write only to pendingJobs");
+assert.doesNotMatch(source, /fetch\(DB_URL\s*\+\s*"\/approvedJobs\.json"\s*,\s*\{\s*method:\s*"POST"/, "Public submission route must not write approvedJobs");
+console.log("PASS: Worker pendingJobs record matches required Firebase fields");
+console.log("PASS: public submissions cannot publish directly to approvedJobs");
+
 const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
 const WORKER_URL = "https://worker.example.workers.dev";
 const originalFetch = globalThis.fetch;
