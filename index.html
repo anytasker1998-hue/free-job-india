@@ -2826,15 +2826,16 @@ function renderArchive(data){
   const j=normalizeJob(raw);
   // Archive only jobs whose verified last date is before today's India date.
   if(!isJobExpired(j))return false;
-  const key=[j.title,j.org,j.location].map(v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()).join('|');
-  if(!key.replace(/\|/g,''))return true;
+  const normalizeArchiveText=v=>String(v||'').toLocaleLowerCase('en-IN').normalize('NFKC').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+  const key=[j.title,j.org,j.location].map(normalizeArchiveText).join('|');
+  if(!key.replace(/\\|/g,''))return true;
   if(seen.has(key))return false;
   seen.add(key);return true;
  });
  const groups={};
  items.forEach(([id,j])=>{
   const ts=j.createdAt?new Date(j.createdAt):null;
-  const label=ts&&!isNaN(ts)?ts.toLocaleString('en-IN',{month:'long',year:'numeric'}):'Date not recorded';
+  const label=ts&&!isNaN(ts)?ts.toLocaleString('en-IN',{month:'long',year:'numeric',timeZone:'Asia/Kolkata'}):'Date not recorded';
   (groups[label]||(groups[label]=[])).push([id,j]);
  });
  $('archiveList').innerHTML=items.length?Object.entries(groups).map(([month,jobs])=>'<details><summary>'+escapeHtml(month)+' ('+jobs.length+')</summary>'+jobs.map(([id,j])=>'<div class="archive-job-status"><span class="small">'+(isJobExpired(j)?'⌛ आवेदन की अंतिम तिथि समाप्त':'✓ आवेदन स्थिति: जाँचें')+'</span>'+jobCard(j,id,false,true)+'</div>').join('')+'</details>').join(''):'अभी कोई approved job Archive में उपलब्ध नहीं है।';
