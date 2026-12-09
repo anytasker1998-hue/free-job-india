@@ -25,6 +25,8 @@ const categories = [
 const decode = s => String(s).replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)));
 const clean = s => decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
 const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now|new|click)$/i;
+// Reject labels that identify only a notice type, not the exam/recruitment.
+const genericNoticeTitle = /^(?:interview\s+schedule|final\s+result|provisional\s+result|written\s+result|exam(?:ination)?\s+schedule|admit\s*card|answer\s*key|result|syllabus)$/i;
 const MAX_SOURCE_BYTES = 5_000_000;
 async function readResponseLimited(response, limit = MAX_SOURCE_BYTES) {
   if (!response.body) return "";
@@ -137,6 +139,7 @@ await Promise.all(sources.map(async source => {
       // Some recruiting portals expose broken HTML fragments as link text.
       // Do not publish attribute fragments or markup debris as public notice titles.
       if (title.length < 12 || title.length > 180 || /["<>]|-->|(?:href|class|style)\s*=|<\/?(?:a|div|span)\b/i.test(title)) continue;
+      if (genericNoticeTitle.test(title)) continue;
       const matchText = (!anchorText || generic.test(anchorText)) ? context : anchorText;
       const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
