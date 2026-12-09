@@ -462,6 +462,31 @@ assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
   "The shared search request must be cleared after completion or failure");
 console.log("PASS: full job search refreshes its cache within 30 seconds and deduplicates concurrent reads");
 
+const liveSearchStart = frontend.indexOf("function renderLive(data){");
+const liveSearchEnd = frontend.indexOf("\nfunction renderPagedJobs(items)", liveSearchStart);
+const liveSearch = frontend.slice(liveSearchStart, liveSearchEnd);
+assert.ok(liveSearch.length > 0, "Live job search and filtering renderer must exist");
+assert.match(liveSearch, /const requestedDistrict=new URLSearchParams\(location\.search\)\.get\('fjiDistrict'\)/,
+  "Live search must read the selected district filter from the URL");
+assert.match(liveSearch, /const selectedCategory=new URLSearchParams\(location\.search\)\.get\('fjiCategory'\)/,
+  "Live search must read the selected category filter from the URL");
+assert.match(liveSearch, /const selectedQualification=new URLSearchParams\(location\.search\)\.get\('fjiQualification'\)/,
+  "Live search must read the selected qualification filter from the URL");
+assert.match(liveSearch, /items=items\.filter\(\(\[id,j\]\)=>\{[\s\S]*?nationalLocation/,
+  "State filtering must include nationwide vacancies as well as matching state locations");
+assert.match(liveSearch, /const categoryFiltered=categoryPattern\?items\.filter/,
+  "Category filtering must be applied after location filters");
+assert.match(liveSearch, /const qualificationFiltered=selectedQualification[\s\S]*?categoryFiltered\.filter/,
+  "Qualification filtering must combine with the other selected filters");
+assert.match(liveSearch, /const filtered=q\?qualificationFiltered\.filter/,
+  "Text search must combine with state, district, category and qualification filters");
+assert.match(liveSearch, /filtered\.slice\(start,start\+JOBS_PER_PAGE\)/,
+  "Search results must be paginated after all filters are applied");
+assert.match(liveSearch, /liveJobsPage=Math\.min\(Math\.max\(1,liveJobsPage\),totalPages\)/,
+  "Changing filters must keep the current page within the available result pages");
+console.log("PASS: combined state, district, category, qualification, text-search and pagination guards");
+
+
 } finally {
   globalThis.fetch = originalFetch;
 }
