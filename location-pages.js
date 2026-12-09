@@ -30,33 +30,41 @@ function installBrand(){
 }
 function matchesLocation(job){
  if(isIndiaDirectory)return true;
- const allText=normalize([job.location,job.locationHi,job.state,job.stateName,job.stateCode,job.district,job.districtName].join(' '));
  const locationText=normalize([job.location,job.locationHi].join(' '));
  const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
- const stateTerms=[normalize(stateName),normalize(stateCode)];
- if(stateCode==='OD')stateTerms.push('odisha','orissa','od','or');
- const hasState=stateTerms.filter(Boolean).some(term=>(' '+allText+' ').includes(' '+term+' '));
- const national=/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(allText);
- if(!districtSlug){
-  const districtTerms=(STATE_DISTRICTS[stateSlug]||[]).flatMap(d=>[d.replace(/-/g,' '),...(districtAliases[d]||[])]);
-  const stateCityAliases={AN:['port blair'],AP:['amaravati','visakhapatnam','vijayawada','tirupati'],AR:['itanagar'],AS:['guwahati','dispur'],BR:['patna'],CH:['chandigarh'],CG:['raipur'],DN:['silvassa','daman','diu'],DL:['delhi','new delhi'],GA:['panaji'],GJ:['ahmedabad','gandhinagar','surat','vadodara'],HR:['gurugram','gurgaon','faridabad','hisar'],HP:['shimla','dharamshala'],JK:['srinagar','jammu'],JH:['ranchi','jamshedpur','dhanbad'],KA:['bengaluru','bangalore','mysuru','mysore'],KL:['thiruvananthapuram','trivandrum','kochi','ernakulam'],LA:['leh','kargil'],LD:['kavaratti'],MP:['bhopal','indore','jabalpur','gwalior'],MH:['mumbai','pune','nagpur','thane'],MN:['imphal'],ML:['shillong'],MZ:['aizawl'],NL:['kohima','dimapur'],OD:['bhubaneswar','bbsr','cuttack','rourkela'],PY:['puducherry','pondicherry'],PB:['amritsar','ludhiana','jalandhar','patiala'],RJ:['jaipur','jodhpur','udaipur'],SK:['gangtok'],TN:['chennai','coimbatore','madurai'],TS:['hyderabad','secunderabad'],TR:['agartala'],UP:['lucknow','kanpur','noida','prayagraj','varanasi'],UK:['dehradun','haridwar','haldwani'],WB:['kolkata','howrah','siliguri','durgapur']};
-  const contains=(text,terms)=>terms.filter(Boolean).some(term=>(' '+text+' ').includes(' '+normalize(term)+' '));
-  return national||hasState||contains(allText,districtTerms)||contains(locationText,stateCityAliases[stateCode]||[]);
- }
- const names=districtAliases[districtSlug]||[districtName];
+ const explicitDistrict=normalize([job.district,job.districtName].join(' '));
+ const allText=normalize([locationText,explicitState,explicitDistrict].join(' '));
  const contains=(text,terms)=>terms.filter(Boolean).some(term=>(' '+text+' ').includes(' '+normalize(term)+' '));
- if(national)return true;
- const districtFields=normalize([job.district,job.districtName].join(' '));
- const selectedDistrict=contains(districtFields+' '+locationText,names);
- if(selectedDistrict)return true;
- const allDistricts=(STATE_DISTRICTS[stateSlug]||[]).flatMap(slug=>[slug.replace(/-/g,' '),...(districtAliases[slug]||[])]);
- const anotherDistrictNamed=contains(normalize([job.location,job.locationHi,job.district,job.districtName].join(' ')),allDistricts);
- if(anotherDistrictNamed)return false;
- const districtFieldIsState=stateTerms.filter(Boolean).some(term=>districtFields===term||districtFields===term+' district');
- const statewideMarker=/(^| )(statewide|state wide|all districts|entire state|throughout (the )?state)( |$)/.test(allText);
- // State-level vacancies without a specific district should also appear on each district page.
- if(districtFields&&!districtFieldIsState&&!statewideMarker)return false;
- return statewideMarker||hasState;
+ const nationalPattern=/(^| )(all india|all states|across india|across all states|pan india|india wide|nationwide|all over india|anywhere in india|central government|central govt|government of india|govt of india)( |$)/;
+ if(nationalPattern.test(allText))return true;
+
+ const stateNameTerm=normalize(stateName);
+ const explicitStateCode=explicitState.split(' ').includes(stateCode.toLowerCase());
+ const explicitStateMatch=!!stateNameTerm&&(' '+explicitState+' ').includes(' '+stateNameTerm+' ');
+ const locationStateMatch=!!stateNameTerm&&(' '+locationText+' ').includes(' '+stateNameTerm+' ');
+ const locationCodeMatch=locationText.split(' ').includes(stateCode.toLowerCase());
+ const districtSlugs=STATE_DISTRICTS[stateSlug]||[];
+ const districtTerms=districtSlugs.flatMap(slug=>[slug.replace(/-/g,' '),...(districtAliases[slug]||[])]);
+ const stateCityAliases={AN:['port blair'],AP:['amaravati','visakhapatnam','vijayawada','tirupati'],AR:['itanagar'],AS:['guwahati','dispur'],BR:['patna'],CH:['chandigarh'],CG:['raipur'],DN:['silvassa','daman','diu'],DL:['delhi','new delhi'],GA:['panaji'],GJ:['ahmedabad','gandhinagar','surat','vadodara'],HR:['gurugram','gurgaon','faridabad','hisar'],HP:['shimla','dharamshala'],JK:['srinagar','jammu'],JH:['ranchi','jamshedpur','dhanbad'],KA:['bengaluru','bangalore','mysuru','mysore'],KL:['thiruvananthapuram','trivandrum','kochi','ernakulam'],LA:['leh','kargil'],LD:['kavaratti'],MP:['bhopal','indore','jabalpur','gwalior'],MH:['mumbai','pune','nagpur','thane'],MN:['imphal'],ML:['shillong'],MZ:['aizawl'],NL:['kohima','dimapur'],OD:['bhubaneswar','bbsr','cuttack','rourkela'],PY:['puducherry','pondicherry'],PB:['amritsar','ludhiana','jalandhar','patiala'],RJ:['jaipur','jodhpur','udaipur'],SK:['gangtok'],TN:['chennai','coimbatore','madurai'],TS:['hyderabad','secunderabad'],TR:['agartala'],UP:['lucknow','kanpur','noida','prayagraj','varanasi'],UK:['dehradun','haridwar','haldwani'],WB:['kolkata','howrah','siliguri','durgapur']};
+
+ if(!districtSlug){
+  return explicitStateMatch||explicitStateCode||locationStateMatch||locationCodeMatch||contains(allText,districtTerms)||contains(locationText,stateCityAliases[stateCode]||[]);
+ }
+
+ const selectedNames=districtAliases[districtSlug]||[districtName];
+ const selectedTerms=[districtName,...selectedNames];
+ if(contains(explicitDistrict,selectedTerms)||contains(locationText,selectedTerms))return true;
+
+ const otherDistrictTerms=districtSlugs.filter(slug=>slug!==districtSlug).flatMap(slug=>[slug.replace(/-/g,' '),...(districtAliases[slug]||[])]);
+ if(contains(explicitDistrict,otherDistrictTerms)||contains(locationText,otherDistrictTerms))return false;
+
+ const statewideMarker=/(^| )(statewide|state wide|all districts|every district|entire state|throughout (the )?state)( |$)/.test(allText);
+ const districtFieldIsState=!!stateNameTerm&&(explicitDistrict===stateNameTerm||explicitDistrict===stateCode.toLowerCase());
+ const explicitDistrictIsGeneric=!explicitDistrict||districtFieldIsState||/(^| )(state|statewide|all districts|every district|entire state)( |$)/.test(explicitDistrict);
+ if(statewideMarker)return true;
+ if(!explicitDistrictIsGeneric)return false;
+ // A state-only vacancy belongs on every district page in that state.
+ return explicitStateMatch||explicitStateCode||locationStateMatch||locationCodeMatch;
 }
 function normalizedLegacyJob(j){
  const x={...(j||{})};x.applyUrl=String(x.applyUrl||x.apply||'').trim();if(!x.apply)x.apply=x.applyUrl;
