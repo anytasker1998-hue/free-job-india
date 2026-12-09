@@ -449,6 +449,19 @@ assert.ok(approvalHandler.some(line => line.includes("rawApply&&!safeApply")), "
 assert.ok(approvalHandler.some(line => line.includes("apply:safeApply,applyUrl:safeApply")), "Approval must publish only the validated apply URL");
 console.log("PASS: Admin approval blocks unsafe supplied apply URLs");
 
+
+const searchCacheLoader = frontend.slice(
+  frontend.indexOf("async function loadAllApprovedJobs(){"),
+  frontend.indexOf("\n\nasync function resetToLatestJobs", frontend.indexOf("async function loadAllApprovedJobs(){"))
+);
+assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<30000/,
+  "Full approved-job search cache must refresh within 30 seconds");
+assert.match(searchCacheLoader, /if\(fullJobsCachePromise\)return fullJobsCachePromise/,
+  "Concurrent full-job searches must share one in-flight Firebase read");
+assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
+  "The shared search request must be cleared after completion or failure");
+console.log("PASS: full job search refreshes its cache within 30 seconds and deduplicates concurrent reads");
+
 } finally {
   globalThis.fetch = originalFetch;
 }
