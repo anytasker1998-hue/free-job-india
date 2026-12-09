@@ -35,6 +35,8 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/exam-updates.json
             git commit -m "Update automatic official exam notices"
+            # Rebase over any website commits made while the collector was running.
+            git pull --rebase origin main
             git push
           else
             echo "No exam feed changes."
