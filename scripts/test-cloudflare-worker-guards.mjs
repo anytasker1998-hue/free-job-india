@@ -406,6 +406,10 @@ const adminEditApplyChecks = frontend.split("\n").filter(line => line.includes("
 assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply:edited.apply})")), "Approved-job Admin edits must use strict URL parsing");
 assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply})")), "Pending-job Admin edits must use strict URL parsing");
 console.log("PASS: Admin Pending and Approved edits use strict URL validation");
+const approvalHandler = frontend.split("\n").filter(line => line.includes("rawApply=") || line.includes("rawApply&&!safeApply") || line.includes("apply:safeApply,applyUrl:safeApply"));
+assert.ok(approvalHandler.some(line => line.includes("rawApply&&!safeApply")), "Approval must reject a supplied but unsafe apply URL");
+assert.ok(approvalHandler.some(line => line.includes("apply:safeApply,applyUrl:safeApply")), "Approval must publish only the validated apply URL");
+console.log("PASS: Admin approval blocks unsafe supplied apply URLs");
 
 } finally {
   globalThis.fetch = originalFetch;
