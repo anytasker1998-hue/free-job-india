@@ -398,9 +398,9 @@ assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\
 console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
 
 const applyUrlBlock = frontend.split("\n").find(line => line.includes("function getApplyUrl(j)")) || "";
-assert.match(applyUrlBlock, /new URL\\(v\\)/, "Apply links must be parsed as URLs before display");
-assert.match(applyUrlBlock, /!u\\.username&&!u\\.password/, "Apply links must reject embedded credentials");
-assert.match(applyUrlBlock, /u\\.protocol===['"]https:|u\\.protocol===['"]http:/, "Apply links must use HTTP or HTTPS only");
+assert.match(applyUrlBlock, /new URL\(v\)/, "Apply links must be parsed as URLs before display");
+assert.match(applyUrlBlock, /!u\.username&&!u\.password/, "Apply links must reject embedded credentials");
+assert.match(applyUrlBlock, /u\.protocol===["']https:|u\.protocol===["']http:/, "Apply links must use HTTP or HTTPS only");
 console.log("PASS: frontend apply links reject unsafe schemes and embedded credentials");
 
 } finally {
