@@ -131,7 +131,9 @@ await Promise.all(sources.map(async source => {
     while ((match = anchors.exec(html)) && added < 35) {
       let url;
       try { url = new URL(decode(match[2]), source.url); } catch { continue; }
-      if (!["http:", "https:"].includes(url.protocol) || !(url.hostname === source.host || url.hostname.endsWith("." + source.host))) continue;
+      // Normalize same-host legacy HTTP links to HTTPS; never publish plaintext links.
+      if (url.protocol === "http:") url.protocol = "https:";
+      if (url.protocol !== "https:" || !(url.hostname === source.host || url.hostname.endsWith("." + source.host))) continue;
       if (url.href === source.url || url.hash && url.pathname === new URL(source.url).pathname) continue;
       const anchorText = clean(match[4]);
       const context = clean(html.slice(Math.max(0, match.index - 650), Math.min(html.length, anchors.lastIndex + 350)));
