@@ -37,6 +37,28 @@ assert.ok(seoApplyBlock.some(line => line.includes("!!u.hostname")),
   "SEO job-page generation must reject URLs without a hostname");
 console.log("PASS: generated SEO pages reject credential-bearing or hostless apply URLs");
 
+const jobDetailStart = frontend.indexOf("function showJobDetail(id,j){");
+const jobDetailBlock = frontend.slice(jobDetailStart, frontend.indexOf("document.addEventListener('fji-language-change'", jobDetailStart));
+assert.ok(jobDetailBlock.length > 0, "Public job detail renderer must exist");
+assert.match(jobDetailBlock, /!expired&&applyUrl/,
+  "Expired job detail pages must not show an Apply button");
+assert.match(jobDetailBlock, /expired\?'noindex,follow':'index,follow'/,
+  "Expired job details must be marked noindex at runtime");
+assert.match(jobDetailBlock, /if\(expired\)[\s\S]*?setAttribute\('content','noindex,follow'\)/,
+  "Expired job details must explicitly update the robots meta tag");
+const pageGeneratorStart = seoGenerator.indexOf("function pageFor(");
+const jobPageGenerator = seoGenerator.slice(pageGeneratorStart, seoGenerator.indexOf("\nconst entries =", pageGeneratorStart));
+assert.match(jobPageGenerator, /schemaAllowed\s*=\s*!!\([\s\S]*?!expired/,
+  "Static job pages must omit JobPosting structured data after the deadline");
+assert.match(jobPageGenerator, /!expired&&apply\?/,
+  "Static expired job pages must not render an application link");
+assert.match(jobPageGenerator, /status \$\{expired\?'closed':'open'\}/,
+  "Static job pages must label expired vacancies as closed");
+assert.match(seoGenerator, /Keep canonical job detail pages discoverable as archive pages after the application deadline/,
+  "Canonical expired job pages should remain discoverable as archive references");
+console.log("PASS: expired job pages suppress Apply links and JobPosting schema while remaining useful archive pages");
+
+
 
 // Static authorization regression checks for Admin UI actions.
 // Firebase Rules remain the actual security boundary; these checks prevent
