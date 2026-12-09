@@ -2585,7 +2585,7 @@ function escapeHtml(s=''){
  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function validIsoDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return '';const [y,m,d]=String(v).split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d?String(v):'';}
-function getApplyUrl(j){const v=String(j&&(j.applyUrl||j.apply)||'').trim();return /^https?:\/\/\S+$/i.test(v)?v:'';}
+function getApplyUrl(j){const v=String(j&&(j.applyUrl||j.apply)||'').trim();if(!v)return '';try{const u=new URL(v);return (u.protocol==='https:'||u.protocol==='http:')&&!!u.hostname&&!u.username&&!u.password?v:'';}catch{return '';}}
 function inferQualification(j){
  if(j.qualification||j.qualificationHi)return String(j.qualification||j.qualificationHi);
  const t=[j.details,j.detailsHi].filter(Boolean).join(' ');
