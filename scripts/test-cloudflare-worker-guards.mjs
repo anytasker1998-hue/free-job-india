@@ -410,8 +410,8 @@ assert.match(applyUrlBlock, /!u\.username&&!u\.password/, "Apply links must reje
 assert.match(applyUrlBlock, /u\.protocol===["']https:|u\.protocol===["']http:/, "Apply links must use HTTP or HTTPS only");
 console.log("PASS: frontend apply links reject unsafe schemes and embedded credentials");
 const adminEditApplyChecks = frontend.split("\n").filter(line => line.includes("getApplyUrl({apply") || line.includes("getApplyUrl({apply:edited.apply})"));
-assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply:edited.apply})")), "Approved-job Admin edits must use strict URL parsing");
-assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply})")), "Pending-job Admin edits must use strict URL parsing");
+assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply:rawApply})")), "Approved-job Admin edits must use strict URL parsing");
+assert.ok(adminEditApplyChecks.filter(line => line.includes("getApplyUrl({apply:rawApply})")).length >= 2, "Pending and Approved Admin edits must use strict URL parsing");
 console.log("PASS: Admin Pending and Approved edits use strict URL validation");
 const adminSafeApplyWrites = frontend.split("\n").filter(line => line.includes("apply:safeApply,applyUrl:safeApply") || line.includes("apply,applyUrl:apply,status:'approved'"));
 assert.ok(adminSafeApplyWrites.some(line => line.includes("apply:safeApply,applyUrl:safeApply")), "Pending Admin edits must store only the normalized safe URL");
