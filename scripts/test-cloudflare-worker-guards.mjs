@@ -35,6 +35,24 @@ assert.match(approvedAdminBlock, /remove\(ref\(db,'approvedJobs\/'\+id\)\)/,
 console.log("PASS: Admin UID guards exist on all five Admin edit/approve/delete handlers");
 console.log("PASS: approval atomically moves the job from pendingJobs to approvedJobs");
 console.log("PASS: delete handlers target only their selected database path");
+
+// Admin maintenance actions that write to approvedJobs must also be UID-gated.
+for (const [buttonId, nextMarker] of [
+  ["repairApprovedJobsBtn", "$('applyVerifiedJobFixesBtn').addEventListener"],
+  ["applyVerifiedJobFixesBtn", "$('generateJobAuditBtn').addEventListener"]
+]) {
+  const start = frontend.indexOf("$('" + buttonId + "').addEventListener");
+  const end = frontend.indexOf(nextMarker, start);
+  const handler = frontend.slice(start, end);
+  assert.ok(start >= 0 && end > start, buttonId + " handler must exist");
+  assert.match(handler, adminGuard,
+    buttonId + " must check Admin UID before database writes");
+}
+assert.match(frontend,
+  /onAuthStateChanged\(auth,user=>\{[\s\S]*?if\(stopPendingListener\)\{stopPendingListener\(\);stopPendingListener=null;\}[\s\S]*?if\(stopApprovedAdminListener\)\{stopApprovedAdminListener\(\);stopApprovedAdminListener=null;\}/,
+  "Admin database listeners must be stopped when the signed-in user is not Admin");
+console.log("PASS: Admin maintenance writes are UID-gated");
+console.log("PASS: Pending and Approved admin listeners are stopped for non-admin sessions");
 assert.match(source, /export default\s*\{/, "Worker default handler must exist");
 const workerFactory = new Function(source.replace("export default {", "return {"));
 const worker = workerFactory();
