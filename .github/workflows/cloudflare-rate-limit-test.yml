@@ -1,6 +1,11 @@
 name: Cloudflare Rate Limit Test (Isolated)
 
 on:
+  push:
+    paths:
+      - "cloudflare/worker.js"
+      - "scripts/test-cloudflare-rate-limit.mjs"
+      - ".github/workflows/cloudflare-rate-limit-test.yml"
   workflow_dispatch:
 
 permissions:
