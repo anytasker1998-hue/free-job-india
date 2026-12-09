@@ -99,6 +99,40 @@ function clean(value, max) {
   return String(value ?? "").trim().slice(0, max);
 }
 
+// Enforce the request-size limit on the actual streamed body, not only the
+// optional Content-Length header (which may be absent for chunked requests).
+async function readJsonLimited(request, maxBytes) {
+  if (!request.body) throw new Error("Missing request body");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return { tooLarge: true };
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return {
+    tooLarge: false,
+    payload: JSON.parse(new TextDecoder().decode(bytes))
+  };
+}
+
 function validDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(value + "T00:00:00Z");
@@ -230,7 +264,14 @@ export default {
     }
 
     try {
-      const payload = await request.json();
+      const body = await readJsonLimited(request, 30000);
+      if (body.tooLarge) {
+        return json({ ok: false, error: "Submission is too large" }, 413, origin);
+      }
+      const payload = body.payload;
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        return json({ ok: false, error: "Invalid submission data" }, 400, origin);
+      }
 
       // Server-side honeypot. Real visitors must leave this field empty.
       if (clean(payload.companyWebsite || payload.website, 200)) {
