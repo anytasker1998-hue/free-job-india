@@ -3098,12 +3098,12 @@ function renderPending(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
-   const validDate=validIsoDate(j.lastDate);
-   if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(getApplyUrl(j)&&!/^https?:\/\//i.test(String(getApplyUrl(j))))){alert('Approval रोक दिया गया: Title, Organization, Location, Qualification, Details और सही भविष्य की Last Date जरूरी हैं। Sector और Apply Link वैकल्पिक हैं।');return;}
+   const validDate=validIsoDate(j.lastDate),rawApply=String(j.applyUrl||j.apply||'').trim(),safeApply=getApplyUrl(j);
+   if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(rawApply&&!safeApply)){alert('Approval रोक दिया गया: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो वह सही HTTP/HTTPS URL होना चाहिए।');return;}
    if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap अगली automation run में अपडेट होंगे।'))return;
    btn.disabled=true;
    try{
-    await update(ref(db),{['approvedJobs/'+id]:{...j,apply:getApplyUrl(j),applyUrl:getApplyUrl(j),status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
+    await update(ref(db),{['approvedJobs/'+id]:{...j,apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
    }catch(e){alert('Approve error: '+e.message);btn.disabled=false;}
   };
  });
