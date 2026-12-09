@@ -31,7 +31,15 @@ The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/
 
 Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only the admin approval flow should move a job into public `approvedJobs`.
 
-## Safe verification checklist
+## Automated tests
+
+The single GitHub Actions workflow `.github/workflows/test-cloudflare-rate-limit.yml` runs:
+- `scripts/test-cloudflare-rate-limit.mjs`: rolling one-hour per-IP limits, legacy-record migration and concurrent-write behavior using an isolated mock database.
+- `scripts/test-cloudflare-worker-guards.mjs`: official-origin preflight, foreign-origin rejection, honeypot rejection, missing-secret fail-closed behavior, missing Turnstile token rejection, invalid calendar date and too-fast form rejection. It asserts rejected requests make no outbound service calls.
+
+These are regression/unit tests. They do not prove that the live Turnstile service, deployed Worker secrets and Firebase database work together end-to-end.
+
+## Safe live verification checklist
 
 1. Confirm both required secrets exist in Worker Settings without exposing their values.
 2. Submit a clearly labelled test job through the live website and verify the Worker returns HTTP 201 and exactly one corresponding record appears in Firebase `pendingJobs`.
@@ -47,4 +55,3 @@ Do not re-enable unauthenticated client writes to `pendingJobs`. The intended ac
 - CORS is restricted to the GitHub Pages site origin.
 - The Worker fails closed if the Turnstile secret or valid token is missing.
 - Firebase Realtime Database does not automatically expire rate-limit records. Periodically review and clean old `submissionRateLimits` records using a controlled admin process.
-- Unit tests in `scripts/test-cloudflare-rate-limit.mjs` exercise rate-limit logic with an isolated mock database. They do not replace a live Turnstile-to-Firebase end-to-end test.
