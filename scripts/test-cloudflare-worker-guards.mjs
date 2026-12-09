@@ -396,6 +396,13 @@ assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?onValue\(ref\(db,'pendingJobs
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
   "Pending listener must stop and cached pending data must clear for non-Admin sessions");
 console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
+
+const applyUrlBlock = frontend.match(/function getApplyUrl\\(j\\)\\{[^}]+\\}/)?.[0] || "";
+assert.match(applyUrlBlock, /new URL\\(v\\)/, "Apply links must be parsed as URLs before display");
+assert.match(applyUrlBlock, /!u\\.username&&!u\\.password/, "Apply links must reject embedded credentials");
+assert.match(applyUrlBlock, /u\\.protocol===['"]https:|u\\.protocol===['"]http:/, "Apply links must use HTTP or HTTPS only");
+console.log("PASS: frontend apply links reject unsafe schemes and embedded credentials");
+
 } finally {
   globalThis.fetch = originalFetch;
 }
