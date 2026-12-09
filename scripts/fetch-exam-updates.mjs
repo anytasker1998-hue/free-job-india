@@ -56,7 +56,8 @@ function isOfficialHost(hostname, expectedHost) {
 
 const items = [];
 const errors = [];
-for (const source of sources) {
+// Fetch official authorities concurrently so one slow portal cannot delay all others.
+await Promise.all(sources.map(async source => {
   try {
     // Government portals occasionally return transient gateway/network errors.
     // Retry twice with a short delay; never substitute a non-official mirror.
@@ -145,7 +146,7 @@ for (const source of sources) {
   } catch (error) {
     errors.push({ source: source.name, message: String(error.message || error) });
   }
-}
+}));
 items.sort((a,b) => b.checkedAt.localeCompare(a.checkedAt));
 await mkdir("data", { recursive: true });
 await writeFile("data/exam-updates.json", JSON.stringify({
