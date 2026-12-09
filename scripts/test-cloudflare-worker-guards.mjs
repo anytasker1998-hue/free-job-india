@@ -73,6 +73,20 @@ assert.match(source, /export default\s*\{/, "Worker default handler must exist")
 const workerFactory = new Function(source.replace("export default {", "return {"));
 const worker = workerFactory();
 
+// Public SEO data endpoint must expose approved jobs only and reject foreign origins.
+const approvedEndpointStart = source.indexOf('if (request.method === "GET" && url.pathname === "/approved-jobs")');
+const approvedEndpointEnd = source.indexOf('if (origin !== SITE_ORIGIN)', approvedEndpointStart);
+const approvedEndpoint = source.slice(approvedEndpointStart, approvedEndpointEnd);
+assert.ok(approvedEndpointStart >= 0 && approvedEndpointEnd > approvedEndpointStart,
+  "Approved jobs GET endpoint must exist");
+assert.match(approvedEndpoint, /origin && origin !== SITE_ORIGIN[\s\S]*?403/,
+  "Approved jobs endpoint must reject foreign browser origins");
+assert.match(approvedEndpoint, /fetch\(DB_URL \+ "\/approvedJobs\.json"/,
+  "Approved jobs endpoint must read only the approvedJobs database path");
+assert.doesNotMatch(approvedEndpoint, /pendingJobs/,
+  "Public approved jobs endpoint must never read pendingJobs");
+console.log("PASS: public Worker data endpoint exposes approvedJobs only and rejects foreign origins");
+
 // Contract check: Worker submissions must match the required Firebase pendingJobs
 // fields and must never publish directly into approvedJobs.
 const recordMatch = source.match(/const record = \{([\s\S]*?)\n      \};/);
