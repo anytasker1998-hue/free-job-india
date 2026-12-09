@@ -18,7 +18,7 @@ for (const field of [
   "titleHi", "orgHi", "locationHi", "salaryHi", "detailsHi",
   "apply", "applyUrl", "lastDate", "details", "status", "createdAt"
 ]) {
-  assert.match(recordMatch[1], new RegExp("\\b" + field + "\\s*:"), `Pending job record must include ${field}`);
+  assert.match(recordMatch[1], new RegExp("\\b" + field + "(?:\\s*:|\\s*,)"), `Pending job record must include ${field}`);
 }
 assert.match(recordMatch[1], /status:\s*"pending"/, "New submissions must remain pending");
 assert.match(source, /fetch\(DB_URL\s*\+\s*"\/pendingJobs\.json"/, "Submissions must write only to pendingJobs");
