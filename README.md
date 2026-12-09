@@ -1,39 +1,52 @@
 # Free Job India
 
-A GitHub Pages job-information website backed by Firebase Authentication and Realtime Database.
+A GitHub Pages job-information website backed by Firebase Authentication and Realtime Database, with a Cloudflare Worker protecting public job submissions.
 
 ## Main files
-- `index.html` — website UI, job listing, public job submission, admin login/approval, archive, quiz resources and SEO metadata.
-- `robots.txt` and `sitemap.xml` — crawler guidance and the generated sitemap.
-- `scripts/generate-job-pages.mjs` — creates crawlable `/jobs/JOB_ID/` pages from publicly readable `approvedJobs`.
-- `.github/workflows/generate-job-pages.yml` — refreshes job pages and sitemap hourly, or manually from GitHub Actions.
 
-## Firebase data flow
-- Public visitors can read `approvedJobs`.
-- Public job submissions are written to `pendingJobs` with `status: "pending"`.
-- The admin signs in with Firebase Email/Password Authentication.
-- The website checks the signed-in user's UID for admin-only UI. **This is only a UI check; Firebase Realtime Database Rules must enforce authorization.**
-- Admin approval copies a pending record to `approvedJobs` and removes it from `pendingJobs` in one multi-location database update.
+- `index.html` — website UI, job listings, public job submission form, admin login/approval, archive, resources and SEO metadata.
+- `cloudflare/worker.js` — server-side submission gateway, Turnstile verification, validation, rate limiting and Firebase writes.
+- `cloudflare/README.md` — Worker secrets, endpoint contract and security verification checklist.
+- `robots.txt`, `sitemap.xml` and the state/job sitemap files — crawler guidance and sitemap index/children.
+- `scripts/generate-job-pages.mjs` — generates crawlable `/jobs/JOB_ID/` pages from public `approvedJobs`.
+- `.github/workflows/generate-job-pages.yml` — scheduled every 15 minutes, and also runs on relevant script/workflow pushes or manual dispatch.
+
+## Firebase data flow and permissions
+
+- Public visitors can read `approvedJobs` to display published jobs.
+- Public visitors submit jobs through the Cloudflare Worker endpoint; the browser does not write directly to Firebase `pendingJobs`.
+- The Worker verifies the Cloudflare Turnstile token server-side, validates fields and applies a server-side per-IP rate limit before writing a new record with `status: "pending"` to Firebase `pendingJobs`.
+- The admin signs in with Firebase Email/Password Authentication. The website checks the configured admin UID for admin-only UI; this is only a UI check, not the security boundary.
+- Firebase Realtime Database Rules must enforce admin-only reads/writes for `pendingJobs`, public read/admin-only write for `approvedJobs`, and no client access to `submissionRateLimits`.
+- Admin approval copies the pending record to `approvedJobs` and removes it from `pendingJobs` in one multi-location database update. Public submission never publishes a job directly.
 
 ## Security notes
-- The Firebase web API key in the client configuration identifies the Firebase project; it is not a server-side secret.
-- Never put passwords, service-account keys, or private credentials in this repository.
-- Keep Realtime Database Rules restrictive. Public users should only be able to create valid new pending records; only the admin should read/manage pending records and write approved records.
-- Review and test the live Firebase Rules in the Firebase Console before changing them. Website code changes do not update Firebase Rules.
-- Consider enabling Firebase App Check and monitoring Firebase Authentication / Database usage.
 
-## Important behavior
+- Cloudflare Worker secrets `FIREBASE_SERVICE_ACCOUNT_JSON` and `TURNSTILE_SECRET` must remain in Worker Secrets only. Never commit them to GitHub or send them in chat.
+- The Firebase web API key and Turnstile site key in frontend code are public client-side identifiers; they are not substitutes for server-side authorization or secret keys.
+- Turnstile must be verified by the Worker. A green client-side challenge alone does not prove that a job was accepted or saved.
+- Keep Firebase Realtime Database Rules restrictive. Do not re-enable unauthenticated browser writes to `pendingJobs`.
+- Firebase App Check is an additional layer for supported Firebase client requests; it does not replace Firebase Rules, Worker validation or Turnstile.
+- Rate-limit records are stored in the private `submissionRateLimits` path. Realtime Database does not automatically expire these records, so old entries may need controlled cleanup.
+
+## SEO pages and sitemaps
+
+- The root `sitemap.xml` is a sitemap index referencing state/territory, India, job and main-page sitemap files.
+- `robots.txt` references the sitemap index and the plain-text sitemap list.
+- The SEO workflow fetches approved jobs through the Worker `/approved-jobs` endpoint, generates static job detail pages, and refreshes `jobs-sitemap.xml`. It does not rewrite the root sitemap index or the state/main-page sitemap files.
+- Expired job pages remain available as archive pages, but the generator omits their Apply button and JobPosting structured data. Duplicate job pages are marked noindex and excluded from the job sitemap.
+- JobPosting JSON-LD is emitted only when the required job facts and dates are valid. Search indexing and rich-result display are controlled by Google and are not guaranteed.
+- The workflow schedule is configured for every 15 minutes, but GitHub Actions scheduled runs can be delayed. Check the Actions run history rather than assuming every interval ran.
+
+## Other website behavior
+
 - Motivation messages rotate while the page is open.
 - The festival banner includes a small set of fixed-date observances; it is not an authoritative complete holiday calendar. Movable festival dates should be maintained separately each year.
-- Expired approved jobs are hidden from the live list and shown in the month/year archive. Records remain in `approvedJobs`; this page does not automatically delete or move database records.
-- Some navigation categories are informational placeholders until verified notices and category-specific data are added.
-- Live job cards link to pre-generated `/jobs/JOB_ID/` HTML pages. The GitHub Actions workflow reads the public Firebase `approvedJobs` node, writes one static page per approved job, and refreshes `sitemap.xml` hourly. Expired pages are marked `noindex` and excluded from the sitemap. JobPosting JSON-LD is included only when the job has a title, organization, location, a recorded posting timestamp, and is not expired. Verify pages and structured data with Search Console and Google's Rich Results Test; indexing and rich-result display are not guaranteed.
+- Expired approved jobs are hidden from the live list and shown in the month/year archive. Records remain in `approvedJobs`; this site does not automatically delete or move database records.
+- Some navigation categories may remain informational placeholders until verified notices and category-specific data are added.
 
-## Deployment
-GitHub Pages publishes the default branch. After a commit, allow a few minutes for the site to update, then test the homepage, posting form, admin login, approval flow, mobile layout and job detail links.
+## Deployment and verification
 
-## Static job page automation
-- The workflow requires Firebase Realtime Database public read access for `approvedJobs` (as configured in the database rules). It does not need a Firebase password or service-account key.
-- If Firebase returns an error or no valid job records, generation fails safely before replacing the sitemap.
-- GitHub Actions refreshes pages hourly. A newly approved job may take up to about an hour to receive its static page. You can also run **Actions → Generate SEO job pages → Run workflow** manually.
-- Generated pages are committed under `jobs/` on the default branch and published by GitHub Pages. Existing query-style job links remain supported for compatibility.
+GitHub Pages publishes the default branch. After a commit, allow time for deployment and verify the homepage, public job listing, Worker submission flow, admin login/approval, mobile layout and job detail links.
+
+The rate-limit unit tests use an isolated mock database. They do not replace a live end-to-end test of browser → Turnstile → Worker → Firebase `pendingJobs`. A test submission should be clearly labelled and removed if it is not intended for publication.
