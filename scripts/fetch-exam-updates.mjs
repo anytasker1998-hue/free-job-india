@@ -5,14 +5,14 @@ import { createHash } from "node:crypto";
 
 const sources = [
   { name: "Staff Selection Commission (SSC)", url: "https://ssc.gov.in/", host: "ssc.gov.in" },
-  { name: "Union Public Service Commission (UPSC)", url: "https://upsc.gov.in/", host: "upsc.gov.in" },
-  { name: "National Testing Agency (NTA)", url: "https://www.nta.ac.in/NoticeBoardArchive", host: "nta.ac.in" },
+  { name: "Union Public Service Commission (UPSC)", url: "https://www.upsc.gov.in/active-examinations/", host: "upsc.gov.in" },
+  { name: "National Testing Agency (NTA)", url: "https://www.nta.gov.in/NoticeBoardArchive", host: "nta.gov.in" },
   { name: "Odisha Staff Selection Commission (OSSC)", url: "https://www.ossc.gov.in/Public/OSSC/Default.aspx", host: "ossc.gov.in" },
-  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://www.osssc.gov.in/Public/OSSSC/Default.aspx", host: "osssc.gov.in" },
+  { name: "Odisha Sub-ordinate Staff Selection Commission (OSSSC)", url: "https://www.osssc.gov.in/", host: "osssc.gov.in" },
   { name: "Odisha Public Service Commission (OPSC)", url: "https://opsc.gov.in/Public/OPSC/Default.aspx", host: "opsc.gov.in" },
-  { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/index.php/crp-updates/", host: "ibps.in" },
+  { name: "Institute of Banking Personnel Selection (IBPS)", url: "https://www.ibps.in/crp-updates/", host: "ibps.in" },
   { name: "State Bank of India (SBI)", url: "https://sbi.bank.in/web/careers/current-Openings", host: "sbi.bank.in" },
-  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/employment-notices.php", host: "rrbcdg.gov.in" }
+  { name: "Railway Recruitment Board (RRB), Chandigarh", url: "https://www.rrbcdg.gov.in/index.php", host: "rrbcdg.gov.in" }
 ];
 const categories = [
   ["Admit Card", /admit\s*card|admission\s*(?:letter|certificate)|hall\s*ticket|e-admit|e-call\s*letter|call\s*letter/i],
@@ -28,11 +28,29 @@ const items = [];
 const errors = [];
 for (const source of sources) {
   try {
-    const response = await fetch(source.url, {
-      headers: { "user-agent": "FreeJobIndia-OfficialNoticeMonitor/1.0 (+https://anytasker1998-hue.github.io/free-job-india/)", "accept": "text/html" },
-      signal: AbortSignal.timeout(20000)
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    // Government portals occasionally return transient gateway/network errors.
+    // Retry twice with a short delay; never substitute a non-official mirror.
+    let response, lastFetchError;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        response = await fetch(source.url, {
+          headers: {
+            "user-agent": "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1; +https://anytasker1998-hue.github.io/free-job-india/)",
+            "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "accept-language": "en-IN,en;q=0.9"
+          },
+          redirect: "follow",
+          signal: AbortSignal.timeout(25000)
+        });
+        if (response.ok) break;
+        lastFetchError = new Error("HTTP " + response.status);
+        if (response.status < 500 && response.status !== 429) break;
+      } catch (error) {
+        lastFetchError = error;
+      }
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 900 * (attempt + 1)));
+    }
+    if (!response?.ok) throw lastFetchError || new Error("Source request failed");
     const html = (await response.text()).slice(0, 5_000_000);
     const anchors = /<a\b([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
     let match, added = 0;
