@@ -1,3 +1,15 @@
+// Load the site's basic GA4 measurement on all state, district and directory pages.
+if(typeof window!=='undefined'&&!window.__fjiAnalyticsLoaded){
+ window.__fjiAnalyticsLoaded=true;
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+ window.gtag('js',new Date());
+ window.gtag('config','G-9BD370Z2PW',{allow_google_signals:false,allow_ad_personalization_signals:false});
+ const gaScript=document.createElement('script');
+ gaScript.async=true;
+ gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+ document.head.appendChild(gaScript);
+}
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
