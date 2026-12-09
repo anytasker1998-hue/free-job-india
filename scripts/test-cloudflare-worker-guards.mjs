@@ -101,7 +101,7 @@ const examFeedUiEnd = frontend.indexOf("$('archiveBack').onclick", examFeedUiSta
 const examFeedUi = frontend.slice(examFeedUiStart, examFeedUiEnd);
 assert.ok(examFeedUiStart >= 0 && examFeedUiEnd > examFeedUiStart,
   "Exam updates renderer must exist");
-assert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx"),
+assert.match(examCollector, /await Promise\.all\(sources\.map\(async source => \{/ ,\n  "Official source collection must run concurrently so slow sites do not block the whole feed");\nassert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx"),
   "OSSSC collector must use its verified official recruitment portal page");
 assert.ok(examCollector.includes("https://www.rrbcdg.gov.in/employment-notices.php"),
   "RRB Chandigarh collector must use the official employment notices page");
