@@ -34,18 +34,23 @@ function matchesLocation(job){
  const explicitState=normalize([job.state,job.stateName,job.stateCode].join(' '));
  if(districtSlug){
   const names=districtAliases[districtSlug]||[districtName];
-  const nationalText=normalize([job.location,job.locationHi].join(' '));
+  const nationalText=normalize([job.location,job.locationHi,job.state,job.stateName].join(' '));
   const national=/(^| )(all india|across india|pan india|nationwide|anywhere in india|central government|central govt|government of india|govt of india)( |$)/.test(nationalText);
   const jobDistrict=normalize([job.district,job.districtName].join(' '));
   const stateAliases={OD:['od','or','orissa','odisha']};
   const explicitStateMatch=explicitState===normalize(stateName)||explicitState.split(' ').includes(normalize(stateCode))||(stateAliases[stateCode]||[]).some(alias=>explicitState.split(' ').includes(alias));
   const stateMentioned=(' '+nationalText+' ').includes(' '+normalize(stateName)+' ');
-  const districtMentioned=names.some(n=>(' '+loc+' ').includes(' '+normalize(n)+' '));
-  // Keep a district-tagged/location-matched job exclusive to that district.
-  // Only genuinely state-level jobs without a district match are shared.
-  const stateWide=!jobDistrict&&!districtMentioned&&(explicitStateMatch||stateMentioned);
-  return national||stateWide||districtMentioned;
-}
+  const contains=(text,terms)=>terms.some(term=>(' '+text+' ').includes(' '+normalize(term)+' '));
+  const selectedDistrict=contains(jobDistrict,names)||contains(loc,names);
+  const allDistricts=(STATE_DISTRICTS[stateSlug]||[]).flatMap(slug=>[slug.replace(/-/g,' '),...(districtAliases[slug]||[])]);
+  const anyDistrictNamed=contains(normalize([job.location,job.locationHi,job.district,job.districtName].join(' ')),allDistricts);
+  const statewideMarker=/(^| )(statewide|state wide|all districts|entire state|throughout (the )?state)( |$)/.test(nationalText);
+  // Keep district-specific jobs exclusive; share only genuinely state-wide vacancies.
+  if(national)return true;
+  if(jobDistrict)return selectedDistrict||statewideMarker;
+  if(anyDistrictNamed)return selectedDistrict;
+  return statewideMarker||explicitStateMatch||stateMentioned;
+ }
  const ds=(STATE_DISTRICTS[stateSlug]||[]).map(d=>d.replace(/-/g,' '));
  const stateCityAliases={AN:['port blair'],AP:['amaravati','visakhapatnam','vijayawada','tirupati'],AR:['itanagar'],AS:['guwahati','dispur'],BR:['patna'],CH:['chandigarh'],CG:['raipur'],DN:['silvassa','daman','diu'],DL:['delhi','new delhi'],GA:['panaji'],GJ:['ahmedabad','gandhinagar','surat','vadodara'],HR:['gurugram','gurgaon','faridabad','hisar'],HP:['shimla','dharamshala'],JK:['srinagar','jammu'],JH:['ranchi','jamshedpur','dhanbad'],KA:['bengaluru','bangalore','mysuru','mysore'],KL:['thiruvananthapuram','trivandrum','kochi','ernakulam'],LA:['leh','kargil'],LD:['kavaratti'],MP:['bhopal','indore','jabalpur','gwalior'],MH:['mumbai','pune','nagpur','thane'],MN:['imphal'],ML:['shillong'],MZ:['aizawl'],NL:['kohima','dimapur'],OD:['bhubaneswar','bbsr','cuttack','rourkela'],PY:['puducherry','pondicherry'],PB:['amritsar','ludhiana','jalandhar','patiala'],RJ:['jaipur','jodhpur','udaipur'],SK:['gangtok'],TN:['chennai','coimbatore','madurai'],TS:['hyderabad','secunderabad'],TR:['agartala'],UP:['lucknow','kanpur','noida','prayagraj','varanasi'],UK:['dehradun','haridwar','haldwani'],WB:['kolkata','howrah','siliguri','durgapur']};
  const cityNames=stateCityAliases[stateCode]||[];
