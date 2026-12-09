@@ -507,6 +507,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
             <label><span>वेतन हिंदी में / Salary in Hindi</span><input id="salaryHi" maxlength="100"></label>
             <label class="full"><span>पूरी जानकारी हिंदी में / Full Details in Hindi</span><textarea id="detailsHi" rows="10" maxlength="10000"></textarea></label>
           </details>
+<div class="full"><div id="fjiTurnstile" aria-label="Security verification"></div><p class="small">पोस्ट भेजने से पहले सुरक्षा जाँच पूरी करें। / Complete the security check before submitting.</p></div>
           <div class="full form-actions"><button type="submit" data-i18n="submitjob">नौकरी पोस्ट करें</button><span class="small" data-i18n="approvalNote">पोस्ट जाँच के बाद ही प्रकाशित होगी।</span></div>
         </form>
         <div id="postMsg" role="status" aria-live="polite"></div>
@@ -3138,6 +3139,7 @@ $('postForm').addEventListener('submit',async e=>{
  const normalizedDate=validIsoDate(dateValue);
  let validApplyUrl=!applyValue;
  if(applyValue){try{const parsedApplyUrl=new URL(applyValue);validApplyUrl=['http:','https:'].includes(parsedApplyUrl.protocol)&&!!parsedApplyUrl.hostname&&!parsedApplyUrl.username&&!parsedApplyUrl.password;}catch(_){validApplyUrl=false;}}
+ if(!window.fjiTurnstileToken){$('postMsg').textContent='कृपया सुरक्षा जाँच पूरी करें।';return;}
  if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
@@ -3164,6 +3166,7 @@ $('postForm').addEventListener('submit',async e=>{
     locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
     detailsHi:$('detailsHi').value.trim(),
     apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
+     turnstileToken:window.fjiTurnstileToken,
     companyWebsite:$('companyWebsite')?.value||'',formOpenedAt:postFormOpenedAt
    })
   });
@@ -3175,6 +3178,7 @@ $('postForm').addEventListener('submit',async e=>{
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
+ finally{window.fjiResetTurnstile?.();if(submitButton)submitButton.disabled=false;}
  finally{if(submitButton)submitButton.disabled=false;}
 });
 onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){const entries=snapshotEntries(snap).reverse();hasOlderJobsPage=entries.length>JOBS_PER_PAGE;livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
@@ -3577,5 +3581,28 @@ document.addEventListener('click',function(event){
 },true);
 </script>
 
+<script>
+/* Turnstile for the existing Post Job AJAX handler. */
+window.fjiTurnstileToken = '';
+window.fjiTurnstileWidgetId = null;
+window.fjiTurnstileLoaded = function () {
+  var mount = document.getElementById('fjiTurnstile');
+  if (!mount || !window.turnstile || window.fjiTurnstileWidgetId !== null) return;
+  window.fjiTurnstileWidgetId = window.turnstile.render(mount, {
+    sitekey: '0x4AAAAAAGnI5USYSbUd5tvF',
+    action: 'job_submission',
+    callback: function (token) { window.fjiTurnstileToken = token || ''; },
+    'expired-callback': function () { window.fjiTurnstileToken = ''; },
+    'error-callback': function () { window.fjiTurnstileToken = ''; }
+  });
+};
+window.fjiResetTurnstile = function () {
+  window.fjiTurnstileToken = '';
+  if (window.turnstile && window.fjiTurnstileWidgetId !== null) {
+    window.turnstile.reset(window.fjiTurnstileWidgetId);
+  }
+};
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fjiTurnstileLoaded&render=explicit" async defer></script>
 </body>
 </html>
