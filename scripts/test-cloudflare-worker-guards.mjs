@@ -105,8 +105,8 @@ assert.match(examCollector, /await Promise\.all\(sources\.map\(async source => \
   "Official source collection must run concurrently so slow sites do not block the whole feed");
 assert.ok(examCollector.includes("https://www.osssc.gov.in/Applicant/Default.aspx"),
   "OSSSC collector must use its verified official recruitment portal page");
-assert.ok(examCollector.includes("https://www.rrbcdg.gov.in/employment-notices.php"),
-  "RRB Chandigarh collector must use the official employment notices page");
+assert.ok(examCollector.includes("https://rrb.indianrailways.gov.in/"),
+  "RRB collector must use the unified official Railway Recruitment Boards portal");
 assert.match(examCollector, /url\.hostname === source\.host \|\| url\.hostname\.endsWith\("\." \+ source\.host\)/,
   "Exam collector must keep notice links on each configured official host");
 assert.match(examFeedUi, /escapeHtml\(item\.title\)/,
