@@ -523,6 +523,14 @@ console.log("PASS: emergency mock navigation routes into the primary exam render
 assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-question practice papers");
 assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
 console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
+assert.match(frontend, /localStorage\.getItem\('fji_seen_exam_'\+usageKey\)/, "Each exam/subject must restore its own seen-question history");
+assert.match(frontend, /let fresh=pool\.filter\(q=>!seen\.has\(qKey\(q\)\)\)/, "A new attempt must prioritize questions not used in earlier completed attempts");
+assert.match(frontend, /if\(!fresh\.length\)\{seen\.clear\(\);fresh=pool\.slice\(\);\}/, "Question history may reset only after the whole selected bank has been used");
+assert.match(frontend, /paper\.forEach\(q=>seen\.add\(qKey\(q\)\)\)/, "Questions must be marked used when an attempt is completed");
+assert.match(frontend, /function finish\(auto\)\{[\s\S]*?paper\.forEach\(q=>seen\.add\(qKey\(q\)\)\)[\s\S]*?localStorage\.setItem\('fji_seen_exam_'\+usageKey/, "Completed attempts must persist question history across browser sessions");
+assert.doesNotMatch(frontend, /const paper=shuffled\.slice\(0,getTotal\(cat,section\)\)\.map\(q=>\{seen\.add/, "Starting an abandoned attempt must not consume questions");
+console.log("PASS: completed mock attempts persist per-exam question history and avoid repeats until the bank is exhausted");
+
 assert.match(frontend, /function renderSetup\(sector='teaching',exam='ctCategory',state='OD'\)/, "Fallback mock test must expose state, sector and exam selectors");
 assert.match(frontend, /id="fbState"/, "Fallback mock test must show a state selector before starting");
 assert.match(frontend, /id="fbSector"/, "Fallback mock test must show a sector selector before starting");
