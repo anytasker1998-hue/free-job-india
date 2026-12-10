@@ -524,7 +524,7 @@ assert.match(frontend, /function renderSetup\(sector='teaching',exam='ctCategory
 assert.match(frontend, /id="fbState"/, "Fallback mock test must show a state selector before starting");
 assert.match(frontend, /id="fbSector"/, "Fallback mock test must show a sector selector before starting");
 assert.match(frontend, /id="fbExam"/, "Fallback mock test must show an exam selector before starting");
-assert.match(frontend, /stateEl\.onchange=()=>renderSetup/, "Changing state must refresh available sectors and exams");
+assert.match(frontend, /stateEl\.onchange=\(\)=>renderSetup/, "Changing state must refresh available sectors and exams");
 assert.match(frontend, /name="fbAnswer"/, "Fallback exam must render selectable answer radio buttons");
 assert.match(frontend, /el\.onchange=\(\)=>answers\[idx\]=Number\(el\.value\)/, "Fallback exam must save a selected answer");
 console.log("PASS: fallback exam includes state/sector/exam selection and selectable answer options");
