@@ -545,6 +545,12 @@ assert.match(frontend, /id="fbExam"/, "Fallback mock test must show an exam sele
 assert.match(frontend, /stateEl\.onchange=\(\)=>renderSetup/, "Changing state must refresh available sectors and exams");
 assert.match(frontend, /name="fbAnswer"/, "Fallback exam must render selectable answer radio buttons");
 assert.match(frontend, /el\.onchange=\(\)=>answers\[idx\]=Number\(el\.value\)/, "Fallback exam must save a selected answer");
+assert.match(frontend, /const paper=fresh\.slice\(0,wanted\),paperLength=paper\.length;/, "Fallback paper length must reflect the number of remaining unseen questions");
+assert.match(frontend, /answers=Array\(paperLength\)\.fill\(null\)/, "Fallback answer state must match the actual paper length");
+assert.match(frontend, /function finish\(\)\{clearInterval\(timer\);paper\.forEach\(q=>seen\.add\(qKey\(q\)\)\);try\{localStorage\.setItem\('fji_seen_fallback_'\+key/, "Fallback history must be saved only after a completed attempt");
+assert.doesNotMatch(frontend, /const paper=fresh\.slice\(0,wanted\);paper\.forEach\(q=>seen\.add/, "Starting an abandoned fallback attempt must not consume unseen questions");
+assert.match(frontend, /idx===paperLength-1/, "Fallback navigation must stop at the actual paper length");
+
 console.log("PASS: fallback exam includes state/sector/exam selection and selectable answer options");
 
 
