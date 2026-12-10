@@ -59,8 +59,10 @@ assert.match(seoGenerator, /Keep canonical job detail pages discoverable as arch
 console.log("PASS: expired job pages suppress Apply links and JobPosting schema while remaining useful archive pages");
 
 // Static SEO-page integrity regression checks.
-assert.match(seoGenerator, /function esc\(v = ""\)[\s\S]*?["']<["']:\s*["']&lt;["']/,
-  "SEO page output must HTML-escape untrusted job fields");
+assert.ok(seoGenerator.includes('"&": "&amp;"') &&
+  seoGenerator.includes('"<": "&lt;"') && seoGenerator.includes('">": "&gt;"') &&
+  seoGenerator.includes("'\\\'": "&#39;"'),
+  "SEO page output must HTML-escape ampersands, angle brackets and quotes");
 assert.match(seoGenerator, /function safeApply\(value\)[\s\S]*?\["http:", "https:"\]/,
   "SEO page Apply links must allow only HTTP and HTTPS protocols");
 assert.match(seoGenerator, /const entries = Object\.entries\(jobs\)\.filter\(\(\[id, job\]\) =>[\s\S]*?\^\[A-Za-z0-9_-\]\+\$[\s\S]*?!Array\.isArray\(job\)/,
