@@ -2312,12 +2312,17 @@ function fjiAdvancedExamFallback(box,type){
  const used=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
- function renderSetup(sector='teaching',exam='ctCategory'){
-  const keys=sectors[sector]||sectors.odisha;
-  if(!keys.includes(exam))exam=keys[0];
-  box.innerHTML='<section class="exam-instructions"><p>'+(en?'Choose the exam you are preparing for.':'जिस परीक्षा की तैयारी कर रहे हैं, उसे चुनें।')+'</p><div class="quiz-toolbar"><label>'+(en?'Choose sector:':'सेक्टर चुनें:')+'<select id="fbSector">'+Object.keys(sectors).map(k=>'<option value="'+k+'" '+(k===sector?'selected':'')+'>'+names[k]+'</option>').join('')+'</select></label><label>'+(en?'Choose exam:':'परीक्षा चुनें:')+'<select id="fbExam">'+keys.map(k=>'<option value="'+k+'" '+(k===exam?'selected':'')+'>'+examNames[k]+'</option>').join('')+'</select></label></div><p id="fbCount"></p><button id="fbStart">'+(en?'Start Test':'टेस्ट शुरू करें')+'</button></section>';
-  const sectorEl=box.querySelector('#fbSector'),examEl=box.querySelector('#fbExam'),count=box.querySelector('#fbCount');
-  const update=()=>{const p=window.__fjiGetExamPool?.(examEl.value)||[];const n=Math.min((window.__fjiGetExamPattern?.(examEl.value)?.questions)||p.length,p.length);count.textContent=(en?'Available unique questions: ':'उपलब्ध अलग-अलग प्रश्न: ')+p.length+' · '+(en?'This test: ':'इस टेस्ट में: ')+n+' · '+(en?'Marks: ':'अंक: ')+n;};
+ function renderSetup(sector='teaching',exam='ctCategory',state='OD'){
+  const stateUnavailable=state==='CG';
+  const allowed=state==='all'?['ssc','railway','banking','general']:['teaching','police','odisha','general'];
+  if(stateUnavailable){sector='odisha';exam='opscPrelimsCategory';}
+  if(!allowed.includes(sector))sector=allowed[0];
+  const keys=stateUnavailable?[]:(sectors[sector]||sectors.odisha);
+  if(keys.length&&!keys.includes(exam))exam=keys[0];
+  box.innerHTML='<section class="exam-instructions"><p>'+(en?'Select state, sector and exam before starting.':'परीक्षा शुरू करने से पहले राज्य, सेक्टर और परीक्षा चुनें।')+'</p><div class="quiz-toolbar"><label>'+(en?'State:':'राज्य:')+'<select id="fbState"><option value="all" '+(state==='all'?'selected':'')+'>All India</option><option value="OD" '+(state==='OD'?'selected':'')+'>Odisha — ओडिशा</option><option value="CG" '+(state==='CG'?'selected':'')+'>Chhattisgarh — छत्तीसगढ़</option></select></label><label>'+(en?'Sector:':'सेक्टर:')+'<select id="fbSector">'+allowed.map(k=>'<option value="'+k+'" '+(k===sector?'selected':'')+'>'+names[k]+'</option>').join('')+'</select></label><label>'+(en?'Exam:':'परीक्षा:')+'<select id="fbExam" '+(stateUnavailable?'disabled':'')+'>'+keys.map(k=>'<option value="'+k+'" '+(k===exam?'selected':'')+'>'+examNames[k]+'</option>').join('')+'</select></label></div><p id="fbCount">'+(stateUnavailable?(en?'A separate Chhattisgarh question bank is not available yet.':'छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है।'):'')+'</p><button id="fbStart" '+(stateUnavailable?'disabled':'')+'>'+(en?'Start Exam':'परीक्षा शुरू करें')+'</button></section>';
+  const stateEl=box.querySelector('#fbState'),sectorEl=box.querySelector('#fbSector'),examEl=box.querySelector('#fbExam'),count=box.querySelector('#fbCount');
+  const update=()=>{if(stateEl.value==='CG'){count.textContent=en?'A separate Chhattisgarh question bank is not available yet.':'छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है।';examEl.disabled=true;box.querySelector('#fbStart').disabled=true;return;}examEl.disabled=false;box.querySelector('#fbStart').disabled=false;const p=window.__fjiGetExamPool?.(examEl.value)||[];const pattern=window.__fjiGetExamPattern?.(examEl.value);const n=Math.min((pattern?.questions)||p.length,p.length);count.textContent=(en?'Available unique questions: ':'उपलब्ध अलग-अलग प्रश्न: ')+p.length+' · '+(en?'Questions in this paper: ':'इस पेपर में प्रश्न: ')+n+' · '+(en?'Maximum marks: ':'कुल अंक: ')+n*(pattern?.marksPerQuestion||1);};
+  stateEl.onchange=()=>renderSetup(stateEl.value==='all'?'ssc':'teaching',stateEl.value==='all'?'sscCglCategory':'ctCategory',stateEl.value);
   sectorEl.onchange=()=>{const list=sectors[sectorEl.value]||sectors.odisha;examEl.innerHTML=list.map(k=>'<option value="'+k+'">'+examNames[k]+'</option>').join('');update();};
   examEl.onchange=update;update();
   box.querySelector('#fbStart').onclick=()=>start(examEl.value);
