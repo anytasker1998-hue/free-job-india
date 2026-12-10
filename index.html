@@ -2344,7 +2344,10 @@ function fjiAdvancedExamFallback(box,type){
  renderSetup();
 }
 function fjiEmergencyExam(box, type){
-  if(typeof window.__fjiGetExamPool==='function'){fjiAdvancedExamFallback(box,type);return;}
+  // Always prefer the selector-based exam flow. The pool getter is created only
+  // after renderQuiz runs, so checking it here incorrectly fell through to the
+  // legacy fixed 10-question demo on first load.
+  if(typeof fjiAdvancedExamFallback==='function'){fjiAdvancedExamFallback(box,type);return;}
   const en=document.documentElement.lang==='en';
   const Q=[
     {h:"भारत का संविधान कब लागू हुआ?",e:"When did the Constitution of India come into effect?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],oe:["15 August 1947","26 January 1950","26 November 1949","2 October 1950"],a:1,x:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"},
