@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T07:57:47.115Z",
+  "generatedAt": "2026-12-10T10:30:24.248Z",
   "note": "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
   "sources": [
     {
@@ -42,94 +42,14 @@
   "errors": [],
   "items": [
     {
-      "id": "a233a38c09e6c0bdbfc666ae",
-      "title": "REVISED INTERVIEW SCHEDULE - CENTRAL RESEARCH TEAM (PRODUCT LEAD),REGIONAL HEAD,RELATIONSHIP MANAGER TEAM LEAD",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/16012025_SCO_20_AM_INT_SCH_3Post+-+Revised.pdf/f463bc15-a27b-5757-6550-a8548953c705?t=1737011779449",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "db7ce7fadb06e6127f8b1fa3",
-      "title": "FINAL RESULT - CENTRAL RESEARCH TEAM (PRODUCT LEAD)",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_CRT%28PL%29.pdf/5a33fdf4-0df0-21aa-f3fe-24d8cfa69b87?t=1742209528724",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "4ffdcd592dea528bd0894950",
-      "title": "FINAL RESULT - RELATIONSHIP MANAGER TEAM LEAD",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RMTL.pdf/0a36c011-1764-66ec-9a21-3f1fd9b930df?t=1742209554741",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "53e807e6941d7b3957c0b4d4",
-      "title": "FINAL RESULT – REGIONAL HEAD",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RH.pdf/522bcb95-fe26-8490-2cdf-187c552ee4d2?t=1742537629913",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "9e17fb6ba38ca76d19155f67",
-      "title": "ASSISTANT MANAGER (ENGINEER – FIRE) - INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_FIRE_INT_SCH_Revised.pdf/83e25df3-3707-05c8-8fa4-bd594f67b33e?t=1737459371919",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "72496b16818d2be759970469",
-      "title": "LIST OF CANDIDATES SHORTLISTED FOR INTERVIEW - ASSISTANT MANAGER (ENGINEER – CIVIL)",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28CIVIL%29_shortlisted_for_inteview.pdf/ad3e3bf8-36d5-c111-0e34-2baa38d5f9e5?t=1742217223977",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "d80b1b7e6345487e528168aa",
-      "title": "LIST OF CANDIDATES SHORTLISTED FOR INTERVIEW - ASSISTANT MANAGER (ENGINEER – ELECTRICAL)",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28ELECT%29_shortlisted_for_inteview.pdf/5da53312-b76f-4489-8db1-c1abbbe9bc83?t=1742217241519",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "65b8cfb4b716c5572b401f09",
-      "title": "INTERVIEW SCHEDULE - ASSISTANT MANAGER (ENGINEER – CIVIL) & ASSISTANT MANAGER (ENGINEER – ELECTRICAL)",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_INT_SCH_civil_elect.pdf/6f6ccba3-354c-dc69-447c-6a54c92ec974?t=1742300457639",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
-      "id": "b4690d585229f5e42d9fb714",
-      "title": "FINAL RESULT - ASSISTANT MANAGER (ENGINEER – FIRE)",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28FIRE%29_SELECT_LIST+%281%29.pdf/e2b229a7-e26c-1d87-9502-2581e0dc5f60?t=1742036294874",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
-    },
-    {
       "id": "43673fb6ec3e98272c2d75ee",
       "title": "ASSISTANT MANAGER (SYSTEMS) – CANDIDATES PROVISIONALLY SHORTLISTED FOR INTERVIEW",
       "category": "Results",
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/26122024_SCO_15_AM_RESULT-15+FORMAT.pdf/20ae82d5-3a2b-258d-ece7-a6c8d75a92b0?t=1735200671062",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
       "id": "3b8e79777ea090fda7565cc1",
@@ -138,7 +58,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/07012025_SCO_15_DM_InformationSecurity+_INT_SCH.pdf/114bdcea-eddb-9f2a-1183-f2ebe5f53b8a?t=1736230555086",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
       "id": "b352a25665be9f83b8cac19d",
@@ -147,7 +68,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_Prj_mgmt_delivery_INT_SCH.pdf/feb2e430-6639-bf2a-0dc3-0e9d7b84bead?t=1739282498724",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
       "id": "f3e4d05e6a27b9da01cbbf0a",
@@ -156,7 +78,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_NETWORKING+OPERATIONS_INT_SCH.pdf/9fc37838-4b72-9f03-4b31-cf2b2c2e7f8d?t=1739282533497",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
       "id": "565c7de30d3606ff82dba013",
@@ -165,7 +88,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_Infra_support_INT_SCH.pdf/d6b070b1-cfe8-11bd-129f-e0a5450e044d?t=1739282933810",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
       "id": "c8de11bb963ed6a0d789cf7f",
@@ -174,25 +98,98 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_IT_ARCHITECT_INT_SCH.pdf/651f6f35-d8eb-bb5d-2574-1579257516dd?t=1739282963601",
-      "checkedAt": "2026-12-10T07:57:47.108Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.243Z"
     },
     {
-      "id": "3ff7183dce98772c4a8f594b",
-      "title": "ASSISTANT VICE PRESIDENT (IS AUDIT) - INTERVIEW SCHEDULE",
+      "id": "a233a38c09e6c0bdbfc666ae",
+      "title": "REVISED INTERVIEW SCHEDULE - CENTRAL RESEARCH TEAM (PRODUCT LEAD),REGIONAL HEAD,RELATIONSHIP MANAGER TEAM LEAD",
       "category": "Exam Dates",
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_AVP.pdf/2101c027-92c2-f0b8-1dd4-c9a7663f54e0?t=1760593557860",
-      "checkedAt": "2026-12-10T07:57:47.106Z"
+      "url": "https://sbi.bank.in/documents/77530/43947057/16012025_SCO_20_AM_INT_SCH_3Post+-+Revised.pdf/f463bc15-a27b-5757-6550-a8548953c705?t=1737011779449",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
     },
     {
-      "id": "5e5e39c73c79e61a89779b69",
-      "title": "GENERAL MANAGER (IS AUDIT) - INTERVIEW SCHEDULE",
+      "id": "db7ce7fadb06e6127f8b1fa3",
+      "title": "FINAL RESULT - CENTRAL RESEARCH TEAM (PRODUCT LEAD)",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_CRT%28PL%29.pdf/5a33fdf4-0df0-21aa-f3fe-24d8cfa69b87?t=1742209528724",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "4ffdcd592dea528bd0894950",
+      "title": "FINAL RESULT - RELATIONSHIP MANAGER TEAM LEAD",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RMTL.pdf/0a36c011-1764-66ec-9a21-3f1fd9b930df?t=1742209554741",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "53e807e6941d7b3957c0b4d4",
+      "title": "FINAL RESULT – REGIONAL HEAD",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RH.pdf/522bcb95-fe26-8490-2cdf-187c552ee4d2?t=1742537629913",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "9e17fb6ba38ca76d19155f67",
+      "title": "ASSISTANT MANAGER (ENGINEER – FIRE) - INTERVIEW SCHEDULE",
       "category": "Exam Dates",
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_GM%28IS+AUDIT%29.pdf/48e926a3-5a35-1f17-3962-91acb2ca49c7?t=1760790294429",
-      "checkedAt": "2026-12-10T07:57:47.106Z"
+      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_FIRE_INT_SCH_Revised.pdf/83e25df3-3707-05c8-8fa4-bd594f67b33e?t=1737459371919",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "72496b16818d2be759970469",
+      "title": "LIST OF CANDIDATES SHORTLISTED FOR INTERVIEW - ASSISTANT MANAGER (ENGINEER – CIVIL)",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28CIVIL%29_shortlisted_for_inteview.pdf/ad3e3bf8-36d5-c111-0e34-2baa38d5f9e5?t=1742217223977",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "d80b1b7e6345487e528168aa",
+      "title": "LIST OF CANDIDATES SHORTLISTED FOR INTERVIEW - ASSISTANT MANAGER (ENGINEER – ELECTRICAL)",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28ELECT%29_shortlisted_for_inteview.pdf/5da53312-b76f-4489-8db1-c1abbbe9bc83?t=1742217241519",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "65b8cfb4b716c5572b401f09",
+      "title": "INTERVIEW SCHEDULE - ASSISTANT MANAGER (ENGINEER – CIVIL) & ASSISTANT MANAGER (ENGINEER – ELECTRICAL)",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_INT_SCH_civil_elect.pdf/6f6ccba3-354c-dc69-447c-6a54c92ec974?t=1742300457639",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
+    },
+    {
+      "id": "b4690d585229f5e42d9fb714",
+      "title": "FINAL RESULT - ASSISTANT MANAGER (ENGINEER – FIRE)",
+      "category": "Results",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28FIRE%29_SELECT_LIST+%281%29.pdf/e2b229a7-e26c-1d87-9502-2581e0dc5f60?t=1742036294874",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.242Z"
     },
     {
       "id": "245da9ba4cd8f0236af06a26",
@@ -201,7 +198,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_33_INT_SCH.pdf/7ea6b29e-2bac-6948-3996-82a8f15bcf38?t=1747129639492",
-      "checkedAt": "2026-12-10T07:57:47.106Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.241Z"
     },
     {
       "id": "110a6a40f10a4e17941262fc",
@@ -210,7 +208,28 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_33_INT_SCH+-+TEGSVI.pdf/74f57628-3ebe-360a-889b-d1896eb3003e?t=1747652816787",
-      "checkedAt": "2026-12-10T07:57:47.106Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.241Z"
+    },
+    {
+      "id": "3ff7183dce98772c4a8f594b",
+      "title": "ASSISTANT VICE PRESIDENT (IS AUDIT) - INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_AVP.pdf/2101c027-92c2-f0b8-1dd4-c9a7663f54e0?t=1760593557860",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.240Z"
+    },
+    {
+      "id": "5e5e39c73c79e61a89779b69",
+      "title": "GENERAL MANAGER (IS AUDIT) - INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_GM%28IS+AUDIT%29.pdf/48e926a3-5a35-1f17-3962-91acb2ca49c7?t=1760790294429",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.240Z"
     },
     {
       "id": "b68137576da6a86266efb07d",
@@ -219,7 +238,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_17_INT_SCH+-+VP.pdf/a43b21f2-1ddf-da8f-cc5e-73f82135e1d6?t=1770210833809",
-      "checkedAt": "2026-12-10T07:57:47.105Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.238Z"
     },
     {
       "id": "4624792da82899a3c64fe611",
@@ -228,7 +248,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_17_INT_SCH_AVP.pdf/68fa3771-d11a-ea1b-c0fb-665c80052fb2?t=1770210852670",
-      "checkedAt": "2026-12-10T07:57:47.105Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.238Z"
     },
     {
       "id": "571c587b261857d1fddd3e9f",
@@ -237,25 +258,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/87413/12022026_SCO_17_INT_SCH+-REVISED_1.pdf/5dd2f70f-4580-5b2f-3c2d-56e5c41f74dc?t=1770901071954",
-      "checkedAt": "2026-12-10T07:57:47.105Z"
-    },
-    {
-      "id": "6b4bb0864740fc084d770afd",
-      "title": "PRELIMINARY EXAMINATION RESULT",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/SBIPO2026-Prelims-WTRESULT-15_columns.pdf",
-      "checkedAt": "2026-12-10T07:57:47.103Z"
-    },
-    {
-      "id": "6ba8bc39d583e93a24298fb4",
-      "title": "MAIN EXAMINATION RESULT",
-      "category": "Results",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
-      "checkedAt": "2026-12-10T07:57:47.103Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.238Z"
     },
     {
       "id": "d90d77e742545d5b584aaf26",
@@ -264,7 +268,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/13052026_SCO_01_INT_SCH.pdf/1f5c7634-a558-0f1e-57c8-1d6425e42753?t=1778678836017",
-      "checkedAt": "2026-12-10T07:57:47.103Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.237Z"
     },
     {
       "id": "1a6f27fa99b6004cb030441b",
@@ -273,7 +278,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/08052026_SCO_25_INT_SCH.pdf/57f106db-856d-3337-0587-ad5427fbae0f?t=1778224795950",
-      "checkedAt": "2026-12-10T07:57:47.103Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.237Z"
     },
     {
       "id": "7727b922bae4511beb8b45f2",
@@ -282,52 +288,28 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/13042026_SCO_24_INT_SCH.pdf/2bc546a9-98cb-e1ce-8e98-e74bf24991fa?t=1776059673979",
-      "checkedAt": "2026-12-10T07:57:47.103Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.237Z"
     },
     {
-      "id": "117426948bd8f652404f3add",
-      "title": "DEPUTY MANAGER (AI SPECIALISTS) - INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
+      "id": "6b4bb0864740fc084d770afd",
+      "title": "PRELIMINARY EXAMINATION RESULT",
+      "category": "Results",
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/57941334/18112026_SCO_11_INT_SCH.pdf/855e83b5-7c8a-3253-7996-57d3085d26e5?t=1795003900788",
-      "checkedAt": "2026-12-10T07:57:47.102Z"
+      "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/SBIPO2026-Prelims-WTRESULT-15_columns.pdf",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.236Z"
     },
     {
-      "id": "fd7fe2ff40d7a9103b0018f9",
-      "title": "ASSISTANT MANAGER (LAW)-JMGS-I - INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
+      "id": "6ba8bc39d583e93a24298fb4",
+      "title": "MAIN EXAMINATION RESULT",
+      "category": "Results",
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_AM.pdf/9212c674-a64a-ed85-f6a9-43b8ab4c7355?t=1793019403534",
-      "checkedAt": "2026-12-10T07:57:47.102Z"
-    },
-    {
-      "id": "a0750d257c6ba1bfe3df81e3",
-      "title": "DEPUTY MANAGER (LAW)-MMGS-II - INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_DM.pdf/c561966e-48f9-19c2-c81c-b44753c0eaae?t=1793019436923",
-      "checkedAt": "2026-12-10T07:57:47.102Z"
-    },
-    {
-      "id": "169d4163d91290fc4e5041c8",
-      "title": "GM & CHIEF AI OFFICER – INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/57941334/01122026_SCO_30_INT_SCH_GM+AI.pdf/49cbfade-c58e-82bf-ada9-9ed6a7ff3675?t=1796104653682",
-      "checkedAt": "2026-12-10T07:57:47.101Z"
-    },
-    {
-      "id": "b3219fac8625f12133eca66d",
-      "title": "ZONAL HEAD (RETAIL) – INTERVIEW SCHEDULE",
-      "category": "Exam Dates",
-      "source": "State Bank of India (SBI)",
-      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
-      "url": "https://sbi.bank.in/documents/77530/57941334/06112026_SCO_23_INT_SCH_ZH.pdf/8f9a4e60-78d3-597f-7c20-6c2b09db2142?t=1793962103821",
-      "checkedAt": "2026-12-10T07:57:47.101Z"
+      "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.236Z"
     },
     {
       "id": "79e4d4db82e1dda0543fbb58",
@@ -336,7 +318,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_IS.pdf/bf6e5670-0e8b-0bac-074d-c59346695fd4?t=1796391920091",
-      "checkedAt": "2026-12-10T07:57:47.101Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
     },
     {
       "id": "b4e0f1e8e795f7cd515f048a",
@@ -345,7 +328,8 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_IO.pdf/a5c03069-98f4-1af1-10aa-f616e1cbffb5?t=1796391943934",
-      "checkedAt": "2026-12-10T07:57:47.101Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
     },
     {
       "id": "1a680ddd2013a44cad63d53c",
@@ -354,7 +338,58 @@
       "source": "State Bank of India (SBI)",
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_RH.pdf/9b3d472f-1885-0cd4-fd32-7005da82729d?t=1796391966381",
-      "checkedAt": "2026-12-10T07:57:47.101Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
+    },
+    {
+      "id": "117426948bd8f652404f3add",
+      "title": "DEPUTY MANAGER (AI SPECIALISTS) - INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/57941334/18112026_SCO_11_INT_SCH.pdf/855e83b5-7c8a-3253-7996-57d3085d26e5?t=1795003900788",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
+    },
+    {
+      "id": "fd7fe2ff40d7a9103b0018f9",
+      "title": "ASSISTANT MANAGER (LAW)-JMGS-I - INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_AM.pdf/9212c674-a64a-ed85-f6a9-43b8ab4c7355?t=1793019403534",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
+    },
+    {
+      "id": "a0750d257c6ba1bfe3df81e3",
+      "title": "DEPUTY MANAGER (LAW)-MMGS-II - INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_DM.pdf/c561966e-48f9-19c2-c81c-b44753c0eaae?t=1793019436923",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.235Z"
+    },
+    {
+      "id": "169d4163d91290fc4e5041c8",
+      "title": "GM & CHIEF AI OFFICER – INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/57941334/01122026_SCO_30_INT_SCH_GM+AI.pdf/49cbfade-c58e-82bf-ada9-9ed6a7ff3675?t=1796104653682",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.234Z"
+    },
+    {
+      "id": "b3219fac8625f12133eca66d",
+      "title": "ZONAL HEAD (RETAIL) – INTERVIEW SCHEDULE",
+      "category": "Exam Dates",
+      "source": "State Bank of India (SBI)",
+      "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
+      "url": "https://sbi.bank.in/documents/77530/57941334/06112026_SCO_23_INT_SCH_ZH.pdf/8f9a4e60-78d3-597f-7c20-6c2b09db2142?t=1793962103821",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:24.234Z"
     },
     {
       "id": "e94f3cd13e5106aaefb74c58",
@@ -363,7 +398,8 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/crp-updates/",
       "url": "https://ibpsreg.ibps.in/crpspxvimy26/rstfa_dece26/login.php?appid=1bd91b91e0149ce2829532bed6e2e499",
-      "checkedAt": "2026-12-10T07:57:43.448Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.855Z"
     },
     {
       "id": "3cb21f9b0e1d1157f9cbe53c",
@@ -372,7 +408,8 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/crp-updates/",
       "url": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
-      "checkedAt": "2026-12-10T07:57:43.448Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.855Z"
     },
     {
       "id": "c8bb04914f2ad253d6e29de6",
@@ -381,7 +418,8 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/crp-updates/",
       "url": "https://ibpsreg.ibps.in/crppoxvijun26/intcla_nove26/login.php?appid=df2c4d47a33e8a7ef438c4057fe33cc1",
-      "checkedAt": "2026-12-10T07:57:43.448Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.855Z"
     },
     {
       "id": "faf4f96f490b5bb08b7713db",
@@ -390,7 +428,8 @@
       "source": "Institute of Banking Personnel Selection (IBPS)",
       "sourceUrl": "https://www.ibps.in/crp-updates/",
       "url": "https://www.ibps.in/index.php/rural-bank-xv/",
-      "checkedAt": "2026-12-10T07:57:43.448Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.855Z"
     },
     {
       "id": "ba30e0015c271406339af738",
@@ -399,7 +438,8 @@
       "source": "Odisha Public Service Commission (OPSC)",
       "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
       "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=VO/uz97buK3DBoFIVkTEOw==",
-      "checkedAt": "2026-12-10T07:57:43.268Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.399Z"
     },
     {
       "id": "aaba91ca9f60cc50ab4c41a5",
@@ -408,25 +448,8 @@
       "source": "Odisha Public Service Commission (OPSC)",
       "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
       "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=5b9HSNplj2JDUafP+k7rrg==",
-      "checkedAt": "2026-12-10T07:57:43.268Z"
-    },
-    {
-      "id": "69942e94d0c52c1c87bb2334",
-      "title": "Past papers and answer keys",
-      "category": "Answer Key",
-      "source": "National Testing Agency (NTA)",
-      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
-      "url": "https://www.nta.gov.in/documents/?type=answer-key",
-      "checkedAt": "2026-12-10T07:57:42.288Z"
-    },
-    {
-      "id": "0dc5671a8dd914366710f765",
-      "title": "Syllabus and marking scheme",
-      "category": "Syllabus",
-      "source": "National Testing Agency (NTA)",
-      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
-      "url": "https://www.nta.gov.in/documents/?type=syllabus",
-      "checkedAt": "2026-12-10T07:57:42.288Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:23.399Z"
     },
     {
       "id": "3880b2a8e1b826038c359e33",
@@ -435,7 +458,8 @@
       "source": "Union Public Service Commission (UPSC)",
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/interview-schedules/",
-      "checkedAt": "2026-12-10T07:57:42.043Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.182Z"
     },
     {
       "id": "3dbc002888455dd86acafc0f",
@@ -444,7 +468,8 @@
       "source": "Union Public Service Commission (UPSC)",
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/status-of-recruitment-cases-advertisement-wise/interview-schedules/",
-      "checkedAt": "2026-12-10T07:57:42.043Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.182Z"
     },
     {
       "id": "8d95764b5d1b09302fcf244d",
@@ -453,7 +478,8 @@
       "source": "Union Public Service Commission (UPSC)",
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/recruitment-tests/result-details/",
-      "checkedAt": "2026-12-10T07:57:42.043Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.182Z"
     },
     {
       "id": "7b0b057e2636b7ae65ab15c2",
@@ -462,7 +488,8 @@
       "source": "Union Public Service Commission (UPSC)",
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/recruitment-tests/provisional-answer-key/",
-      "checkedAt": "2026-12-10T07:57:42.043Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.182Z"
     },
     {
       "id": "4f3bad047c443d97b0538235",
@@ -471,7 +498,30 @@
       "source": "Union Public Service Commission (UPSC)",
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/examination-calendar/",
-      "checkedAt": "2026-12-10T07:57:42.042Z"
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.181Z"
+    },
+    {
+      "id": "69942e94d0c52c1c87bb2334",
+      "title": "Past papers and answer keys",
+      "category": "Answer Key",
+      "source": "National Testing Agency (NTA)",
+      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
+      "url": "https://www.nta.gov.in/documents/?type=answer-key",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.166Z"
+    },
+    {
+      "id": "0dc5671a8dd914366710f765",
+      "title": "Syllabus and marking scheme",
+      "category": "Syllabus",
+      "source": "National Testing Agency (NTA)",
+      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
+      "url": "https://www.nta.gov.in/documents/?type=syllabus",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T10:30:22.166Z"
     }
-  ]
+  ],
+  "archivedItems": [],
+  "archivedCount": 0
 }
