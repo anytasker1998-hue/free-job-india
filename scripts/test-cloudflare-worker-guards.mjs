@@ -531,6 +531,18 @@ assert.match(frontend, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.
 assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
 console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
 assert.match(frontend, /localStorage\.getItem\('fji_seen_exam_'\+usageKey\)/, "Each exam/subject must restore its own seen-question history");
+assert.ok(frontend.includes('answers[idx]=Number(r.value);drawPalette();'), "Selecting an answer must save it against the current question and refresh the palette");
+assert.ok(frontend.includes("answers[idx]===j?'checked':''"), "Returning to a question must restore its previously selected answer");
+assert.ok(frontend.includes("marked[idx]=!marked[idx];drawPalette();"), "Review marking must toggle and refresh the question palette");
+assert.ok(frontend.includes("(marked[i]?'review':'')"), "Marked-for-review status must be visible in the question palette");
+assert.ok(frontend.includes("answers.filter((v,i)=>v===paper[i].a).length"), "Result calculation must count correct answers against the randomized answer key");
+assert.ok(frontend.includes("answers.filter((v,i)=>v!==null&&v!==paper[i].a).length"), "Result calculation must count only attempted incorrect answers");
+assert.ok(frontend.includes("blank=paper.length-right-wrong"), "Result calculation must count unanswered questions separately");
+assert.ok(frontend.includes("score=right*marksPerQuestion-penalty"), "Final score must apply the exam's negative-marking penalty");
+assert.ok(frontend.includes("if(left===0)finish(true)"), "Timer expiry must automatically submit and calculate the result");
+assert.ok(frontend.includes("data-review-correct"), "Result review must distinguish correct answers from wrong or unanswered ones");
+assert.ok(frontend.includes("q.o[q.a]"), "Result review must show the correct option after options are shuffled");
+console.log("PASS: mock exam answer saving, review palette, scoring, auto-submit and answer review are covered");
 assert.ok(frontend.includes("const priorOptions=key.slice(prefix.length).split('|').map(x=>x.trim().toLowerCase()).sort();"), "Legacy question history migration must parse the saved option set");
 assert.ok(frontend.includes("return priorOptions.length===currentOptions.length&&priorOptions.every((option,i)=>option===currentOptions[i]);"), "Legacy history must match all options, not only repeated question wording");
 
