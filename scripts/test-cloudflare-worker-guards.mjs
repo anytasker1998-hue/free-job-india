@@ -771,6 +771,18 @@ assert.match(frontend, /<div class="language" aria-label="Choose language">/,
   "Language controls must have an accessible group label");
 console.log("PASS: keyboard skip link, visible focus, reduced-motion support and mobile touch targets");
 
+const generatedJobPageMarkup = seoGenerator.slice(seoGenerator.indexOf("const html = `"), seoGenerator.indexOf("${schemaAllowed ?", seoGenerator.indexOf("const html = `")));
+assert.match(generatedJobPageMarkup, /class="skip-to-content" href="#main-content"/,
+  "Generated SEO job pages must include a keyboard skip link");
+assert.match(generatedJobPageMarkup, /<main id="main-content" class="wrap" tabindex="-1">/,
+  "Generated SEO job pages must provide a focusable main landmark");
+assert.match(generatedJobPageMarkup, /\.skip-to-content:focus\{top:8px\}/,
+  "Generated SEO job-page skip link must become visible on focus");
+assert.match(generatedJobPageMarkup, /:focus-visible\{outline:3px solid #[0-9a-f]{6}!important/,
+  "Generated SEO job pages must provide visible keyboard focus");
+console.log("PASS: generated SEO job pages include skip navigation and visible keyboard focus");
+
+
 } finally {
   globalThis.fetch = originalFetch;
 }
