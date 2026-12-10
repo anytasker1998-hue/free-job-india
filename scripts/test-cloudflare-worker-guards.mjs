@@ -58,6 +58,26 @@ assert.match(seoGenerator, /Keep canonical job detail pages discoverable as arch
   "Canonical expired job pages should remain discoverable as archive references");
 console.log("PASS: expired job pages suppress Apply links and JobPosting schema while remaining useful archive pages");
 
+// Static SEO-page integrity regression checks.
+assert.match(seoGenerator, /function esc\(v = ""\)[\s\S]*?["']<["']:\s*["']&lt;["']/,
+  "SEO page output must HTML-escape untrusted job fields");
+assert.match(seoGenerator, /function safeApply\(value\)[\s\S]*?\["http:", "https:"\]/,
+  "SEO page Apply links must allow only HTTP and HTTPS protocols");
+assert.match(seoGenerator, /const entries = Object\.entries\(jobs\)\.filter\(\(\[id, job\]\) =>[\s\S]*?\^\[A-Za-z0-9_-\]\+\$[\s\S]*?!Array\.isArray\(job\)/,
+  "SEO generation must accept only safe Firebase IDs and plain job objects");
+assert.match(seoGenerator, /duplicateOfById\.set\(id, SITE \+ "jobs\/" \+ encodeURIComponent\(originalId\) \+ "\/"\)/,
+  "Duplicate recruitment records must point to the original canonical job URL");
+assert.match(seoGenerator, /"noindex,follow" : "index,follow,max-image-preview:large"/,
+  "Duplicate SEO pages must be noindex while canonical pages remain indexable");
+assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\)\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
+  "Only canonical job URLs may enter the jobs sitemap");
+assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc><lastmod>\$\{x\.lastmod\}<\/lastmod><\/url>/,
+  "Generated job sitemap entries must include escaped URLs and lastmod dates");
+assert.match(seoGenerator, /if \(!entries\.length\) throw new Error/,
+  "SEO generation must refuse to replace the sitemap when no valid approved jobs are returned");
+console.log("PASS: SEO job pages escape job content, validate links and IDs, de-duplicate canonicals and protect sitemap output");
+
+
 
 
 // Static authorization regression checks for Admin UI actions.
