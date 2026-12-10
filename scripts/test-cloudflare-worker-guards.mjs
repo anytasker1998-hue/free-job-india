@@ -510,7 +510,7 @@ for (const match of examQuestions) {
 }
 console.log("PASS: 839 unique bilingual questions have four options, valid answer indexes, and explanations");
 assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.indexOf("const sscCglQuestions=")).match(/\{q:/g)||[]).length,149,"Odisha CT/D.El.Ed bank should contain 149 questions after the 42-question expansion");
-for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp("practiceSection:.*"+subject),"Odisha CT bank must include the "+subject+" subject category");
+for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp('practiceSection:"'+subject+'"'),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 149 questions across seven practice subjects");
 
 assert.match(frontend, /id="examState"/, "Mock exam must offer a state selector");
