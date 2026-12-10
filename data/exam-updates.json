@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:24:19.197Z",
+  "generatedAt": "2026-12-10T11:25:46.956Z",
   "note": "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
   "sources": [
     {
@@ -42,46 +42,6 @@
   "errors": [],
   "items": [
     {
-      "id": "e94f3cd13e5106aaefb74c58",
-      "title": "08 Dec 26 Result Status of Online Main Examination for CRP-SPL-XVI",
-      "category": "Results",
-      "source": "Institute of Banking Personnel Selection (IBPS)",
-      "sourceUrl": "https://www.ibps.in/crp-updates/",
-      "url": "https://ibpsreg.ibps.in/crpspxvimy26/rstfa_dece26/login.php?appid=1bd91b91e0149ce2829532bed6e2e499",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.314Z"
-    },
-    {
-      "id": "3cb21f9b0e1d1157f9cbe53c",
-      "title": "03 Dec 26 Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
-      "category": "Results",
-      "source": "Institute of Banking Personnel Selection (IBPS)",
-      "sourceUrl": "https://www.ibps.in/crp-updates/",
-      "url": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.314Z"
-    },
-    {
-      "id": "c8bb04914f2ad253d6e29de6",
-      "title": "02 Dec 26 Interview Call Letter for CRP-PO/MTs-XVI",
-      "category": "Admit Card",
-      "source": "Institute of Banking Personnel Selection (IBPS)",
-      "sourceUrl": "https://www.ibps.in/crp-updates/",
-      "url": "https://ibpsreg.ibps.in/crppoxvijun26/intcla_nove26/login.php?appid=df2c4d47a33e8a7ef438c4057fe33cc1",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.314Z"
-    },
-    {
-      "id": "faf4f96f490b5bb08b7713db",
-      "title": "28 Nov 26 Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
-      "category": "Admit Card",
-      "source": "Institute of Banking Personnel Selection (IBPS)",
-      "sourceUrl": "https://www.ibps.in/crp-updates/",
-      "url": "https://www.ibps.in/index.php/rural-bank-xv/",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.314Z"
-    },
-    {
       "id": "6b4bb0864740fc084d770afd",
       "title": "SBI PO 2026 Preliminary Examination Result (official PDF)",
       "category": "Results",
@@ -89,7 +49,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/SBIPO2026-Prelims-WTRESULT-15_columns.pdf",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.269Z"
+      "checkedAt": "2026-12-10T11:25:36.367Z"
     },
     {
       "id": "6ba8bc39d583e93a24298fb4",
@@ -99,7 +59,47 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:18.269Z"
+      "checkedAt": "2026-12-10T11:25:36.367Z"
+    },
+    {
+      "id": "e94f3cd13e5106aaefb74c58",
+      "title": "08 Dec 26 Result Status of Online Main Examination for CRP-SPL-XVI",
+      "category": "Results",
+      "source": "Institute of Banking Personnel Selection (IBPS)",
+      "sourceUrl": "https://www.ibps.in/crp-updates/",
+      "url": "https://ibpsreg.ibps.in/crpspxvimy26/rstfa_dece26/login.php?appid=1bd91b91e0149ce2829532bed6e2e499",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:35.394Z"
+    },
+    {
+      "id": "3cb21f9b0e1d1157f9cbe53c",
+      "title": "03 Dec 26 Link for uploading Documents by the Provisionally Shortlisted Candidates for Interview of CRP-PO/MTs-XVI",
+      "category": "Results",
+      "source": "Institute of Banking Personnel Selection (IBPS)",
+      "sourceUrl": "https://www.ibps.in/crp-updates/",
+      "url": "https://ibpsreg.ibps.in/crppoxvijun26/docupload26",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:35.394Z"
+    },
+    {
+      "id": "c8bb04914f2ad253d6e29de6",
+      "title": "02 Dec 26 Interview Call Letter for CRP-PO/MTs-XVI",
+      "category": "Admit Card",
+      "source": "Institute of Banking Personnel Selection (IBPS)",
+      "sourceUrl": "https://www.ibps.in/crp-updates/",
+      "url": "https://ibpsreg.ibps.in/crppoxvijun26/intcla_nove26/login.php?appid=df2c4d47a33e8a7ef438c4057fe33cc1",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:35.394Z"
+    },
+    {
+      "id": "faf4f96f490b5bb08b7713db",
+      "title": "28 Nov 26 Online Preliminary Exam Call Letter for CRP-RRBs-XV- Office Assistant (Multipurpose)",
+      "category": "Admit Card",
+      "source": "Institute of Banking Personnel Selection (IBPS)",
+      "sourceUrl": "https://www.ibps.in/crp-updates/",
+      "url": "https://www.ibps.in/index.php/rural-bank-xv/",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:35.394Z"
     },
     {
       "id": "ba30e0015c271406339af738",
@@ -109,7 +109,7 @@
       "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
       "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=VO/uz97buK3DBoFIVkTEOw==",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:17.827Z"
+      "checkedAt": "2026-12-10T11:25:35.055Z"
     },
     {
       "id": "aaba91ca9f60cc50ab4c41a5",
@@ -119,17 +119,7 @@
       "sourceUrl": "https://opsc.gov.in/Public/OPSC/Default.aspx",
       "url": "https://opsc.gov.in/Public/Pages/View_Content.aspx?id=5b9HSNplj2JDUafP+k7rrg==",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:17.827Z"
-    },
-    {
-      "id": "69942e94d0c52c1c87bb2334",
-      "title": "NTA official previous papers and answer-key listing",
-      "category": "Answer Key",
-      "source": "National Testing Agency (NTA)",
-      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
-      "url": "https://www.nta.gov.in/documents/?type=answer-key",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.831Z"
+      "checkedAt": "2026-12-10T11:25:35.055Z"
     },
     {
       "id": "0dc5671a8dd914366710f765",
@@ -139,27 +129,17 @@
       "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
       "url": "https://www.nta.gov.in/documents/?type=syllabus",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.831Z"
+      "checkedAt": "2026-12-10T11:25:33.793Z"
     },
     {
-      "id": "3880b2a8e1b826038c359e33",
-      "title": "UPSC lateral-recruitment interview schedule listing",
-      "category": "Exam Dates",
-      "source": "Union Public Service Commission (UPSC)",
-      "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
-      "url": "https://cms.upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/interview-schedules/",
+      "id": "69942e94d0c52c1c87bb2334",
+      "title": "NTA official previous papers and answer-key listing",
+      "category": "Answer Key",
+      "source": "National Testing Agency (NTA)",
+      "sourceUrl": "https://www.nta.gov.in/NoticeBoardArchive",
+      "url": "https://www.nta.gov.in/documents/?type=answer-key",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.701Z"
-    },
-    {
-      "id": "3dbc002888455dd86acafc0f",
-      "title": "UPSC recruitment-case interview schedule listing",
-      "category": "Exam Dates",
-      "source": "Union Public Service Commission (UPSC)",
-      "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
-      "url": "https://cms.upsc.gov.in/status-of-recruitment-cases-advertisement-wise/interview-schedules/",
-      "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.701Z"
+      "checkedAt": "2026-12-10T11:25:33.792Z"
     },
     {
       "id": "8d95764b5d1b09302fcf244d",
@@ -169,7 +149,7 @@
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/recruitment-tests/result-details/",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.701Z"
+      "checkedAt": "2026-12-10T11:25:33.535Z"
     },
     {
       "id": "7b0b057e2636b7ae65ab15c2",
@@ -179,7 +159,27 @@
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/recruitment-tests/provisional-answer-key/",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.701Z"
+      "checkedAt": "2026-12-10T11:25:33.535Z"
+    },
+    {
+      "id": "3880b2a8e1b826038c359e33",
+      "title": "UPSC lateral-recruitment interview schedule listing",
+      "category": "Exam Dates",
+      "source": "Union Public Service Commission (UPSC)",
+      "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
+      "url": "https://cms.upsc.gov.in/status-of-lateral-recruitment-cases-advertisement-wise/interview-schedules/",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:33.534Z"
+    },
+    {
+      "id": "3dbc002888455dd86acafc0f",
+      "title": "UPSC recruitment-case interview schedule listing",
+      "category": "Exam Dates",
+      "source": "Union Public Service Commission (UPSC)",
+      "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
+      "url": "https://cms.upsc.gov.in/status-of-recruitment-cases-advertisement-wise/interview-schedules/",
+      "sourceFileDate": null,
+      "checkedAt": "2026-12-10T11:25:33.534Z"
     },
     {
       "id": "4f3bad047c443d97b0538235",
@@ -189,7 +189,7 @@
       "sourceUrl": "https://cms.upsc.gov.in/active-examinations/",
       "url": "https://cms.upsc.gov.in/examination-calendar/",
       "sourceFileDate": null,
-      "checkedAt": "2026-12-10T11:24:16.700Z"
+      "checkedAt": "2026-12-10T11:25:33.533Z"
     },
     {
       "id": "1a680ddd2013a44cad63d53c",
@@ -199,7 +199,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_RH.pdf/9b3d472f-1885-0cd4-fd32-7005da82729d?t=1796391966381",
       "sourceFileDate": "2026-12-04T13:46:06.381Z",
-      "checkedAt": "2026-12-10T11:24:18.267Z"
+      "checkedAt": "2026-12-10T11:25:36.364Z"
     },
     {
       "id": "b4e0f1e8e795f7cd515f048a",
@@ -209,7 +209,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_IO.pdf/a5c03069-98f4-1af1-10aa-f616e1cbffb5?t=1796391943934",
       "sourceFileDate": "2026-12-04T13:45:43.934Z",
-      "checkedAt": "2026-12-10T11:24:18.267Z"
+      "checkedAt": "2026-12-10T11:25:36.364Z"
     },
     {
       "id": "79e4d4db82e1dda0543fbb58",
@@ -219,7 +219,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/04122026_SCO_23_INT_SCH_IS.pdf/bf6e5670-0e8b-0bac-074d-c59346695fd4?t=1796391920091",
       "sourceFileDate": "2026-12-04T13:45:20.091Z",
-      "checkedAt": "2026-12-10T11:24:18.267Z"
+      "checkedAt": "2026-12-10T11:25:36.364Z"
     },
     {
       "id": "169d4163d91290fc4e5041c8",
@@ -229,7 +229,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/01122026_SCO_30_INT_SCH_GM+AI.pdf/49cbfade-c58e-82bf-ada9-9ed6a7ff3675?t=1796104653682",
       "sourceFileDate": "2026-12-01T05:57:33.682Z",
-      "checkedAt": "2026-12-10T11:24:18.266Z"
+      "checkedAt": "2026-12-10T11:25:36.364Z"
     },
     {
       "id": "117426948bd8f652404f3add",
@@ -239,7 +239,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/18112026_SCO_11_INT_SCH.pdf/855e83b5-7c8a-3253-7996-57d3085d26e5?t=1795003900788",
       "sourceFileDate": "2026-11-18T12:11:40.788Z",
-      "checkedAt": "2026-12-10T11:24:18.268Z"
+      "checkedAt": "2026-12-10T11:25:36.366Z"
     },
     {
       "id": "b3219fac8625f12133eca66d",
@@ -249,7 +249,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/06112026_SCO_23_INT_SCH_ZH.pdf/8f9a4e60-78d3-597f-7c20-6c2b09db2142?t=1793962103821",
       "sourceFileDate": "2026-11-06T10:48:23.821Z",
-      "checkedAt": "2026-12-10T11:24:18.267Z"
+      "checkedAt": "2026-12-10T11:25:36.364Z"
     },
     {
       "id": "a0750d257c6ba1bfe3df81e3",
@@ -259,7 +259,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_DM.pdf/c561966e-48f9-19c2-c81c-b44753c0eaae?t=1793019436923",
       "sourceFileDate": "2026-10-26T12:57:16.923Z",
-      "checkedAt": "2026-12-10T11:24:18.268Z"
+      "checkedAt": "2026-12-10T11:25:36.366Z"
     },
     {
       "id": "fd7fe2ff40d7a9103b0018f9",
@@ -269,7 +269,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/26102026_SCO_02_INT_SCH_AM.pdf/9212c674-a64a-ed85-f6a9-43b8ab4c7355?t=1793019403534",
       "sourceFileDate": "2026-10-26T12:56:43.534Z",
-      "checkedAt": "2026-12-10T11:24:18.268Z"
+      "checkedAt": "2026-12-10T11:25:36.366Z"
     },
     {
       "id": "d90d77e742545d5b584aaf26",
@@ -279,7 +279,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/57941334/13052026_SCO_01_INT_SCH.pdf/1f5c7634-a558-0f1e-57c8-1d6425e42753?t=1778678836017",
       "sourceFileDate": "2026-05-13T13:27:16.017Z",
-      "checkedAt": "2026-12-10T11:24:18.270Z"
+      "checkedAt": "2026-12-10T11:25:36.368Z"
     },
     {
       "id": "1a6f27fa99b6004cb030441b",
@@ -289,7 +289,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/08052026_SCO_25_INT_SCH.pdf/57f106db-856d-3337-0587-ad5427fbae0f?t=1778224795950",
       "sourceFileDate": "2026-05-08T07:19:55.950Z",
-      "checkedAt": "2026-12-10T11:24:18.270Z"
+      "checkedAt": "2026-12-10T11:25:36.368Z"
     },
     {
       "id": "7727b922bae4511beb8b45f2",
@@ -299,7 +299,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/13042026_SCO_24_INT_SCH.pdf/2bc546a9-98cb-e1ce-8e98-e74bf24991fa?t=1776059673979",
       "sourceFileDate": "2026-04-13T05:54:33.979Z",
-      "checkedAt": "2026-12-10T11:24:18.271Z"
+      "checkedAt": "2026-12-10T11:25:36.368Z"
     },
     {
       "id": "571c587b261857d1fddd3e9f",
@@ -309,7 +309,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/87413/12022026_SCO_17_INT_SCH+-REVISED_1.pdf/5dd2f70f-4580-5b2f-3c2d-56e5c41f74dc?t=1770901071954",
       "sourceFileDate": "2026-02-12T12:57:51.954Z",
-      "checkedAt": "2026-12-10T11:24:18.272Z"
+      "checkedAt": "2026-12-10T11:25:36.370Z"
     },
     {
       "id": "4624792da82899a3c64fe611",
@@ -319,7 +319,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_17_INT_SCH_AVP.pdf/68fa3771-d11a-ea1b-c0fb-665c80052fb2?t=1770210852670",
       "sourceFileDate": "2026-02-04T13:14:12.670Z",
-      "checkedAt": "2026-12-10T11:24:18.272Z"
+      "checkedAt": "2026-12-10T11:25:36.370Z"
     },
     {
       "id": "b68137576da6a86266efb07d",
@@ -329,7 +329,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_17_INT_SCH+-+VP.pdf/a43b21f2-1ddf-da8f-cc5e-73f82135e1d6?t=1770210833809",
       "sourceFileDate": "2026-02-04T13:13:53.809Z",
-      "checkedAt": "2026-12-10T11:24:18.272Z"
+      "checkedAt": "2026-12-10T11:25:36.370Z"
     }
   ],
   "archivedItems": [
@@ -341,7 +341,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_GM%28IS+AUDIT%29.pdf/48e926a3-5a35-1f17-3962-91acb2ca49c7?t=1760790294429",
       "sourceFileDate": "2025-10-18T12:24:54.429Z",
-      "checkedAt": "2026-12-10T11:24:18.274Z"
+      "checkedAt": "2026-12-10T11:25:36.372Z"
     },
     {
       "id": "3ff7183dce98772c4a8f594b",
@@ -351,7 +351,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_05_INT_SCH_AVP.pdf/2101c027-92c2-f0b8-1dd4-c9a7663f54e0?t=1760593557860",
       "sourceFileDate": "2025-10-16T05:45:57.860Z",
-      "checkedAt": "2026-12-10T11:24:18.274Z"
+      "checkedAt": "2026-12-10T11:25:36.372Z"
     },
     {
       "id": "110a6a40f10a4e17941262fc",
@@ -361,7 +361,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_33_INT_SCH+-+TEGSVI.pdf/74f57628-3ebe-360a-889b-d1896eb3003e?t=1747652816787",
       "sourceFileDate": "2025-05-19T11:06:56.787Z",
-      "checkedAt": "2026-12-10T11:24:18.275Z"
+      "checkedAt": "2026-12-10T11:25:36.373Z"
     },
     {
       "id": "245da9ba4cd8f0236af06a26",
@@ -371,7 +371,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_33_INT_SCH.pdf/7ea6b29e-2bac-6948-3996-82a8f15bcf38?t=1747129639492",
       "sourceFileDate": "2025-05-13T09:47:19.492Z",
-      "checkedAt": "2026-12-10T11:24:18.275Z"
+      "checkedAt": "2026-12-10T11:25:36.373Z"
     },
     {
       "id": "92cb1fd712a61c18ef101908",
@@ -381,7 +381,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_15_DM_INFORMATION_SECURITY_SELECT_LIST.pdf/279a53d1-a08d-ba0d-17f9-4d0e33028469?t=1743510355443",
       "sourceFileDate": "2025-04-01T12:25:55.443Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     },
     {
       "id": "13243ba6e2ef542fb62d9c20",
@@ -391,7 +391,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_15_DM_IT_ARCHITECT_SELECT_LIST.pdf/4abf6691-1074-7e9e-79ac-b9f28183af20?t=1743510335923",
       "sourceFileDate": "2025-04-01T12:25:35.923Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     },
     {
       "id": "e74a2e13a5feb49b685e054e",
@@ -401,7 +401,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_15_DM_NETWORKING+OPERATIONS_SELECT_LIST.pdf/1e614c71-0c3e-5240-0d27-58f08a2bd060?t=1743510316413",
       "sourceFileDate": "2025-04-01T12:25:16.413Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     },
     {
       "id": "d21ca99c8552b4355e065b97",
@@ -411,7 +411,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_15_DM_IT_INFRA+SUPPORT-CLOUD_OPERATIONS_SELECT_LIST.pdf/358ab2bf-1083-1a64-19a1-7e557770ee08?t=1743510293099",
       "sourceFileDate": "2025-04-01T12:24:53.099Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     },
     {
       "id": "1f14458bce8846bf2a8dca3a",
@@ -421,7 +421,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/52947104/SCO_15_DM_IT_PROJECT+MANAGEMENT_SELECT_LIST.pdf/8fa60e04-fd2e-60e7-2267-318ce899e0fe?t=1743510260659",
       "sourceFileDate": "2025-04-01T12:24:20.659Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     },
     {
       "id": "53e807e6941d7b3957c0b4d4",
@@ -431,7 +431,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RH.pdf/522bcb95-fe26-8490-2cdf-187c552ee4d2?t=1742537629913",
       "sourceFileDate": "2025-03-21T06:13:49.913Z",
-      "checkedAt": "2026-12-10T11:24:18.277Z"
+      "checkedAt": "2026-12-10T11:25:36.375Z"
     },
     {
       "id": "65b8cfb4b716c5572b401f09",
@@ -441,7 +441,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_INT_SCH_civil_elect.pdf/6f6ccba3-354c-dc69-447c-6a54c92ec974?t=1742300457639",
       "sourceFileDate": "2025-03-18T12:20:57.639Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "d80b1b7e6345487e528168aa",
@@ -451,7 +451,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28ELECT%29_shortlisted_for_inteview.pdf/5da53312-b76f-4489-8db1-c1abbbe9bc83?t=1742217241519",
       "sourceFileDate": "2025-03-17T13:14:01.519Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "72496b16818d2be759970469",
@@ -461,7 +461,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28CIVIL%29_shortlisted_for_inteview.pdf/ad3e3bf8-36d5-c111-0e34-2baa38d5f9e5?t=1742217223977",
       "sourceFileDate": "2025-03-17T13:13:43.977Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "c49160fcf1598925ab803660",
@@ -471,7 +471,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_AM_FINAL_RESULT-15+FORMAT.pdf/c07e3d98-a582-e753-8ca3-c71175f321b3?t=1742211884164",
       "sourceFileDate": "2025-03-17T11:44:44.164Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "4ffdcd592dea528bd0894950",
@@ -481,7 +481,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_RMTL.pdf/0a36c011-1764-66ec-9a21-3f1fd9b930df?t=1742209554741",
       "sourceFileDate": "2025-03-17T11:05:54.741Z",
-      "checkedAt": "2026-12-10T11:24:18.277Z"
+      "checkedAt": "2026-12-10T11:25:36.375Z"
     },
     {
       "id": "db7ce7fadb06e6127f8b1fa3",
@@ -491,7 +491,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_20_SELECT_LIST_CRT%28PL%29.pdf/5a33fdf4-0df0-21aa-f3fe-24d8cfa69b87?t=1742209528724",
       "sourceFileDate": "2025-03-17T11:05:28.724Z",
-      "checkedAt": "2026-12-10T11:24:18.277Z"
+      "checkedAt": "2026-12-10T11:25:36.375Z"
     },
     {
       "id": "b4690d585229f5e42d9fb714",
@@ -501,7 +501,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/sco_18_AM%28FIRE%29_SELECT_LIST+%281%29.pdf/e2b229a7-e26c-1d87-9502-2581e0dc5f60?t=1742036294874",
       "sourceFileDate": "2025-03-15T10:58:14.874Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "c8de11bb963ed6a0d789cf7f",
@@ -511,7 +511,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_IT_ARCHITECT_INT_SCH.pdf/651f6f35-d8eb-bb5d-2574-1579257516dd?t=1739282963601",
       "sourceFileDate": "2025-02-11T14:09:23.601Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "565c7de30d3606ff82dba013",
@@ -521,7 +521,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_Infra_support_INT_SCH.pdf/d6b070b1-cfe8-11bd-129f-e0a5450e044d?t=1739282933810",
       "sourceFileDate": "2025-02-11T14:08:53.810Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "f3e4d05e6a27b9da01cbbf0a",
@@ -531,7 +531,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_NETWORKING+OPERATIONS_INT_SCH.pdf/9fc37838-4b72-9f03-4b31-cf2b2c2e7f8d?t=1739282533497",
       "sourceFileDate": "2025-02-11T14:02:13.497Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "b352a25665be9f83b8cac19d",
@@ -541,7 +541,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_15_DM_Prj_mgmt_delivery_INT_SCH.pdf/feb2e430-6639-bf2a-0dc3-0e9d7b84bead?t=1739282498724",
       "sourceFileDate": "2025-02-11T14:01:38.724Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "9e17fb6ba38ca76d19155f67",
@@ -551,7 +551,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/SCO_18_FIRE_INT_SCH_Revised.pdf/83e25df3-3707-05c8-8fa4-bd594f67b33e?t=1737459371919",
       "sourceFileDate": "2025-01-21T11:36:11.919Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "a233a38c09e6c0bdbfc666ae",
@@ -561,7 +561,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/16012025_SCO_20_AM_INT_SCH_3Post+-+Revised.pdf/f463bc15-a27b-5757-6550-a8548953c705?t=1737011779449",
       "sourceFileDate": "2025-01-16T07:16:19.449Z",
-      "checkedAt": "2026-12-10T11:24:18.277Z"
+      "checkedAt": "2026-12-10T11:25:36.375Z"
     },
     {
       "id": "3b8e79777ea090fda7565cc1",
@@ -571,7 +571,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/07012025_SCO_15_DM_InformationSecurity+_INT_SCH.pdf/114bdcea-eddb-9f2a-1183-f2ebe5f53b8a?t=1736230555086",
       "sourceFileDate": "2025-01-07T06:15:55.086Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "43673fb6ec3e98272c2d75ee",
@@ -581,7 +581,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/26122024_SCO_15_AM_RESULT-15+FORMAT.pdf/20ae82d5-3a2b-258d-ece7-a6c8d75a92b0?t=1735200671062",
       "sourceFileDate": "2024-12-26T08:11:11.062Z",
-      "checkedAt": "2026-12-10T11:24:18.278Z"
+      "checkedAt": "2026-12-10T11:25:36.376Z"
     },
     {
       "id": "59c1685b02cb7bd293f0caad",
@@ -591,7 +591,7 @@
       "sourceUrl": "https://sbi.bank.in/web/careers/current-Openings",
       "url": "https://sbi.bank.in/documents/77530/43947057/291024-SCO_14_INT_SCH_Revised.pdf/c6aa0218-4172-5b97-91b7-dc8f64dfe6b9?t=1730187566436",
       "sourceFileDate": "2024-10-29T07:39:26.436Z",
-      "checkedAt": "2026-12-10T11:24:18.279Z"
+      "checkedAt": "2026-12-10T11:25:36.377Z"
     }
   ],
   "archivedCount": 26
