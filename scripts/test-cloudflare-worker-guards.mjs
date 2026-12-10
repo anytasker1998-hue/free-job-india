@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -30,6 +30,49 @@ for (const location of sitemapLocations) {
     `Child sitemap XML must have a recognized root and closing tag: ${relativePath}`);
 }
 console.log(`PASS: sitemap index references ${sitemapLocations.length} existing child sitemaps on the canonical site origin`);
+
+// Every generated job sitemap URL must resolve to an existing, indexable page
+// whose canonical URL is exactly the URL advertised to search engines.
+const jobsSitemap = readFileSync(resolve(root, "jobs-sitemap.xml"), "utf8");
+assert.match(jobsSitemap, /<urlset[\\s\\S]*<\\/urlset>/,
+  "Generated job sitemap must be a valid URL set");
+const jobLocations = jobsSitemap.split("<loc>").slice(1).map(part => part.split("</loc>")[0]);
+assert.ok(jobLocations.length > 0, "Generated job sitemap must contain canonical job URLs");
+const sitemapJobPaths = new Set();
+for (const location of jobLocations) {
+  const url = new URL(location);
+  assert.equal(url.origin, "https://anytasker1998-hue.github.io",
+    "Job sitemap URLs must use the canonical GitHub Pages origin");
+  const prefix = "/free-job-india/jobs/";
+  assert.ok(url.pathname.startsWith(prefix), "Job sitemap URL must stay under /jobs/");
+  const relative = url.pathname.slice("/free-job-india/".length);
+  const pagePath = resolve(root, relative, "index.html");
+  assert.ok(existsSync(pagePath), `Job sitemap page is missing: ${relative}`);
+  const page = readFileSync(pagePath, "utf8");
+  assert.ok(page.includes(`<link rel="canonical" href="${location}">`),
+    `Job page canonical URL must match its sitemap URL: ${location}`);
+  assert.doesNotMatch(page, /<meta name="robots" content="noindex,follow">/,
+    `Noindex job pages must not appear in the jobs sitemap: ${location}`);
+  sitemapJobPaths.add(relative);
+}
+function findJobPages(directory) {
+  return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
+    const full = resolve(directory, entry.name);
+    if (entry.isDirectory()) return findJobPages(full);
+    return entry.isFile() && entry.name === "index.html" ? [full] : [];
+  });
+}
+const generatedJobPages = findJobPages(resolve(root, "jobs"));
+for (const pagePath of generatedJobPages) {
+  const page = readFileSync(pagePath, "utf8");
+  if (/<meta name="robots" content="noindex,follow">/.test(page)) {
+    const relative = pagePath.slice(resolve(root).length + 1).replace(/\\\\/g, "/").replace(/\\/index\\.html$/, "");
+    assert.ok(!sitemapJobPaths.has(relative),
+      `Duplicate noindex job page must be excluded from the jobs sitemap: ${relative}`);
+  }
+}
+console.log(`PASS: ${jobLocations.length} job sitemap URLs resolve to canonical indexable pages; duplicate noindex pages are excluded`);
+
 const seoApplyBlock = seoGenerator.split("\n").filter(line => line.includes("function safeApply(value)") || line.includes("u.username") || line.includes("u.password") || line.includes("u.hostname"));
 assert.ok(seoApplyBlock.some(line => line.includes("!u.username") && line.includes("!u.password")),
   "SEO job-page generation must reject apply URLs containing embedded credentials");
