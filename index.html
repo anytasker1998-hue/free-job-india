@@ -1404,7 +1404,10 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('fji-language-change',e=>{currentLang=e.detail.lang;});
  function t(k){const node=document.querySelector('[data-i18n="'+k+'"]');try{return (translations[currentLang]&&translations[currentLang][k])||(node?node.textContent:k)}catch(e){return node?node.textContent:k}}
  function showResource(type){
+   if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this active test? Your unfinished answers will be lost.':'क्या आप चल रही परीक्षा छोड़ना चाहते हैं? आपके अधूरे उत्तर खो जाएँगे।'))return;
    if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
+   if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
+   if('speechSynthesis' in window)window.speechSynthesis.cancel();
    document.getElementById('homePage').classList.add('hidden');
    document.getElementById('postPage').classList.add('hidden');
    document.getElementById('adminPage').classList.add('hidden');
@@ -2377,6 +2380,7 @@ function renderQuiz(box,type){
 }
  window.__fjiShowResource=showResource;
  document.getElementById('backHome').addEventListener('click',()=>{
+  if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this active test? Your unfinished answers will be lost.':'क्या आप चल रही परीक्षा छोड़ना चाहते हैं? आपके अधूरे उत्तर खो जाएँगे।'))return;
   if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
   if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
   document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');
