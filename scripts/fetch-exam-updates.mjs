@@ -85,8 +85,8 @@ function clarifyOfficialResourceTitle(url, sourceName, title) {
     if (url.searchParams.get("type") === "answer-key") return "NTA official previous papers and answer-key listing";
   }
   if (sourceName.startsWith("Union Public Service Commission")) {
-    if (path.includes("/status-of-lateral-recruitment-cases/") && path.endsWith("/interview-schedules/")) return "UPSC lateral-recruitment interview schedule listing";
-    if (path.includes("/status-of-recruitment-cases/") && path.endsWith("/interview-schedules/")) return "UPSC recruitment-case interview schedule listing";
+    if (path.includes("/status-of-lateral-recruitment-cases-advertisement-wise/") && path.endsWith("/interview-schedules/")) return "UPSC lateral-recruitment interview schedule listing";
+    if (path.includes("/status-of-recruitment-cases-advertisement-wise/") && path.endsWith("/interview-schedules/")) return "UPSC recruitment-case interview schedule listing";
     if (path.endsWith("/recruitment-tests/result-details/")) return "UPSC recruitment-test result details listing";
     if (path.endsWith("/recruitment-tests/provisional-answer-key/")) return "UPSC recruitment-test provisional answer-key listing";
     if (path.endsWith("/examination-calendar/")) return "UPSC official examination calendar page";
