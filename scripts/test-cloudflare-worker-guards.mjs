@@ -495,6 +495,19 @@ assert.match(examAudioRenderer, /id="stopExamAudio"/, "Learners must be able to 
 assert.match(examAudioRenderer, /window\.speechSynthesis\.cancel\(\)/, "Audio must stop when the question changes");
 console.log("PASS: bilingual on-demand question audio uses built-in browser speech synthesis with a stop control");
 
+const examQuestions = [...frontend.matchAll(/\\{\\s*q:\\s*"((?:\\\\.|[^"\\\\])*)"\\s*,\\s*o:\\s*\\[([^\\]]*)\\]\\s*,\\s*a:\\s*(\\d+)(?:\\s*,\\s*e:\\s*"((?:\\\\.|[^"\\\\])*)")?\\s*\\}/g)];
+assert.equal(examQuestions.length, 780, "Question bank should contain 780 unique questions after removing 11 duplicates");
+const questionKeys = examQuestions.map(match => match[1].trim().toLowerCase() + "|" + match[2].replace(/\\s+/g, "").toLowerCase());
+assert.equal(new Set(questionKeys).size, questionKeys.length, "Question bank must not contain duplicate question-and-option sets");
+for (const match of examQuestions) {
+  const options = [...match[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)];
+  assert.equal(options.length, 4, "Every question must have exactly four options");
+  assert.ok(Number(match[3]) >= 0 && Number(match[3]) < 4, "Every answer index must identify one of the four options");
+  assert.ok(match[4] && match[4].trim(), "Every question must include an explanation");
+  assert.ok(match[1].includes("|"), "Every question must include English and Hindi prompts");
+}
+console.log("PASS: 780 unique bilingual questions have four options, valid answer indexes, and explanations");
+
 } finally {
   globalThis.fetch = originalFetch;
 }
