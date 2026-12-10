@@ -34,7 +34,7 @@ console.log(`PASS: sitemap index references ${sitemapLocations.length} existing 
 // Every generated job sitemap URL must resolve to an existing, indexable page
 // whose canonical URL is exactly the URL advertised to search engines.
 const jobsSitemap = readFileSync(resolve(root, "jobs-sitemap.xml"), "utf8");
-assert.match(jobsSitemap, /<urlset[\\s\\S]*<\\/urlset>/,
+assert.ok(jobsSitemap.includes("<urlset") && jobsSitemap.includes("</urlset>"),
   "Generated job sitemap must be a valid URL set");
 const jobLocations = jobsSitemap.split("<loc>").slice(1).map(part => part.split("</loc>")[0]);
 assert.ok(jobLocations.length > 0, "Generated job sitemap must contain canonical job URLs");
@@ -66,7 +66,8 @@ const generatedJobPages = findJobPages(resolve(root, "jobs"));
 for (const pagePath of generatedJobPages) {
   const page = readFileSync(pagePath, "utf8");
   if (/<meta name="robots" content="noindex,follow">/.test(page)) {
-    const relative = pagePath.slice(resolve(root).length + 1).replace(/\\\\/g, "/").replace(/\\/index\\.html$/, "");
+    const relativeFile = pagePath.slice(resolve(root).length + 1).split("\\\\").join("/");
+    const relative = relativeFile.endsWith("/index.html") ? relativeFile.slice(0, -11) : relativeFile;
     assert.ok(!sitemapJobPaths.has(relative),
       `Duplicate noindex job page must be excluded from the jobs sitemap: ${relative}`);
   }
