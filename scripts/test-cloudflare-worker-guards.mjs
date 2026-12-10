@@ -510,6 +510,16 @@ for (const match of examQuestions) {
 }
 console.log("PASS: 800 unique bilingual questions have four options, valid answer indexes, and explanations");
 
+assert.match(frontend, /id="examState"/, "Mock exam must offer a state selector");
+assert.match(frontend, /value="OD">Odisha/, "Mock exam state selector must include Odisha");
+assert.match(frontend, /value="CG">Chhattisgarh/, "Mock exam state selector must include Chhattisgarh");
+assert.match(frontend, /state==='OD'\?sectorGroups\.odisha:\[\]/, "Only Odisha state-specific exams may be shown from the currently available state bank");
+assert.match(frontend, /A separate Chhattisgarh question bank is not available yet/, "Do not imply a Chhattisgarh question bank exists before its questions are added");
+assert.match(frontend, /छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है/, "Show the Chhattisgarh availability message in Hindi");
+assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavailable state-specific exam selection");
+console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
+
+
 } finally {
   globalThis.fetch = originalFetch;
 }
