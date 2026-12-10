@@ -2307,8 +2307,13 @@ function renderQuiz(box,type){
     const seenByExam=window.__fjiUsedExamQuestions||(window.__fjiUsedExamQuestions={});
     const usageKey=type+':'+cat+':'+section;
     let savedSeen=[];try{savedSeen=JSON.parse(localStorage.getItem('fji_seen_exam_'+usageKey)||'[]');}catch(_){}
-    const seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set(savedSeen));
-    const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).join('|');
+    const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).sort().join('|');
+    // Migrate earlier history keys: option order was randomized before saving.
+    const migratedSeen=savedSeen.map(key=>{
+      const match=pool.find(q=>key.startsWith(String(q.q||'').trim().toLowerCase()+'|'));
+      return match?qKey(match):key;
+    });
+    const seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set(migratedSeen));
     let fresh=pool.filter(q=>!seen.has(qKey(q)));
     // Use the remaining unseen questions first. Reset the cycle only when every
     // question in this exam/subject bank has already been attempted.
