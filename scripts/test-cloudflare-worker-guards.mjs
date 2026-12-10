@@ -715,7 +715,7 @@ assert.match(frontend, /id="fjiTurnstile"/,
   "Public job submission form must render a Turnstile mount point");
 assert.match(frontend, /window\.fjiTurnstileLoaded[\s\S]*?turnstile\.render\(mount,[\s\S]*?action: 'job_submission'/,
   "Turnstile widget must be rendered with the expected submission action");
-assert.match(frontend, /window\.fjiResetTurnstile\s*=\s*function\(\)[\s\S]*?turnstile\.reset/,
+assert.match(frontend, /window\.fjiResetTurnstile\s*=\s*function\s*\(\s*\)[\s\S]*?turnstile\.reset/,
   "Turnstile widget must be reset after submission attempts");
 console.log("PASS: responsive two-column mobile navigation");
 console.log("PASS: English/Hindi language controls and document language update");
