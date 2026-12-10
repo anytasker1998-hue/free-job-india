@@ -26,7 +26,7 @@ const decode = s => String(s).replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").rep
 const clean = s => decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi," ").replace(/<style\b[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
 const generic = /^(read more|see more|view pdf|download|click here|more|details|view|link|download now|new|click)$/i;
 // Reject labels that identify only a notice type, not the exam/recruitment.
-const genericNoticeTitle = /^(?:interview\s+schedule|final\s+result|provisional\s+result|written\s+result|exam(?:ination)?\s+schedule|admit\s*card|answer\s*key|result|syllabus)$/i;
+const genericNoticeTitle = /^(?:upcoming\\s+exam|download\\s+admit\\s*card|objection\\s+tracker|preliminary\\s+exam\\s+result|main\\s+exam\\s+result|interview\\s+schedule|final\\s+result|provisional\\s+result|written\\s+result|exam(?:ination)?\\s+schedule|admit\\s*card|answer\\s*key|result|syllabus)$/i;
 const MAX_SOURCE_BYTES = 5_000_000;
 async function readResponseLimited(response, limit = MAX_SOURCE_BYTES) {
   if (!response.body) return "";
