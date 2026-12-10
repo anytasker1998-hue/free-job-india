@@ -525,6 +525,9 @@ console.log("PASS: state selector offers Odisha and Chhattisgarh without showing
 assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?window\.__fjiShowResource\(type\);return;/, "Legacy resource navigation must route into the primary full exam renderer");
 console.log("PASS: emergency mock navigation routes into the primary exam renderer");
 assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-question practice papers");
+assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer must use an absolute wall-clock deadline");
+assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
+assert.match(frontend, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.max\(0,Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)\)/, "Mock exam countdown must derive remaining time from the deadline, not interval tick count");
 assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
 console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
 assert.match(frontend, /localStorage\.getItem\('fji_seen_exam_'\+usageKey\)/, "Each exam/subject must restore its own seen-question history");
