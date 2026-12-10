@@ -771,7 +771,9 @@ assert.match(frontend, /<div class="language" aria-label="Choose language">/,
   "Language controls must have an accessible group label");
 console.log("PASS: keyboard skip link, visible focus, reduced-motion support and mobile touch targets");
 
-const generatedJobPageMarkup = seoGenerator.slice(seoGenerator.indexOf("const html = `"), seoGenerator.indexOf("${schemaAllowed ?", seoGenerator.indexOf("const html = `")));
+const generatedJobPageStart = seoGenerator.indexOf("const html = `");
+const generatedJobPageEnd = seoGenerator.indexOf("\n  return { url, html", generatedJobPageStart);
+const generatedJobPageMarkup = seoGenerator.slice(generatedJobPageStart, generatedJobPageEnd);
 assert.match(generatedJobPageMarkup, /class="skip-to-content" href="#main-content"/,
   "Generated SEO job pages must include a keyboard skip link");
 assert.match(generatedJobPageMarkup, /<main id="main-content" class="wrap" tabindex="-1">/,
