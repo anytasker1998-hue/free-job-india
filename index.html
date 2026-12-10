@@ -2326,7 +2326,7 @@ function renderQuiz(box,type){
     if(!fresh.length){seen.clear();fresh=pool.slice();}
     const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
     const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
-    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null;
+    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null,deadline=Date.now()+left*1000;
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
     const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     document.getElementById('examStart').classList.add('hidden');
@@ -2368,7 +2368,7 @@ function renderQuiz(box,type){
       drawPalette();
     }
     document.getElementById('startQuiz').disabled=true;drawQuestion();
-    timer=setInterval(()=>{if(ended)return;left=Math.max(0,left-1);const el=document.getElementById('examTimer');if(el)el.textContent=clock(left);if(left===0)finish(true);},1000);
+    timer=setInterval(()=>{if(ended)return;left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=document.getElementById('examTimer');if(el)el.textContent=clock(left);if(left===0)finish(true);},250);
     window.__fjiActiveExamTimer=timer;
   };
 }
