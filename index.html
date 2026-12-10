@@ -1404,7 +1404,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  document.addEventListener('fji-language-change',e=>{currentLang=e.detail.lang;});
  function t(k){const node=document.querySelector('[data-i18n="'+k+'"]');try{return (translations[currentLang]&&translations[currentLang][k])||(node?node.textContent:k)}catch(e){return node?node.textContent:k}}
  function showResource(type){
-   if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this active test? Your unfinished answers will be lost.':'क्या आप चल रही परीक्षा छोड़ना चाहते हैं? आपके अधूरे उत्तर खो जाएँगे।'))return;
+   if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this test? Your answers are saved on this device and you can resume before the timer expires.':'क्या आप परीक्षा छोड़ना चाहते हैं? आपके उत्तर इसी डिवाइस में सेव रहेंगे और समय पूरा होने से पहले दोबारा शुरू कर सकते हैं।'))return;
    if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
    if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
    if('speechSynthesis' in window)window.speechSynthesis.cancel();
@@ -2328,10 +2328,21 @@ function renderQuiz(box,type){
     // Use the remaining unseen questions first. Reset the cycle only when every
     // question in this exam/subject bank has already been attempted.
     if(!fresh.length){seen.clear();fresh=pool.slice();}
+    const draftKey='fji_exam_draft_v1_'+usageKey;
+    let restored=null;
+    try{
+      const candidate=JSON.parse(localStorage.getItem(draftKey)||'null');
+      const valid=candidate&&candidate.version===1&&candidate.usageKey===usageKey&&Array.isArray(candidate.paper)&&candidate.paper.length>0&&candidate.paper.length<=getTotal(cat,section)&&Array.isArray(candidate.answers)&&candidate.answers.length===candidate.paper.length&&Array.isArray(candidate.marked)&&candidate.marked.length===candidate.paper.length&&Number.isInteger(candidate.idx)&&candidate.idx>=0&&candidate.idx<candidate.paper.length&&Number.isFinite(candidate.deadline)&&candidate.deadline>Date.now()&&candidate.paper.every((q,i)=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>typeof x==='string')&&Number.isInteger(q.a)&&q.a>=0&&q.a<4&&pool.some(base=>qKey(base)===qKey(q))&&(candidate.answers[i]===null||(Number.isInteger(candidate.answers[i])&&candidate.answers[i]>=0&&candidate.answers[i]<4))&&typeof candidate.marked[i]==='boolean');
+      if(valid&&confirm(en?'An unfinished test was found. Resume it with your saved answers?':'आपकी अधूरी परीक्षा मिली है। क्या सहेजे गए उत्तरों के साथ वहीं से शुरू करें?'))restored=candidate;
+      else if(candidate)localStorage.removeItem(draftKey);
+    }catch(_){try{localStorage.removeItem(draftKey);}catch(__){}}
     const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
-    const paper=shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=Array(paper.length).fill(null),marked=Array(paper.length).fill(false);
-    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=0,left=allottedMinutes*60,ended=false,timer=null,deadline=Date.now()+left*1000,lastAutoSubmit=false;
+    let paper=restored?restored.paper:shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=restored?restored.answers:Array(paper.length).fill(null),marked=restored?restored.marked:Array(paper.length).fill(false);
+    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=restored?restored.idx:0,left=allottedMinutes*60,ended=false,timer=null,deadline=restored?restored.deadline:Date.now()+left*1000,lastAutoSubmit=false;
+    left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
+    function saveExamDraft(){try{localStorage.setItem(draftKey,JSON.stringify({version:1,usageKey,paper,answers,marked,idx,deadline}));}catch(_){}}
+    saveExamDraft();
     const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
     document.getElementById('examStart').classList.add('hidden');
     function drawPalette(){
@@ -2341,7 +2352,7 @@ function renderQuiz(box,type){
       const st=document.getElementById('examStats');if(st)st.textContent=L.answered+': '+answers.filter(x=>x!==null).length+' · '+L.blank+': '+answers.filter(x=>x===null).length+' · '+L.review+': '+marked.filter(Boolean).length;
     }
     function finish(auto){
-      if(ended)return;ended=true;lastAutoSubmit=!!auto;
+      if(ended)return;ended=true;lastAutoSubmit=!!auto;try{localStorage.removeItem(draftKey);}catch(_){}
       // Persist question history only after a completed/submitted attempt. An abandoned
       // attempt does not consume unseen questions. Keep each exam/subject history separate.
       paper.forEach(q=>seen.add(qKey(q)));
@@ -2364,10 +2375,10 @@ function renderQuiz(box,type){
         window.speechSynthesis.speak(utterance);
       };
       document.getElementById('stopExamAudio').onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();};
-      qbox.querySelectorAll('input[name="examAnswer"]').forEach(r=>r.onchange=()=>{answers[idx]=Number(r.value);drawPalette();});
-      document.getElementById('prevExam').onclick=()=>{if(idx>0){idx--;drawQuestion();}};
-      document.getElementById('markExam').onclick=()=>{marked[idx]=!marked[idx];drawPalette();document.getElementById('markExam').textContent=marked[idx]?L.unmark:L.mark;};
-      document.getElementById('nextExam').onclick=()=>{if(idx===paper.length-1){if(confirm(L.confirm))finish(false);}else{idx++;drawQuestion();}};
+      qbox.querySelectorAll('input[name="examAnswer"]').forEach(r=>r.onchange=()=>{answers[idx]=Number(r.value);saveExamDraft();drawPalette();});
+      document.getElementById('prevExam').onclick=()=>{if(idx>0){idx--;saveExamDraft();drawQuestion();}};
+      document.getElementById('markExam').onclick=()=>{marked[idx]=!marked[idx];saveExamDraft();drawPalette();document.getElementById('markExam').textContent=marked[idx]?L.unmark:L.mark;};
+      document.getElementById('nextExam').onclick=()=>{if(idx===paper.length-1){if(confirm(L.confirm))finish(false);}else{idx++;saveExamDraft();drawQuestion();}};
       document.getElementById('submitExam').onclick=()=>{if(confirm(L.confirm))finish(false);};
       drawPalette();
     }
@@ -2380,7 +2391,7 @@ function renderQuiz(box,type){
 }
  window.__fjiShowResource=showResource;
  document.getElementById('backHome').addEventListener('click',()=>{
-  if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this active test? Your unfinished answers will be lost.':'क्या आप चल रही परीक्षा छोड़ना चाहते हैं? आपके अधूरे उत्तर खो जाएँगे।'))return;
+  if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this test? Your answers are saved on this device and you can resume before the timer expires.':'क्या आप परीक्षा छोड़ना चाहते हैं? आपके उत्तर इसी डिवाइस में सेव रहेंगे और समय पूरा होने से पहले दोबारा शुरू कर सकते हैं।'))return;
   if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
   if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
   document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');
