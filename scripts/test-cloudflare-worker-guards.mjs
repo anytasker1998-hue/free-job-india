@@ -518,10 +518,10 @@ assert.match(frontend, /A separate Chhattisgarh question bank is not available y
 assert.match(frontend, /छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है/, "Show the Chhattisgarh availability message in Hindi");
 assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavailable state-specific exam selection");
 console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
-assert.match(frontend, /function fjiEmergencyExam\\(box, type\\)\\{[\\s\\S]*?window\\.__fjiShowResource\\(type\\);return;/, "Legacy resource navigation must route into the primary full exam renderer");
+assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?window\.__fjiShowResource\(type\);return;/, "Legacy resource navigation must route into the primary full exam renderer");
 console.log("PASS: emergency mock navigation routes into the primary exam renderer");
 assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-question practice papers");
-assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
+assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
 console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
 assert.match(frontend, /function renderSetup\(sector='teaching',exam='ctCategory',state='OD'\)/, "Fallback mock test must expose state, sector and exam selectors");
 assert.match(frontend, /id="fbState"/, "Fallback mock test must show a state selector before starting");
