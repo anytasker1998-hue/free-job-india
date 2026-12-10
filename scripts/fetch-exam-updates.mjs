@@ -59,7 +59,7 @@ function isOfficialHost(hostname, expectedHost) {
 // Treat it only as a source-file timestamp, never as the notice publication date.
 function getSourceFileDate(url) {
   const raw = url.searchParams.get("t");
-  if (!raw || !/^\\d{10}|\\d{13}$/.test(raw)) return null;
+  if (!raw || !/^(?:\d{10}|\d{13})$/.test(raw)) return null;
   const value = Number(raw);
   const millis = raw.length === 10 ? value * 1000 : value;
   const date = new Date(millis);
