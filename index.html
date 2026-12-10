@@ -969,9 +969,26 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
  // Function declarations are hoisted within this IIFE; export the handler before UI setup.
  window.__fjiShowResource=showResource;
  const body=document.body, themeBtn=document.getElementById('themeToggle');
- function applyTheme(mode){const dark=mode==='dark';body.classList.toggle('theme-dark',dark);themeBtn.textContent=dark?'◐ Light Mode':'◐ Dark Mode';themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');themeBtn.setAttribute('aria-pressed',String(dark));themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';try{localStorage.setItem('fji-theme',mode)}catch(e){}}
- let saved='light';try{saved=localStorage.getItem('fji-theme')||'light'}catch(e){} applyTheme(saved);
- themeBtn.addEventListener('click',()=>applyTheme(body.classList.contains('theme-dark')?'light':'dark'));
+ if(themeBtn){
+  function applyTheme(mode){
+   const dark=mode==='dark';
+   body.classList.toggle('theme-dark',dark);
+   document.documentElement.classList.toggle('theme-dark',dark);
+   themeBtn.textContent=dark?'☀ Light Mode':'☾ Dark Mode';
+   themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+   themeBtn.setAttribute('aria-pressed',String(dark));
+   themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';
+   const themeMeta=document.querySelector('meta[name="theme-color"]');
+   if(themeMeta)themeMeta.setAttribute('content',dark?'#101318':'#17365d');
+   try{localStorage.setItem('fji-theme',mode)}catch(e){}
+  }
+  let saved='light';
+  try{saved=localStorage.getItem('fji-theme')==='dark'?'dark':'light'}catch(e){}
+  applyTheme(saved);
+  themeBtn.addEventListener('click',function(){
+   applyTheme(body.classList.contains('theme-dark')?'light':'dark');
+  });
+ }
 
  const questions=[
   {q:"When did the Constitution of India come into force? | भारत का संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],a:1,e:"भारत का संविधान 26 जनवरी 1950 को लागू हुआ। 26 नवंबर 1949 को संविधान सभा ने इसे अपनाया था।"},
@@ -3772,5 +3789,31 @@ window.fjiResetTurnstile = function () {
 };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fjiTurnstileLoaded&render=explicit" async defer></script>
+
+<style id="fji-theme-contrast-fix">
+/* Consistent light/dark colors for the whole site, including dynamically added sections. */
+body.theme-dark{background:#101318!important;color:#edf0f4!important;color-scheme:dark}
+body:not(.theme-dark){color-scheme:light}
+.theme-dark .home-hero,.theme-dark .guide-article,.theme-dark .job-more,
+.theme-dark .quiz-question,.theme-dark .exam-instructions,.theme-dark .exam-main,
+.theme-dark .exam-side,.theme-dark .team-card,.theme-dark .info-page,
+.theme-dark .applicant-guides,.theme-dark #archiveList details{
+ background:#1b2028;color:#edf0f4;border-color:#46505e
+}
+.theme-dark .job-more summary,.theme-dark .guide-article summary,
+.theme-dark .guide-article h3,.theme-dark .formatted-details .detail-heading,
+.theme-dark .team-section h2,.theme-dark .team-card h3,
+.theme-dark .team-card p,.theme-dark .resource-intro{color:#edf0f4}
+.theme-dark input,.theme-dark textarea,.theme-dark select{
+ background:#252c36!important;color:#f3f5f7!important;border-color:#596579!important
+}
+.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#b0bac8}
+.theme-dark .exam-palette button{background:#343b46;color:#fff}
+.theme-dark .exam-palette button.answered{background:#16834a}
+.theme-dark .exam-palette button.review{background:#8a6b12;color:#fff}
+.theme-dark .exam-meta div,.theme-dark .exam-summary div{background:#252c36;color:#edf0f4}
+.theme-dark .job .details,.theme-dark .job-more .details,.theme-dark .formatted-details p{color:#e3e8ef}
+#themeToggle{touch-action:manipulation;cursor:pointer;pointer-events:auto;position:relative;z-index:2147483002}
+</style>
 </body>
 </html>
