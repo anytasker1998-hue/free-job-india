@@ -55,8 +55,20 @@ async function readResponseLimited(response, limit = MAX_SOURCE_BYTES) {
 function isOfficialHost(hostname, expectedHost) {
   return hostname === expectedHost || hostname.endsWith("." + expectedHost);
 }
+// Some official portals append a Unix timestamp to document URLs (often as ?t=...).
+// Treat it only as a source-file timestamp, never as the notice publication date.
+function getSourceFileDate(url) {
+  const raw = url.searchParams.get("t");
+  if (!raw || !/^\\d{10}|\\d{13}$/.test(raw)) return null;
+  const value = Number(raw);
+  const millis = raw.length === 10 ? value * 1000 : value;
+  const date = new Date(millis);
+  if (!Number.isFinite(date.getTime()) || date.getTime() < Date.UTC(2000, 0, 1) || date.getTime() > Date.now() + 86400000) return null;
+  return date.toISOString();
+}
 
 const items = [];
+const archivedItems = [];
 const errors = [];
 // Fetch official authorities concurrently so one slow portal cannot delay all others.
 await Promise.all(sources.map(async source => {
@@ -146,21 +158,30 @@ await Promise.all(sources.map(async source => {
       const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
-      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, checkedAt: new Date().toISOString() };
-      if (!items.some(x => x.url === item.url)) { items.push(item); added++; }
+      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
+      if (!items.some(x => x.url === item.url) && !archivedItems.some(x => x.url === item.url)) {
+        const sourceAge = item.sourceFileDate ? Date.now() - new Date(item.sourceFileDate).getTime() : null;
+        // Keep timestamped documents older than 365 days out of the current update feed.
+        // Untimestamped notices remain visible but the UI explicitly says their date is unverified.
+        if (sourceAge !== null && sourceAge > 365 * 24 * 60 * 60 * 1000) archivedItems.push(item);
+        else { items.push(item); added++; }
+      }
     }
   } catch (error) {
     errors.push({ source: source.name, message: String(error.message || error) });
   }
 }));
-items.sort((a,b) => b.checkedAt.localeCompare(a.checkedAt));
+items.sort((a,b) => (b.sourceFileDate || b.checkedAt).localeCompare(a.sourceFileDate || a.checkedAt));
+archivedItems.sort((a,b) => (b.sourceFileDate || b.checkedAt).localeCompare(a.sourceFileDate || a.checkedAt));
 await mkdir("data", { recursive: true });
 await writeFile("data/exam-updates.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
   note: "Automatically collected links from official public websites. Always verify dates and instructions on the linked authority website.",
   sources: sources.map(({name,url}) => ({name,url})),
   errors,
-  items: items.slice(0, 200)
+  items: items.slice(0, 200),
+  archivedItems: archivedItems.slice(0, 200),
+  archivedCount: archivedItems.length
 }, null, 2) + "\n", "utf8");
 console.log(`Collected ${items.length} official exam links; ${errors.length} source fetch errors.`);
 if (!items.length) throw new Error("No matching official notices found; check source page formats before publishing.");
