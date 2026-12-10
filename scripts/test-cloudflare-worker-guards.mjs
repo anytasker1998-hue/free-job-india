@@ -751,21 +751,4 @@ console.log("PASS: all six public trust/policy pages have canonical URLs, descri
 
 } finally {
   globalThis.fetch = originalFetch;
-}") + '["']', "i"),
-    file + " must declare its own canonical URL");
-  assert.match(page, /<meta\\s+name=["']description["']\\s+content=["'][^"']{30,}["']/i,
-    file + " must have a useful search description");
-  assert.match(page, /<main[ >]/i, file + " must contain a main content landmark");
-  assert.ok(page.toLowerCase().includes(requiredText.toLowerCase()),
-    file + " must retain its core trust/policy information");
-  assert.match(page, /href=["']https:\\/\\/anytasker1998-hue\\.github\\.io\\/free-job-india\\//i,
-    file + " must link back to the canonical website");
-}
-for (const file of ["about.html", "contact.html", "privacy-policy.html", "disclaimer.html", "terms.html", "cookies.html"]) {
-  assert.ok(frontend.includes(file), "Homepage/footer must link to " + file);
-}
-console.log("PASS: all six public trust/policy pages have canonical URLs, descriptions, main content and homepage links");
-
-} finally {
-  globalThis.fetch = originalFetch;
 }
