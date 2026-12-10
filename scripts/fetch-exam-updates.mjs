@@ -186,7 +186,7 @@ await Promise.all(sources.map(async source => {
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
       const displayTitle = clarifyOfficialResourceTitle(url, source.name, title);
-      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title: displayTitle, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
+      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title: displayTitle, resourceListing: /\\b(?:listing|official .* page)\\b/i.test(displayTitle), category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
       if (!items.some(x => x.url === item.url) && !archivedItems.some(x => x.url === item.url)) {
         const sourceAge = item.sourceFileDate ? Date.now() - new Date(item.sourceFileDate).getTime() : null;
         // Keep timestamped documents older than 365 days out of the current update feed.
