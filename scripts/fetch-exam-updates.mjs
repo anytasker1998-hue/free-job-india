@@ -67,6 +67,33 @@ function getSourceFileDate(url) {
   return date.toISOString();
 }
 
+// Give known general-purpose authority pages explicit labels so they are not
+// mistaken for a newly issued, exam-specific notice.
+function clarifyOfficialResourceTitle(url, sourceName, title) {
+  const path = url.pathname.toLowerCase();
+  const id = url.searchParams.get("id") || "";
+  if (sourceName.startsWith("State Bank of India")) {
+    if (path.includes("sbipo2026-prelims-wtresult")) return "SBI PO 2026 Preliminary Examination Result (official PDF)";
+    if (path.includes("sbipo2026-main-wtresult")) return "SBI PO 2026 Main Examination Result (official PDF)";
+  }
+  if (sourceName.startsWith("Odisha Public Service Commission")) {
+    if (id === "5b9HSNplj2JDUafP+k7rrg==") return "OPSC official examination syllabus page (check current syllabus notices)";
+    if (id === "VO/uz97buK3DBoFIVkTEOw==") return "OPSC official admission certificate download page (check current availability)";
+  }
+  if (sourceName.startsWith("National Testing Agency")) {
+    if (url.searchParams.get("type") === "syllabus") return "NTA official syllabus and marking-scheme document listing";
+    if (url.searchParams.get("type") === "answer-key") return "NTA official previous papers and answer-key listing";
+  }
+  if (sourceName.startsWith("Union Public Service Commission")) {
+    if (path.includes("/status-of-lateral-recruitment-cases/") && path.endsWith("/interview-schedules/")) return "UPSC lateral-recruitment interview schedule listing";
+    if (path.includes("/status-of-recruitment-cases/") && path.endsWith("/interview-schedules/")) return "UPSC recruitment-case interview schedule listing";
+    if (path.endsWith("/recruitment-tests/result-details/")) return "UPSC recruitment-test result details listing";
+    if (path.endsWith("/recruitment-tests/provisional-answer-key/")) return "UPSC recruitment-test provisional answer-key listing";
+    if (path.endsWith("/examination-calendar/")) return "UPSC official examination calendar page";
+  }
+  return title;
+}
+
 const items = [];
 const archivedItems = [];
 const errors = [];
@@ -158,7 +185,8 @@ await Promise.all(sources.map(async source => {
       const found = categories.find(([, pattern]) => pattern.test(matchText));
       if (!found) continue;
       if (/login|sign.?in|registration|apply online/i.test(title) && !/admit|result|answer key|syllabus|exam/i.test(title)) continue;
-      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
+      const displayTitle = clarifyOfficialResourceTitle(url, source.name, title);
+      const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title: displayTitle, category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
       if (!items.some(x => x.url === item.url) && !archivedItems.some(x => x.url === item.url)) {
         const sourceAge = item.sourceFileDate ? Date.now() - new Date(item.sourceFileDate).getTime() : null;
         // Keep timestamped documents older than 365 days out of the current update feed.
