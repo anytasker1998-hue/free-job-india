@@ -2,10 +2,21 @@ name: Cloudflare Spam Protection Smoke Test
 
 on:
   workflow_dispatch:
+  # Run a small negative-only check daily; these cases must never create job records.
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-spam-smoke-test
+  cancel-in-progress: false
 
 jobs:
   smoke-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Test server-side rejection rules without creating jobs
         run: |
@@ -24,7 +35,8 @@ jobs:
             const response = await fetch(endpoint, {
               method: "POST",
               headers: { "Origin": origin, "Content-Type": "application/json" },
-              body: JSON.stringify(body)
+              body: JSON.stringify(body),
+              signal: AbortSignal.timeout(20000)
             });
             const text = await response.text();
             console.log(name + ": HTTP " + response.status + " (expected " + expected + ")");
