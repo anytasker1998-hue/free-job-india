@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve } from "node:path";
+import { dirname, resolve, relative as relativePath } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
@@ -66,7 +66,7 @@ const generatedJobPages = findJobPages(resolve(root, "jobs"));
 for (const pagePath of generatedJobPages) {
   const page = readFileSync(pagePath, "utf8");
   if (/<meta name="robots" content="noindex,follow">/.test(page)) {
-    const relativeFile = pagePath.slice(resolve(root).length + 1).split("\\\\").join("/");
+    const relativeFile = relativePath(root, pagePath).replaceAll(String.fromCharCode(92), "/");
     const relative = relativeFile.endsWith("/index.html") ? relativeFile.slice(0, -11) : relativeFile;
     assert.ok(!sitemapJobPaths.has(relative),
       `Duplicate noindex job page must be excluded from the jobs sitemap: ${relative}`);
