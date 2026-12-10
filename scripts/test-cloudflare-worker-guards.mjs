@@ -738,7 +738,7 @@ for (const [file, requiredText] of [
     file + " must declare its own canonical URL");
   assert.match(page, /<meta name="description" content="[^"]{30,}">/i,
     file + " must have a useful search description");
-  assert.match(page, /<main(?:\\s|>)/i, file + " must contain a main content landmark");
+  assert.match(page, /<main[ >]/i, file + " must contain a main content landmark");
   assert.ok(page.toLowerCase().includes(requiredText.toLowerCase()),
     file + " must retain its core trust/policy information");
   assert.ok(page.includes('href="https://anytasker1998-hue.github.io/free-job-india/'),
