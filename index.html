@@ -2375,9 +2375,9 @@ function renderQuiz(box,type){
         window.speechSynthesis.speak(utterance);
       };
       document.getElementById('stopExamAudio').onclick=()=>{if('speechSynthesis' in window)window.speechSynthesis.cancel();};
-      qbox.querySelectorAll('input[name="examAnswer"]').forEach(r=>r.onchange=()=>{answers[idx]=Number(r.value);saveExamDraft();drawPalette();});
+      qbox.querySelectorAll('input[name="examAnswer"]').forEach(r=>r.onchange=()=>{answers[idx]=Number(r.value);drawPalette();saveExamDraft();});
       document.getElementById('prevExam').onclick=()=>{if(idx>0){idx--;saveExamDraft();drawQuestion();}};
-      document.getElementById('markExam').onclick=()=>{marked[idx]=!marked[idx];saveExamDraft();drawPalette();document.getElementById('markExam').textContent=marked[idx]?L.unmark:L.mark;};
+      document.getElementById('markExam').onclick=()=>{marked[idx]=!marked[idx];drawPalette();saveExamDraft();document.getElementById('markExam').textContent=marked[idx]?L.unmark:L.mark;};
       document.getElementById('nextExam').onclick=()=>{if(idx===paper.length-1){if(confirm(L.confirm))finish(false);}else{idx++;saveExamDraft();drawQuestion();}};
       document.getElementById('submitExam').onclick=()=>{if(confirm(L.confirm))finish(false);};
       drawPalette();
