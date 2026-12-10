@@ -6,11 +6,13 @@ on:
     paths:
       - 'cloudflare/worker.js'
       - 'scripts/test-cloudflare-worker-guards.mjs'
+      - 'index.html'
       - '.github/workflows/worker-security-tests.yml'
   pull_request:
     paths:
       - 'cloudflare/worker.js'
       - 'scripts/test-cloudflare-worker-guards.mjs'
+      - 'index.html'
       - '.github/workflows/worker-security-tests.yml'
 
 permissions:
