@@ -528,6 +528,9 @@ assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-quest
 assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
 console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
 assert.match(frontend, /localStorage\.getItem\('fji_seen_exam_'\+usageKey\)/, "Each exam/subject must restore its own seen-question history");
+assert.ok(frontend.includes("const priorOptions=key.slice(prefix.length).split('|').map(x=>x.trim().toLowerCase()).sort();"), "Legacy question history migration must parse the saved option set");
+assert.ok(frontend.includes("return priorOptions.length===currentOptions.length&&priorOptions.every((option,i)=>option===currentOptions[i]);"), "Legacy history must match all options, not only repeated question wording");
+
 assert.match(frontend, /let fresh=pool\.filter\(q=>!seen\.has\(qKey\(q\)\)\)/, "A new attempt must prioritize questions not used in earlier completed attempts");
 assert.match(frontend, /if\(!fresh\.length\)\{seen\.clear\(\);fresh=pool\.slice\(\);\}/, "Question history may reset only after the whole selected bank has been used");
 assert.match(frontend, /paper\.forEach\(q=>seen\.add\(qKey\(q\)\)\)/, "Questions must be marked used when an attempt is completed");
