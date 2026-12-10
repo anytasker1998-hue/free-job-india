@@ -518,6 +518,8 @@ assert.match(frontend, /A separate Chhattisgarh question bank is not available y
 assert.match(frontend, /छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है/, "Show the Chhattisgarh availability message in Hindi");
 assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavailable state-specific exam selection");
 console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
+assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?typeof fjiAdvancedExamFallback==='function'[\s\S]*?fjiAdvancedExamFallback\(box,type\);return;/, "First-load mock test must use the selector-based exam flow, not the legacy fixed 10-question fallback");
+console.log("PASS: first-load mock exam opens the state/sector/exam selector flow");
 
 
 } finally {
