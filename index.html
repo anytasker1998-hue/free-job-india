@@ -34,6 +34,9 @@
 <style>
 :root{--saffron:#ff9933;--white:#fff;--green:#138808;--navy:#17365d;--ink:#172033;--muted:#667085;--bg:#f5f7fa;--line:#dce3eb}
 *{box-sizing:border-box}
+.skip-to-content{position:absolute;left:8px;top:-60px;z-index:10000;padding:12px 16px;background:#fff;color:#17365d;border:2px solid #17365d;border-radius:6px;font-weight:700}
+.skip-to-content:focus{top:8px}
+:focus-visible{outline:3px solid #ff9933!important;outline-offset:3px}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:#0752a4}
 header{background:#fff;border-bottom:1px solid var(--line)}
@@ -250,6 +253,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 </script>
 </head>
 <body>
+<a class="skip-to-content" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
 <header>
   <div class="flag-strip" aria-hidden="true"></div>
   <div class="brand">
@@ -398,7 +402,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
  }
 })();
 </script>
-<main class="site-layout">
+<main id="main-content" class="site-layout" tabindex="-1">
   <aside class="resource-sidebar" aria-label="Free learning resources">
     <div class="sidebar-heading"><span data-i18n="freeResources">FREE RESOURCES</span><span class="free-tag">FREE</span></div>
     <button type="button" data-resource="daily" data-i18n="dailyQuiz">Daily Quiz</button>
