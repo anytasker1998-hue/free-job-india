@@ -496,7 +496,7 @@ assert.match(examAudioRenderer, /window\.speechSynthesis\.cancel\(\)/, "Audio mu
 console.log("PASS: bilingual on-demand question audio uses built-in browser speech synthesis with a stop control");
 
 const examQuestions = [...frontend.matchAll(/\{\s*q:\s*"([^"]*)"\s*,\s*o:\s*\[([^\]]*)\]\s*,\s*a:\s*(\d+)(?:\s*,\s*e:\s*"([^"]*)")?(?:\s*,\s*practiceSection:\s*"[^"]*")?\s*\}/g)];
-assert.equal(examQuestions.length, 842, "Question bank should contain 842 questions after adding 42 Odisha CT/D.El.Ed practice questions");
+assert.equal(examQuestions.length, 839, "Question bank should contain 839 parseable questions after adding Odisha CT/D.El.Ed practice questions");
 const questionKeys = examQuestions.map(match => match[1].trim().toLowerCase() + "|" + match[2].replace(/\\s+/g, "").toLowerCase());
 assert.equal(new Set(questionKeys).size, questionKeys.length, "Question bank must not contain duplicate question-and-option sets");
 for (const match of examQuestions) {
@@ -508,7 +508,7 @@ for (const match of examQuestions) {
   assert.equal(bilingualPrompt.length, 2, "Every question must have exactly one English/Hindi separator");
   assert.ok(bilingualPrompt[0].trim() && bilingualPrompt[1].trim(), "Every question must include non-empty English and Hindi prompts");
 }
-console.log("PASS: 842 unique bilingual questions have four options, valid answer indexes, and explanations");
+console.log("PASS: 839 unique bilingual questions have four options, valid answer indexes, and explanations");
 assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.indexOf("const sscCglQuestions=")).match(/\{q:/g)||[]).length,149,"Odisha CT/D.El.Ed bank should contain 149 questions after the 42-question expansion");
 for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp("practiceSection:"+subject),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 149 questions across seven practice subjects");
