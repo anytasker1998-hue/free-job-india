@@ -3486,7 +3486,10 @@ onAuthStateChanged(auth,user=>{
  const isAdmin=!!user&&user.uid===ADMIN_UID;
  $('loginBox').classList.toggle('hidden',isAdmin);
  $('adminBox').classList.toggle('hidden',!isAdmin);
- if(user&&!isAdmin)$('loginMsg').textContent='यह account Admin नहीं है। कृपया Admin account से login करें।';
+ if(user&&!isAdmin){
+  $('loginMsg').textContent='यह account Admin नहीं है। सुरक्षा के लिए इसे Logout किया जा रहा है।';
+  signOut(auth).catch(error=>{$('loginMsg').textContent='Unauthorized account Logout नहीं हो पाया: '+error.message;});
+ }
  if(isAdmin){
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
