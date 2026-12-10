@@ -373,6 +373,35 @@ try {
   );
   assert.equal(missingToken.status, 403);
 
+  // Turnstile tokens must be successful and bound to this site's expected action and hostname.
+  for (const [label, verification] of [
+    ["wrong action", { success: true, action: "other_action", hostname: "anytasker1998-hue.github.io" }],
+    ["wrong hostname", { success: true, action: "job_submission", hostname: "attacker.example" }],
+    ["unsuccessful challenge", { success: false, action: "job_submission", hostname: "anytasker1998-hue.github.io" }]
+  ]) {
+    let verifyCalls = 0;
+    globalThis.fetch = async (url) => {
+      verifyCalls++;
+      assert.equal(String(url), "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+        "Only the Turnstile verification endpoint may be called before challenge acceptance");
+      return new Response(JSON.stringify(verification), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      });
+    };
+    const rejected = await worker.fetch(
+      makeRequest({ payload: validPayload({ turnstileToken: "test-token" }) }),
+      { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+    );
+    assert.equal(rejected.status, 403, `Turnstile ${label} must be rejected`);
+    assert.equal(verifyCalls, 1, `Turnstile ${label} must stop before Firebase authentication or writes`);
+  }
+  globalThis.fetch = async () => {
+    outboundFetches++;
+    throw new Error("Unexpected outbound request in guard test");
+  };
+  console.log("PASS: Turnstile rejects unsuccessful challenges, wrong actions and wrong hostnames before Firebase");
+
   // Invalid future-shaped calendar date and too-fast form submissions are rejected before external calls.
   const invalidDate = await worker.fetch(
     makeRequest({ payload: validPayload({ lastDate: "2027-02-31" }) }),
