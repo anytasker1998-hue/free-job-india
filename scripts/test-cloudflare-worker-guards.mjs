@@ -495,7 +495,7 @@ assert.match(examAudioRenderer, /id="stopExamAudio"/, "Learners must be able to 
 assert.match(examAudioRenderer, /window\.speechSynthesis\.cancel\(\)/, "Audio must stop when the question changes");
 console.log("PASS: bilingual on-demand question audio uses built-in browser speech synthesis with a stop control");
 
-const examQuestions = [...frontend.matchAll(/\{\s*q:\s*"([^"]*)"\s*,\s*o:\s*\[([^\]]*)\]\s*,\s*a:\s*(\d+)(?:\s*,\s*e:\s*"([^"]*)")?\s*\}/g)];
+const examQuestions = [...frontend.matchAll(/\{\s*q:\s*"([^"]*)"\s*,\s*o:\s*\[([^\]]*)\]\s*,\s*a:\s*(\d+)(?:\s*,\s*e:\s*"([^"]*)")?(?:\s*,\s*practiceSection:\s*"[^"]*")?\s*\}/g)];
 assert.equal(examQuestions.length, 842, "Question bank should contain 842 questions after adding 42 Odisha CT/D.El.Ed practice questions");
 const questionKeys = examQuestions.map(match => match[1].trim().toLowerCase() + "|" + match[2].replace(/\\s+/g, "").toLowerCase());
 assert.equal(new Set(questionKeys).size, questionKeys.length, "Question bank must not contain duplicate question-and-option sets");
