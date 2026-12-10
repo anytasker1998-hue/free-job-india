@@ -695,27 +695,27 @@ console.log("PASS: unfinished mock attempts restore safely and persist answers, 
 
  
 // Mobile navigation, language switching, theme and public submission UI checks.
-assert.match(frontend, /nav\\.mainnav\\{[^}]*grid-template-columns:repeat\\(6,minmax\\(0,1fr\\)\\)/,
+assert.match(frontend, /nav\.mainnav\{[^}]*grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/,
   "Desktop navigation must retain its multi-column layout");
-assert.match(frontend, /@media\\(max-width:600px\\)\\{nav\\.mainnav\\{grid-template-columns:repeat\\(2,minmax\\(0,1fr\\)\\)/,
+assert.match(frontend, /@media\(max-width:600px\)\{nav\.mainnav\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
   "Mobile navigation must use a compact two-column layout");
-assert.match(frontend, /id="langEn"[^>]*onclick="setLanguage\\('en'\\)"/,
+assert.match(frontend, /id="langEn"[^>]*onclick="setLanguage\('en'\)"/,
   "English language control must call the language switcher");
-assert.match(frontend, /id="langHi"[^>]*onclick="setLanguage\\('hi'\\)"/,
+assert.match(frontend, /id="langHi"[^>]*onclick="setLanguage\('hi'\)"/,
   "Hindi language control must call the language switcher");
-assert.match(frontend, /function setLanguage\\(lang\\)[\\s\\S]*?document\\.documentElement\\.lang=lang/,
+assert.match(frontend, /function setLanguage\(lang\)[\s\S]*?document\.documentElement\.lang=lang/,
   "Language switcher must update the document language");
-assert.match(frontend, /const body=document\\.body, themeBtn=document\\.getElementById\\('themeToggle'\\)[\\s\\S]*?themeBtn\\.addEventListener\\('click'/,
+assert.match(frontend, /const body=document\.body, themeBtn=document\.getElementById\('themeToggle'\)[\s\S]*?themeBtn\.addEventListener\('click'/,
   "Theme control must attach a real click handler");
-assert.match(frontend, /body\\.classList\\.toggle\\('theme-dark',dark\\)[\\s\\S]*?localStorage\\.setItem\\('fji-theme',mode\\)/,
+assert.match(frontend, /body\.classList\.toggle\('theme-dark',dark\)[\s\S]*?localStorage\.setItem\('fji-theme',mode\)/,
   "Theme changes must update page styling and persist the choice");
 assert.match(frontend, /id="postForm"/,
   "Public job submission form must exist");
 assert.match(frontend, /id="fjiTurnstile"/,
   "Public job submission form must render a Turnstile mount point");
-assert.match(frontend, /window\\.fjiTurnstileLoaded[\\s\\S]*?turnstile\\.render\\(mount,[\\s\\S]*?action: 'job_submission'/,
+assert.match(frontend, /window\.fjiTurnstileLoaded[\s\S]*?turnstile\.render\(mount,[\s\S]*?action: 'job_submission'/,
   "Turnstile widget must be rendered with the expected submission action");
-assert.match(frontend, /window\\.fjiResetTurnstile\\s*=\\s*function\\(\\)[\\s\\S]*?turnstile\\.reset/,
+assert.match(frontend, /window\.fjiResetTurnstile\s*=\s*function\(\)[\s\S]*?turnstile\.reset/,
   "Turnstile widget must be reset after submission attempts");
 console.log("PASS: responsive two-column mobile navigation");
 console.log("PASS: English/Hindi language controls and document language update");
