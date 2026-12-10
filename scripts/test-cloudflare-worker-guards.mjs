@@ -574,26 +574,27 @@ const resumeStart = frontend.indexOf("function renderQuiz(box,type){");
 const resumeEnd = frontend.indexOf("\\nfunction fjiEmergencyExam", resumeStart);
 const resumeBlock = frontend.slice(resumeStart, resumeEnd);
 assert.ok(resumeStart >= 0 && resumeEnd > resumeStart, "Primary mock-test renderer must exist");
-assert.match(resumeBlock, /const draftKey='fji_exam_draft_v1_'\\+usageKey/, "Unfinished attempts must use a versioned, per-exam local draft key");
-assert.match(resumeBlock, /candidate\\.version===1&&candidate\\.usageKey===usageKey/, "Only the expected draft version and exam may be resumed");
-assert.match(resumeBlock, /candidate\\.deadline>Date\\.now\\(\\)/, "Expired drafts must not be resumed");
-assert.match(resumeBlock, /confirm\\(en\\?'An unfinished test was found\\./, "The user must be asked before restoring an unfinished attempt");
-assert.match(resumeBlock, /paper=restored\\?restored\\.paper/, "Resume must restore the original randomized paper");
-assert.match(resumeBlock, /answers=restored\\?restored\\.answers/, "Resume must restore saved answers");
-assert.match(resumeBlock, /marked=restored\\?restored\\.marked/, "Resume must restore review marks");
-assert.match(resumeBlock, /idx=restored\\?restored\\.idx/, "Resume must restore the current question position");
-assert.match(resumeBlock, /deadline=restored\\?restored\\.deadline/, "Resume must preserve the original timer deadline");
-assert.match(resumeBlock, /function saveExamDraft\\(\\)\\{try\\{localStorage\\.setItem\\(draftKey,JSON\\.stringify\\(\\{version:1,usageKey,paper,answers,marked,idx,deadline\\}\\)\\)/, "Draft save must persist paper, answers, review marks, position and deadline together");
-assert.match(resumeBlock, /function finish\\(auto\\)\\{[\\s\\S]*?localStorage\\.removeItem\\(draftKey\\)/, "Submitting or timing out must clear the unfinished draft");
-assert.match(resumeBlock, /answers\\[idx\\]=Number\\(r\\.value\\);drawPalette\\(\\);saveExamDraft\\(\\)/, "Answer selection must immediately save the draft");
-assert.match(resumeBlock, /marked\\[idx\\]=!marked\\[idx\\];drawPalette\\(\\);saveExamDraft\\(\\)/, "Review-mark changes must immediately save the draft");
-assert.match(resumeBlock, /idx=Number\\(b\\.dataset\\.index\\);saveExamDraft\\(\\)/, "Question-palette navigation must immediately save the current position");
-assert.match(resumeBlock, /idx\\+\\+;saveExamDraft\\(\\);drawQuestion\\(\\)/, "Next-question navigation must immediately save the current position");
-assert.match(resumeBlock, /idx--;saveExamDraft\\(\\);drawQuestion\\(\\)/, "Previous-question navigation must immediately save the current position");
-assert.match(frontend, /Your answers are saved on this device and you can resume before the timer expires/,
+for (const [snippet, message] of [
+  ["const draftKey='fji_exam_draft_v1_'+usageKey;", "Unfinished attempts must use a versioned, per-exam local draft key"],
+  ["candidate.version===1&&candidate.usageKey===usageKey", "Only the expected draft version and exam may be resumed"],
+  ["candidate.deadline>Date.now()", "Expired drafts must not be resumed"],
+  ["confirm(en?'An unfinished test was found.", "The user must be asked before restoring an unfinished attempt"],
+  ["paper=restored?restored.paper", "Resume must restore the original randomized paper"],
+  ["answers=restored?restored.answers", "Resume must restore saved answers"],
+  ["marked=restored?restored.marked", "Resume must restore review marks"],
+  ["idx=restored?restored.idx", "Resume must restore the current question position"],
+  ["deadline=restored?restored.deadline", "Resume must preserve the original timer deadline"],
+  ["function saveExamDraft(){try{localStorage.setItem(draftKey,JSON.stringify({version:1,usageKey,paper,answers,marked,idx,deadline}));}catch(_){}}", "Draft save must persist paper, answers, review marks, position and deadline together"],
+  ["localStorage.removeItem(draftKey)", "Submitting or timing out must clear the unfinished draft"],
+  ["answers[idx]=Number(r.value);drawPalette();saveExamDraft()", "Answer selection must immediately save the draft"],
+  ["marked[idx]=!marked[idx];drawPalette();saveExamDraft()", "Review-mark changes must immediately save the draft"],
+  ["idx=Number(b.dataset.index);saveExamDraft()", "Question-palette navigation must immediately save the current position"],
+  ["idx++;saveExamDraft();drawQuestion()", "Next-question navigation must immediately save the current position"],
+  ["idx--;saveExamDraft();drawQuestion()", "Previous-question navigation must immediately save the current position"]
+]) assert.ok(resumeBlock.includes(snippet), message);
+assert.ok(frontend.includes("Your answers are saved on this device and you can resume before the timer expires"),
   "Leaving an active test must explain the local-device resume limitation");
 console.log("PASS: unfinished mock attempts restore safely and persist answers, review marks, question position and timer deadline");
-
 
 } finally {
   globalThis.fetch = originalFetch;
