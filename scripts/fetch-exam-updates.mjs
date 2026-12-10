@@ -77,7 +77,7 @@ function clarifyOfficialResourceTitle(url, sourceName, title) {
     if (path.includes("sbipo2026-main-wtresult")) return "SBI PO 2026 Main Examination Result (official PDF)";
   }
   if (sourceName.startsWith("Odisha Public Service Commission")) {
-    if (id === "5b9HSNplj2JDUafP+k7rrg==") return "OPSC official examination syllabus page (check current syllabus notices)";
+    if (id.startsWith("5b9HSNplj2JDUafP")) return "OPSC official examination syllabus page (check current syllabus notices)";
     if (id === "VO/uz97buK3DBoFIVkTEOw==") return "OPSC official admission certificate download page (check current availability)";
   }
   if (sourceName.startsWith("National Testing Agency")) {
