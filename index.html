@@ -2372,7 +2372,7 @@ function renderQuiz(box,type){
     timer=setInterval(()=>{if(ended)return;left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=document.getElementById('examTimer');if(el)el.textContent=clock(left);if(left===0)finish(true);},250);
     window.__fjiActiveExamTimer=timer;
     const languageRefresh=event=>{if(!box.isConnected)return;en=event.detail.lang==='en';currentLang=event.detail.lang;L=labelsFor(currentLang);if(ended){ended=false;finish(lastAutoSubmit);}else{drawQuestion();}};
-    document.addEventListener('fji-language-change',languageRefresh);
+    if(window.__fjiExamLanguageRefresh)document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=languageRefresh;document.addEventListener('fji-language-change',languageRefresh);
   };
 }
  window.__fjiShowResource=showResource;
