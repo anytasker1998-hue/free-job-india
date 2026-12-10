@@ -489,7 +489,8 @@ console.log("PASS: combined state, district, category, qualification, text-searc
 
 const examAudioRenderer = frontend.slice(frontend.indexOf("function drawQuestion(){"), frontend.indexOf("\n    document.getElementById('startQuiz').disabled=true", frontend.indexOf("function drawQuestion(){")));
 assert.match(examAudioRenderer, /id="listenExamQuestion"/, "Exam questions must expose an on-demand listen control");
-assert.match(examAudioRenderer, /new SpeechSynthesisUtterance\(prompt\)/, "Question audio must use the browser's built-in speech synthesis without external paid services");
+assert.match(examAudioRenderer, /const spokenOptions=q\.o\.map/ , "Question audio must include all four answer options");
+assert.match(examAudioRenderer, /new SpeechSynthesisUtterance\(\[prompt,\.\.\.spokenOptions\]\.join\('\. '\)\)/, "Question audio must read the question and all four options using built-in browser speech synthesis");
 assert.match(examAudioRenderer, /utterance\.lang=en\?'en-IN':'hi-IN'/, "Question audio must follow the selected English or Hindi language");
 assert.match(examAudioRenderer, /id="stopExamAudio"/, "Learners must be able to stop question audio");
 assert.match(examAudioRenderer, /window\.speechSynthesis\.cancel\(\)/, "Audio must stop when the question changes");
