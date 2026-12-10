@@ -724,16 +724,31 @@ console.log("PASS: Post Job form includes Turnstile mount, submission action and
 
 
 // Public trust, policy and contact pages must remain present and discoverable.
-for (const [file, canonical, requiredText] of [
-  ["about.html", "about.html", "independent employment-information website"],
-  ["contact.html", "contact.html", "Contact Free Job India"],
-  ["privacy-policy.html", "privacy-policy.html", "Privacy Policy"],
-  ["disclaimer.html", "disclaimer.html", "not a government website"],
-  ["terms.html", "terms.html", "Terms and Conditions"],
-  ["cookies.html", "cookies.html", "Cookie Policy"]
+for (const [file, requiredText] of [
+  ["about.html", "independent employment-information website"],
+  ["contact.html", "Contact Free Job India"],
+  ["privacy-policy.html", "Privacy Policy"],
+  ["disclaimer.html", "not a government website"],
+  ["terms.html", "Terms and Conditions"],
+  ["cookies.html", "Cookie Policy"]
 ]) {
   const page = readFileSync(resolve(root, file), "utf8");
-  assert.match(page, new RegExp('<link\\s+rel=["']canonical["']\\s+href=["']https://anytasker1998-hue\\.github\\.io/free-job-india/' + canonical.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\
+  const canonical = 'https://anytasker1998-hue.github.io/free-job-india/' + file;
+  assert.ok(page.includes('<link rel="canonical" href="' + canonical + '">'),
+    file + " must declare its own canonical URL");
+  assert.match(page, /<meta name="description" content="[^"]{30,}">/i,
+    file + " must have a useful search description");
+  assert.match(page, /<main(?:\\s|>)/i, file + " must contain a main content landmark");
+  assert.ok(page.toLowerCase().includes(requiredText.toLowerCase()),
+    file + " must retain its core trust/policy information");
+  assert.ok(page.includes('href="https://anytasker1998-hue.github.io/free-job-india/'),
+    file + " must link back to the canonical website");
+}
+for (const file of ["about.html", "contact.html", "privacy-policy.html", "disclaimer.html", "terms.html", "cookies.html"]) {
+  assert.ok(frontend.includes(file), "Homepage/footer must link to " + file);
+}
+console.log("PASS: all six public trust/policy pages have canonical URLs, descriptions, main content and homepage links");
+
 } finally {
   globalThis.fetch = originalFetch;
 }") + '["']', "i"),
