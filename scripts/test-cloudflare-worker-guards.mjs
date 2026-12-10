@@ -453,7 +453,8 @@ assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?onValue\(ref\(db,'pendingJobs
   "Pending jobs listener must be started only within the Admin branch");
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
   "Pending listener must stop and cached pending data must clear for non-Admin sessions");
-assert.match(authListener, /if\(user&&!isAdmin\)\{[\s\S]*?signOut\(auth\)\.catch\(/,\n  "Signed-in non-Admin accounts must be signed out automatically");
+assert.match(authListener, /if\(user&&!isAdmin\)\{[\s\S]*?signOut\(auth\)\.catch\(/,
+  "Signed-in non-Admin accounts must be signed out automatically");
 console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
 const archiveBlock = frontend.slice(frontend.indexOf("function renderArchive(data){"), frontend.indexOf("function renderClosingSoon(items){"));
 assert.match(archiveBlock, /normalize\(["']NFKC["']\)/, "Archive duplicate matching must normalize Unicode text");
