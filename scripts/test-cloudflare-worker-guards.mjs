@@ -504,7 +504,9 @@ for (const match of examQuestions) {
   assert.equal(options.length, 4, "Every question must have exactly four options");
   assert.ok(Number(match[3]) >= 0 && Number(match[3]) < 4, "Every answer index must identify one of the four options");
   assert.ok(match[4] && match[4].trim(), "Every question must include an explanation");
-  assert.ok(match[1].includes("|"), "Every question must include English and Hindi prompts");
+  const bilingualPrompt = match[1].split("|");
+  assert.equal(bilingualPrompt.length, 2, "Every question must have exactly one English/Hindi separator");
+  assert.ok(bilingualPrompt[0].trim() && bilingualPrompt[1].trim(), "Every question must include non-empty English and Hindi prompts");
 }
 console.log("PASS: 780 unique bilingual questions have four options, valid answer indexes, and explanations");
 
