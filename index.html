@@ -1468,7 +1468,7 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
      window.__fjiSelectedResourceExam=cat;
    }
    function filterResourceExams(){const group=resourceSectors[sectorSelect.value]||resourceSectors.odisha;const selected=examSelect.value;examSelect.innerHTML=group.map(key=>'<option value="'+key+'">'+t(key)+'</option>').join('');examSelect.value=group.includes(selected)?selected:group[0];updateInfo();}
-   sectorSelect.value='teaching';examSelect.value='ctCategory';sectorSelect.addEventListener('change',filterResourceExams);examSelect.addEventListener('change',updateInfo);filterResourceExams();
+   sectorSelect.value='odisha';examSelect.value='ctCategory';sectorSelect.addEventListener('change',filterResourceExams);examSelect.addEventListener('change',updateInfo);filterResourceExams();
    document.getElementById('resourceStartPractice').onclick=()=>{
      const selected=examSelect.value;
      showResource('mock');
