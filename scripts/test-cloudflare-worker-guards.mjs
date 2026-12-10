@@ -749,6 +749,28 @@ for (const file of ["about.html", "contact.html", "privacy-policy.html", "discla
 }
 console.log("PASS: all six public trust/policy pages have canonical URLs, descriptions, main content and homepage links");
 
+
+// Keyboard access and narrow-screen accessibility regression checks.
+assert.match(frontend, /<a class="skip-to-content" href="#main-content">/,
+  "Keyboard users must have a skip link to the main content");
+assert.match(frontend, /<main id="main-content" class="site-layout" tabindex="-1">/,
+  "The skip-link destination must be the focusable main landmark");
+assert.match(frontend, /\.skip-to-content:focus\{top:8px\}/,
+  "The skip link must become visible when keyboard-focused");
+assert.match(frontend, /:focus-visible\{outline:3px solid #[0-9a-f]{6}!important/,
+  "Keyboard focus must have a visible high-contrast outline");
+assert.match(frontend, /@media\(prefers-reduced-motion:reduce\)\{[^}]*\.fji-logo-icon[^}]*animation:none/,
+  "Logo animation must stop when reduced motion is requested");
+assert.match(frontend, /@media\(max-width:760px\)\{[\s\S]*?\.exam-workspace\{grid-template-columns:minmax\(0,1fr\)\}/,
+  "Mock-test workspace must collapse to one column on mobile");
+assert.match(frontend, /nav\.mainnav button\{min-height:44px\}/,
+  "Mobile navigation buttons must meet a 44px minimum touch height");
+assert.match(frontend, /\.resource-sidebar button\{min-height:42px\}/,
+  "Mobile resource buttons must remain comfortably tappable");
+assert.match(frontend, /<div class="language" aria-label="Choose language">/,
+  "Language controls must have an accessible group label");
+console.log("PASS: keyboard skip link, visible focus, reduced-motion support and mobile touch targets");
+
 } finally {
   globalThis.fetch = originalFetch;
 }
