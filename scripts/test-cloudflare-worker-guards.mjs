@@ -571,7 +571,7 @@ console.log("PASS: fallback exam includes state/sector/exam selection and select
 
 // Mock-test resume regression checks: protect unfinished attempts on the same device.
 const resumeStart = frontend.indexOf("function renderQuiz(box,type){");
-const resumeEnd = frontend.indexOf("\\nfunction fjiEmergencyExam", resumeStart);
+const resumeEnd = frontend.indexOf("function fjiEmergencyExam", resumeStart);
 const resumeBlock = frontend.slice(resumeStart, resumeEnd);
 assert.ok(resumeStart >= 0 && resumeEnd > resumeStart, "Primary mock-test renderer must exist");
 for (const [snippet, message] of [
