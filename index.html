@@ -2473,7 +2473,7 @@ function fjiEmergencyExam(box, type){
     box.querySelector('#fjiRetake').onclick=()=>{answers=Array(Q.length).fill(-1);marked=Array(Q.length).fill(false);index=0;left=600;done=false;instructions();};
     box.querySelector('#fjiBack').onclick=()=>{document.getElementById('resourcePage').classList.add('hidden');document.getElementById('homePage').classList.remove('hidden');};
   }
-  function start(){draw();timer=setInterval(()=>{if(done)return;left=Math.max(0,left-1);const el=box.querySelector('#fjiExamClock');if(el)el.textContent=clock(left);if(left===0)finish();},1000);}
+  function start(){draw();const deadline=Date.now()+left*1000;timer=setInterval(()=>{if(done)return;left=Math.max(0,Math.ceil((deadline-Date.now())/1000));const el=box.querySelector('#fjiExamClock');if(el)el.textContent=clock(left);if(left===0)finish();},250);}
   instructions();
 }
 function fjiRenderResourceFallback(type, box, title){
