@@ -520,6 +520,14 @@ assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavail
 console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
 assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?typeof fjiAdvancedExamFallback==='function'[\s\S]*?fjiAdvancedExamFallback\(box,type\);return;/, "First-load mock test must use the selector-based exam flow, not the legacy fixed 10-question fallback");
 console.log("PASS: first-load mock exam opens the state/sector/exam selector flow");
+assert.match(frontend, /function renderSetup\(sector='teaching',exam='ctCategory',state='OD'\)/, "Fallback mock test must expose state, sector and exam selectors");
+assert.match(frontend, /id="fbState"/, "Fallback mock test must show a state selector before starting");
+assert.match(frontend, /id="fbSector"/, "Fallback mock test must show a sector selector before starting");
+assert.match(frontend, /id="fbExam"/, "Fallback mock test must show an exam selector before starting");
+assert.match(frontend, /stateEl\.onchange=()=>renderSetup/, "Changing state must refresh available sectors and exams");
+assert.match(frontend, /name="fbAnswer"/, "Fallback exam must render selectable answer radio buttons");
+assert.match(frontend, /el\.onchange=\(\)=>answers\[idx\]=Number\(el\.value\)/, "Fallback exam must save a selected answer");
+console.log("PASS: fallback exam includes state/sector/exam selection and selectable answer options");
 
 
 } finally {
