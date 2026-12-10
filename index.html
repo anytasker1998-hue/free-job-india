@@ -2310,7 +2310,13 @@ function renderQuiz(box,type){
     const qKey=q=>String(q.q||'').trim().toLowerCase()+'|'+(q.o||[]).map(x=>String(x).trim().toLowerCase()).sort().join('|');
     // Migrate earlier history keys: option order was randomized before saving.
     const migratedSeen=savedSeen.map(key=>{
-      const match=pool.find(q=>key.startsWith(String(q.q||'').trim().toLowerCase()+'|'));
+      const match=pool.find(q=>{
+        const prefix=String(q.q||'').trim().toLowerCase()+'|';
+        if(!key.startsWith(prefix))return false;
+        const priorOptions=key.slice(prefix.length).split('|').map(x=>x.trim().toLowerCase()).sort();
+        const currentOptions=(q.o||[]).map(x=>String(x).trim().toLowerCase()).sort();
+        return priorOptions.length===currentOptions.length&&priorOptions.every((option,i)=>option===currentOptions[i]);
+      });
       return match?qKey(match):key;
     });
     const seen=seenByExam[usageKey]||(seenByExam[usageKey]=new Set(migratedSeen));
