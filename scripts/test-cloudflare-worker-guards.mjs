@@ -214,7 +214,7 @@ console.log("PASS: Pending and Approved admin listeners are stopped for non-admi
 
 // The always-on public live-jobs listener must read approvedJobs only.
 const publicJobsListenerStart = frontend.indexOf("onValue(query(ref(db,'approvedJobs')");
-const publicJobsListenerEnd = frontend.indexOf("$('loginBtn').addEventListener", publicJobsListenerStart);
+const publicJobsListenerEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", publicJobsListenerStart);
 assert.ok(publicJobsListenerStart >= 0 && publicJobsListenerEnd > publicJobsListenerStart,
   "Public approved jobs listener must exist before Admin-only handlers");
 const publicJobsListener = frontend.slice(publicJobsListenerStart, publicJobsListenerEnd);
