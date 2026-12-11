@@ -610,6 +610,10 @@ assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.ind
 assert.match(frontend, /Which assessment is generally conducted at the end of a unit or course[\s\S]*?Summative assessment \/ योगात्मक मूल्यांकन[\s\S]*?a:2,e:/, "CT bank must distinguish end-of-unit summative assessment from formative assessment");
 assert.match(frontend, /Which national academic institution led the preparation of India’s National Curriculum Framework \(NCF\) 2005[\s\S]*?NCERT led the academic preparation of the National Curriculum Framework 2005/, "CT curriculum-framework question must identify the specific NCF 2005 edition");
 assert.match(frontend, /According to whose theory are moral development stages commonly described as pre-conventional, conventional and post-conventional[\s\S]*?Kohlberg described three levels of moral reasoning/, "CT moral-development question must distinguish Kohlberg’s three levels from other moral-development theories");
+assert.match(frontend, /Which blood component is mainly responsible for helping a clot form after an injury[\s\S]*?Platelets gather at an injured blood vessel/, "CT EVS bank must include a blood-clotting question after removing a repeated vitamin-D item");
+assert.match(frontend, /Which blood vessels carry blood away from the heart[\s\S]*?Arteries carry blood away from the heart/, "CT EVS bank must distinguish arteries from veins");
+assert.match(frontend, /Which gas makes up the largest proportion of Earth’s atmosphere[\s\S]*?Nitrogen makes up about 78%/, "CT EVS bank must test atmospheric composition rather than repeat renewable-energy questions");
+assert.match(frontend, /Hirakud Dam is built across which river in Odisha[\s\S]*?Hirakud Dam is built across the Mahanadi River/, "CT Odisha GK bank must include Hirakud Dam’s river rather than repeat the Chilika question");
 for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp('practiceSection:"'+subject+'"'),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 170 questions across seven practice subjects");
 
