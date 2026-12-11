@@ -607,6 +607,7 @@ for (const match of examQuestions) {
 }
 console.log("PASS: 856 unique bilingual questions have four options, valid answer indexes, and explanations");
 assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.indexOf("const sscCglQuestions=")).match(/\{q:/g)||[]  ).length,170,"Odisha CT/D.El.Ed bank should contain 170 questions after the 63-question expansion");
+assert.match(frontend, /Which assessment is generally conducted at the end of a unit or course[\s\S]*?Summative assessment \/ योगात्मक मूल्यांकन[\s\S]*?a:2,e:/, "CT bank must distinguish end-of-unit summative assessment from formative assessment");
 for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp('practiceSection:"'+subject+'"'),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 170 questions across seven practice subjects");
 
