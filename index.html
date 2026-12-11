@@ -2277,7 +2277,8 @@ function renderQuiz(box,type){
   // Label Odisha CT / D.El.Ed questions for subject-wise practice.
   ctQuestions.forEach(q=>{
    const v=String(q.q||'').toLowerCase();
-   q.practiceSection=/child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student/.test(v)?'pedagogy':
+   q.practiceSection=/[\u0B00-\u0B7F]/.test(v)?'odia':
+    /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student/.test(v)?'pedagogy':
     /ଓଡ଼ିଆ|ସୂର୍ଯ୍ୟ|ଦିନ|ରାତି|adikabi|odia literature|odia script|odia word|chha mana|sarala das|fakir mohan|radhanath/.test(v)?'odia':
     /choose the|synonym|antonym|plural|punctuat|article:|past tense|adjective|passive voice|conjunction|preposition|subject and predicate|correctly spelt|fill in the blank|word for water/.test(v)?'english':
     /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed\?|number\?|\d+ cm|₹/.test(v)?'math':
