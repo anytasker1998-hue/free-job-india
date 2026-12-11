@@ -2582,14 +2582,27 @@ const db=getDatabase(app),auth=getAuth(app);
 async function readPendingJobsForAdmin(){
  const user=auth.currentUser;
  if(!user||user.uid!==ADMIN_UID)throw new Error('Admin login जरूरी है।');
- const [idToken,appCheckResult]=await Promise.all([user.getIdToken(),getToken(appCheck)]);
- if(!appCheckResult?.token)throw new Error('App Check token उपलब्ध नहीं है। पेज refresh करके दोबारा प्रयास करें।');
+ let idToken;
+ try{idToken=await user.getIdToken();}
+ catch(error){throw new Error('Firebase Admin sign-in token नहीं मिल सका: '+(error?.message||String(error)));}
+ let appCheckToken;
+ try{
+  const appCheckResult=await getToken(appCheck);
+  appCheckToken=appCheckResult?.token;
+ }catch(error){
+  console.error('Free Job India App Check token error:',error);
+  throw new Error('App Check token नहीं मिल सका: '+(error?.message||String(error)));
+ }
+ if(!appCheckToken)throw new Error('App Check token खाली मिला। पेज refresh करके दोबारा प्रयास करें।');
  const endpoint=firebaseConfig.databaseURL.replace(/\/$/,'')+'/pendingJobs.json?auth='+encodeURIComponent(idToken);
- const response=await fetch(endpoint,{method:'GET',headers:{'X-Firebase-AppCheck':appCheckResult.token,'Accept':'application/json'}});
+ let response;
+ try{
+  response=await fetch(endpoint,{method:'GET',headers:{'X-Firebase-AppCheck':appCheckToken,'Accept':'application/json'}});
+ }catch(error){throw new Error('Firebase Pending नेटवर्क अनुरोध विफल: '+(error?.message||String(error)));}
  const result=await response.json().catch(()=>null);
  if(!response.ok){
   const reason=result&&typeof result.error==='string'?result.error:'HTTP '+response.status;
-  throw new Error(reason);
+  throw new Error('Firebase Pending read अस्वीकृत: '+reason);
  }
  return result&&typeof result==='object'?result:{};
 }
