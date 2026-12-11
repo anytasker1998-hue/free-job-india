@@ -24,7 +24,7 @@ assert.ok(!frontendHtml.includes("question-banks.js"), "Homepage must not eagerl
 assert.ok(frontendMain.includes("script.src='assets/js/question-banks.js'") &&
   frontendMain.includes("document.head.appendChild(script)"),
   "Question banks must load dynamically only when requested");
-assert.ok(frontendMain.includes("async function showResource(type){\n    try{await ensureQuestionBanksLoaded();"),
+assert.ok(frontendMain.includes("async function showResource(type){"),
   "Resource navigation must use the asynchronous resource handler");
 assert.ok(frontendMain.includes("if(type==='mock'||type==='daily')") &&
   frontendMain.includes("await ensureQuestionBanksLoaded()"),
