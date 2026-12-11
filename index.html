@@ -3334,7 +3334,11 @@ $('postForm').addEventListener('submit',async e=>{
   $('postMsg').textContent='कृपया अगली पोस्ट भेजने से पहले '+wait+' सेकंड प्रतीक्षा करें।';return;
  }
  if(guard.fingerprint===fingerprint&&guard.fingerprintAt&&now-guard.fingerprintAt<POST_DUPLICATE_TTL_MS){
-  $('postMsg').textContent='इसी Job Title और Organization की पोस्ट इस ब्राउज़र से हाल ही में भेजी गई है। Duplicate पोस्ट न भेजें।';return;
+  const retryConfirmed=confirm('इस ब्राउज़र में इसी Job Title और Organization की पोस्ट पिछले 24 घंटे में सफलतापूर्वक भेजी गई थी।\n\nअगर आपने Pending Posts में जाँच लिया है और यह पोस्ट वहाँ नहीं है, तभी दोबारा भेजें। क्या आप फिर भी Retry करना चाहते हैं?');
+  if(!retryConfirmed){
+   $('postMsg').textContent='पोस्ट दोबारा नहीं भेजी गई। पहले Admin Approval में Pending Posts जाँचें।';
+   return;
+  }
  }
  if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
