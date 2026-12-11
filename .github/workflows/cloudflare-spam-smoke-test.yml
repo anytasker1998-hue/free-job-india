@@ -2,6 +2,9 @@ name: Cloudflare Spam Protection Smoke Test
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - security/smoke-test-guards-dec11
   # Run rejection-only checks; these cases must never create job records.
   schedule:
     - cron: "17 3 * * *"
