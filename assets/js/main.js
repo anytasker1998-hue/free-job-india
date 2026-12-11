@@ -13,7 +13,7 @@
           try{
             const data=window.__FJI_QUESTION_BANK_DATA;
             if(!data)throw new Error('Question bank data was not exposed');
-            const targets={questions,opscPrelimsQuestions,osscCglQuestions,odishaPoliceQuestions,ctQuestions,sscCglQuestions,sscChslQuestions,sscMtsQuestions,sscGdQuestions,railNtpcQuestions,railGroupDQuestions,railAlpQuestions,railTechnicianQuestions,ibpsPoQuestions,ibpsClerkQuestions,sbiPoQuestions,sbiClerkQuestions};
+            const targets={questions,sharedPracticeQuestions,opscPrelimsQuestions,osscCglQuestions,odishaPoliceQuestions,ctQuestions,sscCglQuestions,sscChslQuestions,sscMtsQuestions,sscGdQuestions,railNtpcQuestions,railGroupDQuestions,railAlpQuestions,railTechnicianQuestions,ibpsPoQuestions,ibpsClerkQuestions,sbiPoQuestions,sbiClerkQuestions};
             for(const name of Object.keys(targets)){
               if(!Array.isArray(data[name]))throw new Error('Invalid question bank: '+name);
               targets[name].splice(0,targets[name].length,...data[name]);
@@ -51,6 +51,7 @@
  }
 
  let questions=[];
+ let sharedPracticeQuestions=[];
  let opscPrelimsQuestions=[];
  let osscCglQuestions=[];
  let odishaPoliceQuestions=[];
@@ -75,9 +76,7 @@
  document.addEventListener('fji-language-change',e=>{currentLang=e.detail.lang;});
  function t(k){const node=document.querySelector('[data-i18n="'+k+'"]');try{return (translations[currentLang]&&translations[currentLang][k])||(node?node.textContent:k)}catch(e){return node?node.textContent:k}}
  async function showResource(type){
-    if(type==='mock'||type==='daily'){
-      try{await ensureQuestionBanksLoaded();}catch(error){console.error('Free Job India question-bank load failed:',error);alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');return;}
-    }
+    try{await ensureQuestionBanksLoaded();}catch(error){console.error('Free Job India question-bank load failed:',error);alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');return;}
    if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this test? Your answers are saved on this device and you can resume before the timer expires.':'क्या आप परीक्षा छोड़ना चाहते हैं? आपके उत्तर इसी डिवाइस में सेव रहेंगे और समय पूरा होने से पहले दोबारा शुरू कर सकते हैं।'))return;
    if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
    if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
@@ -336,7 +335,6 @@ function renderQuiz(box,type){
     odishaPoliceCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Odisha Police practice sample; verify current recruitment notice'}
   };
   const getPattern=cat=>examPatterns[cat]||{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Practice sample'};
-  const sharedPracticeQuestions=window.__FJI_QUESTION_BANK_DATA.sharedPracticeQuestions;
   // Label Odisha CT / D.El.Ed questions for subject-wise practice.
   ctQuestions.forEach(q=>{
    const v=String(q.q||'').toLowerCase();
