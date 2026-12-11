@@ -159,7 +159,6 @@
      [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
      [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official website and exam information','https://www.ibps.in/'],
      [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-openings1'],
-     [['ctCategory'],'Odisha D.El.Ed Entrance — Official Entrance Syllabus (PDF)','https://scert.samsodisha.gov.in/PDF/DElEd_Syllabus.pdf'],
      [['ctCategory'],'SCERT Odisha — D.El.Ed Course Syllabus','https://scert.odisha.gov.in/d-el-ed-syllabus/'],
      [['opscPrelimsCategory'],'OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
      [['osscCglCategory'],'OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
