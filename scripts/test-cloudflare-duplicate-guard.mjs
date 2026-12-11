@@ -6,11 +6,11 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const start = source.indexOf("async function sha256(value) {");
-const end = source.indexOf("\nexport default", start);
-assert.ok(start >= 0 && end > start, "hash and duplicate-guard helpers must exist");
+const end = source.indexOf("\\nexport default", start);
+assert.ok(start >= 0 && end > start, "hash and rate-limit helpers must exist");
 const helpers = source.slice(start, end);
 const DB_URL = "https://unit-test.firebaseio.com";
-const { reserveDuplicateSubmission } = new Function("DB_URL", helpers + "\nreturn { reserveDuplicateSubmission };")(DB_URL);
+const { reserveIpSlot } = new Function("DB_URL", helpers + "\\nreturn { reserveIpSlot };")(DB_URL);
 
 const db = new Map();
 let etagNumber = 0;
@@ -36,21 +36,31 @@ Date.now = () => now;
 try {
   const env = {};
   const token = "unit-test";
-  assert.equal(await reserveDuplicateSubmission(env, token, "job-a"), true);
-  assert.equal(await reserveDuplicateSubmission(env, token, "job-a"), false, "same fingerprint must be blocked");
-  assert.equal(await reserveDuplicateSubmission(env, token, "job-b"), true, "different job must pass");
+  assert.equal(await reserveIpSlot(env, token, "ip-a", "job-a"), true);
+  assert.equal(await reserveIpSlot(env, token, "ip-a", "job-a"), "duplicate", "same IP and fingerprint must be blocked");
+  assert.equal(await reserveIpSlot(env, token, "ip-a", "job-b"), true, "different job must pass");
+  assert.equal(await reserveIpSlot(env, token, "ip-b", "job-a"), true, "another IP must not be blocked by this visitor's fingerprint");
   now += 2 * 60 * 1000 + 1;
-  assert.equal(await reserveDuplicateSubmission(env, token, "job-a"), true, "fingerprint must be reusable after two minutes");
+  assert.equal(await reserveIpSlot(env, token, "ip-a", "job-a"), true, "fingerprint must be reusable after two minutes");
 
   db.clear();
   now += 1;
-  const race = await Promise.all(Array.from({ length: 5 }, () => reserveDuplicateSubmission(env, token, "same-job")));
-  assert.equal(race.filter(Boolean).length, 1, "only one simultaneous identical request may reserve the fingerprint");
-  assert.equal(race.filter(value => value === false).length, 4);
-  console.log("PASS: identical submissions blocked for two minutes");
-  console.log("PASS: different job fingerprints remain allowed");
+  const race = await Promise.all(Array.from({ length: 5 }, () => reserveIpSlot(env, token, "same-ip", "same-job")));
+  assert.equal(race.filter(value => value === true).length, 1, "only one simultaneous identical request may reserve the fingerprint");
+  assert.equal(race.filter(value => value === "duplicate").length, 4);
+
+  db.clear();
+  now += 1;
+  assert.equal(await reserveIpSlot(env, token, "rate-ip", null), true);
+  assert.equal(await reserveIpSlot(env, token, "rate-ip", null), true);
+  assert.equal(await reserveIpSlot(env, token, "rate-ip", null), true);
+  assert.equal(await reserveIpSlot(env, token, "rate-ip", null), false, "existing three-per-hour rate limit must remain intact");
+
+  console.log("PASS: identical submissions from the same IP blocked for two minutes");
+  console.log("PASS: different jobs and different visitors remain allowed");
   console.log("PASS: expired fingerprints can be reused");
   console.log("PASS: concurrent identical requests allow only one reservation");
+  console.log("PASS: existing three-per-hour IP rate limit remains intact");
 } finally {
   globalThis.fetch = realFetch;
   Date.now = realNow;
