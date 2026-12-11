@@ -24,8 +24,11 @@ assert.ok(!frontendHtml.includes("question-banks.js"), "Homepage must not eagerl
 assert.ok(frontendMain.includes("script.src='assets/js/question-banks.js'") &&
   frontendMain.includes("document.head.appendChild(script)"),
   "Question banks must load dynamically only when requested");
-assert.match(frontendMain, /async function showResource\\(type\\)\\{\\s*try\\{await ensureQuestionBanksLoaded\\(\\)/,
-  "Resource and mock-test entry must await question-bank loading");
+assert.match(frontendMain, /async function showResource\\(type\\)\\{/,
+  "Resource navigation must use the asynchronous resource handler");
+assert.ok(frontendMain.includes("if(type==='mock'||type==='daily')") &&
+  frontendMain.includes("await ensureQuestionBanksLoaded()"),
+  "Only Quiz and Mock Test entry must trigger question-bank loading");
 const frontend = frontendHtml.replace('<script src="assets/js/main.js"></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
