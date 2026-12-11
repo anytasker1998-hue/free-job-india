@@ -75,7 +75,9 @@
  document.addEventListener('fji-language-change',e=>{currentLang=e.detail.lang;});
  function t(k){const node=document.querySelector('[data-i18n="'+k+'"]');try{return (translations[currentLang]&&translations[currentLang][k])||(node?node.textContent:k)}catch(e){return node?node.textContent:k}}
  async function showResource(type){
-    try{await ensureQuestionBanksLoaded();}catch(error){console.error('Free Job India question-bank load failed:',error);alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');return;}
+    if(type==='mock'||type==='daily'){
+      try{await ensureQuestionBanksLoaded();}catch(error){console.error('Free Job India question-bank load failed:',error);alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');return;}
+    }
    if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this test? Your answers are saved on this device and you can resume before the timer expires.':'क्या आप परीक्षा छोड़ना चाहते हैं? आपके उत्तर इसी डिवाइस में सेव रहेंगे और समय पूरा होने से पहले दोबारा शुरू कर सकते हैं।'))return;
    if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
    if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
