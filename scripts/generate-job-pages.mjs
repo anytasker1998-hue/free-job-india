@@ -260,7 +260,8 @@ for (const [id, job] of orderedEntries) {
 // (VDU Advertisement No. 1170/Estt/26, 37 posts). Keep the older, fuller
 // record as canonical; retain the second record but mark it noindex.
 const verifiedDuplicatePairs = new Map([
-  ["-P8Yh4tP54uMGXKHjz83", "-P8YaV4Oh92ji51sKAFC"]
+  ["-P8Yh4tP54uMGXKHjz83", "-P8YaV4Oh92ji51sKAFC"],
+  ["-P7gPNnVcfOA2aJd0_Fs", "-P8E-BlMU4RbGrcWn6qI"]
 ]);
 for (const [duplicateId, primaryId] of verifiedDuplicatePairs) {
   if (entries.some(([id]) => id === duplicateId) && entries.some(([id]) => id === primaryId)) {
