@@ -215,7 +215,18 @@ const orderedEntries = [...entries].sort((a, b) =>
   (Number(a[1].createdAt) || 0) - (Number(b[1].createdAt) || 0)
 );
 const canonicalByKey = new Map();
+const canonicalByAdvertisement = new Map();
 const duplicateOfById = new Map();
+function advertisementKey(job) {
+  const details = [job.details, job.detailsHi].filter(Boolean).join(" ");
+  const ad = details.match(/(?:advertisement\\s*(?:number|no\\.?)?|advt\\.?\\s*no\\.?)\\s*[:#-]?\\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
+  const total = details.match(/total\\s+(?:vacancies|posts)\\s*[:(]?\\s*(\\d{1,5})/i)?.[1];
+  let host = "";
+  try { host = new URL(safeApply(job.applyUrl || job.apply)).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+  // A notice number, official destination and total vacancy count together
+  // provide a stronger identity than title wording alone.
+  return ad && total && host ? [ad, host, total].join("|") : "";
+}
 for (const [id, job] of orderedEntries) {
   const parts = [
     clean(job.title).toLowerCase(),
@@ -225,10 +236,15 @@ for (const [id, job] of orderedEntries) {
     safeApply(job.applyUrl || job.apply)
   ];
   if (!parts[0] || !parts[1] || !parts[2]) continue;
-  const key = parts.join("|");
-  const originalId = canonicalByKey.get(key);
-  if (originalId) duplicateOfById.set(id, SITE + "jobs/" + encodeURIComponent(originalId) + "/");
-  else canonicalByKey.set(key, id);
+  const exactKey = parts.join("|");
+  const adKey = advertisementKey(job);
+  const originalId = canonicalByKey.get(exactKey) || (adKey ? canonicalByAdvertisement.get(adKey) : "");
+  if (originalId) {
+    duplicateOfById.set(id, SITE + "jobs/" + encodeURIComponent(originalId) + "/");
+  } else {
+    canonicalByKey.set(exactKey, id);
+    if (adKey) canonicalByAdvertisement.set(adKey, id);
+  }
 }
 
 const urls = [];
