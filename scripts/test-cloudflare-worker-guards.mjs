@@ -614,6 +614,7 @@ assert.ok(ctStart >= 0 && ctEnd > ctStart, "Odisha CT question bank boundaries m
 const ctSource = frontend.slice(ctStart, ctEnd);
 const ctItems = [...ctSource.matchAll(/\{q:\s*"([^"]*)",o:\s*\[([^\]]*)\],a:\s*(\d+),e:\s*"([^"]*)"/g)];
 assert.equal(ctItems.length, 170, "Every CT question must be structurally readable by the audit");
+assert.ok(ctSource.includes("‘ପକ୍ଷୀ ଉଡ଼ୁଛି।’ ବାକ୍ୟରେ କର୍ତ୍ତା କିଏ?"), "Odia grammar bank must include a subject-identification question");
 const ctSeenPrompts = new Set();
 for (const item of ctItems) {
   const prompt = item[1].replace(/\s+/g, " ").trim().toLowerCase();
