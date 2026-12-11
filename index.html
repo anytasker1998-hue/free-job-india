@@ -3299,6 +3299,12 @@ function renderPending(data){
    btn.disabled=true;
    try{
     await update(ref(db),{['approvedJobs/'+id]:{...j,apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
+    if(window.__pendingJobsCache&&typeof window.__pendingJobsCache==='object'){
+     delete window.__pendingJobsCache[id];
+     renderPending(window.__pendingJobsCache);
+     $('pendingJobsStatus').textContent='Approval सफल: Job Live Jobs में प्रकाशित हो गई। बाकी Pending posts: '+Object.keys(window.__pendingJobsCache).length;
+    }
+    alert('Job सफलतापूर्वक Live Jobs में प्रकाशित हो गई।');
    }catch(e){alert('Approve error: '+e.message);btn.disabled=false;}
   };
  });
