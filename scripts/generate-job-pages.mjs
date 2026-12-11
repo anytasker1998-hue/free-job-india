@@ -104,9 +104,9 @@ function pageFor(id, job, duplicateOf = "") {
   // qualifications so an older approved record cannot publish superseded criteria.
   if (id === "-P8YaV4Oh92ji51sKAFC") {
     detailsRaw = detailsRaw
-      .replace(/Assistant Professor\\s*\\(Computer Science\\)\\s*:\\s*[^\\n]+/i,
+      .replace(/Assistant Professor\s*\(Computer Science\)\s*:\s*[^\n]+/i,
         "Assistant Professor (Master of Computer Science): A Master's degree with at least 55% marks in the concerned subject, plus NET qualification or a Ph.D. in the concerned subject, as per official corrigendum dated 02.12.2026.")
-      .replace(/Assistant Professor\\s*\\(MBA\\)\\s*:\\s*[^\\n]+/i,
+      .replace(/Assistant Professor\s*\(MBA\)\s*:\s*[^\n]+/i,
         "Assistant Professor (MBA): A Master's degree with at least 55% marks in the concerned subject, plus NET qualification or a Ph.D. in the concerned subject, as per official corrigendum dated 02.12.2026.");
   }
   const details = clean(detailsRaw);
