@@ -338,9 +338,9 @@ function renderQuiz(box,type){
   // detected directly so Odia grammar is not incorrectly placed in Reasoning.
   ctQuestions.forEach(q=>{
    const v=String(q.q||'').toLowerCase();
-   q.practiceSection=/[\\u0B00-\\u0B7F]/.test(v)?'odia':
+   q.practiceSection=/[\u0B00-\u0B7F]/.test(v)?'odia':
     /synonym|antonym|vocabulary|rapid|grammar|reported speech|past tense|plural|punctuat|phoneme|conjunction|preposition|subject and a verb|part of speech|adjective|passive voice|correctly spelt|fill in the blank|closest in meaning|word is called|english language/.test(v)?'english':
-    /percent|\\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\\d+\\/\\d+|cost of|speed|arithmetic mean|fraction|exponent|equation|angle measuring|square root|notebooks cost|how long is the class|\\d+ cm|₹/.test(v)?'math':
+    /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed|arithmetic mean|fraction|exponent|equation|angle measuring|square root|notebooks cost|how long is the class|\d+ cm|₹/.test(v)?'math':
     /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student|multiple intelligences|metacognition|moral development|psychosocial|zone of proximal|child.centred/.test(v)?'pedagogy':
     /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|planet|earth|hemisphere|boiling point|cell|water vapour|mineral|steel city|district|state animal|state bird|flower|highest peak|tropic of cancer/.test(v)?'evs':
     /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini|president|governor|movement|freedom|capital of|first war|legislative/.test(v)?'social':'reasoning';
