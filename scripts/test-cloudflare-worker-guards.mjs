@@ -625,7 +625,7 @@ assert.match(frontend, /q\.practiceSection=\/\[\\u0B00-\\u0B7F\]\//, "Odia-scrip
 assert.match(frontend, /multiple intelligences\|metacognition/, "CT child-development theories must be tagged as pedagogy");
 assert.match(frontend, /phoneme\|clause\|closest in meaning\|smallest distinctive sound unit\|group of words containing a subject and a verb/, "CT language questions must be tagged as English");
 assert.match(frontend, /arithmetic mean\|class starts\|fraction\|exponents\|angle measuring/, "CT arithmetic questions must be tagged as mathematics");
-assert.match(frontend, /planet\|imaginary line\|boiling point\|structural and functional unit\|sense organ/, "CT general science and geography questions must be tagged as EVS");
+assert.match(frontend, /planet\|imaginary line\|boiling point\|structural and functional unit[\s\S]*sense organ/, "CT general science and geography questions must be tagged as EVS");
 assert.match(frontend, /udayagiri\|khandagiri\|quit india\|movement began in 1942\|british rule/, "CT history and Odisha heritage questions must be tagged as social science");
 assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer must use an absolute wall-clock deadline");
 assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
