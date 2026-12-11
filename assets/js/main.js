@@ -334,15 +334,16 @@ function renderQuiz(box,type){
     odishaPoliceCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Odisha Police practice sample; verify current recruitment notice'}
   };
   const getPattern=cat=>examPatterns[cat]||{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Practice sample'};
-  // Label Odisha CT / D.El.Ed questions for subject-wise practice.
+  // Classify CT / D.El.Ed questions by subject. Odia-script questions are
+  // detected directly so Odia grammar is not incorrectly placed in Reasoning.
   ctQuestions.forEach(q=>{
    const v=String(q.q||'').toLowerCase();
-   q.practiceSection=/child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student/.test(v)?'pedagogy':
-    /ଓଡ଼ିଆ|ସୂର୍ଯ୍ୟ|ଦିନ|ରାତି|adikabi|odia literature|odia script|odia word|chha mana|sarala das|fakir mohan|radhanath/.test(v)?'odia':
-    /choose the|synonym|antonym|plural|punctuat|article:|past tense|adjective|passive voice|conjunction|preposition|subject and predicate|correctly spelt|fill in the blank|word for water/.test(v)?'english':
-    /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed\?|number\?|\d+ cm|₹/.test(v)?'math':
-    /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|mineral|steel city|district|state animal|state bird/.test(v)?'evs':
-    /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini/.test(v)?'social':'reasoning';
+   q.practiceSection=/[\\u0B00-\\u0B7F]/.test(v)?'odia':
+    /synonym|antonym|vocabulary|rapid|grammar|reported speech|past tense|plural|punctuat|phoneme|conjunction|preposition|subject and a verb|part of speech|adjective|passive voice|correctly spelt|fill in the blank|closest in meaning|word is called|english language/.test(v)?'english':
+    /percent|\\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\\d+\\/\\d+|cost of|speed|arithmetic mean|fraction|exponent|equation|angle measuring|square root|notebooks cost|how long is the class|\\d+ cm|₹/.test(v)?'math':
+    /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student|multiple intelligences|metacognition|moral development|psychosocial|zone of proximal|child.centred/.test(v)?'pedagogy':
+    /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|planet|earth|hemisphere|boiling point|cell|water vapour|mineral|steel city|district|state animal|state bird|flower|highest peak|tropic of cancer/.test(v)?'evs':
+    /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini|president|governor|movement|freedom|capital of|first war|legislative/.test(v)?'social':'reasoning';
   });
   // Each exam uses its own dedicated question bank; no cross-sector mixing.
   const getPool=(cat,section='all')=>{const pools={
@@ -352,6 +353,22 @@ function renderQuiz(box,type){
     ctCategory:ctQuestions,opscPrelimsCategory:opscPrelimsQuestions,osscCglCategory:osscCglQuestions,odishaPoliceCategory:odishaPoliceQuestions,
     generalCategory:sharedPracticeQuestions
   };const pool=pools[cat]||questions;const seen=new Set();const unique=pool.filter(q=>{const key=quizQuestionKey(q);if(seen.has(key))return false;seen.add(key);return true;});return cat==='ctCategory'&&section!=='all'?unique.filter(q=>q.practiceSection===section):unique;};
+  // Full CT mocks take questions evenly across available subject groups. If a
+  // group has fewer unseen questions, its remaining places are shared by others.
+  const selectBalancedCtQuestions=(pool,count)=>{
+    const sections=['pedagogy','odia','english','math','evs','social','reasoning'];
+    const buckets=sections.map(section=>pool.filter(q=>q.practiceSection===section));
+    buckets.forEach(bucket=>{for(let i=bucket.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bucket[i],bucket[j]]=[bucket[j],bucket[i]];}});
+    const selected=[],positions=buckets.map(()=>0);
+    while(selected.length<count){
+      let added=false;
+      for(let i=0;i<buckets.length&&selected.length<count;i++){
+        if(positions[i]<buckets[i].length){selected.push(buckets[i][positions[i]++]);added=true;}
+      }
+      if(!added)break;
+    }
+    return selected;
+  };
   const requestedExamLength=()=>Number(document.getElementById('examLength')?.value||50);
   const getTotal=(cat,section='all')=>Math.min(getPattern(cat).questions,getPool(cat,section).length,requestedExamLength());
   // Share the existing dedicated exam banks with the emergency UI; never replace them with a fixed demo set.
@@ -414,7 +431,7 @@ function renderQuiz(box,type){
       if(valid&&confirm(en?'An unfinished test was found. Resume it with your saved answers?':'आपकी अधूरी परीक्षा मिली है। क्या सहेजे गए उत्तरों के साथ वहीं से शुरू करें?'))restored=candidate;
       else if(candidate)localStorage.removeItem(draftKey);
     }catch(_){try{localStorage.removeItem(draftKey);}catch(__){}}
-    const shuffled=fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
+    const shuffled=cat==='ctCategory'&&section==='all'?selectBalancedCtQuestions(fresh,getTotal(cat,section)):fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
     let paper=restored?restored.paper:shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=restored?restored.answers:Array(paper.length).fill(null),marked=restored?restored.marked:Array(paper.length).fill(false);
     const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=restored?restored.idx:0,left=allottedMinutes*60,ended=false,timer=null,deadline=restored?restored.deadline:Date.now()+left*1000,lastAutoSubmit=false;
     left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
