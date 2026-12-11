@@ -2466,11 +2466,9 @@ function fjiAdvancedExamFallback(box,type){
  renderSetup();
 }
 function fjiEmergencyExam(box, type){
-  // Route legacy navigation into the primary full exam renderer whenever it is available.
-  if(typeof window.__fjiShowResource==='function'){window.__fjiShowResource(type);return;}
-  // Always prefer the selector-based exam flow. The pool getter is created only
-  // after renderQuiz runs, so checking it here incorrectly fell through to the
-  // legacy fixed 10-question demo on first load.
+  // This function is entered only after the primary resource renderer has failed.
+  // Do not call __fjiShowResource here: that would re-enter the failing renderer
+  // and recurse instead of displaying a usable fallback.
   if(typeof fjiAdvancedExamFallback==='function'){fjiAdvancedExamFallback(box,type);return;}
   const en=document.documentElement.lang==='en';
   const Q=[
