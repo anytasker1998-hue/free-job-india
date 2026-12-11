@@ -7,9 +7,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
-assert.match(frontendHtml, /<script src="assets\\/js\\/main\\.js"><\\/script>/,
+assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
   "Homepage must load its extracted main JavaScript asset");
-assert.match(frontendHtml, /rel="preload" as="script" href="assets\\/js\\/main\\.js"/,
+assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
   "Homepage must preload its main JavaScript asset");
 assert.ok(frontendMain.length > 300000, "Extracted main JavaScript asset must exist and contain the site application");
 const frontend = frontendHtml + "\\n" + frontendMain;
