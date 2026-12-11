@@ -2,7 +2,7 @@ name: Cloudflare Spam Protection Smoke Test
 
 on:
   workflow_dispatch:
-  # Run a small negative-only check daily; these cases must never create job records.
+  # Run rejection-only checks; these cases must never create job records.
   schedule:
     - cron: "17 3 * * *"
 
@@ -18,10 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Test server-side rejection rules without creating jobs
+      - name: Test server-side rejection guards without creating jobs
         run: |
           node <<'NODE'
           const endpoint = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job";
+          const siteOrigin = "https://anytasker1998-hue.github.io";
           const base = {
             title: "Security test",
             org: "Security test",
@@ -31,26 +32,47 @@ jobs:
             lastDate: "2099-12-31",
             formOpenedAt: Date.now() - 5000
           };
-          async function check(name, origin, body, expected) {
+
+          async function check(name, { method = "POST", origin = siteOrigin, body = base }, expected) {
+            const headers = { Origin: origin };
+            if (method !== "GET" && body !== undefined) headers["Content-Type"] = "application/json";
             const response = await fetch(endpoint, {
-              method: "POST",
-              headers: { "Origin": origin, "Content-Type": "application/json" },
-              body: JSON.stringify(body),
+              method,
+              headers,
+              body: method === "GET" || body === undefined
+                ? undefined
+                : typeof body === "string" ? body : JSON.stringify(body),
               signal: AbortSignal.timeout(20000)
             });
-            const text = await response.text();
+            const responseText = await response.text();
+            let payload;
+            try { payload = JSON.parse(responseText); } catch {
+              throw new Error(name + ": response was not valid JSON");
+            }
             console.log(name + ": HTTP " + response.status + " (expected " + expected + ")");
-            if (response.status !== expected) {
-              console.error(text);
-              process.exitCode = 1;
+            if (response.status !== expected || payload.ok !== false) {
+              console.error(responseText);
+              throw new Error(name + ": rejection guard did not behave as expected");
             }
           }
+
           (async () => {
-            await check("Wrong Origin", "https://evil.example", base, 403);
-            await check("Honeypot filled", "https://anytasker1998-hue.github.io",
-              { ...base, companyWebsite: "spam.example" }, 400);
+            await check("Wrong Origin", { origin: "https://evil.example" }, 403);
+            await check("Honeypot filled", {
+              body: { ...base, companyWebsite: "spam.example" }
+            }, 400);
             const { formOpenedAt, ...missingTimestamp } = base;
-            await check("Missing form timestamp", "https://anytasker1998-hue.github.io",
-              missingTimestamp, 400);
-          })().catch(error => { console.error(error); process.exit(1); });
+            await check("Missing form timestamp", { body: missingTimestamp }, 400);
+            await check("GET on submit endpoint", { method: "GET" }, 404);
+            await check("Invalid calendar date", {
+              body: { ...base, lastDate: "2099-02-30" }
+            }, 400);
+            await check("Malformed JSON", { body: '{"title":' }, 400);
+            await check("Oversized body", {
+              body: JSON.stringify({ ...base, details: "x".repeat(31000) })
+            }, 413);
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
           NODE
