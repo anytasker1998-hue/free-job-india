@@ -608,6 +608,25 @@ for (const match of examQuestions) {
 console.log("PASS: 856 unique bilingual questions have four options, valid answer indexes, and explanations");
 assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.indexOf("const sscCglQuestions=")).match(/\{q:/g)||[]  ).length,170,"Odisha CT/D.El.Ed bank should contain 170 questions after the 63-question expansion");
 
+const ctStart = frontend.indexOf("const ctQuestions=");
+const ctEnd = frontend.indexOf("const sscCglQuestions=", ctStart);
+assert.ok(ctStart >= 0 && ctEnd > ctStart, "Odisha CT question bank boundaries must exist");
+const ctSource = frontend.slice(ctStart, ctEnd);
+const ctItems = [...ctSource.matchAll(/\\{q:\\s*"((?:\\\\.|[^"\\\\])*)",o:\\s*\\[([^\\]]*)\\],a:\\s*(\\d+),e:\\s*"((?:\\\\.|[^"\\\\])*)"/g)];
+assert.equal(ctItems.length, 170, "Every CT question must be structurally readable by the audit");
+const ctSeenPrompts = new Set();
+for (const item of ctItems) {
+  const prompt = item[1].replace(/\\s+/g, " ").trim().toLowerCase();
+  assert.ok(prompt, "Every CT question must have a non-empty prompt");
+  assert.ok(!ctSeenPrompts.has(prompt), "CT bank must not contain an exact duplicate bilingual question: " + prompt);
+  ctSeenPrompts.add(prompt);
+  const optionCount = [...item[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)].length;
+  assert.equal(optionCount, 4, "Every CT question must have exactly four options: " + prompt);
+  assert.ok(Number(item[3]) >= 0 && Number(item[3]) <= 3, "Every CT answer index must identify one of its four options: " + prompt);
+  assert.ok(item[4].trim(), "Every CT question must include an explanation: " + prompt);
+}
+console.log("PASS: all 170 CT questions have unique prompts, four options, valid answer indices and explanations");
+
 const ctBankSource = frontend.slice(frontend.indexOf("const ctQuestions="), frontend.indexOf("const sscCglQuestions="));
 const ctBankQuestions = [...ctBankSource.matchAll(/\\{q:"([^"]*)"\\s*,o:\\[([^\\]]*)\\],a:(\\d),e:"([^"]*)"(?:,practiceSection:"[^"]*")?\\}/g)];
 assert.equal(ctBankQuestions.length, 170, "Every CT/D.El.Ed bank entry must be parsed by the structural audit");
