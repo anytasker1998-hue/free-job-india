@@ -501,7 +501,7 @@ const railGroupDQuestions=[
   {q:"Which part of the plant absorbs water? | पौधे का कौन-सा भाग पानी सोखता है?",o:["Leaf","Flower","Root","Stem"],a:2,e:"Roots absorb water and dissolved minerals from the soil and transport them into the plant. | जड़ें मिट्टी से पानी और घुले हुए खनिजों को सोखकर पौधे तक पहुँचाती हैं।"},
   
    {"q":"What is the SI unit of force? | बल की SI इकाई क्या है?","o":["Joule","Newton","Watt","Pascal"],"a":1,"e":"Force is measured in newtons (N), named after Isaac Newton. | बल को न्यूटन (N) में मापा जाता है। इस इकाई का नाम वैज्ञानिक आइज़ैक न्यूटन के नाम पर रखा गया है।"},
-  {"q":"Which vitamin deficiency causes scurvy? | किस विटामिन की कमी से स्कर्वी होता है?","o":["Vitamin A","Vitamin B1","Vitamin C","Vitamin D"],"a":2,"e":"Scurvy results from vitamin C deficiency, which affects collagen formation. | विटामिन C की कमी से स्कर्वी रोग होता है। यह कमी शरीर में कोलेजन बनने की प्रक्रिया को प्रभावित करती है।"},
+  
   {"q":"A number is increased by 20% and becomes 240. The original number is: | किसी संख्या में 20% वृद्धि करने पर 240 मिलता है। मूल संख्या क्या है?","o":["180","190","200","220"],"a":2,"e":"Let the original number be x. 1.2x = 240, so x = 200. | मूल संख्या x मानें। 20% वृद्धि के बाद 1.2x = 240, इसलिए x = 240 ÷ 1.2 = 200।"},
   {"q":"What is 18% of 250? | 250 का 18% कितना है?","o":["35","40","45","50"],"a":2,"e":"250 × 18/100 = 45. / 250 × 18/100 = 45।"},
   {"q":"Which blood component helps in clotting? | रक्त का कौन-सा घटक थक्का जमाने में मदद करता है?","o":["Red cells","White cells","Platelets","Plasma only"],"a":2,"e":"Platelets help blood clot. / प्लेटलेट्स रक्त का थक्का जमाने में मदद करते हैं।"},
@@ -723,7 +723,7 @@ sscChslQuestions.push(
   {q:"Find 18% of 250. | 250 का 18% ज्ञात करें।",o:["35","40","45","50"],a:2,e:"18% of 250 = 250 × 18 ÷ 100 = 45. / 250 का 18% = 250 × 18 ÷ 100 = 45।"},
   {q:"The average of first five odd numbers is: | पहली पाँच विषम संख्याओं का औसत है:",o:["4","5","6","7"],a:1,e:"The first five odd numbers are 1, 3, 5, 7, 9. Their sum is 25, and 25÷5=5. Correct answer: 5. | पहली पाँच विषम संख्याएँ 1, 3, 5, 7, 9 हैं। योग 25 है और औसत 25÷5=5। सही उत्तर: 5।"},
   {q:"Choose the antonym of 'Ancient'. | 'Ancient' का विलोम चुनें।",o:["Old","Modern","Historic","Past"],a:1,e:"Ancient means very old; modern refers to the present or recent times, so modern is its opposite. Correct answer: Modern. | Ancient का अर्थ प्राचीन है; Modern का अर्थ आधुनिक/वर्तमान समय का है, इसलिए यह विलोम है। सही उत्तर: Modern।"},
-  {q:"Which is the smallest prime number? | सबसे छोटी अभाज्य संख्या कौन-सी है?",o:["0","1","2","3"],a:2,e:"A prime number has exactly two positive factors. 2 has factors 1 and 2; 1 is not prime, so 2 is the smallest prime. Correct answer: 2. | अभाज्य संख्या के ठीक दो धनात्मक गुणनखंड होते हैं। 2 के गुणनखंड 1 और 2 हैं; 1 अभाज्य नहीं है। सही उत्तर: 2।"},
+  
   {q:"Who appoints the Governor of an Indian state? | भारतीय राज्य के राज्यपाल की नियुक्ति कौन करता है?",o:["Chief Minister","President","Prime Minister","Chief Justice"],a:1,e:"Article 155 of the Constitution provides that the President appoints the Governor of a state. Correct answer: President. | संविधान का अनुच्छेद 155 कहता है कि राज्यपाल की नियुक्ति राष्ट्रपति करते हैं। सही उत्तर: President।"},
   
   {q:"A dozen means: | एक दर्जन का अर्थ है:",o:["10","12","15","20"],a:1,e:"A dozen is a counting unit equal to 12 items. Correct answer: 12. | एक दर्जन 12 वस्तुओं के बराबर गिनती की इकाई है। सही उत्तर: 12।"},
@@ -824,7 +824,7 @@ ibpsPoQuestions.push(
  );
 
 ibpsClerkQuestions.push(
-  {q:"Find 12.5% of 640. | 640 का 12.5% ज्ञात करें।",o:["60","70","80","90"],a:2,e:"12.5% = 1/8, so 640 ÷ 8 = 80. / 12.5% = 1/8, इसलिए 640 ÷ 8 = 80।"},
+  
   {q:"A person spends 75% of ₹20,000. Savings are: | ₹20,000 का 75% खर्च किया। बचत कितनी है?",o:["₹4,000","₹5,000","₹6,000","₹7,000"],a:1,e:"Savings are the remaining 25%: 20,000 × 25/100 = ₹5,000. / बचत शेष 25% है: 20,000 × 25/100 = ₹5,000।"},
   {q:"Find the simple interest on ₹5,000 at 6% for 2 years. | ₹5,000 पर 6% से 2 वर्ष का साधारण ब्याज?",o:["₹500","₹600","₹700","₹800"],a:1,e:"Simple Interest = (5,000 × 6 × 2) ÷ 100 = ₹600. / साधारण ब्याज = (5,000 × 6 × 2) ÷ 100 = ₹600।"},
   {q:"Complete the series: 1, 4, 9, 16, 25, __ | श्रृंखला पूरी करें।",o:["30","32","36","49"],a:2,e:"These are consecutive perfect squares: 1², 2², 3², 4², 5². The next is 6² = 36. / ये क्रमशः 1², 2², 3², 4², 5² हैं; अगला 6² = 36 है।"},
@@ -1009,7 +1009,7 @@ sscChslQuestions.push(
 sscMtsQuestions.push(
 {q:"What is 9 × 8? | 9 × 8 कितना होता है?",o:["64","72","81","89"],a:1,e:"9 multiplied by 8 equals 72. / 9 को 8 से गुणा करने पर 72 मिलता है।"},
 {q:"Which part of a plant mainly absorbs water from soil? | पौधे का कौन-सा भाग मुख्यतः मिट्टी से पानी सोखता है?",o:["Leaf / पत्ती","Flower / फूल","Root / जड़","Stem / तना"],a:2,e:"Root hairs absorb water and minerals from soil. / जड़ के रोम मिट्टी से पानी और खनिज सोखते हैं।"},
-{q:"How many days are there in a leap year? | लीप वर्ष में कितने दिन होते हैं?",o:["364","365","366","367"],a:2,e:"A leap year has 366 days. / लीप वर्ष में 366 दिन होते हैं।"},
+
 {q:"Which is the national animal of India? | भारत का राष्ट्रीय पशु कौन-सा है?",o:["Lion / सिंह","Bengal Tiger / बंगाल टाइगर","Elephant / हाथी","Leopard / तेंदुआ"],a:1,e:"The Bengal tiger is India's national animal. / बंगाल टाइगर भारत का राष्ट्रीय पशु है।"},
 {q:"Find the next number: 2, 4, 8, 16, __ | अगली संख्या ज्ञात करें।",o:["20","24","30","32"],a:3,e:"Each term is multiplied by 2; 16 × 2 = 32. / हर पद 2 से गुणा है; 16 × 2 = 32।"}
 );
@@ -1135,7 +1135,7 @@ ibpsClerkQuestions.push(
 );
 
 const sharedPracticeQuestions=[
-    {q:"What is 18% of 250? | 250 का 18% कितना है?",o:["35","40","45","50"],a:2,e:"18% of 250 = 250×18÷100 = 45. / 250 का 18% = 250×18÷100 = 45।"},
+    
     {q:"If 3x=81, find x. | यदि 3x=81, तो x ज्ञात करें।",o:["21","24","27","30"],a:2,e:"Divide both sides by 3: x = 81 ÷ 3 = 27. / दोनों पक्षों को 3 से भाग दें: x = 81 ÷ 3 = 27।"},
     
     {q:"A number is divided by 8 and gives quotient 14 and remainder 3. Find the number. | किसी संख्या को 8 से भाग देने पर भागफल 14 और शेष 3 है। संख्या?",o:["112","113","115","117"],a:2,e:"Dividend = divisor × quotient + remainder = 8×14+3 = 112+3 = 115. / भाज्य = भाजक × भागफल + शेषफल = 8×14+3 = 115।"},
@@ -1192,7 +1192,7 @@ const sharedPracticeQuestions=[
     {q:"Which bank is India's central bank? | भारत का केंद्रीय बैंक कौन-सा है?",o:["SBI","RBI","NABARD","SEBI"],a:1,e:"The Reserve Bank of India (RBI) is India's central bank and is responsible for key monetary and banking functions. / भारतीय रिज़र्व बैंक (RBI) भारत का केंद्रीय बैंक है और प्रमुख मौद्रिक व बैंकिंग कार्यों के लिए जिम्मेदार है।"},
     {q:"A cheque is primarily an instruction to a bank to: | चेक बैंक को मुख्यतः क्या निर्देश देता है?",o:["Open an account","Pay a specified amount","Issue a loan","Change interest rates"],a:1,e:"A cheque is a written instruction from an account holder directing the bank to pay a specified amount to the named payee or bearer, subject to validity and funds. Correct answer: Pay a specified amount. | चेक खाताधारक का लिखित निर्देश है, जिसमें बैंक को निर्दिष्ट प्राप्तकर्ता/धारक को तय राशि देने को कहा जाता है; यह वैधता और धन पर निर्भर है। सही उत्तर: Pay a specified amount।"},
     {q:"KYC stands for: | KYC का पूरा नाम क्या है?",o:["Know Your Customer","Keep Your Cash","Know Your Credit","Key Yearly Check"],a:0,e:"KYC means Know Your Customer. Banks verify customer identity to reduce fraud and meet regulatory requirements. Correct answer: Know Your Customer. | KYC का अर्थ Know Your Customer है। बैंक धोखाधड़ी रोकने और नियमों का पालन करने के लिए ग्राहक की पहचान सत्यापित करते हैं। सही उत्तर: Know Your Customer।"},
-    {q:"Which institution regulates the securities market in India? | भारत में प्रतिभूति बाजार का नियमन कौन करता है?",o:["RBI","SEBI","IRDAI","PFRDA"],a:1,e:"The Securities and Exchange Board of India (SEBI) regulates India's securities market and protects investors' interests. / भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI) भारत के प्रतिभूति बाजार का नियमन करता है और निवेशकों के हितों की रक्षा करता है।"},
+    
     {q:"The full form of NEFT is: | NEFT का पूरा नाम है:",o:["National Electronic Funds Transfer","National Exchange Finance Tool","New Electronic Fund Transaction","National Easy Finance Transfer"],a:0,e:"NEFT means National Electronic Funds Transfer, an electronic bank-to-bank transfer system settled in batches. Correct answer: National Electronic Funds Transfer. | NEFT का पूरा नाम National Electronic Funds Transfer है। यह इलेक्ट्रॉनिक बैंक-से-बैंक हस्तांतरण प्रणाली है जिसका निपटान बैचों में होता है। सही उत्तर: National Electronic Funds Transfer।"},
     {q:"Which payment system uses a Virtual Payment Address (VPA)? | Virtual Payment Address (VPA) किस भुगतान प्रणाली में उपयोग होता है?",o:["UPI","NEFT only","RTGS only","Cheque clearing"],a:0,e:"UPI uses a Virtual Payment Address (VPA) as a payment identifier, so users need not share their bank account number with the payer. Correct answer: UPI. | UPI में Virtual Payment Address (VPA) भुगतान पहचान के रूप में उपयोग होता है, इसलिए भुगतानकर्ता को बैंक खाता संख्या बताने की जरूरत नहीं। सही उत्तर: UPI।"},
     {q:"If a bank's cash reserve ratio rises, banks generally have: | CRR बढ़ने पर बैंकों के पास सामान्यतः क्या होता है?",o:["More funds to lend","Less funds available to lend","No change in reserves","No deposit liabilities"],a:1,e:"A higher CRR requires banks to keep a larger share of deposits as reserves with the RBI, leaving less money available for lending. / CRR बढ़ने पर बैंकों को जमा का अधिक हिस्सा RBI के पास रिज़र्व रखना पड़ता है, इसलिए ऋण देने के लिए कम धन बचता है।"},
