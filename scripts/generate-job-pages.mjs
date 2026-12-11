@@ -256,9 +256,9 @@ for (const [id, job] of orderedEntries) {
   }
 }
 
-// These two records were manually verified against the same official notice
-// (VDU Advertisement No. 1170/Estt/26, 37 posts). Keep the older, fuller
-// record as canonical; retain the second record but mark it noindex.
+// These record pairs were manually verified against their respective
+// official recruitment notices. Keep the more complete record as canonical;
+// retain duplicate records but mark them noindex without deleting source data.
 const verifiedDuplicatePairs = new Map([
   ["-P8Yh4tP54uMGXKHjz83", "-P8YaV4Oh92ji51sKAFC"],
   ["-P7gPNnVcfOA2aJd0_Fs", "-P8E-BlMU4RbGrcWn6qI"]
