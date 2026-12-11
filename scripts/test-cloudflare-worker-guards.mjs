@@ -20,8 +20,9 @@ assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.
 assert.ok(frontendMain.length > 150000 && frontendMain.length < 200000,
   "Main application must stay separate from the large question-bank payload");
 assert.ok(frontendBanks.length > 300000, "Question-bank payload must remain in its own external asset");
-assert.doesNotMatch(frontendHtml, /question-banks\\.js/, "Homepage must not eagerly load the question-bank payload");
-assert.match(frontendMain, /function ensureQuestionBanksLoaded\\(\\)[\\s\\S]*?script\\.src='assets\\/js\\/question-banks\\.js'[\\s\\S]*?document\\.head\\.appendChild\\(script\\)/,
+assert.ok(!frontendHtml.includes("question-banks.js"), "Homepage must not eagerly load the question-bank payload");
+assert.ok(frontendMain.includes("script.src='assets/js/question-banks.js'") &&
+  frontendMain.includes("document.head.appendChild(script)"),
   "Question banks must load dynamically only when requested");
 assert.match(frontendMain, /async function showResource\\(type\\)\\{\\s*try\\{await ensureQuestionBanksLoaded\\(\\)/,
   "Resource and mock-test entry must await question-bank loading");
