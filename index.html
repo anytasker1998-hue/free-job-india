@@ -250,6 +250,14 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  // Track useful site actions without collecting names, emails, or form contents.
+  window.fjiTrackEvent = function(name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  };
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.action.apply') : null;
+    if (link) window.fjiTrackEvent('job_apply_click', {link_domain: (function(){try{return new URL(link.href).hostname;}catch(_){return 'unknown';}})()});
+  });
 </script>
   <link rel="preload" as="script" href="assets/js/main.js">
 </head>
@@ -1949,6 +1957,7 @@ $('postForm').addEventListener('submit',async e=>{
    throw new Error(workerResult.error||('Server rejected the submission ('+workerResponse.status+'). Please try again later.'));
   }
   writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
+  window.fjiTrackEvent?.('job_post_submission_success', {submission_status:'pending_review'});
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
