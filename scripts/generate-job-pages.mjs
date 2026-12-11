@@ -117,7 +117,7 @@ function pageFor(id, job, duplicateOf = "") {
     return (clipped || text.slice(0, limit - 1).trimEnd()) + "…";
   };
   const descParts = [
-    "Apply: " + shorten(title, 65),
+    (expired ? "Archived: " : "Apply: ") + shorten(title, 65),
     org ? "Org: " + shorten(org, 30) : "",
     location ? "Location: " + shorten(location, 18) : "",
     last ? "Last date: " + last : ""
