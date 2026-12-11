@@ -6,11 +6,11 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const start = source.indexOf("async function sha256(value) {");
-const end = source.indexOf("\\nexport default", start);
+const end = source.indexOf("\nexport default", start);
 assert.ok(start >= 0 && end > start, "hash and rate-limit helpers must exist");
 const helpers = source.slice(start, end);
 const DB_URL = "https://unit-test.firebaseio.com";
-const { reserveIpSlot } = new Function("DB_URL", helpers + "\\nreturn { reserveIpSlot };")(DB_URL);
+const { reserveIpSlot } = new Function("DB_URL", helpers + "\nreturn { reserveIpSlot };")(DB_URL);
 
 const db = new Map();
 let etagNumber = 0;
