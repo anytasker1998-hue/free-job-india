@@ -10,6 +10,7 @@ execFileSync(process.execPath, ["--check", resolve(root, "assets/js/main.js")]);
 console.log("PASS: main frontend JavaScript parses successfully after the SSC MTS array closure fix");
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
+assert.doesNotThrow(() => new Function(frontendMain), "Extracted main JavaScript must pass a complete syntax parse");
 assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
   "Homepage must load its extracted main JavaScript asset");
 assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
