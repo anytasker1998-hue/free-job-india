@@ -623,10 +623,10 @@ console.log("PASS: emergency mock navigation routes into the primary exam render
 assert.match(frontend, /id="examLength"[\s\S]*?value="90">90/, "Mock exam must offer a 90-question full practice-paper length");
 assert.match(frontend, /q\.practiceSection=\/\[\\u0B00-\\u0B7F\]\//, "Odia-script CT questions must be tagged for Odia language practice");
 assert.match(frontend, /multiple intelligences\|metacognition/, "CT child-development theories must be tagged as pedagogy");
-assert.match(frontend, /phoneme\|clause\|closest in meaning/, "CT language questions must be tagged as English");
+assert.match(frontend, /phoneme\|clause\|closest in meaning\|smallest distinctive sound unit\|group of words containing a subject and a verb/, "CT language questions must be tagged as English");
 assert.match(frontend, /arithmetic mean\|class starts\|fraction\|exponents\|angle measuring/, "CT arithmetic questions must be tagged as mathematics");
-assert.match(frontend, /planet\|imaginary line\|boiling point\|structural and functional unit/, "CT general science and geography questions must be tagged as EVS");
-assert.match(frontend, /udayagiri\|khandagiri\|quit india/, "CT history and Odisha heritage questions must be tagged as social science");
+assert.match(frontend, /planet\|imaginary line\|boiling point\|structural and functional unit\|sense organ/, "CT general science and geography questions must be tagged as EVS");
+assert.match(frontend, /udayagiri\|khandagiri\|quit india\|movement began in 1942\|british rule/, "CT history and Odisha heritage questions must be tagged as social science");
 assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer must use an absolute wall-clock deadline");
 assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
 assert.match(frontend, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.max\(0,Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)\)/, "Mock exam countdown must derive remaining time from the deadline, not interval tick count");
