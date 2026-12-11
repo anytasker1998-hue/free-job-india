@@ -612,7 +612,7 @@ const ctStart = frontend.indexOf("const ctQuestions=");
 const ctEnd = frontend.indexOf("const sscCglQuestions=", ctStart);
 assert.ok(ctStart >= 0 && ctEnd > ctStart, "Odisha CT question bank boundaries must exist");
 const ctSource = frontend.slice(ctStart, ctEnd);
-const ctItems = [...ctSource.matchAll(/\\{q:\\s*"((?:\\\\.|[^"\\\\])*)",o:\\s*\\[([^\\]]*)\\],a:\\s*(\\d+),e:\\s*"((?:\\\\.|[^"\\\\])*)"/g)];
+const ctItems = [...ctSource.matchAll(/\{q:"([^"]*)",o:\[([^\]]*)\],a:(\d+),e:"([^"]*)"/g)];
 assert.equal(ctItems.length, 170, "Every CT question must be structurally readable by the audit");
 const ctSeenPrompts = new Set();
 for (const item of ctItems) {
