@@ -6,6 +6,7 @@ on:
       - "cloudflare/worker.js"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-worker-guards.mjs"
+      - "scripts/test-cloudflare-duplicate-guard.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
@@ -26,3 +27,5 @@ jobs:
         run: node scripts/test-cloudflare-rate-limit.mjs
       - name: Test Worker request guards without external services
         run: node scripts/test-cloudflare-worker-guards.mjs
+      - name: Test atomic duplicate submission guard with an isolated mock database
+        run: node scripts/test-cloudflare-duplicate-guard.mjs
