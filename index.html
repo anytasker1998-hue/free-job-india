@@ -2584,7 +2584,7 @@ async function readPendingJobsForAdmin(){
  if(!user||user.uid!==ADMIN_UID)throw new Error('Admin login जरूरी है।');
  const [idToken,appCheckResult]=await Promise.all([user.getIdToken(),getToken(appCheck)]);
  if(!appCheckResult?.token)throw new Error('App Check token उपलब्ध नहीं है। पेज refresh करके दोबारा प्रयास करें।');
- const endpoint=firebaseConfig.databaseURL.replace(/\\/$/,'')+'/pendingJobs.json?auth='+encodeURIComponent(idToken);
+ const endpoint=firebaseConfig.databaseURL.replace(/\/$/,'')+'/pendingJobs.json?auth='+encodeURIComponent(idToken);
  const response=await fetch(endpoint,{method:'GET',headers:{'X-Firebase-AppCheck':appCheckResult.token,'Accept':'application/json'}});
  const result=await response.json().catch(()=>null);
  if(!response.ok){
