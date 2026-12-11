@@ -620,7 +620,7 @@ assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavail
 console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
 assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?window\.__fjiShowResource\(type\);return;/, "Legacy resource navigation must route into the primary full exam renderer");
 console.log("PASS: emergency mock navigation routes into the primary exam renderer");
-assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-question practice papers");
+assert.match(frontend, /id="examLength"[\s\S]*?value="90">90/, "Mock exam must offer a 90-question full practice-paper length");
 assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer must use an absolute wall-clock deadline");
 assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
 assert.match(frontend, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.max\(0,Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)\)/, "Mock exam countdown must derive remaining time from the deadline, not interval tick count");
