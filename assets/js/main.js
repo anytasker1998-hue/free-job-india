@@ -375,6 +375,7 @@
   {"q":"How many days are there in a leap year? | लीप वर्ष में कितने दिन होते हैं?","o":["364","365","366","367"],"a":2,"e":"A leap year has 366 days. / लीप वर्ष में 366 दिन होते हैं।"},
   {"q":"Which part of a plant mainly conducts photosynthesis? | पौधे में मुख्यतः प्रकाश संश्लेषण कहाँ होता है?","o":["Root","Leaf","Stem bark","Flower"],"a":1,"e":"Leaves contain chlorophyll and are the main site. / पत्तियों में क्लोरोफिल होता है और वहीं मुख्यतः प्रक्रिया होती है।"},
   {"q":"Find ⅗ of 150. | 150 का ⅗ कितना है?","o":["60","75","90","100"],"a":2,"e":"150 × 3/5 = 90. / 150 × 3/5 = 90।"},
+ ];
  const sscGdQuestions=[
   {q:"Which force primarily guards India-Pakistan and India-Bangladesh borders? | भारत-पाकिस्तान और भारत-बांग्लादेश सीमाओं की मुख्य रूप से रक्षा कौन-सा बल करता है?",o:["BSF","CISF","CRPF","ITBP"],a:0,e:"The Border Security Force (BSF) is primarily responsible for guarding India's borders with Pakistan and Bangladesh, subject to operational arrangements. | सीमा सुरक्षा बल (BSF) मुख्य रूप से पाकिस्तान और बांग्लादेश से लगी भारत की सीमाओं की रक्षा करता है; परिचालन व्यवस्था के अनुसार जिम्मेदारियों में बदलाव हो सकता है।"},
   {q:"A man walks 3 km north and then 4 km east. How far is he from the start? | एक व्यक्ति 3 किमी उत्तर और 4 किमी पूर्व जाता है। प्रारंभिक स्थान से दूरी कितनी है?",o:["4 km","5 km","6 km","7 km"],a:1,e:"Using the Pythagorean theorem, distance = √(3² + 4²) = √25 = 5 km. | पाइथागोरस प्रमेय से दूरी = √(3² + 4²) = √25 = 5 किमी।"},
