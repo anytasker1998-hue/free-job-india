@@ -364,11 +364,11 @@ export default {
       // Include the normalized job fields in the fingerprint so unrelated jobs
       // from the same employer are not treated as duplicates.
       const duplicateFingerprint = [
-        title.toLowerCase().replace(/\\s+/g, " "),
-        org.toLowerCase().replace(/\\s+/g, " "),
-        location.toLowerCase().replace(/\\s+/g, " "),
+        title.toLowerCase().replace(/\s+/g, " "),
+        org.toLowerCase().replace(/\s+/g, " "),
+        location.toLowerCase().replace(/\s+/g, " "),
         applyUrl.toLowerCase(),
-        details.toLowerCase().replace(/\\s+/g, " ")
+        details.toLowerCase().replace(/\s+/g, " ")
       ].join("|");
       const allowed = await reserveIpSlot(env, accessToken, ip, duplicateFingerprint);
       if (allowed === "duplicate") {
