@@ -164,11 +164,13 @@ function recentSubmissionTimes(previous, now) {
 }
 
 // Enforce a maximum of three accepted submissions per IP in any rolling 60-minute period.
-async function reserveIpSlot(env, accessToken, ip) {
+async function reserveIpSlot(env, accessToken, ip, fingerprint = null) {
   // Store only a one-way hash of the visitor IP, never the raw address.
   const key = await sha256(ip);
   const endpoint = DB_URL + "/submissionRateLimits/" + key + ".json";
   const now = Date.now();
+  const fingerprintHash = fingerprint === null ? null : await sha256(fingerprint);
+  const duplicateWindowMs = 2 * 60 * 1000;
 
   // ETag + If-Match makes increments safe against simultaneous submissions.
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -184,6 +186,9 @@ async function reserveIpSlot(env, accessToken, ip) {
     const previous = await read.json();
     const recent = recentSubmissionTimes(previous, now);
 
+    if (fingerprintHash && previous && previous.lastFingerprint === fingerprintHash &&
+        Number(previous.lastFingerprintAt) > now - duplicateWindowMs &&
+        Number(previous.lastFingerprintAt) <= now) return "duplicate";
     if (recent.length >= 3) return false;
 
     const timestamps = [...recent, now];
@@ -191,7 +196,8 @@ async function reserveIpSlot(env, accessToken, ip) {
       count: timestamps.length,
       windowStart: timestamps[0],
       timestamps,
-      updatedAt: now
+      updatedAt: now,
+      ...(fingerprintHash ? { lastFingerprint: fingerprintHash, lastFingerprintAt: now } : {})
     };
     const write = await fetch(endpoint, {
       method: "PUT",
@@ -212,43 +218,6 @@ async function reserveIpSlot(env, accessToken, ip) {
 
 // Atomically reject an identical job payload submitted again within two minutes.
 // Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
-async function reserveDuplicateSubmission(env, accessToken, fingerprint) {
-  const key = await sha256(fingerprint);
-  const endpoint = DB_URL + "/submissionDedup/" + key + ".json";
-  const now = Date.now();
-  const windowMs = 2 * 60 * 1000;
-
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const read = await fetch(endpoint, {
-      headers: {
-        "Authorization": "Bearer " + accessToken,
-        "X-Firebase-ETag": "true"
-      }
-    });
-    if (!read.ok) throw new Error("Could not read duplicate submission guard");
-
-    const etag = read.headers.get("ETag") || "null_etag";
-    const previous = await read.json();
-    const previousAt = Number(previous && previous.createdAt);
-    if (Number.isFinite(previousAt) && previousAt > now - windowMs && previousAt <= now) {
-      return false;
-    }
-
-    const write = await fetch(endpoint, {
-      method: "PUT",
-      headers: {
-        "Authorization": "Bearer " + accessToken,
-        "Content-Type": "application/json",
-        "If-Match": etag
-      },
-      body: JSON.stringify({ createdAt: now })
-    });
-    if (write.status === 412) continue;
-    if (!write.ok) throw new Error("Could not reserve duplicate submission guard");
-    return true;
-  }
-  throw new Error("Duplicate submission guard was busy; retry");
-}
 
 export default {
   async fetch(request, env) {
@@ -401,11 +370,10 @@ export default {
         applyUrl.toLowerCase(),
         details.toLowerCase().replace(/\\s+/g, " ")
       ].join("|");
-      const isNewSubmission = await reserveDuplicateSubmission(env, accessToken, duplicateFingerprint);
-      if (!isNewSubmission) {
+      const allowed = await reserveIpSlot(env, accessToken, ip, duplicateFingerprint);
+      if (allowed === "duplicate") {
         return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
       }
-      const allowed = await reserveIpSlot(env, accessToken, ip);
       if (!allowed) {
         return json({ ok: false, error: "Posting limit reached. Please wait until an earlier submission is more than one hour old." }, 429, origin);
       }
