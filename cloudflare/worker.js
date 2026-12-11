@@ -210,6 +210,46 @@ async function reserveIpSlot(env, accessToken, ip) {
   throw new Error("Submission rate limit was busy; retry");
 }
 
+// Atomically reject an identical job payload submitted again within two minutes.
+// Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
+async function reserveDuplicateSubmission(env, accessToken, fingerprint) {
+  const key = await sha256(fingerprint);
+  const endpoint = DB_URL + "/submissionDedup/" + key + ".json";
+  const now = Date.now();
+  const windowMs = 2 * 60 * 1000;
+
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const read = await fetch(endpoint, {
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "X-Firebase-ETag": "true"
+      }
+    });
+    if (!read.ok) throw new Error("Could not read duplicate submission guard");
+
+    const etag = read.headers.get("ETag") || "null_etag";
+    const previous = await read.json();
+    const previousAt = Number(previous && previous.createdAt);
+    if (Number.isFinite(previousAt) && previousAt > now - windowMs && previousAt <= now) {
+      return false;
+    }
+
+    const write = await fetch(endpoint, {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + accessToken,
+        "Content-Type": "application/json",
+        "If-Match": etag
+      },
+      body: JSON.stringify({ createdAt: now })
+    });
+    if (write.status === 412) continue;
+    if (!write.ok) throw new Error("Could not reserve duplicate submission guard");
+    return true;
+  }
+  throw new Error("Duplicate submission guard was busy; retry");
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -352,6 +392,19 @@ export default {
 
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       const accessToken = await googleAccessToken(env);
+      // Include the normalized job fields in the fingerprint so unrelated jobs
+      // from the same employer are not treated as duplicates.
+      const duplicateFingerprint = [
+        title.toLowerCase().replace(/\\s+/g, " "),
+        org.toLowerCase().replace(/\\s+/g, " "),
+        location.toLowerCase().replace(/\\s+/g, " "),
+        applyUrl.toLowerCase(),
+        details.toLowerCase().replace(/\\s+/g, " ")
+      ].join("|");
+      const isNewSubmission = await reserveDuplicateSubmission(env, accessToken, duplicateFingerprint);
+      if (!isNewSubmission) {
+        return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
+      }
       const allowed = await reserveIpSlot(env, accessToken, ip);
       if (!allowed) {
         return json({ ok: false, error: "Posting limit reached. Please wait until an earlier submission is more than one hour old." }, 429, origin);
