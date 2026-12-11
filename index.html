@@ -3387,6 +3387,12 @@ $('postForm').addEventListener('submit',async e=>{
   });
   const workerResult=await workerResponse.json().catch(()=>({}));
   if(!workerResponse.ok||!workerResult.ok){
+   if(workerResponse.status===409){
+    throw new Error('यह पोस्ट अभी-अभी भेजी जा चुकी है। पहले Pending Posts जाँचें और दो मिनट बाद ही दोबारा कोशिश करें।');
+   }
+   if(workerResponse.status===429){
+    throw new Error('पोस्ट की प्रति घंटे की सीमा पूरी हो गई है। कृपया एक घंटे बाद फिर कोशिश करें।');
+   }
    throw new Error(workerResult.error||('Server rejected the submission ('+workerResponse.status+'). Please try again later.'));
   }
   writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
