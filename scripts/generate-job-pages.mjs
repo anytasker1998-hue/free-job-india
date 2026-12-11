@@ -219,10 +219,10 @@ const canonicalByAdvertisement = new Map();
 const duplicateOfById = new Map();
 function advertisementKey(job) {
   const details = [job.details, job.detailsHi].filter(Boolean).join(" ");
-  const ad = details.match(/(?:advertisement\\s*(?:number|no\\.?)?|advt\\.?\\s*no\\.?)\\s*[:#-]?\\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
-  const total = details.match(/total\\s+(?:vacancies|posts)\\s*[:(]?\\s*(\\d{1,5})/i)?.[1];
+  const ad = details.match(/(?:advertisement\s*(?:number|no\.?)?|advt\.?\s*no\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
+  const total = details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
   let host = "";
-  try { host = new URL(safeApply(job.applyUrl || job.apply)).hostname.toLowerCase().replace(/^www\\./, ""); } catch {}
+  try { host = new URL(safeApply(job.applyUrl || job.apply)).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
   // A notice number, official destination and total vacancy count together
   // provide a stronger identity than title wording alone.
   return ad && total && host ? [ad, host, total].join("|") : "";
