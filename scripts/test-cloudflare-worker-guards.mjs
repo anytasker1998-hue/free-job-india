@@ -514,13 +514,17 @@ const authListenerEnd = frontend.indexOf("document.addEventListener('fji-languag
 const authListener = frontend.slice(authListenerStart, authListenerEnd);
 assert.ok(authListenerStart >= 0 && authListenerEnd > authListenerStart,
   "Firebase auth-state listener must exist");
-assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?onValue\(ref\(db,'pendingJobs'\)/,
-  "Pending jobs listener must be started only within the Admin branch");
+assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?refreshPendingJobsAdmin\(\)/,
+  "Pending jobs must be loaded only within the Admin branch");
+assert.match(frontend, /async function readPendingJobsForAdmin\(\)[\s\S]*?user\.getIdToken\(\)[\s\S]*?getToken\(appCheck\)[\s\S]*?X-Firebase-AppCheck/,
+  "Admin pending reads must use both Firebase Auth and App Check tokens");
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
-  "Pending listener must stop and cached pending data must clear for non-Admin sessions");
+  "Pending listener cleanup and cached pending data clearing must remain for non-Admin sessions");
+assert.doesNotMatch(frontend, /onValue\(ref\(db,'pendingJobs'\)/,
+  "Pending jobs must not use the failing modular-SDK live listener");
 assert.match(authListener, /if\(user&&!isAdmin\)\{[\s\S]*?signOut\(auth\)\.catch\(/,
   "Signed-in non-Admin accounts must be signed out automatically");
-console.log("PASS: Pending job listener is Admin-gated and cleared on non-Admin sessions");
+console.log("PASS: Pending job REST reads are Admin-gated, use Auth + App Check, and clear cache for non-Admin sessions");
 const archiveBlock = frontend.slice(frontend.indexOf("function renderArchive(data){"), frontend.indexOf("function renderClosingSoon(items){"));
 assert.match(archiveBlock, /normalize\(["']NFKC["']\)/, "Archive duplicate matching must normalize Unicode text");
 assert.match(archiveBlock, /\\p\{L\}.*\\p\{N\}/, "Archive duplicate matching must preserve Hindi and other Unicode letters and numbers");

@@ -2561,7 +2561,7 @@ document.addEventListener('click',function(event){
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getDatabase,ref,push,set,remove,update,onValue,get,query,orderByChild,limitToLast,endAt,startAt,limitToFirst} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
+import {initializeAppCheck,ReCaptchaEnterpriseProvider,getToken} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
 
 const firebaseConfig={
 apiKey:'AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM',
@@ -2577,6 +2577,22 @@ const ADMIN_UID='uMG9e7MljNauuHN7Ue9OeuVJgPJ3';
 const app=initializeApp(firebaseConfig);
 const appCheck=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6Ldgxj8uAAAAAJlLuxIwayU8kIuE37-ZmayR57o9'),isTokenAutoRefreshEnabled:true});
 const db=getDatabase(app),auth=getAuth(app);
+// Read admin-only Pending Jobs through the authenticated RTDB REST endpoint.
+// This avoids the failing modular-SDK read path while preserving Firebase Auth + App Check.
+async function readPendingJobsForAdmin(){
+ const user=auth.currentUser;
+ if(!user||user.uid!==ADMIN_UID)throw new Error('Admin login जरूरी है।');
+ const [idToken,appCheckResult]=await Promise.all([user.getIdToken(),getToken(appCheck)]);
+ if(!appCheckResult?.token)throw new Error('App Check token उपलब्ध नहीं है। पेज refresh करके दोबारा प्रयास करें।');
+ const endpoint=firebaseConfig.databaseURL.replace(/\\/$/,'')+'/pendingJobs.json?auth='+encodeURIComponent(idToken);
+ const response=await fetch(endpoint,{method:'GET',headers:{'X-Firebase-AppCheck':appCheckResult.token,'Accept':'application/json'}});
+ const result=await response.json().catch(()=>null);
+ if(!response.ok){
+  const reason=result&&typeof result.error==='string'?result.error:'HTTP '+response.status;
+  throw new Error(reason);
+ }
+ return result&&typeof result==='object'?result:{};
+}
 const $=id=>document.getElementById(id);
 document.querySelectorAll('[data-info-page]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const pageId=link.dataset.infoPage;document.querySelector('.site-layout').classList.add('hidden');document.getElementById('infoPages').classList.remove('hidden');document.querySelectorAll('#infoPages .info-page').forEach(el=>el.classList.toggle('hidden',el.id!==pageId));window.scrollTo({top:0,behavior:'smooth'});}));
 document.querySelectorAll('.backToJobs').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('infoPages').classList.add('hidden');document.querySelector('.site-layout').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}));
@@ -3505,13 +3521,14 @@ $('copyDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(field.value);$('duplicateExpiredAuditMsg').textContent='Audit report copy हो गई। इसे यहाँ भेजें।';}
  catch(err){field.focus();field.select();$('duplicateExpiredAuditMsg').textContent='Report select है। Copy दबाकर यहाँ paste करें।';}
 });
-$('refreshPendingJobsBtn').addEventListener('click',async()=>{
+async function refreshPendingJobsAdmin(){
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('pendingJobsStatus').textContent='Pending posts देखने के लिए Admin login जरूरी है।';return;}
- const button=$('refreshPendingJobsBtn');button.disabled=true;$('pendingJobsStatus').textContent='Firebase से Pending posts फिर से पढ़ी जा रही हैं...';
- try{const snap=await get(ref(db,'pendingJobs'));window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);$('pendingJobsStatus').textContent='Refresh सफल: '+Object.keys(window.__pendingJobsCache).length+' Pending posts मिलीं।';}
+ const button=$('refreshPendingJobsBtn');button.disabled=true;$('pendingJobsStatus').textContent='Firebase से Pending posts सुरक्षित तरीके से पढ़ी जा रही हैं...';
+ try{window.__pendingJobsCache=await readPendingJobsForAdmin();renderPending(window.__pendingJobsCache);$('pendingJobsStatus').textContent='Refresh सफल: '+Object.keys(window.__pendingJobsCache).length+' Pending posts मिलीं।';}
  catch(error){$('pendingJobsStatus').textContent='Firebase read error: '+error.message;}
  finally{button.disabled=false;}
-});
+}
+$('refreshPendingJobsBtn').addEventListener('click',refreshPendingJobsAdmin);
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
@@ -3529,7 +3546,7 @@ onAuthStateChanged(auth,user=>{
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
    pendingListenerStarted=true;
-   stopPendingListener=onValue(ref(db,'pendingJobs'),snap=>{window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);$('pendingJobsStatus').textContent='Pending posts: '+Object.keys(window.__pendingJobsCache).length+' (live sync)';},err=>{$('pendingJobsStatus').textContent='Pending load error: '+err.message+' — Refresh दबाकर दोबारा जाँचें।';$('pendingJobs').textContent='Pending posts load नहीं हो सकीं।';pendingListenerStarted=false;stopPendingListener=null;});
+   refreshPendingJobsAdmin().catch(err=>{$('pendingJobsStatus').textContent='Pending load error: '+err.message+' — Refresh दबाकर दोबारा जाँचें।';});
   }
   if(!approvedAdminListenerStarted){
    approvedAdminListenerStarted=true;
