@@ -622,8 +622,9 @@ assert.match(frontend, /A separate Chhattisgarh question bank is not available y
 assert.match(frontend, /छत्तीसगढ़ का अलग प्रश्न बैंक अभी उपलब्ध नहीं है/, "Show the Chhattisgarh availability message in Hindi");
 assert.match(frontend, /examSelect\.disabled=stateUnavailable/, "Disable unavailable state-specific exam selection");
 console.log("PASS: state selector offers Odisha and Chhattisgarh without showing an unavailable state question bank");
-assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?window\.__fjiShowResource\(type\);return;/, "Legacy resource navigation must route into the primary full exam renderer");
-console.log("PASS: emergency mock navigation routes into the primary exam renderer");
+assert.match(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?fjiAdvancedExamFallback\(box,type\);return;/, "Emergency mock fallback must render the selector-based exam UI");
+assert.doesNotMatch(frontend, /function fjiEmergencyExam\(box, type\)\{[\s\S]*?window\.__fjiShowResource\(type\);return;/, "Emergency mock fallback must not recursively re-enter the failed primary renderer");
+console.log("PASS: emergency mock fallback avoids recursive rendering and opens the selector-based exam UI");
 assert.match(frontend, /id="examLength"/, "Mock exam must allow 25- and 50-question practice papers");
 assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer must use an absolute wall-clock deadline");
 assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
