@@ -248,7 +248,7 @@ const ctQuestions=[
   {q:"‘ଲାଲ ଫୁଲ’ ଶବ୍ଦଗୁଚ୍ଛରେ ବିଶେଷଣ କେଉଁଟି? | ‘लाल फूल’ में विशेषण कौन-सा है?",o:["ଫୁଲ","ଲାଲ","ଦୁଇଟିଯାକ","କୌଣସିଟି ନୁହେଁ"],a:1,e:"ଓଡ଼ିଆ: ‘ଲାଲ’ ଫୁଲର ରଙ୍ଗ ବର୍ଣ୍ଣନା କରେ। ତେଣୁ ଏହା ବିଶେଷଣ। | हिंदी: ‘लाल’ फूल का रंग बताता है, इसलिए यह विशेषण है।",practiceSection:"odia"},
   {q:"‘ସୀତା ଗୀତ ଗାଉଛି।’ ବାକ୍ୟରେ ବ୍ୟକ୍ତିବାଚକ ବିଶେଷ୍ୟ କେଉଁଟି? | वाक्य में व्यक्तिवाचक संज्ञा कौन-सी है?",o:["ଗୀତ","ଗାଉଛି","ସୀତା","ବାକ୍ୟ"],a:2,e:"ଓଡ଼ିଆ: ‘ସୀତା’ ଜଣେ ନିର୍ଦ୍ଦିଷ୍ଟ ବ୍ୟକ୍ତିଙ୍କ ନାମ। ତେଣୁ ଏହା ବ୍ୟକ୍ତିବାଚକ ବିଶେଷ୍ୟ। | हिंदी: ‘सीता’ एक विशेष व्यक्ति का नाम है, इसलिए यह व्यक्तिवाचक संज्ञा है।",practiceSection:"odia"},
   {q:"‘ଛାତ୍ର’ ଶବ୍ଦର ବହୁବଚନ ରୂପ କେଉଁଟି? | ‘छात्र’ का बहुवचन रूप कौन-सा है?",o:["ଛାତ୍ରଟି","ଛାତ୍ରମାନେ","ଛାତ୍ରର","ଛାତ୍ରକୁ"],a:1,e:"ଓଡ଼ିଆ: ‘ଛାତ୍ରମାନେ’ ଏକାଧିକ ଛାତ୍ରଙ୍କୁ ବୁଝାଏ। ତେଣୁ ଏହା ବହୁବଚନ ରୂପ। | हिंदी: ‘छात्रगण’ अनेक छात्रों को दर्शाता है, इसलिए यह बहुवचन रूप है।",practiceSection:"odia"},
-  {q:"‘ଗୃହ’ ଶବ୍ଦର ସମାନାର୍ଥକ ଶବ୍ଦ କେଉଁଟି? | ‘गृह’ का समानार्थी शब्द कौन-सा है?",o:["ଘର","ବନ","ଜଳ","ପଥ"],a:0,e:"‘ଗୃହ’ और ‘ଘର’ दोनों का अर्थ घर/निवास है।",practiceSection:"odia"},
+  {q:"‘ଗୃହ’ ଶବ୍ଦର ସମାନାର୍ଥକ ଶବ୍ଦ କେଉଁଟି? | ‘गृह’ का समानार्थी शब्द कौन-सा है?",o:["ଘର","ବନ","ଜଳ","ପଥ"],a:0,e:"EN: ‘ଗୃହ’ (gṛha) and ‘ଘର’ (ghara) both mean house or home, so they are synonyms. | HI: ‘ଗୃହ’ और ‘ଘर’ दोनों का अर्थ घर या निवास है, इसलिए ये समानार्थी शब्द हैं।",practiceSection:"odia"},
   {q:"‘ସତ୍ୟ’ ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ କ’ଣ? | ‘सत्य’ का विलोम शब्द क्या है?",o:["ଧର୍ମ","ମିଥ୍ୟା","ନ୍ୟାୟ","ଶାନ୍ତି"],a:1,e:"ଓଡ଼ିଆ: ‘ସତ୍ୟ’ର ବିପରୀତ ଅର୍ଥ ‘ମିଥ୍ୟା’। ତେଣୁ ସଠିକ୍ ଉତ୍ତର ‘ମିଥ୍ୟା’। | हिंदी: ‘सत्य’ का विलोम ‘मिथ्या’ है। इसलिए सही उत्तर ‘मिथ्या’ है।",practiceSection:"odia"},
   {q:"‘ଦ୍ରୁତ’ ଶବ୍ଦର ବିପରୀତ ଶବ୍ଦ କେଉଁଟି? | ‘तेज़’ का विलोम कौन-सा है?",o:["ଶୀଘ୍ର","ତୀବ୍ର","ଧୀର","ଚଞ୍ଚଳ"],a:2,e:"ଓଡ଼ିଆ: ‘ଦ୍ରୁତ’ର ଅର୍ଥ ଶୀଘ୍ର; ଏହାର ବିପରୀତ ଅର୍ଥ ‘ଧୀର’। | हिंदी: ‘द्रुत’ का अर्थ तेज़ है और इसका विलोम ‘धीमा’ है।",practiceSection:"odia"},
   {q:"‘ରାମ ଓ ଶ୍ୟାମ ଆସିଲେ।’ ବାକ୍ୟରେ ଯୋଜକ ଅବ୍ୟୟ କେଉଁଟି? | वाक्य में संयोजक अव्यय कौन-सा है?",o:["ରାମ","ଓ","ଶ୍ୟାମ","ଆସିଲେ"],a:1,e:"ଓଡ଼ିଆ: ‘ଓ’ ଦୁଇଟି ନାମକୁ ଯୋଡ଼େ। ତେଣୁ ଏହା ଯୋଜକ ଅବ୍ୟୟ। | हिंदी: ‘ओ’ दो नामों को जोड़ता है, इसलिए यह संयोजक अव्यय है।",practiceSection:"odia"},
@@ -739,7 +739,7 @@ sscGdQuestions.push(
 
 railNtpcQuestions.push(
   {q:"Which railway zone has its headquarters at Bhubaneswar? | किस रेलवे ज़ोन का मुख्यालय भुवनेश्वर में है?",o:["East Central Railway","East Coast Railway","South Eastern Railway","South Central Railway"],a:1,e:"East Coast Railway has its headquarters at Bhubaneswar, Odisha. Correct answer: East Coast Railway. | East Coast Railway का मुख्यालय भुवनेश्वर, ओडिशा में है। सही उत्तर: East Coast Railway।"},
-  {q:"A train travels 180 km in 3 hours. Its speed is: | ट्रेन 3 घंटे में 180 किमी चलती है। गति है:",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"Speed = distance ÷ time = 180 km ÷ 3 hours = 60 km/h. / गति = दूरी ÷ समय = 180 किमी ÷ 3 घंटे = 60 किमी/घंटा।"},
+  {q:"A train travels 180 km in 3 hours. Its speed is: | ट्रेन 3 घंटे में 180 किमी चलती है। गति है:",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"EN: Average speed = total distance ÷ total time = 180 km ÷ 3 h = 60 km/h. | HI: औसत गति = कुल दूरी ÷ कुल समय = 180 किमी ÷ 3 घंटे = 60 किमी/घंटा।"},
   {q:"The first passenger train in India ran between: | भारत की पहली यात्री ट्रेन किन स्थानों के बीच चली?",o:["Delhi–Agra","Mumbai–Thane","Kolkata–Howrah","Chennai–Vellore"],a:1,e:"India's first passenger train ran between Bombay (now Mumbai) and Thane in 1853. / भारत की पहली यात्री ट्रेन 1853 में बॉम्बे (अब मुंबई) और ठाणे के बीच चली थी।"},
   {q:"Which signal colour means stop? | किस सिग्नल रंग का अर्थ रुकना है?",o:["Green","Yellow","Red","Blue"],a:2,e:"Red is the stop indication in standard traffic and railway signalling; follow the actual signal and operating rules. Correct answer: Red. | मानक यातायात और रेलवे सिग्नल में लाल रंग रुकने का संकेत है। वास्तविक सिग्नल और संचालन नियमों का पालन करें। सही उत्तर: Red।"},
   {q:"What is the full form of PNR? | PNR का पूरा नाम क्या है?",o:["Passenger Name Record","Personal Number Register","Passenger Network Route","Public Number Record"],a:0,e:"PNR means Passenger Name Record, the booking reference used to retrieve passenger and journey details. Correct answer: Passenger Name Record. | PNR का पूरा नाम Passenger Name Record है। इससे यात्री और यात्रा की बुकिंग जानकारी प्राप्त की जाती है। सही उत्तर: Passenger Name Record।"},
@@ -979,7 +979,7 @@ odishaPoliceQuestions.push(
 {q:"What is India's integrated emergency response number? | भारत का एकीकृत आपातकालीन सहायता नंबर क्या है?",o:["100","101","108","112"],a:3,e:"112 is India's pan-India integrated emergency response number. / 112 भारत का अखिल भारतीय एकीकृत आपातकालीन सहायता नंबर है।"});
 
 sscChslQuestions.push(
-{q:"What is 40% of 350? | 350 का 40% कितना है?",o:["120","130","140","150"],a:2,e:"350 × 40/100 = 140. / 350 × 40/100 = 140।"},
+{q:"What is 40% of 350? | 350 का 40% कितना है?",o:["120","130","140","150"],a:2,e:"EN: 40% means 40/100. Therefore, 350 × 40/100 = 140. | HI: 40% का अर्थ 40/100 है। इसलिए 350 × 40/100 = 140।"},
 {q:"Which is the longest river in India by length within the country? | भारत में देश के भीतर बहने वाली सबसे लंबी नदी कौन-सी है?",o:["Godavari / गोदावरी","Ganga / गंगा","Narmada / नर्मदा","Krishna / कृष्णा"],a:1,e:"The Ganga is generally identified as India's longest river within the country. / गंगा को सामान्यतः भारत के भीतर सबसे लंबी नदी माना जाता है।"},
 {q:"The sum of the angles of a triangle is: | त्रिभुज के कोणों का योग कितना होता है?",o:["90°","180°","270°","360°"],a:1,e:"The interior angles of every Euclidean triangle total 180°. / प्रत्येक समतलीय त्रिभुज के आंतरिक कोणों का योग 180° होता है।"},
 {q:"Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक कौन-सी गैस है?",o:["Oxygen / ऑक्सीजन","Carbon dioxide / कार्बन डाइऑक्साइड","Nitrogen / नाइट्रोजन","Argon / आर्गन"],a:2,e:"Nitrogen makes up about 78% of dry air. / शुष्क वायु में लगभग 78% नाइट्रोजन होती है।"}
@@ -1055,7 +1055,7 @@ sbiPoQuestions.push(
 );
 
 sbiClerkQuestions.push(
-{q:"What is 18% of 750? | 750 का 18% कितना है?",o:["125","130","135","140"],a:2,e:"750 × 18/100 = 135. / 750 × 18/100 = 135।"},
+{q:"What is 18% of 750? | 750 का 18% कितना है?",o:["125","130","135","140"],a:2,e:"EN: 18% means 18/100. Therefore, 750 × 18/100 = 135. | HI: 18% का अर्थ 18/100 है। इसलिए 750 × 18/100 = 135।"},
 {q:"A shopkeeper buys an item for ₹500 and sells it for ₹575. Profit percentage is: | दुकानदार ₹500 में वस्तु खरीदकर ₹575 में बेचता है। लाभ प्रतिशत?",o:["10%","12%","15%","18%"],a:2,e:"Profit = ₹75; profit percentage = 75/500 × 100 = 15%. / लाभ ₹75; लाभ प्रतिशत 15%।"},
 {q:"Which is the correct plural of 'analysis'? | 'Analysis' का सही बहुवचन क्या है?",o:["Analysises","Analyses","Analysis","Analys"],a:1,e:"The plural of analysis is analyses. / Analysis का बहुवचन analyses है।"},
 {q:"Find the average of 16, 20, 24 and 28. | 16, 20, 24 और 28 का औसत ज्ञात करें।",o:["20","21","22","23"],a:2,e:"Average = (16 + 20 + 24 + 28) ÷ 4 = 22. / औसत = 88 ÷ 4 = 22।"},
