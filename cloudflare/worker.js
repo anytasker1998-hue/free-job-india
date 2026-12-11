@@ -164,11 +164,13 @@ function recentSubmissionTimes(previous, now) {
 }
 
 // Enforce a maximum of three accepted submissions per IP in any rolling 60-minute period.
-async function reserveIpSlot(env, accessToken, ip) {
+async function reserveIpSlot(env, accessToken, ip, fingerprint = null) {
   // Store only a one-way hash of the visitor IP, never the raw address.
   const key = await sha256(ip);
   const endpoint = DB_URL + "/submissionRateLimits/" + key + ".json";
   const now = Date.now();
+  const fingerprintHash = fingerprint === null ? null : await sha256(fingerprint);
+  const duplicateWindowMs = 2 * 60 * 1000;
 
   // ETag + If-Match makes increments safe against simultaneous submissions.
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -184,6 +186,9 @@ async function reserveIpSlot(env, accessToken, ip) {
     const previous = await read.json();
     const recent = recentSubmissionTimes(previous, now);
 
+    if (fingerprintHash && previous && previous.lastFingerprint === fingerprintHash &&
+        Number(previous.lastFingerprintAt) > now - duplicateWindowMs &&
+        Number(previous.lastFingerprintAt) <= now) return "duplicate";
     if (recent.length >= 3) return false;
 
     const timestamps = [...recent, now];
@@ -191,7 +196,8 @@ async function reserveIpSlot(env, accessToken, ip) {
       count: timestamps.length,
       windowStart: timestamps[0],
       timestamps,
-      updatedAt: now
+      updatedAt: now,
+      ...(fingerprintHash ? { lastFingerprint: fingerprintHash, lastFingerprintAt: now } : {})
     };
     const write = await fetch(endpoint, {
       method: "PUT",
@@ -209,6 +215,9 @@ async function reserveIpSlot(env, accessToken, ip) {
   }
   throw new Error("Submission rate limit was busy; retry");
 }
+
+// Atomically reject an identical job payload submitted again within two minutes.
+// Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
 
 export default {
   async fetch(request, env) {
@@ -352,7 +361,19 @@ export default {
 
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       const accessToken = await googleAccessToken(env);
-      const allowed = await reserveIpSlot(env, accessToken, ip);
+      // Include the normalized job fields in the fingerprint so unrelated jobs
+      // from the same employer are not treated as duplicates.
+      const duplicateFingerprint = [
+        title.toLowerCase().replace(/\\s+/g, " "),
+        org.toLowerCase().replace(/\\s+/g, " "),
+        location.toLowerCase().replace(/\\s+/g, " "),
+        applyUrl.toLowerCase(),
+        details.toLowerCase().replace(/\\s+/g, " ")
+      ].join("|");
+      const allowed = await reserveIpSlot(env, accessToken, ip, duplicateFingerprint);
+      if (allowed === "duplicate") {
+        return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
+      }
       if (!allowed) {
         return json({ ok: false, error: "Posting limit reached. Please wait until an earlier submission is more than one hour old." }, 429, origin);
       }
