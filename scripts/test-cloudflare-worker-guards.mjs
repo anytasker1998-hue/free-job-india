@@ -612,36 +612,23 @@ const ctStart = frontend.indexOf("const ctQuestions=");
 const ctEnd = frontend.indexOf("const sscCglQuestions=", ctStart);
 assert.ok(ctStart >= 0 && ctEnd > ctStart, "Odisha CT question bank boundaries must exist");
 const ctSource = frontend.slice(ctStart, ctEnd);
-const ctItems = [...ctSource.matchAll(/\{q:"([^"]*)",o:\[([^\]]*)\],a:(\d+),e:"([^"]*)"/g)];
+const ctItems = [...ctSource.matchAll(/\{q:\s*"([^"]*)",o:\s*\[([^\]]*)\],a:\s*(\d+),e:\s*"([^"]*)"/g)];
 assert.equal(ctItems.length, 170, "Every CT question must be structurally readable by the audit");
 const ctSeenPrompts = new Set();
 for (const item of ctItems) {
-  const prompt = item[1].replace(/\\s+/g, " ").trim().toLowerCase();
+  const prompt = item[1].replace(/\s+/g, " ").trim().toLowerCase();
   assert.ok(prompt, "Every CT question must have a non-empty prompt");
   assert.ok(!ctSeenPrompts.has(prompt), "CT bank must not contain an exact duplicate bilingual question: " + prompt);
   ctSeenPrompts.add(prompt);
-  const optionCount = [...item[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)].length;
+  const optionCount = [...item[2].matchAll(/"[^"]*"/g)].length;
   assert.equal(optionCount, 4, "Every CT question must have exactly four options: " + prompt);
   assert.ok(Number(item[3]) >= 0 && Number(item[3]) <= 3, "Every CT answer index must identify one of its four options: " + prompt);
   assert.ok(item[4].trim(), "Every CT question must include an explanation: " + prompt);
+  const bilingualPrompt = item[1].split("|");
+  assert.equal(bilingualPrompt.length, 2, "Every CT question must include English and Hindi prompts");
+  assert.ok(bilingualPrompt.every(part => part.trim()), "CT prompts must not have an empty language side");
 }
-console.log("PASS: all 170 CT questions have unique prompts, four options, valid answer indices and explanations");
-
-const ctBankSource = frontend.slice(frontend.indexOf("const ctQuestions="), frontend.indexOf("const sscCglQuestions="));
-const ctBankQuestions = [...ctBankSource.matchAll(/\\{q:"([^"]*)"\\s*,o:\\[([^\\]]*)\\],a:(\\d),e:"([^"]*)"(?:,practiceSection:"[^"]*")?\\}/g)];
-assert.equal(ctBankQuestions.length, 170, "Every CT/D.El.Ed bank entry must be parsed by the structural audit");
-const ctPromptKeys = ctBankQuestions.map(match => match[1].trim().toLowerCase());
-assert.equal(new Set(ctPromptKeys).size, ctPromptKeys.length, "CT/D.El.Ed bank must not repeat an identical bilingual question");
-for (const match of ctBankQuestions) {
-  const options = [...match[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)];
-  assert.equal(options.length, 4, "Every CT/D.El.Ed question must have exactly four options");
-  assert.ok(Number(match[3]) >= 0 && Number(match[3]) < 4, "Every CT/D.El.Ed answer index must be valid");
-  assert.ok(match[4].trim(), "Every CT/D.El.Ed question must include an explanation");
-  const bilingualPrompt = match[1].split("|");
-  assert.equal(bilingualPrompt.length, 2, "Every CT/D.El.Ed question must include English and Hindi prompts");
-  assert.ok(bilingualPrompt.every(part => part.trim()), "CT/D.El.Ed prompts must not have an empty language side");
-}
-console.log("PASS: all 170 CT/D.El.Ed questions have unique bilingual prompts, four options, valid answers and explanations");
+console.log("PASS: all 170 CT questions have unique bilingual prompts, four options, valid answer indices and explanations");
 
 assert.match(frontend, /Which assessment is generally conducted at the end of a unit or course[\s\S]*?Summative assessment \/ योगात्मक मूल्यांकन[\s\S]*?a:2,e:/, "CT bank must distinguish end-of-unit summative assessment from formative assessment");
 assert.match(frontend, /Which national academic institution led the preparation of India’s National Curriculum Framework \(NCF\) 2005[\s\S]*?NCERT led the academic preparation of the National Curriculum Framework 2005/, "CT curriculum-framework question must identify the specific NCF 2005 edition");
