@@ -11,6 +11,19 @@ console.log("PASS: main frontend JavaScript parses successfully after on-demand 
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
 const frontendBanks = readFileSync(resolve(root, "assets/js/question-banks.js"), "utf8");
+const teamSectionStart = frontendHtml.indexOf('<section class="team-section"');
+const teamSectionEnd = frontendHtml.indexOf("</section>", teamSectionStart);
+const teamSection = frontendHtml.slice(teamSectionStart, teamSectionEnd);
+assert.ok(existsSync(resolve(root, "assets/images/team-saroj-naik.jpg")) &&
+  existsSync(resolve(root, "assets/images/team-member-2.jpg")),
+  "Team portraits must be stored as binary JPEG assets");
+assert.match(teamSection, /src="assets\/images\/team-saroj-naik\.jpg" width="439" height="700" loading="lazy" decoding="async"/,
+  "First team portrait must use a dimensioned, natively lazy-loaded JPEG");
+assert.match(teamSection, /src="assets\/images\/team-member-2\.jpg" width="500" height="667" loading="lazy" decoding="async"/,
+  "Second team portrait must use a dimensioned, natively lazy-loaded JPEG");
+assert.doesNotMatch(teamSection, /data-fji-src|\.b64/,
+  "Team section must not fetch base64 text or build data URLs at runtime");
+
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/question-banks.js")]);
 assert.doesNotThrow(() => new Function(frontendMain), "Extracted main JavaScript must pass a complete syntax parse");
 assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
