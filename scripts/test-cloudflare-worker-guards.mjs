@@ -625,7 +625,7 @@ assert.match(frontend, /deadline=Date\.now\(\)\+left\*1000/, "Mock exam timer mu
 assert.match(frontend, /Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)/, "Mock exam timer must catch up after a backgrounded or throttled mobile tab");
 assert.match(frontend, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.max\(0,Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)\)/, "Mock exam countdown must derive remaining time from the deadline, not interval tick count");
 assert.match(frontend, /requestedExamLength=\(\)=>Number\(document\.getElementById\('examLength'\)\?\.value\|\|50\)/, "Selected paper length must cap the actual exam length");
-console.log("PASS: mock exam offers selectable 25/50 question paper lengths");
+console.log("PASS: mock exam offers selectable 25/50/90 question paper lengths");
 assert.match(frontend, /localStorage\.getItem\('fji_seen_exam_'\+usageKey\)/, "Each exam/subject must restore its own seen-question history");
 assert.ok(frontend.includes('answers[idx]=Number(r.value);drawPalette();'), "Selecting an answer must save it against the current question and refresh the palette");
 assert.ok(frontend.includes("answers[idx]===j?'checked':''"), "Returning to a question must restore its previously selected answer");
