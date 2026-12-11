@@ -158,7 +158,7 @@
      [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
      [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
      [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official website and exam information','https://www.ibps.in/'],
-     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-openings1'],
+     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-Openings'],
      [['ctCategory'],'SAMS Odisha / SCERT — Current D.El.Ed Prospectus & Entrance Syllabus','https://scert.samsodisha.gov.in/Prospectus.aspx'],
      [['opscPrelimsCategory'],'OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
      [['osscCglCategory'],'OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
