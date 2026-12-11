@@ -113,7 +113,7 @@ function pageFor(id, job, duplicateOf = "") {
   const shorten = (value, limit) => {
     const text = clean(value);
     if (text.length <= limit) return text;
-    const clipped = text.slice(0, limit - 1).replace(/\\s+\\S*$/, "").trimEnd();
+    const clipped = text.slice(0, limit - 1).replace(/\s+\S*$/, "").trimEnd();
     return (clipped || text.slice(0, limit - 1).trimEnd()) + "…";
   };
   const descParts = [
