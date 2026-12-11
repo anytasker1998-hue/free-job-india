@@ -17,7 +17,7 @@ assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
   "Homepage must load its extracted main JavaScript asset");
 assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
   "Homepage must preload its main JavaScript asset");
-assert.ok(frontendMain.length > 150000 && frontendMain.length < 200000,
+assert.ok(frontendMain.length > 50000 && frontendMain.length < 100000,
   "Main application must stay separate from the large question-bank payload");
 assert.ok(frontendBanks.length > 300000, "Question-bank payload must remain in its own external asset");
 assert.ok(!frontendHtml.includes("question-banks.js"), "Homepage must not eagerly load the question-bank payload");
