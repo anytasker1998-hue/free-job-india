@@ -261,7 +261,8 @@ for (const [id, job] of orderedEntries) {
 // retain duplicate records but mark them noindex without deleting source data.
 const verifiedDuplicatePairs = new Map([
   ["-P8Yh4tP54uMGXKHjz83", "-P8YaV4Oh92ji51sKAFC"],
-  ["-P7gPNnVcfOA2aJd0_Fs", "-P8E-BlMU4RbGrcWn6qI"]
+  ["-P7gPNnVcfOA2aJd0_Fs", "-P8E-BlMU4RbGrcWn6qI"],
+  ["-P7gQqNG7qnM1iOK5Vmt", "-P7W6AfWr_5bNxfPYU9b"]
 ]);
 for (const [duplicateId, primaryId] of verifiedDuplicatePairs) {
   if (entries.some(([id]) => id === duplicateId) && entries.some(([id]) => id === primaryId)) {
