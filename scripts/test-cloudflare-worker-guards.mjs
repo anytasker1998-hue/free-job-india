@@ -608,6 +608,8 @@ for (const match of examQuestions) {
 console.log("PASS: 856 unique bilingual questions have four options, valid answer indexes, and explanations");
 assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.indexOf("const sscCglQuestions=")).match(/\{q:/g)||[]  ).length,170,"Odisha CT/D.El.Ed bank should contain 170 questions after the 63-question expansion");
 assert.match(frontend, /Which assessment is generally conducted at the end of a unit or course[\s\S]*?Summative assessment \/ योगात्मक मूल्यांकन[\s\S]*?a:2,e:/, "CT bank must distinguish end-of-unit summative assessment from formative assessment");
+assert.match(frontend, /Which national academic institution led the preparation of India’s National Curriculum Framework \(NCF\) 2005[\s\S]*?NCERT led the academic preparation of the National Curriculum Framework 2005/, "CT curriculum-framework question must identify the specific NCF 2005 edition");
+assert.match(frontend, /According to whose theory are moral development stages commonly described as pre-conventional, conventional and post-conventional[\s\S]*?Kohlberg described three levels of moral reasoning/, "CT moral-development question must distinguish Kohlberg’s three levels from other moral-development theories");
 for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp('practiceSection:"'+subject+'"'),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 170 questions across seven practice subjects");
 
