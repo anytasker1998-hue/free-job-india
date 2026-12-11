@@ -526,10 +526,14 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
       <h2>Admin Login</h2>
       <div id="loginBox">
         <h3>Admin Login</h3>
-        <input id="email" type="email" placeholder="Admin Email">
-        <input id="password" type="password" placeholder="Password">
-        <button id="loginBtn" type="button">Admin Login</button>
-        <div id="loginMsg" role="status"></div>
+        <form id="adminLoginForm">
+          <label for="email">Admin Email</label>
+          <input id="email" name="email" type="email" placeholder="Admin Email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button id="loginBtn" type="submit">Admin Login</button>
+        </form>
+        <div id="loginMsg" role="status" aria-live="polite"></div>
       </div>
       <div id="adminBox" class="hidden">
         <p id="adminStatus"></p>
@@ -1952,10 +1956,15 @@ $('postForm').addEventListener('submit',async e=>{
 });
 onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){const entries=snapshotEntries(snap).reverse();hasOlderJobsPage=entries.length>JOBS_PER_PAGE;livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
 
-$('loginBtn').addEventListener('click',async()=>{
+$('adminLoginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const button=$('loginBtn');
+ if(button.disabled)return;
+ button.disabled=true;
  $('loginMsg').textContent='Login हो रहा है...';
- try{await signInWithEmailAndPassword(auth,$('email').value,$('password').value);$('loginMsg').textContent='';}
+ try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);$('loginMsg').textContent='';}
  catch(e){$('loginMsg').textContent='Login error: '+e.message;}
+ finally{button.disabled=false;}
 });
 $('repairApprovedJobsBtn').addEventListener('click',async()=>{
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('repairApprovedJobsMsg').textContent='Admin login जरूरी है।';return;}
