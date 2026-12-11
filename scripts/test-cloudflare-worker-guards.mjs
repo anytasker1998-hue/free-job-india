@@ -614,6 +614,9 @@ assert.equal((frontend.slice(frontend.indexOf("const ctQuestions="),frontend.ind
 for(const subject of ["pedagogy","english","reasoning","math","evs","social","odia"])assert.match(frontend,new RegExp('practiceSection:"'+subject+'"'),"Odisha CT bank must include the "+subject+" subject category");
 console.log("PASS: Odisha CT/D.El.Ed bank contains 170 questions across seven practice subjects");
 
+assert.match(frontend, /ctCategory:\{questions:90,minutes:90,marksPerQuestion:1,negative:0\.25/, "Odisha CT mock exam must apply 0.25 negative marking per wrong answer");
+console.log("PASS: Odisha CT mock exam applies the 0.25 negative-marking rule");
+
 assert.match(frontend, /id="examState"/, "Mock exam must offer a state selector");
 assert.match(frontend, /value="OD">Odisha/, "Mock exam state selector must include Odisha");
 assert.match(frontend, /value="CG">Chhattisgarh/, "Mock exam state selector must include Chhattisgarh");
