@@ -7,7 +7,7 @@ import { dirname, resolve, relative as relativePath } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/main.js")]);
-console.log("PASS: main frontend JavaScript parses successfully after the Odia question-bank separator fix");
+console.log("PASS: main frontend JavaScript parses successfully after the SSC MTS array closure fix");
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
 assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
