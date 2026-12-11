@@ -633,39 +633,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <h3>Limitation</h3><p>To the extent permitted by applicable law, Free Job India is not responsible for losses arising from reliance on outdated information, third-party websites, application decisions or service interruptions.</p>
 <h3>Contact</h3><p>Questions about these terms can be sent to <a href="mailto:anytasker1998@gmail.com">anytasker1998@gmail.com</a>.</p>
 </section>
-<section class="team-section" id="teamPage"><h2>Our Website Team</h2><p class="team-intro">The people behind Free Job India</p><div class="team-grid"><article class="team-card"><img data-fji-src="assets/images/team-saroj-naik.jpg.b64" loading="lazy" decoding="async" alt="Saroj Naik"><h3>Saroj Naik</h3><p class="team-role">Developer &amp; Director</p><p>Bhubaneswar, Odisha</p></article><article class="team-card"><img data-fji-src="assets/images/team-member-2.jpg.b64" loading="lazy" decoding="async" alt="Rinu Behera"><h3>Rinu Behera</h3><p class="team-role">Founder</p></article></div></section>
-<script>
-/* Load team portraits only when the team section approaches the viewport. */
-(function () {
-  var section = document.getElementById('teamPage');
-  if (!section) return;
-  var images = section.querySelectorAll('img[data-fji-src]');
-  function loadImage(img) {
-    if (img.dataset.fjiLoaded) return;
-    img.dataset.fjiLoaded = '1';
-    fetch(img.dataset.fjiSrc).then(function (response) {
-      if (!response.ok) throw new Error('Team image unavailable');
-      return response.text();
-    }).then(function (base64) {
-      img.src = 'data:image/jpeg;base64,' + base64.trim();
-      img.removeAttribute('data-fji-src');
-    }).catch(function () { img.dataset.fjiLoaded = ''; });
-  }
-  if ('IntersectionObserver' in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          images.forEach(loadImage);
-          observer.disconnect();
-        }
-      });
-    }, { rootMargin: '300px' });
-    observer.observe(section);
-  } else {
-    images.forEach(loadImage);
-  }
-})();
-</script>
+<section class="team-section" id="teamPage"><h2>Our Website Team</h2><p class="team-intro">The people behind Free Job India</p><div class="team-grid"><article class="team-card"><img src="assets/images/team-saroj-naik.jpg" width="439" height="700" loading="lazy" decoding="async" alt="Saroj Naik"><h3>Saroj Naik</h3><p class="team-role">Developer &amp; Director</p><p>Bhubaneswar, Odisha</p></article><article class="team-card"><img src="assets/images/team-member-2.jpg" width="500" height="667" loading="lazy" decoding="async" alt="Rinu Behera"><h3>Rinu Behera</h3><p class="team-role">Founder</p></article></div></section>
+
 
 </div>
 <footer class="site-footer">
