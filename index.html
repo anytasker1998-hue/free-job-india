@@ -3531,6 +3531,7 @@ async function refreshPendingJobsAdmin(){
 $('refreshPendingJobsBtn').addEventListener('click',refreshPendingJobsAdmin);
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
+let stopPendingListener=null;
 let approvedAdminListenerStarted=false;
 let stopApprovedAdminListener=null;
 onAuthStateChanged(auth,user=>{
@@ -3552,6 +3553,7 @@ onAuthStateChanged(auth,user=>{
    stopApprovedAdminListener=onValue(ref(db,'approvedJobs'),snap=>{window.__approvedJobsAdminCache=snap.val()||{};renderApprovedJobsAdmin(window.__approvedJobsAdminCache);},err=>$('approvedJobsAdminMsg').textContent='Approved Jobs load error: '+err.message);
   }
  }else{
+  if(stopPendingListener){stopPendingListener();stopPendingListener=null;}
   pendingListenerStarted=false;
   if(stopApprovedAdminListener){stopApprovedAdminListener();stopApprovedAdminListener=null;}
   approvedAdminListenerStarted=false;
