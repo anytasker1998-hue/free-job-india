@@ -498,7 +498,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
           <label class="full"><span data-i18n="org">Company / Organization / विभाग</span><input id="org" data-i18n-placeholder="org" placeholder="Company / Organization / विभाग" required maxlength="160"></label>
           <label><span data-i18n="location">Location / शहर, राज्य</span><input id="location" data-i18n-placeholder="location" placeholder="Location / शहर, राज्य" required maxlength="120"></label>
           <label><span data-i18n="salary">Salary / Pay Scale (optional)</span><input id="salary" data-i18n-placeholder="salary" placeholder="Salary / Pay Scale (optional)" maxlength="100"></label>
-          <label class="full"><span>Required Qualification / आवश्यक योग्यता</span><select id="qualification" multiple size="7" aria-describedby="qualificationHelp" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff;min-height:150px"><option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>BA</option><option>BSc</option><option>BCom</option><option>BBA</option><option>BCA</option><option>ITI</option><option>Diploma</option><option>BTech</option><option>BE</option><option>BEd</option><option>DElEd</option><option>Postgraduate</option><option>MA</option><option>MSc</option><option>MCom</option><option>MBA</option><option>MCA</option><option>PhD</option><option value="Any">Any / All Qualifications</option></select></label>
+          <div class="full"><span style="display:block;font-weight:600;margin-bottom:8px">Required Qualification / आवश्यक योग्यता</span><div id="qualification" role="group" aria-label="Select one or more qualifications" aria-describedby="qualificationHelp" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:12px;border:1px solid #ccd4df;border-radius:8px;background:#fff;color:#172033;max-height:260px;overflow:auto;box-sizing:border-box"><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="8th" style="width:18px;height:18px;flex:0 0 auto"><span>8th</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="10th" style="width:18px;height:18px;flex:0 0 auto"><span>10th</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="12th" style="width:18px;height:18px;flex:0 0 auto"><span>12th</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="Graduation" style="width:18px;height:18px;flex:0 0 auto"><span>Graduation</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BA" style="width:18px;height:18px;flex:0 0 auto"><span>BA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BSc" style="width:18px;height:18px;flex:0 0 auto"><span>BSc</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BCom" style="width:18px;height:18px;flex:0 0 auto"><span>BCom</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BBA" style="width:18px;height:18px;flex:0 0 auto"><span>BBA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BCA" style="width:18px;height:18px;flex:0 0 auto"><span>BCA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="ITI" style="width:18px;height:18px;flex:0 0 auto"><span>ITI</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="Diploma" style="width:18px;height:18px;flex:0 0 auto"><span>Diploma</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BTech" style="width:18px;height:18px;flex:0 0 auto"><span>BTech</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BE" style="width:18px;height:18px;flex:0 0 auto"><span>BE</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="BEd" style="width:18px;height:18px;flex:0 0 auto"><span>BEd</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="DElEd" style="width:18px;height:18px;flex:0 0 auto"><span>DElEd</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="Postgraduate" style="width:18px;height:18px;flex:0 0 auto"><span>Postgraduate</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="MA" style="width:18px;height:18px;flex:0 0 auto"><span>MA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="MSc" style="width:18px;height:18px;flex:0 0 auto"><span>MSc</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="MCom" style="width:18px;height:18px;flex:0 0 auto"><span>MCom</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="MBA" style="width:18px;height:18px;flex:0 0 auto"><span>MBA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="MCA" style="width:18px;height:18px;flex:0 0 auto"><span>MCA</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="PhD" style="width:18px;height:18px;flex:0 0 auto"><span>PhD</span></label><label style="display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 7px;border:1px solid #e1e7ee;border-radius:6px;cursor:pointer"><input type="checkbox" name="qualification" value="Any" style="width:18px;height:18px;flex:0 0 auto"><span>Any / All Qualifications</span></label></div></div>
           <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुन सकते हैं। “Any / All Qualifications” चुनने पर बाकी विकल्प अपने-आप हट जाएँगे।</small>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
@@ -558,6 +558,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
         <p id="approvedJobsAdminMsg" role="status">Approved Jobs लोड हो रहे हैं...</p>
         <div id="approvedJobsAdmin" class="jobs"></div>
         <h3>Pending Posts</h3>
+        <p id="pendingJobsStatus" role="status" aria-live="polite">Admin login के बाद Pending posts लोड होंगी।</p>
+        <button id="refreshPendingJobsBtn" type="button">Refresh Pending Posts</button>
         <div id="pendingJobs" class="jobs"></div>
       </div>
     </div>
@@ -3291,11 +3293,13 @@ function renderPending(data){
  });
 }
 
-$('qualification').addEventListener('change',()=>{
- const select=$('qualification'),options=Array.from(select.options),any=options.find(option=>option.value==='Any');
- if(!any)return;
- if(any.selected){options.forEach(option=>{if(option!==any)option.selected=false;});}
- else{any.selected=false;}
+function getSelectedQualifications(){return Array.from($('qualification').querySelectorAll('input[name="qualification"]:checked')).map(input=>input.value);}
+$('qualification').addEventListener('change',event=>{
+ const changed=event.target;if(changed.name!=='qualification')return;
+ const boxes=Array.from($('qualification').querySelectorAll('input[name="qualification"]'));
+ const any=boxes.find(input=>input.value==='Any');
+ if(changed===any&&any.checked){boxes.forEach(input=>{if(input!==any)input.checked=false;});}
+ else if(changed!==any&&changed.checked&&any){any.checked=false;}
 });
 const postFormOpenedAt=Date.now();
 const POST_COOLDOWN_MS=60*1000;
@@ -3313,8 +3317,9 @@ $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
  if(Date.now()-postFormOpenedAt<3000){$('postMsg').textContent='कृपया फॉर्म ध्यान से भरें और कुछ सेकंड बाद Submit करें।';return;}
- const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['qualification','Qualification'],['lastDate','Last Date'],['details','Job Details']];
+ const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['lastDate','Last Date'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
+ if(!getSelectedQualifications().length)missing.push(['qualification','Qualification']);
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const normalizedDate=validIsoDate(dateValue);
  let validApplyUrl=!applyValue;
@@ -3340,7 +3345,7 @@ $('postForm').addEventListener('submit',async e=>{
    body:JSON.stringify({
     title:$('title').value.trim(),org:$('org').value.trim(),
     location:$('location').value.trim(),salary:$('salary').value.trim(),
-    qualification:Array.from($('qualification').selectedOptions).map(o=>o.value).join(', '),
+    qualification:getSelectedQualifications().join(', '),
     category:$('jobCategory').value.trim(),
     titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
     locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
@@ -3496,6 +3501,13 @@ $('copyDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(field.value);$('duplicateExpiredAuditMsg').textContent='Audit report copy हो गई। इसे यहाँ भेजें।';}
  catch(err){field.focus();field.select();$('duplicateExpiredAuditMsg').textContent='Report select है। Copy दबाकर यहाँ paste करें।';}
 });
+$('refreshPendingJobsBtn').addEventListener('click',async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('pendingJobsStatus').textContent='Pending posts देखने के लिए Admin login जरूरी है।';return;}
+ const button=$('refreshPendingJobsBtn');button.disabled=true;$('pendingJobsStatus').textContent='Firebase से Pending posts फिर से पढ़ी जा रही हैं...';
+ try{const snap=await get(ref(db,'pendingJobs'));window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);$('pendingJobsStatus').textContent='Refresh सफल: '+Object.keys(window.__pendingJobsCache).length+' Pending posts मिलीं।';}
+ catch(error){$('pendingJobsStatus').textContent='Firebase read error: '+error.message;}
+ finally{button.disabled=false;}
+});
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
@@ -3513,7 +3525,7 @@ onAuthStateChanged(auth,user=>{
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
    pendingListenerStarted=true;
-   stopPendingListener=onValue(ref(db,'pendingJobs'),snap=>{window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);},err=>$('pendingJobs').textContent='Pending load error: '+err.message);
+   stopPendingListener=onValue(ref(db,'pendingJobs'),snap=>{window.__pendingJobsCache=snap.val()||{};renderPending(window.__pendingJobsCache);$('pendingJobsStatus').textContent='Pending posts: '+Object.keys(window.__pendingJobsCache).length+' (live sync)';},err=>{$('pendingJobsStatus').textContent='Pending load error: '+err.message+' — Refresh दबाकर दोबारा जाँचें।';$('pendingJobs').textContent='Pending posts load नहीं हो सकीं।';pendingListenerStarted=false;stopPendingListener=null;});
   }
   if(!approvedAdminListenerStarted){
    approvedAdminListenerStarted=true;
