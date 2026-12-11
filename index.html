@@ -2278,12 +2278,12 @@ function renderQuiz(box,type){
   ctQuestions.forEach(q=>{
    const v=String(q.q||'').toLowerCase();
    q.practiceSection=/[\u0B00-\u0B7F]/.test(v)?'odia':
-    /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student/.test(v)?'pedagogy':
+    /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student|multiple intelligences|metacognition/.test(v)?'pedagogy':
     /ଓଡ଼ିଆ|ସୂର୍ଯ୍ୟ|ଦିନ|ରାତି|adikabi|odia literature|odia script|odia word|chha mana|sarala das|fakir mohan|radhanath/.test(v)?'odia':
-    /choose the|synonym|antonym|plural|punctuat|article:|past tense|adjective|passive voice|conjunction|preposition|subject and predicate|correctly spelt|fill in the blank|word for water/.test(v)?'english':
-    /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed\?|number\?|\d+ cm|₹/.test(v)?'math':
-    /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|mineral|steel city|district|state animal|state bird/.test(v)?'evs':
-    /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini/.test(v)?'social':'reasoning';
+    /choose the|synonym|antonym|plural|punctuat|article:|past tense|adjective|passive voice|conjunction|preposition|subject and predicate|correctly spelt|fill in the blank|word for water|phoneme|clause|closest in meaning/.test(v)?'english':
+    /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed\?|number\?|\d+ cm|₹|arithmetic mean|class starts|fraction|exponents|angle measuring|solve the equation|solve:/.test(v)?'math':
+    /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|mineral|steel city|district|state animal|state bird|planet|imaginary line|boiling point|structural and functional unit|condensation|water vapour/.test(v)?'evs':
+    /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini|udayagiri|khandagiri|quit india/.test(v)?'social':'reasoning';
   });
   // Each exam uses its own dedicated question bank; no cross-sector mixing.
   const getPool=(cat,section='all')=>{const pools={
