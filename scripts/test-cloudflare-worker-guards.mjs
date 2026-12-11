@@ -615,6 +615,7 @@ const ctSource = frontend.slice(ctStart, ctEnd);
 const ctItems = [...ctSource.matchAll(/\{q:\s*"([^"]*)",o:\s*\[([^\]]*)\],a:\s*(\d+),e:\s*"([^"]*)"/g)];
 assert.equal(ctItems.length, 170, "Every CT question must be structurally readable by the audit");
 assert.ok(ctSource.includes("‘ପକ୍ଷୀ ଉଡ଼ୁଛି।’ ବାକ୍ୟରେ କର୍ତ୍ତା କିଏ?"), "Odia grammar bank must include a subject-identification question");
+assert.ok(ctSource.includes("CABE approved the framework in September 2005") && ctSource.includes("CABE ने सितंबर 2005 में इसे अनुमोदित किया"), "NCF 2005 explanation must distinguish NCERT preparation from CABE approval in English and Hindi");
 const ctSeenPrompts = new Set();
 for (const item of ctItems) {
   const prompt = item[1].replace(/\s+/g, " ").trim().toLowerCase();
