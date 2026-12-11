@@ -238,10 +238,14 @@ for (const [id, job] of entries) {
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), page.html, "utf8");
   // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.
+  // Expiry changes the rendered page (closed status, no Apply button, no JobPosting schema).
+  // Reflect that actual page change in sitemap lastmod on the day it expires.
   const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
-  const lastmod = Number.isFinite(lastmodValue) && lastmodValue > 0
-    ? new Date(lastmodValue).toISOString().slice(0,10)
-    : indiaToday;
+  const lastmod = page.expired
+    ? indiaToday
+    : Number.isFinite(lastmodValue) && lastmodValue > 0
+      ? new Date(lastmodValue).toISOString().slice(0,10)
+      : indiaToday;
   if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
