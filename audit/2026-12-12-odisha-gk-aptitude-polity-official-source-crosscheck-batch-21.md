@@ -2,11 +2,11 @@
 
 Date: 12 December 2026  
 Source snapshot: `assets/js/question-banks.js`  
-Scope: 30 records across OPSC, OSSC CGL and Odisha Police question banks.
+Scope: 39 records across OPSC, OSSC CGL and Odisha Police question banks.
 
 ## Outcome
 
-- **27 PASS**
+- **36 PASS**
 - **3 HOLD** — the keyed answer may be plausible, but the exact wording is not sufficiently established by the authoritative evidence gathered in this pass.
 - **0 confirmed incorrect answer keys**
 - No production question, code, Firebase record or deployment was changed.
