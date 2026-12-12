@@ -42,6 +42,27 @@ assert.ok(frontendMain.includes("async function showResource(type){") && fronten
 assert.ok(frontendMain.includes("let sharedPracticeQuestions=[];") &&
   frontendMain.includes("sharedPracticeQuestions,opscPrelimsQuestions"),
   "Shared practice questions must be populated by the on-demand loader for resource counts and mock tests");
+const resourcePracticeStart = frontendMain.slice(
+  frontendMain.indexOf("document.getElementById('resourceStartPractice').onclick"),
+  frontendMain.indexOf("if(type==='papers')")
+);
+assert.ok(resourcePracticeStart.length > 0, "Resource guide must provide a Practice this exam action");
+for (const [category, sector] of Object.entries({
+  sscCglCategory:"ssc",sscChslCategory:"ssc",sscMtsCategory:"ssc",sscGdCategory:"ssc",
+  railNtpcCategory:"railway",railGroupDCategory:"railway",railAlpCategory:"railway",railTechnicianCategory:"railway",
+  ibpsPoCategory:"banking",ibpsClerkCategory:"banking",sbiPoCategory:"banking",sbiClerkCategory:"banking",
+  ctCategory:"teaching",odishaPoliceCategory:"police",opscPrelimsCategory:"odisha",osscCglCategory:"odisha",generalCategory:"general"
+})) {
+  assert.ok(resourcePracticeStart.includes(category+":'"+sector+"'"),
+    "Resource practice must route "+category+" to the "+sector+" mock-test sector");
+}
+assert.ok(resourcePracticeStart.indexOf("mockSector.dispatchEvent(new Event('change'))") <
+  resourcePracticeStart.indexOf("mockSelect.dispatchEvent(new Event('change'))"),
+  "Mock-test sector must refresh before restoring the selected exam category");
+assert.ok(resourcePracticeStart.includes("mockState.value=targetSector==='odisha'?'OD':'all'"),
+  "Odisha state exam selection must set the Odisha state filter before rebuilding mock categories");
+console.log("PASS: Resource guide Practice action preserves the selected exam, sector and Odisha state");
+
 const frontend = frontendHtml.replace('<script src="assets/js/main.js"></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
