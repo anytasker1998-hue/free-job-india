@@ -62,7 +62,7 @@ for (const name of names) {
     }
 
     const key = [
-      String(item.q || "").trim().toLowerCase().replace(/\\s+/g, " "),
+      String(item.q || "").trim().toLowerCase().replace(/\s+/g, " "),
       ...(Array.isArray(item.o) ? item.o.map(x => String(x).trim().toLowerCase()).sort() : [])
     ].join("|");
     if (seen.has(key)) duplicates++;
@@ -80,7 +80,7 @@ for (const row of report) {
 console.log(`Total question records: ${report.reduce((sum, row) => sum + row.questions, 0)}`);
 
 if (errors.length) {
-  console.error("\\nAudit failures:");
+  console.error("\nAudit failures:");
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
