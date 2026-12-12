@@ -44,6 +44,7 @@ Scope: 20 distinct question records from the four banking question banks in `ass
 - RBI, ATM FAQ: https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQATM04072025.pdf
 - RBI, Indian Currency FAQ: https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/INDIANCURRENCY15042025.pdf
 - RBI, Payment and Settlement Systems FAQs: https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=60
+- RBI, Monetary Policy Instruments / Repo Rate: https://rbi.org.in/scripts/FS_Overview.aspx?fn=2752
 
 ## Safety boundary
 
