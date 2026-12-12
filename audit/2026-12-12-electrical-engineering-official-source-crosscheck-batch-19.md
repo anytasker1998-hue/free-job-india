@@ -5,8 +5,8 @@ Scope: 30 question records from `railAlpQuestions` and `railTechnicianQuestions`
 
 ## Outcome
 
-- **27 PASS**
-- **3 HOLD** — factual answer appears plausible, but the primary source located in this batch does not directly establish the exact wording.
+- **26 PASS**
+- **4 HOLD** — factual answer appears plausible, but the primary source located in this batch does not directly establish the exact wording.
 - No production records or code changed.
 
 ## Record-by-record results
