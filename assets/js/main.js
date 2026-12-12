@@ -372,13 +372,29 @@ function renderQuiz(box,type){
   // group has fewer unseen questions, its remaining places are shared by others.
   const selectBalancedCtQuestions=(pool,count)=>{
     const sections=['pedagogy','odia','english','math','evs','social','reasoning'];
+    // SCERT's 90-question scheme is 10 English, 5 Education & General Awareness,
+    // 5 Reasoning, 10 Teaching Aptitude, and 15 each in language, Maths,
+    // Social Science and Science. The current bank combines EGA with Social
+    // Science in the social pool, so that pool receives their combined 20.
+    const weights=[10,15,10,15,15,20,5],totalWeight=weights.reduce((a,b)=>a+b,0);
     const buckets=sections.map(section=>pool.filter(q=>q.practiceSection===section));
     buckets.forEach(bucket=>{for(let i=bucket.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bucket[i],bucket[j]]=[bucket[j],bucket[i]];}});
+    const raw=weights.map(weight=>count*weight/totalWeight);
+    const quotas=raw.map(Math.floor);
+    let remainder=count-quotas.reduce((a,b)=>a+b,0);
+    const priority=raw.map((value,index)=>({index,fraction:value-quotas[index]})).sort((a,b)=>b.fraction-a.fraction);
+    for(let i=0;i<priority.length&&remainder>0;i++,remainder--)quotas[priority[i].index]++;
     const selected=[],positions=buckets.map(()=>0);
-    while(selected.length<count){
+    buckets.forEach((bucket,index)=>{
+      const take=Math.min(quotas[index],bucket.length);
+      selected.push(...bucket.slice(0,take));
+      positions[index]=take;
+    });
+    let remaining=count-selected.length;
+    while(remaining>0){
       let added=false;
-      for(let i=0;i<buckets.length&&selected.length<count;i++){
-        if(positions[i]<buckets[i].length){selected.push(buckets[i][positions[i]++]);added=true;}
+      for(let i=0;i<buckets.length&&remaining>0;i++){
+        if(positions[i]<buckets[i].length){selected.push(buckets[i][positions[i]++]);remaining--;added=true;}
       }
       if(!added)break;
     }
