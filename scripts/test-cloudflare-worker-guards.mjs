@@ -758,6 +758,24 @@ assert.ok(frontend.includes("Your answers are saved on this device and you can r
   "Leaving an active test must explain the local-device resume limitation");
 console.log("PASS: unfinished mock attempts restore safely and persist answers, review marks, question position and timer deadline");
 
+const finishStart = resumeBlock.indexOf("function finish(auto){");
+const finishEnd = resumeBlock.indexOf("function drawQuestion(){", finishStart);
+const finishBlock = resumeBlock.slice(finishStart, finishEnd);
+assert.ok(finishStart >= 0 && finishEnd > finishStart, "Primary mock exam completion handler must exist");
+assert.match(finishBlock, /if\(ended\)return;ended=true;/,
+  "Submitting twice or racing the timer must not complete the same attempt twice");
+assert.match(finishBlock, /localStorage\.removeItem\(draftKey\)/,
+  "Manual submit and timeout must both remove the unfinished draft");
+assert.match(finishBlock, /if\(timer\)clearInterval\(timer\);if\(window\.__fjiActiveExamTimer===timer\)window\.__fjiActiveExamTimer=null;/,
+  "Completion must stop its own countdown and clear the active timer reference");
+assert.match(resumeBlock, /if\(confirm\(L\.confirm\)\)finish\(false\)/,
+  "Manual submit must wait for explicit confirmation and preserve the attempt when cancelled");
+assert.match(resumeBlock, /if\(left===0\)finish\(true\)/,
+  "A wall-clock deadline reaching zero must trigger exactly the auto-submit completion path");
+assert.match(resumeBlock, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Math\.max\(0,Math\.ceil\(\(deadline-Date\.now\(\)\)\/1000\)\)/,
+  "A backgrounded tab must submit on the first timer tick after its absolute deadline");
+
+
 
  
 // Mobile navigation, language switching, theme and public submission UI checks.
