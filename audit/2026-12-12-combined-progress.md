@@ -35,6 +35,13 @@ There are 18 arrays and 1,089 question records:
 - A reliable full math audit must solve each stem independently, check the selected option, recompute the explanation, and separately validate units/rounding. The earlier informal estimate of 204 should not be treated as a final count.
 - First checked examples in the current review include multiplication, percentage discount, simple interest, work-rate, speed conversion, averages, profit/discount, ratios and fraction-of-income questions. These examples' displayed answers and arithmetic explanations agree on recomputation; this is not a full-bank pass.
 
+### Documented arithmetic batches (updated 12 Dec 2026)
+- Batch 02: 41 records independently recomputed; all passed.
+- Batch 03: 26 records independently recomputed; all passed.
+- Batch 04: 28 records independently recomputed; all passed.
+- Batch 05: 30 records independently recomputed from `ibpsClerkQuestions` and `sbiPoQuestions`; all passed. Report: `audit/2026-12-12-arithmetic-verification-batch-05.md`.
+- **Cumulative documented arithmetic checks: 125 records; no mismatch found in these checked records.** This is not a full verification of all math candidates, all 1,089 answer keys, or all 583 explanations.
+
 ## Explanations and official-source verification
 - The existing automated GitHub Action checks data shape (four options, valid answer index, non-empty explanation, exact duplicates). It does **not** prove factual correctness.
 - The 583 explanations and 1,089 answer keys remain a source-by-source fact-checking scope. Do not mark them verified merely because fields are populated.
