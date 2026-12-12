@@ -53,7 +53,7 @@ for (const [category, sector] of Object.entries({
   ibpsPoCategory:"banking",ibpsClerkCategory:"banking",sbiPoCategory:"banking",sbiClerkCategory:"banking",
   ctCategory:"teaching",odishaPoliceCategory:"police",opscPrelimsCategory:"odisha",osscCglCategory:"odisha",generalCategory:"general"
 })) {
-  assert.ok(resourcePracticeStart.includes(category+":"+JSON.stringify(sector)),
+  assert.ok(resourcePracticeStart.includes(category+":'"+sector+"'"),
     "Resource practice must route "+category+" to the "+sector+" mock-test sector");
 }
 assert.ok(resourcePracticeStart.indexOf("mockSector.dispatchEvent(new Event('change'))") <
