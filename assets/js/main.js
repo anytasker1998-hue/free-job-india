@@ -328,7 +328,7 @@ function renderQuiz(box,type){
     ibpsClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'IBPS Clerk Prelims practice sample; sectional timing not modelled'},
     sbiPoCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI PO Prelims practice sample; sectional timing not modelled'},
     sbiClerkCategory:{questions:100,minutes:60,marksPerQuestion:1,negative:0.25,label:'SBI Clerk Prelims practice sample; sectional timing not modelled'},
-    ctCategory:{questions:102,minutes:90,marksPerQuestion:1,negative:0.25,label:'Odisha CT / D.El.Ed 2026 practice sample; 0.25 mark deducted per wrong answer'},
+    ctCategory:{questions:90,minutes:90,marksPerQuestion:1,negative:0.25,label:'Odisha CT / D.El.Ed 2026 practice sample; 0.25 mark deducted per wrong answer'},
     opscPrelimsCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'OPSC practice sample; official paper pattern varies by recruitment'},
     osscCglCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'OSSC CGL practice sample; verify current recruitment notice'},
     odishaPoliceCategory:{questions:20,minutes:20,marksPerQuestion:1,negative:0,label:'Odisha Police practice sample; verify current recruitment notice'}
@@ -370,7 +370,7 @@ function renderQuiz(box,type){
     return selected;
   };
   const requestedExamLength=()=>Number(document.getElementById('examLength')?.value||50);
-  const getTotal=(cat,section='all')=>Math.min(getPattern(cat).questions,getPool(cat,section).length,requestedExamLength());
+  const getTotal=(cat,section='all')=>Math.min(cat==='ctCategory'?102:getPattern(cat).questions,getPool(cat,section).length,requestedExamLength());
   // Share the existing dedicated exam banks with the emergency UI; never replace them with a fixed demo set.
   window.__fjiGetExamPool=(cat,section='all')=>getPool(cat,section);
   window.__fjiGetExamPattern=cat=>getPattern(cat);
@@ -396,7 +396,7 @@ function renderQuiz(box,type){
   sectorSelect.value='teaching';examSelect.value='ctCategory';stateSelect.value='all';
   stateSelect.addEventListener('change',()=>{if(stateSelect.value==='OD'||stateSelect.value==='CG')sectorSelect.value='odisha';else if(sectorSelect.value==='odisha')sectorSelect.value='teaching';filterExamsForSector();});
   sectorSelect.addEventListener('change',filterExamsForSector);
-  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length,startButton=document.getElementById('startQuiz');startButton.disabled=n===0;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(n===0?(en?'Questions for this subject are being added. Please choose another subject for now.':'इस विषय के प्रश्न अभी जोड़े जा रहे हैं। फिलहाल दूसरा विषय चुनें।'):(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):'')));};
+  const updateExamMeta=()=>{const cat=document.getElementById('examCategory').value,section=selectedSection();ctSubjectWrap.hidden=cat!=='ctCategory';const p=getPattern(cat),n=getTotal(cat,section),available=getPool(cat,section).length,startButton=document.getElementById('startQuiz');startButton.disabled=n===0;document.getElementById('examQuestionCount').textContent=n;document.getElementById('examStart').dataset.patternLabel=p.label||'Practice sample';document.getElementById('examTimeCount').textContent=cat==='ctCategory'&&n>=90?90:Math.max(1,Math.ceil(p.minutes*n/p.questions));document.getElementById('examMarkCount').textContent=n*(type==='daily'?1:p.marksPerQuestion);document.getElementById('examNegativeNote').textContent=(p.label?(en?'Mode: ':'मोड: ')+p.label+'. ':'')+(type==='daily'?(en?'Daily quiz has no negative marking. ':'डेली क्विज़ में नेगेटिव मार्किंग नहीं है। '):(p.negative>0?(en?'Negative marking: −'+p.negative+' per wrong answer. ':'नेगेटिव मार्किंग: हर गलत उत्तर पर '+p.negative+' अंक कटेंगे। '):(en?'No negative marking. ':'नेगेटिव मार्किंग नहीं है। ')))+(n===0?(en?'Questions for this subject are being added. Please choose another subject for now.':'इस विषय के प्रश्न अभी जोड़े जा रहे हैं। फिलहाल दूसरा विषय चुनें।'):(cat==='sscMtsCategory'?(en?'Sample practice only: official SSC MTS has two separately timed sessions with different marking rules.':'यह केवल अभ्यास नमूना है: आधिकारिक SSC MTS में अलग समय और अलग मार्किंग वाले दो सत्र होते हैं।'):(type!=='daily'&&n<p.questions?(en?'Question bank currently has '+available+' unique questions; this practice attempt uses the available questions, not the full official paper.':'अभी प्रश्न बैंक में '+available+' अलग प्रश्न हैं; यह अभ्यास टेस्ट उपलब्ध प्रश्नों से बनेगा, पूरा आधिकारिक पेपर नहीं।'):'')));};
   examSelect.addEventListener('change',()=>{if(ctSubject)ctSubject.value='all';updateExamMeta();});if(ctSubject)ctSubject.addEventListener('change',updateExamMeta);document.getElementById('examLength').addEventListener('change',updateExamMeta);filterExamsForSector();
   document.getElementById('startQuiz').onclick=()=>{
     const cat=document.getElementById('examCategory').value,section=selectedSection(),pattern=getPattern(cat),negativeMark=type==='daily'?0:pattern.negative,marksPerQuestion=type==='daily'?1:pattern.marksPerQuestion;
@@ -423,6 +423,9 @@ function renderQuiz(box,type){
     // Use the remaining unseen questions first. Reset the cycle only when every
     // question in this exam/subject bank has already been attempted.
     if(!fresh.length){seen.clear();fresh=pool.slice();}
+    // If fewer unseen questions remain than the requested paper size, top up with
+    // previously attempted questions so every new paper still has its full length.
+    if(fresh.length>0&&fresh.length<getTotal(cat,section)){const freshKeys=new Set(fresh.map(qKey));fresh=fresh.concat(pool.filter(q=>!freshKeys.has(qKey(q))));}
     const draftKey='fji_exam_draft_v1_'+usageKey;
     let restored=null;
     try{
@@ -433,7 +436,7 @@ function renderQuiz(box,type){
     }catch(_){try{localStorage.removeItem(draftKey);}catch(__){}}
     const shuffled=cat==='ctCategory'&&section==='all'?selectBalancedCtQuestions(fresh,getTotal(cat,section)):fresh.slice();for(let k=shuffled.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[shuffled[k],shuffled[z]]=[shuffled[z],shuffled[k]];}
     let paper=restored?restored.paper:shuffled.slice(0,getTotal(cat,section)).map(q=>{const order=q.o.map((_,i)=>i);for(let k=order.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[order[k],order[z]]=[order[z],order[k]];}return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};}),answers=restored?restored.answers:Array(paper.length).fill(null),marked=restored?restored.marked:Array(paper.length).fill(false);
-    const allottedMinutes=Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=restored?restored.idx:0,left=allottedMinutes*60,ended=false,timer=null,deadline=restored?restored.deadline:Date.now()+left*1000,lastAutoSubmit=false;
+    const allottedMinutes=cat==='ctCategory'&&paper.length>=90?90:Math.max(1,Math.ceil(pattern.minutes*paper.length/pattern.questions));let idx=restored?restored.idx:0,left=allottedMinutes*60,ended=false,timer=null,deadline=restored?restored.deadline:Date.now()+left*1000,lastAutoSubmit=false;
     left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
     const qbox=document.getElementById('quizQuestions'),fb=document.getElementById('quizFeedback');
     function saveExamDraft(){try{localStorage.setItem(draftKey,JSON.stringify({version:1,usageKey,paper,answers,marked,idx,deadline}));}catch(_){}}
