@@ -148,6 +148,21 @@
    document.getElementById('resourceStartPractice').onclick=async()=>{
      const selected=examSelect.value;
      await showResource('mock');
+     const mockSector=document.getElementById('examSector');
+     const mockState=document.getElementById('examState');
+     const sectorByCategory={
+       sscCglCategory:'ssc',sscChslCategory:'ssc',sscMtsCategory:'ssc',sscGdCategory:'ssc',
+       railNtpcCategory:'railway',railGroupDCategory:'railway',railAlpCategory:'railway',railTechnicianCategory:'railway',
+       ibpsPoCategory:'banking',ibpsClerkCategory:'banking',sbiPoCategory:'banking',sbiClerkCategory:'banking',
+       ctCategory:'teaching',odishaPoliceCategory:'police',
+       opscPrelimsCategory:'odisha',osscCglCategory:'odisha',generalCategory:'general'
+     };
+     const targetSector=sectorByCategory[selected];
+     if(mockSector&&targetSector){
+       if(mockState)mockState.value=targetSector==='odisha'?'OD':'all';
+       mockSector.value=targetSector;
+       mockSector.dispatchEvent(new Event('change'));
+     }
      const mockSelect=document.getElementById('examCategory');
      if(mockSelect){mockSelect.value=selected;mockSelect.dispatchEvent(new Event('change'));}
    };
