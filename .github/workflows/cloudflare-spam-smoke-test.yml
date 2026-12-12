@@ -56,5 +56,7 @@ jobs:
             const { formOpenedAt, ...missingTimestamp } = base;
             await check("Missing form timestamp", "https://anytasker1998-hue.github.io",
               missingTimestamp, 400);
+            await check("Invalid Turnstile token", "https://anytasker1998-hue.github.io",
+              { ...base, turnstileToken: "invalid-smoke-test-token" }, 403);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
