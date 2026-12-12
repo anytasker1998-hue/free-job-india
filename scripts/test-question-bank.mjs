@@ -33,6 +33,7 @@ const names = [
 
 const errors = [];
 const report = [];
+const globalSeen = new Map();
 for (const name of names) {
   const list = banks[name];
   if (!Array.isArray(list)) {
@@ -42,11 +43,12 @@ for (const name of names) {
 
   const seen = new Set();
   let duplicates = 0;
-  list.forEach((item, index) => {
+  for (let index = 0; index < list.length; index++) {
+    const item = list[index];
     const label = `${name}[${index}]`;
     if (!item || typeof item !== "object") {
       errors.push(`${label}: question must be an object`);
-      return;
+      continue;
     }
     if (typeof item.q !== "string" || !item.q.trim()) {
       errors.push(`${label}: missing question text`);
@@ -67,7 +69,12 @@ for (const name of names) {
     ].join("|");
     if (seen.has(key)) duplicates++;
     seen.add(key);
-  });
+    if (globalSeen.has(key)) {
+      errors.push(`${label}: exact duplicate also exists at ${globalSeen.get(key)}`);
+    } else {
+      globalSeen.set(key, label);
+    }
+  }
 
   report.push({ bank: name, questions: list.length, exactDuplicates: duplicates });
   if (duplicates) errors.push(`${name}: ${duplicates} exact duplicate question(s)`);
