@@ -1,0 +1,30 @@
+name: Question Bank Audit
+
+on:
+  pull_request:
+    paths:
+      - "assets/js/question-banks.js"
+      - "scripts/test-question-bank.mjs"
+      - ".github/workflows/question-bank-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "assets/js/question-banks.js"
+      - "scripts/test-question-bank.mjs"
+      - ".github/workflows/question-bank-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate all question banks
+        run: node scripts/test-question-bank.mjs
