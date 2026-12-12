@@ -41,7 +41,8 @@ There are 18 arrays and 1,089 question records:
 - Batch 04: 28 records independently recomputed; all passed.
 - Batch 05: 30 records independently recomputed from `ibpsClerkQuestions` and `sbiPoQuestions`; all passed. Report: `audit/2026-12-12-arithmetic-verification-batch-05.md`.
 - Batch 06: 30 records independently recomputed from `sbiClerkQuestions`, `railAlpQuestions`, and `railTechnicianQuestions`; all passed. Report: `audit/2026-12-12-arithmetic-verification-batch-06.md`.
-- **Cumulative documented arithmetic checks: 155 records; no mismatch found in these checked records.** This is not a full verification of all math candidates, all 1,089 answer keys, or all 583 explanations.
+- Batch 07: 30 records independently recomputed from `osscCglQuestions`, `odishaPoliceQuestions`, and `sharedPracticeQuestions`; all passed. Report: `audit/2026-12-12-arithmetic-verification-batch-07.md`.
+- **Cumulative documented arithmetic checks: 185 records; no mismatch found in these checked records.** This is not a full verification of all math candidates, all 1,089 answer keys, or all 583 explanations.
 
 ## Explanations and official-source verification
 - The existing automated GitHub Action checks data shape (four options, valid answer index, non-empty explanation, exact duplicates). It does **not** prove factual correctness.
