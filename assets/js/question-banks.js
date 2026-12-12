@@ -929,14 +929,14 @@ railGroupDQuestions.push(
  );
 
 railAlpQuestions.push(
-  {q:"The SI unit of electrical resistance is: | विद्युत प्रतिरोध की SI इकाई है:",o:["Volt / वोल्ट","Ampere / एम्पियर","Ohm / ओम","Watt / वाट"],a:2,e:"The SI unit of resistance is ohm (Ω). For an ohmic conductor, R=V/I when physical conditions remain constant. Correct answer: Ohm / ओम. | प्रतिरोध की SI इकाई ओम (Ω) है। स्थिर परिस्थितियों में ओमिक चालक के लिए R=V/I होता है। सही उत्तर: Ohm / ओम।"},
+  {q:"The SI unit of electrical conductance is: | विद्युत चालकता (Conductance) की SI इकाई क्या है?",o:["Ohm / ओम","Siemens / सीमेंस","Farad / फैरड","Henry / हेनरी"],a:1,e:"Electrical conductance is measured in siemens (S), the reciprocal of the ohm. / विद्युत चालकता की इकाई सीमेंस (S) है, जो ओम का व्युत्क्रम है।"},
   {q:"Which law states V = IR? | V = IR किस नियम को दर्शाता है?",o:["Ohm's law / ओम का नियम","Newton's law / न्यूटन का नियम","Faraday's law / फैराडे का नियम","Hooke's law / हुक का नियम"],a:0,e:"Ohm's law states V=IR: voltage equals current multiplied by resistance, at constant physical conditions. Correct answer: Ohm's law / ओम का नियम. | ओम का नियम V=IR है: स्थिर भौतिक परिस्थितियों में वोल्टेज = धारा×प्रतिरोध। सही उत्तर: Ohm's law / ओम का नियम।"},
   {q:"A 2 kW appliance runs for 3 hours. Energy consumed is: | 2 kW का उपकरण 3 घंटे चले तो ऊर्जा खपत?",o:["2 kWh","5 kWh","6 kWh","8 kWh"],a:2,e:"Energy consumed = power × time = 2 kW×3 h = 6 kWh (6 units). / ऊर्जा खपत = शक्ति × समय = 2 kW×3 घंटे = 6 kWh (6 यूनिट)।"},
   {q:"Which component stores electrical charge? | कौन-सा घटक विद्युत आवेश संग्रहित करता है?",o:["Resistor / प्रतिरोधक","Capacitor / संधारित्र","Fuse / फ्यूज","Switch / स्विच"],a:1,e:"A capacitor stores electrical energy in an electric field between its conductive plates. / संधारित्र अपनी प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा और आवेश संचित करता है।"}
  );
 
 railTechnicianQuestions.push(
-  {q:"Which tool is commonly used to measure voltage? | वोल्टेज मापने के लिए सामान्यतः कौन-सा उपकरण उपयोग होता है?",o:["Voltmeter / वोल्टमीटर","Ammeter / एमीटर","Wattmeter / वाटमीटर","Tachometer / टैकोमीटर"],a:0,e:"A voltmeter measures the potential difference between two points and is connected in parallel with the component. / वोल्टमीटर दो बिंदुओं के बीच विभवांतर मापता है और घटक के समानांतर जोड़ा जाता है।"},
+  {q:"Which instrument measures electrical power in a circuit? | विद्युत परिपथ में विद्युत शक्ति मापने के लिए कौन-सा यंत्र उपयोग होता है?",o:["Ammeter / एमीटर","Voltmeter / वोल्टमीटर","Wattmeter / वाटमीटर","Ohmmeter / ओममीटर"],a:2,e:"A wattmeter measures electrical power in a circuit, usually in watts. / वाटमीटर विद्युत परिपथ में शक्ति को सामान्यतः वाट में मापता है।"},
   {q:"A fuse is connected in which wire of a domestic circuit? | घरेलू परिपथ में फ्यूज किस तार में जोड़ा जाता है?",o:["Neutral / न्यूट्रल","Earth / अर्थ","Live / लाइव","Any wire / कोई भी तार"],a:2,e:"A fuse is placed in the live wire so that, if excess current flows, it disconnects the appliance from the live supply. / फ्यूज लाइव तार में लगाया जाता है ताकि अधिक धारा आने पर उपकरण की लाइव सप्लाई कट जाए।"},
   {q:"Which material is a good electrical insulator? | कौन-सा पदार्थ अच्छा विद्युत कुचालक है?",o:["Copper / ताँबा","Aluminium / एल्युमिनियम","Rubber / रबर","Iron / लोहा"],a:2,e:"Rubber has high electrical resistivity, so it resists current flow and is used as an insulating material. Correct answer: Rubber / रबर. | रबर की विद्युत प्रतिरोधकता अधिक होती है, इसलिए यह धारा के प्रवाह को रोकता है और इन्सुलेशन में उपयोग होता है। सही उत्तर: Rubber / रबर।"},
   {q:"What is the frequency of standard AC mains supply in India? | भारत में मानक AC मेन्स सप्लाई की आवृत्ति कितनी है?",o:["25 Hz","50 Hz","60 Hz","100 Hz"],a:1,e:"India's standard domestic AC mains supply has a frequency of 50 hertz, meaning 50 cycles per second. / भारत की मानक घरेलू AC सप्लाई की आवृत्ति 50 हर्ट्ज़ है, अर्थात प्रति सेकंड 50 चक्र।"},
@@ -986,7 +986,7 @@ railGroupDQuestions.push(
 {q:"What is the chemical symbol of iron? | लोहे का रासायनिक प्रतीक क्या है?",o:["Ir","I","Fe","In"],a:2,e:"Iron has the symbol Fe, from the Latin name ferrum. / लोहे का प्रतीक Fe है, जो लैटिन नाम ferrum से आया है।"});
 
 railAlpQuestions.push(
-{q:"What is the SI unit of resistance? | प्रतिरोध की SI इकाई क्या है?",o:["Volt","Ampere","Ohm","Watt"],a:2,e:"The SI unit of electrical resistance is the ohm, symbol Ω. | विद्युत प्रतिरोध की SI इकाई ओम है, जिसका प्रतीक Ω है।"});
+{q:"The SI unit of inductance is: | प्रेरकत्व (Inductance) की SI इकाई क्या है?",o:["Weber / वेबर","Henry / हेनरी","Tesla / टेस्ला","Siemens / सीमेंस"],a:1,e:"Inductance is measured in henries (H). / प्रेरकत्व की SI इकाई हेनरी (H) है।"});
 
 railTechnicianQuestions.push(
 {q:"Which component protects a circuit from excessive current? | कौन-सा घटक परिपथ को अत्यधिक धारा से बचाता है?",o:["Fuse","Lamp holder","Capacitor","Switchboard"],a:0,e:"A fuse melts and opens the circuit when excessive current flows. / अत्यधिक धारा पर फ्यूज पिघलकर परिपथ तोड़ देता है।"},
@@ -1051,7 +1051,7 @@ railNtpcQuestions.push(
 );
 
 railGroupDQuestions.push(
-{q:"What is the SI unit of force? | बल की SI इकाई क्या है?",o:["Joule / जूल","Newton / न्यूटन","Watt / वाट","Pascal / पास्कल"],a:1,e:"Force is measured in newtons (N). / बल को न्यूटन (N) में मापा जाता है।"},
+{q:"Which equation expresses Newton's second law for a constant-mass object? | स्थिर द्रव्यमान वाली वस्तु के लिए न्यूटन का दूसरा नियम किस समीकरण से व्यक्त होता है?",o:["F = m × a","F = m ÷ a","F = a ÷ m","F = m + a"],a:0,e:"Newton's second law gives the net force as mass multiplied by acceleration: F = ma. / न्यूटन के दूसरे नियम के अनुसार परिणामी बल = द्रव्यमान × त्वरण, अर्थात F = ma."},
 {q:"Which device converts electrical energy into light in a household circuit? | घरेलू परिपथ में विद्युत ऊर्जा को प्रकाश में कौन बदलता है?",o:["Electric lamp / विद्युत लैम्प","Fuse / फ्यूज","Switch / स्विच","Plug / प्लग"],a:0,e:"An electric lamp converts electrical energy into light, with some heat. / विद्युत लैम्प बिजली को प्रकाश और कुछ ऊष्मा में बदलता है।"},
 {q:"Which of these is a good conductor of electricity? | इनमें से कौन बिजली का अच्छा सुचालक है?",o:["Rubber / रबर","Glass / काँच","Copper / ताँबा","Plastic / प्लास्टिक"],a:2,e:"Copper has high electrical conductivity. / ताँबा बिजली का अच्छा सुचालक है।"},
 
@@ -1059,7 +1059,7 @@ railGroupDQuestions.push(
 );
 
 railAlpQuestions.push(
-{q:"What is the SI unit of electrical resistance? | विद्युत प्रतिरोध की SI इकाई क्या है?",o:["Volt / वोल्ट","Ampere / एम्पियर","Ohm / ओम","Watt / वाट"],a:2,e:"The SI unit of electrical resistance is the ohm, symbol Ω. | विद्युत प्रतिरोध की SI इकाई ओम है, जिसका प्रतीक Ω है।"},
+    {q:"The SI unit of magnetic flux density is: | चुंबकीय फ्लक्स घनत्व की SI इकाई क्या है?",o:["Weber / वेबर","Tesla / टेस्ला","Henry / हेनरी","Farad / फैरड"],a:1,e:"Magnetic flux density is measured in teslas (T). / चुंबकीय फ्लक्स घनत्व की SI इकाई टेस्ला (T) है।"},
 {q:"A 1 kW appliance runs for 2 hours. Energy consumed is: | 1 kW का उपकरण 2 घंटे चलता है। कितनी ऊर्जा खर्च होगी?",o:["1 kWh","2 kWh","3 kWh","4 kWh"],a:1,e:"Energy = power × time = 1 × 2 = 2 kWh. / ऊर्जा = शक्ति × समय = 2 kWh।"},
 {q:"Which material is commonly used as an electrical insulator? | विद्युत कुचालक के रूप में सामान्यतः कौन-सा पदार्थ उपयोग होता है?",o:["Copper / ताँबा","Aluminium / एल्युमिनियम","Rubber / रबर","Iron / लोहा"],a:2,e:"Rubber resists the flow of electric current. / रबर विद्युत धारा के प्रवाह का विरोध करता है।"},
 {q:"A generator converts mechanical energy into: | जनरेटर यांत्रिक ऊर्जा को किसमें बदलता है?",o:["Electrical energy / विद्युत ऊर्जा","Chemical energy / रासायनिक ऊर्जा","Sound only / केवल ध्वनि","Nuclear energy / नाभिकीय ऊर्जा"],a:0,e:"An electrical generator converts mechanical energy into electrical energy. / जनरेटर यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है।"}
@@ -1069,7 +1069,7 @@ railTechnicianQuestions.push(
 {q:"Which component stores electrical energy in an electric field? | कौन-सा घटक विद्युत क्षेत्र में ऊर्जा संग्रहित करता है?",o:["Capacitor / संधारित्र","Fuse / फ्यूज","Switch / स्विच","Diode / डायोड"],a:0,e:"A capacitor stores energy in the electric field between its plates. / संधारित्र अपनी प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा संग्रहित करता है।"},
 {q:"A semiconductor commonly used in electronic circuits is: | इलेक्ट्रॉनिक परिपथों में सामान्यतः उपयोग होने वाला अर्धचालक है:",o:["Silicon / सिलिकॉन","Wood / लकड़ी","Rubber / रबर","Paper / कागज"],a:0,e:"Silicon is a widely used semiconductor material. / सिलिकॉन व्यापक रूप से उपयोग किया जाने वाला अर्धचालक है।"},
 {q:"Which gate produces output 0 only when both inputs are 1? | कौन-सा गेट दोनों इनपुट 1 होने पर ही आउटपुट 0 देता है?",o:["AND","OR","NAND","XOR"],a:2,e:"A NAND gate is the inverse of AND, so 1,1 gives output 0. / NAND गेट AND का उल्टा है; 1,1 पर आउटपुट 0 होता है।"},
-{q:"The unit of frequency is: | आवृत्ति की इकाई क्या है?",o:["Hertz / हर्ट्ज","Ohm / ओम","Tesla / टेस्ला","Coulomb / कूलॉम"],a:0,e:"Frequency is measured in hertz (Hz). / आवृत्ति हर्ट्ज (Hz) में मापी जाती है।"}
+{q:"The SI unit of electric charge is: | विद्युत आवेश की SI इकाई क्या है?",o:["Ampere / एम्पियर","Coulomb / कूलॉम","Volt / वोल्ट","Ohm / ओम"],a:1,e:"Electric charge is measured in coulombs (C). / विद्युत आवेश की SI इकाई कूलॉम (C) है।"}
 );
 
 ibpsPoQuestions.push(
