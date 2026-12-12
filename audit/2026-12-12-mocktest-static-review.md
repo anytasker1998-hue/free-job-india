@@ -49,3 +49,11 @@ Reference leads:
 3. Add automated tests for scoring, penalty, unanswered questions, draft restore/expiry, and CT quota distribution.
 4. Run real Chrome Android and desktop end-to-end tests for each of the 17 selectable mock categories.
 5. Continue the item-by-item answer/explanation verification register; never mark a question verified without a source.
+
+## Official-source verification update (12 Dec 2026)
+- The official SAMS D.El.Ed FAQ explicitly directs applicants to the Information Brochure for the entrance syllabus: https://scert.samsodisha.gov.in/Bedfaq.aspx
+- The official Prospectus page exposes the D.El.Ed Information Brochure and syllabus download section: https://scert.samsodisha.gov.in/Prospectus.aspx
+- SCERT's 2026–28 admission notice confirms the admission session and directs applicants to the brochure: https://scert.odisha.gov.in/notice-board/
+- A 2026–28 official admission notice exists, but the web-readable source located in this pass did not expose the entrance-pattern pages of the brochure itself. Therefore, the 90-question split and 0.25 penalty are still cross-checked against older official SCERT brochure copies and current secondary summaries, not yet marked as verified against the exact 2026–28 brochure.
+- Older official SCERT/SAMS brochure PDF with the full 90-question split and 0.25 penalty: https://scert.samsodisha.gov.in/PDF/Information%20Brochure%20D.El.Ed.%202023-25.pdf
+- The public 2026–28 notice is not a replacement for the information brochure. Do not mark CT pattern source verification complete until the exact 2026–28 brochure PDF is retrieved and inspected.
