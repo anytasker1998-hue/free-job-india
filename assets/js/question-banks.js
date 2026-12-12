@@ -1254,7 +1254,7 @@ const sharedPracticeQuestions=[
 
   railGroupDQuestions.push(
     {q:"How many seconds are there in one hour? | एक घंटे में कितने सेकंड होते हैं?",o:["600","1,800","3,600","6,000"],a:2,e:"One hour = 60 minutes and one minute = 60 seconds; 60 × 60 = 3,600 seconds. / एक घंटा = 60 मिनट और एक मिनट = 60 सेकंड; कुल 3,600 सेकंड।"},
-    {q:"What is the SI unit of force? | बल की SI इकाई क्या है?",o:["Joule","Newton","Watt","Pascal"],a:1,e:"The SI unit of force is the newton (N). / बल की SI इकाई न्यूटन (N) है।"},
+    {q:"What is the SI unit of energy? | ऊर्जा की SI इकाई क्या है?",o:["Newton","Joule","Watt","Pascal"],a:1,e:"The SI unit of energy is the joule (J). One joule is the work done when a force of one newton moves an object one metre in its direction. / ऊर्जा की SI इकाई जूल (J) है। एक जूल वह कार्य है जब एक न्यूटन बल किसी वस्तु को अपनी दिशा में एक मीटर ले जाए।"},
     {q:"Which of these is a good conductor of electricity? | इनमें से विद्युत का अच्छा चालक कौन है?",o:["Rubber","Dry wood","Copper","Plastic"],a:2,e:"Copper has high electrical conductivity and is widely used in electrical wiring. / ताँबा विद्युत का अच्छा चालक है और तारों में व्यापक रूप से उपयोग होता है।"},
     {q:"What is the value of 2⁵? | 2⁵ का मान कितना है?",o:["16","24","32","64"],a:2,e:"2⁵ = 2 × 2 × 2 × 2 × 2 = 32. / 2⁵ = 2 × 2 × 2 × 2 × 2 = 32।"},
     {q:"What is 15 + 27? | 15 + 27 कितना है?",o:["32","40","42","44"],a:2,e:"15 + 27 = 42. / 15 + 27 = 42।"},
