@@ -22,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Test rolling per-IP rate limit with an isolated mock database
         run: node scripts/test-cloudflare-rate-limit.mjs
       - name: Test Worker request guards without external services
