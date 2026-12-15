@@ -1,0 +1,21 @@
+name: Directory, career guides and 404 controls
+on:
+  pull_request:
+    paths:
+      - "india/index.html"
+      - "career-guides.html"
+      - "404.html"
+      - "scripts/test-directory-theme-controls.mjs"
+      - ".github/workflows/test-directory-theme-controls.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node scripts/test-directory-theme-controls.mjs
