@@ -7,12 +7,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workerSource = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 const helperStart = workerSource.indexOf("async function sha256(value) {");
 const helperEnd = workerSource.indexOf("\nexport default", helperStart);
-assert.ok(helperStart >= 0 && helperEnd > helperStart, "rate-limit helpers must exist in worker.js");
+assert.ok(helperStart >= 0 && helperEnd > helperStart, "duplicate-guard helpers must exist in worker.js");
 
 const helperSource = workerSource.slice(helperStart, helperEnd);
 const DB_URL = "https://unit-test.firebaseio.com";
-const createFunctions = new Function("DB_URL", helperSource + "\nreturn { sha256, reserveIpSlot };");
-const { sha256, reserveIpSlot } = createFunctions(DB_URL);
+const { rejectRecentDuplicate } = new Function("DB_URL", helperSource + "\nreturn { rejectRecentDuplicate };")(DB_URL);
 
 const database = new Map();
 let etagCounter = 0;
@@ -20,29 +19,17 @@ let fakeNow = 1_800_000_000_000;
 const originalFetch = globalThis.fetch;
 const originalNow = Date.now;
 
-function currentEtag(record) {
-  return record ? record.etag : "null_etag";
-}
-
 globalThis.fetch = async (url, options = {}) => {
   const current = database.get(String(url));
   if (options.method === "PUT") {
     const expected = options.headers?.["If-Match"];
-    if (expected !== currentEtag(current)) {
-      return new Response("", { status: 412 });
-    }
-    const value = JSON.parse(options.body);
-    database.set(String(url), { value, etag: "v" + (++etagCounter) });
+    if (expected !== (current?.etag || "null_etag")) return new Response("", { status: 412 });
+    database.set(String(url), { value: JSON.parse(options.body), etag: "v" + (++etagCounter) });
     return new Response("", { status: 200 });
   }
-
-  // Snapshot before the delay so concurrent requests can race on the same ETag.
   const snapshot = current ? { ...current } : { value: null, etag: "null_etag" };
   await new Promise(resolve => setTimeout(resolve, 5));
-  return new Response(JSON.stringify(snapshot.value), {
-    status: 200,
-    headers: { ETag: snapshot.etag }
-  });
+  return new Response(JSON.stringify(snapshot.value), { status: 200, headers: { ETag: snapshot.etag } });
 };
 Date.now = () => fakeNow;
 
@@ -51,58 +38,60 @@ try {
   const token = "unit-test-token";
   const ip = "203.0.113.10";
 
-  // Three submissions in the same rolling hour are allowed; the fourth is blocked.
-  assert.equal(await reserveIpSlot(env, token, ip), true);
-  fakeNow += 10 * 60 * 1000;
-  assert.equal(await reserveIpSlot(env, token, ip), true);
-  fakeNow += 10 * 60 * 1000;
-  assert.equal(await reserveIpSlot(env, token, ip), true);
-  assert.equal(await reserveIpSlot(env, token, ip), false);
+  // Many distinct jobs from one IP remain allowed: there is no posting-count quota.
+  for (let i = 0; i < 100; i++) {
+    assert.equal(await rejectRecentDuplicate(env, token, ip, "distinct-job-" + i), false);
+  }
 
-  const key = await sha256(ip);
-  const stored = database.get(DB_URL + "/submissionRateLimits/" + key + ".json").value;
-  assert.equal(stored.count, 3);
-  assert.equal(stored.timestamps.length, 3);
+  // Only an identical job from the same IP is blocked during the short duplicate window.
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), false);
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), true);
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "job-b"), false);
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), true,
+    "A-B-A must not bypass the duplicate window");
 
-  // The oldest timestamp expires after 60 minutes, while newer timestamps remain.
-  fakeNow += 40 * 60 * 1000 + 1;
-  assert.equal(await reserveIpSlot(env, token, ip), true);
-  const afterExpiry = database.get(DB_URL + "/submissionRateLimits/" + key + ".json").value;
-  assert.equal(afterExpiry.count, 3);
-  assert.equal(afterExpiry.timestamps.length, 3);
+  // Different visitors are isolated by hashed IP keys.
+  assert.equal(await rejectRecentDuplicate(env, token, "203.0.113.11", "same-job"), false);
 
-  // Different IPs use different hashed rate-limit records.
-  assert.equal(await reserveIpSlot(env, token, "203.0.113.11"), true);
+  // The same fingerprint becomes eligible after two minutes.
+  fakeNow += 2 * 60 * 1000 + 1;
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), false);
 
-  // Legacy fixed-window records migrate conservatively and remain rate-limited.
-  const legacyIp = "203.0.113.12";
-  const legacyKey = await sha256(legacyIp);
-  database.set(DB_URL + "/submissionRateLimits/" + legacyKey + ".json", {
-    value: { count: 2, windowStart: fakeNow - 5 * 60 * 1000, updatedAt: fakeNow },
-    etag: "legacy-v1"
-  });
-  assert.equal(await reserveIpSlot(env, token, legacyIp), true);
-  assert.equal(await reserveIpSlot(env, token, legacyIp), false);
-
-  // Simultaneous submissions cannot exceed three accepted slots (ETag retry).
+  // Concurrent identical submissions allow only one request to pass.
   database.clear();
-  const concurrentIp = "203.0.113.13";
   const results = await Promise.all(
-    Array.from({ length: 4 }, () => reserveIpSlot(env, token, concurrentIp))
+    Array.from({ length: 5 }, () => rejectRecentDuplicate(env, token, "203.0.113.12", "race-job"))
   );
-  assert.equal(results.filter(Boolean).length, 3);
   assert.equal(results.filter(value => value === false).length, 1);
-  const concurrentKey = await sha256(concurrentIp);
-  const concurrentStored = database.get(DB_URL + "/submissionRateLimits/" + concurrentKey + ".json").value;
-  assert.equal(concurrentStored.count, 3);
-  assert.equal(concurrentStored.timestamps.length, 3);
+  assert.equal(results.filter(value => value === true).length, 4);
 
-  console.log("PASS: three-per-IP rolling-hour limit");
-  console.log("PASS: fourth submission blocked");
-  console.log("PASS: oldest timestamp expires independently");
-  console.log("PASS: IPs are isolated by hash");
-  console.log("PASS: legacy rate-limit records migrate safely");
-  console.log("PASS: concurrent requests remain capped at three");
+  // A visitor may submit up to 200 distinct jobs per India calendar day.
+  database.clear();
+  for (let i = 0; i < 200; i++) {
+    assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "daily-job-" + i), false);
+  }
+  assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "daily-job-200"), "limit",
+    "the 201st distinct submission from one IP on the same day must be rejected");
+  fakeNow += 24 * 60 * 60 * 1000;
+  assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "next-day-job"), false,
+    "the daily quota must reset on the next India calendar day");
+
+  // Concurrent distinct jobs from one IP must all pass despite ETag conflicts.
+  database.clear();
+  const distinctRace = await Promise.all(
+    Array.from({ length: 20 }, (_, i) => rejectRecentDuplicate(env, token, "203.0.113.13", "parallel-job-" + i))
+  );
+  assert.equal(distinctRace.filter(value => value === false).length, 20,
+    "all 20 simultaneous distinct jobs must be accepted without a posting-count cap");
+
+  console.log("PASS: 200 distinct jobs per IP per India calendar day are accepted; the 201st is rejected");
+  console.log("PASS: the per-IP daily quota resets on the next India calendar day");
+  console.log("PASS: 100 distinct jobs from one IP are accepted by the duplicate guard");
+  console.log("PASS: identical rapid repeats, including A-B-A, are blocked for two minutes");
+  console.log("PASS: different IPs are isolated by one-way hashes");
+  console.log("PASS: expired fingerprints can be reused");
+  console.log("PASS: concurrent identical submissions allow only one reservation");
+  console.log("PASS: 20 simultaneous distinct jobs from one IP all remain eligible");
 } finally {
   globalThis.fetch = originalFetch;
   Date.now = originalNow;

@@ -1,6 +1,6 @@
 # Free Job India — Cloudflare Worker
 
-This Worker is the server-side gateway for public job submissions. It verifies Cloudflare Turnstile, validates submitted job fields, applies a per-IP rate limit, and writes accepted submissions to Firebase Realtime Database `pendingJobs`. It does not publish jobs to `approvedJobs`.
+This Worker is the server-side gateway for public job submissions. It verifies Cloudflare Turnstile, validates submitted job fields, blocks identical repeat submissions for two minutes, and writes accepted submissions to Firebase Realtime Database `pendingJobs`. It does not publish jobs to `approvedJobs`.
 
 ## Worker and secrets
 
@@ -10,7 +10,7 @@ Required Cloudflare Worker secrets:
 - `FIREBASE_SERVICE_ACCOUNT_JSON`: Firebase Admin SDK service-account JSON for project `free-job-india-e8971`.
 - `TURNSTILE_SECRET`: the secret for the existing Cloudflare Turnstile widget.
 
-Keep both values only in Cloudflare Worker Secrets. Never commit them to GitHub or send them in chat. Do not create a Workers KV binding; rate-limit records are stored in the private Firebase `submissionRateLimits` path.
+Keep both values only in Cloudflare Worker Secrets. Never commit them to GitHub or send them in chat. Do not create a Workers KV binding; hashed duplicate-fingerprint records are stored in the private Firebase `submissionRateLimits` path.
 
 The website uses the public Turnstile site key in its frontend. The Worker independently verifies the submitted token with Cloudflare Siteverify and requires action `job_submission` and hostname `anytasker1998-hue.github.io`. A green browser challenge alone is not proof that the Worker accepted the submission.
 
@@ -27,17 +27,18 @@ The browser sends JSON fields:
 - Optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
 - Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
-The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. It allows at most three accepted submissions per IP in a rolling 60-minute window. It stores a SHA-256 hash of the IP, not the raw IP address.
+The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. Each IP address may submit up to 200 distinct valid jobs per India calendar day; the 201st is rejected until the next India calendar day. An identical job from the same IP is also blocked for two minutes to reduce accidental duplicate submissions. The Worker stores one-way hashes of the IP and job fingerprint, not the raw IP address or full job text in this guard record.
 
 Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only the admin approval flow should move a job into public `approvedJobs`.
 
 ## Automated tests
 
-The single GitHub Actions workflow `.github/workflows/test-cloudflare-rate-limit.yml` runs:
-- `scripts/test-cloudflare-rate-limit.mjs`: rolling one-hour per-IP limits, legacy-record migration and concurrent-write behavior using an isolated mock database.
-- `scripts/test-cloudflare-worker-guards.mjs`: official-origin preflight, foreign-origin rejection, honeypot rejection, missing-secret fail-closed behavior, missing Turnstile token rejection, invalid calendar date and too-fast form rejection. It asserts rejected requests make no outbound service calls.
+The GitHub Actions workflow `.github/workflows/test-cloudflare-rate-limit.yml` runs:
+- `scripts/test-job-post-form-syntax.mjs`: parses the inline JavaScript blocks in the website, including the Job Post submit handler.
+- `scripts/test-cloudflare-rate-limit.mjs`: confirms the 200-per-IP-per-India-day cap, next-day reset, 100 distinct job fingerprints remain eligible below the cap, and identical rapid repeats are blocked using an isolated mock database. It also tests 20 simultaneous distinct submissions from one IP.
+- `scripts/test-cloudflare-duplicate-guard.mjs`: checks duplicate detection, expiry, IP isolation, and concurrent identical and distinct submissions.
 
-These are regression/unit tests. They do not prove that the live Turnstile service, deployed Worker secrets and Firebase database work together end-to-end.
+The separate Worker security-guard workflow checks origin restrictions, honeypots, missing secrets/tokens, invalid dates, request size and other rejected-request paths. These are regression/unit tests. They do not prove that the live Turnstile service, deployed Worker secrets and Firebase database work together end-to-end.
 
 ## Safe live verification checklist
 
@@ -45,7 +46,7 @@ These are regression/unit tests. They do not prove that the live Turnstile servi
 2. Submit a clearly labelled test job through the live website and verify the Worker returns HTTP 201 and exactly one corresponding record appears in Firebase `pendingJobs`.
 3. Verify that the same test job does not appear in public Live Jobs before admin approval.
 4. Verify a request with a missing required field or missing Turnstile token is rejected and creates no Firebase job record.
-5. In a controlled test environment, verify the rate limiter returns HTTP 429 after three accepted submissions from the same IP within one hour.
+5. In a controlled test environment, verify several distinct jobs from the same IP are accepted for review without a posting-count quota, while an identical rapid repeat is rejected.
 6. Approve the test record through the admin workflow only if you intentionally want it published; otherwise delete the test record from the admin interface.
 
 Do not re-enable unauthenticated client writes to `pendingJobs`. The intended access model is admin-only client read/write for `pendingJobs`, public read and admin-only write for `approvedJobs`, and no client access to `submissionRateLimits`. The Worker uses its server-side service account.
@@ -54,4 +55,4 @@ Do not re-enable unauthenticated client writes to `pendingJobs`. The intended ac
 
 - CORS is restricted to the GitHub Pages site origin.
 - The Worker fails closed if the Turnstile secret or valid token is missing.
-- Firebase Realtime Database does not automatically expire rate-limit records. Periodically review and clean old `submissionRateLimits` records using a controlled admin process.
+- Firebase Realtime Database does not automatically expire duplicate-guard records. Periodically review and clean old `submissionRateLimits` records using a controlled admin process.

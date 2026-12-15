@@ -1890,17 +1890,6 @@ $('qualification').addEventListener('change',event=>{
  else if(changed!==any&&changed.checked&&any){any.checked=false;}
 });
 const postFormOpenedAt=Date.now();
-const POST_COOLDOWN_MS=60*1000;
-const POST_DUPLICATE_TTL_MS=24*60*60*1000;
-function postFingerprint(title,org){
- return (String(title||'').trim().toLowerCase().replace(/\s+/g,' ')+'|'+String(org||'').trim().toLowerCase().replace(/\s+/g,' ')).slice(0,400);
-}
-function readPostGuard(){
- try{return JSON.parse(localStorage.getItem('fjiPostGuard')||'{}')||{};}catch(_){return {};}
-}
-function writePostGuard(value){
- try{localStorage.setItem('fjiPostGuard',JSON.stringify(value));}catch(_){}
-}
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
@@ -1916,18 +1905,6 @@ $('postForm').addEventListener('submit',async e=>{
  if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
- const now=Date.now(),guard=readPostGuard(),fingerprint=postFingerprint($('title').value,$('org').value);
- if(guard.lastSubmittedAt&&now-guard.lastSubmittedAt<POST_COOLDOWN_MS){
-  const wait=Math.ceil((POST_COOLDOWN_MS-(now-guard.lastSubmittedAt))/1000);
-  $('postMsg').textContent='कृपया अगली पोस्ट भेजने से पहले '+wait+' सेकंड प्रतीक्षा करें।';return;
- }
- if(guard.fingerprint===fingerprint&&guard.fingerprintAt&&now-guard.fingerprintAt<POST_DUPLICATE_TTL_MS){
-  const retryConfirmed=confirm('इस ब्राउज़र में इसी Job Title और Organization की पोस्ट पिछले 24 घंटे में सफलतापूर्वक भेजी गई थी।\n\nअगर आपने Pending Posts में जाँच लिया है और यह पोस्ट वहाँ नहीं है, तभी दोबारा भेजें। क्या आप फिर भी Retry करना चाहते हैं?');
-  if(!retryConfirmed){
-   $('postMsg').textContent='पोस्ट दोबारा नहीं भेजी गई। पहले Admin Approval में Pending Posts जाँचें।';
-   return;
-  }
- }
  if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
@@ -1953,11 +1930,10 @@ $('postForm').addEventListener('submit',async e=>{
     throw new Error('यह पोस्ट अभी-अभी भेजी जा चुकी है। पहले Pending Posts जाँचें और दो मिनट बाद ही दोबारा कोशिश करें।');
    }
    if(workerResponse.status===429){
-    throw new Error('पोस्ट की प्रति घंटे की सीमा पूरी हो गई है। कृपया एक घंटे बाद फिर कोशिश करें।');
+    throw new Error('एक IP से 24 घंटे में अधिकतम 200 पोस्ट की अनुमति है। कृपया अगले दिन फिर कोशिश करें।');
    }
    throw new Error(workerResult.error||('Server rejected the submission ('+workerResponse.status+'). Please try again later.'));
   }
-  writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
   window.fjiTrackEvent?.('job_post_submission_success', {submission_status:'pending_review'});
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
