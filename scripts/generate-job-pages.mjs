@@ -1,5 +1,6 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // If Firebase cannot be read, fail before changing the generated output.
+const CONTACT_EMAIL = "anytasker1998@gmail.com";
 const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -205,35 +206,24 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>${esc(last||'Check notification')}</strong></div>
 </div></section>
-${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
-<section class="description"><h2>Job Summary / भर्ती का सार</h2>
-<p>This recruitment update is for <strong>${esc(title)}</strong> by <strong>${esc(org||'आधिकारिक नोटिफिकेशन देखें')}</strong> at <strong>${esc(location||'आधिकारिक नोटिफिकेशन देखें')}</strong>. Check the qualification and all conditions in the official notification before applying.</p>
-<p>यह भर्ती सूचना ऊपर दिए गए पद और संस्था से संबंधित है। योग्यता और सभी शर्तें आवेदन से पहले आधिकारिक नोटिफिकेशन में जाँचें।</p>
-</section>
+${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</span></div>`:''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
-<section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
-<ol>
-<li>Open the recruitment or application link provided below, if available.</li>
-<li>Read the original official notification carefully and confirm eligibility, dates, fees and required documents.</li>
-<li>Complete the application only on the recruiting organisation's official website.</li>
-<li>Review the details before final submission and save the confirmation/receipt.</li>
-<li>If an official link is not provided here, देखें: <strong>आधिकारिक नोटिफिकेशन देखें</strong>.</li>
-</ol>
-<p>These are general steps. Follow the recruiting organisation's instructions if they differ.</p>
-</section>
-<section class="description"><h2>Official Link / आधिकारिक लिंक</h2>
-${apply?'<p><a href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Open the application / recruitment link ↗</a></p>':'<p>आधिकारिक नोटिफिकेशन देखें। इस पोस्ट में आवेदन लिंक उपलब्ध नहीं है।</p>'}
-<p>Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</p>
-</section>
-<section class="description"><h2>Last Date / अंतिम तारीख</h2>
-<p><strong>${esc(last||'आधिकारिक नोटिफिकेशन देखें')}</strong></p>
-</section>
-<section class="description notice"><h2>Scam Warning / धोखाधड़ी से सावधान</h2>
+ <section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
+ <ol>
+ <li>Open the application or recruitment link shown above, if available.</li>
+ <li>Read the original official notification carefully and confirm eligibility, dates, fees and required documents.</li>
+ <li>Complete the application only on the recruiting organisation's official website.</li>
+ <li>Review the details before final submission and save the confirmation/receipt.</li>
+ <li>If no application link is provided, read the official notification for the correct application website.</li>
+ </ol>
+ <p>These are general steps. Follow the recruiting organisation's instructions if they differ.</p>
+ </section>
+ <section class="description notice"><h2>Scam Warning / धोखाधड़ी से सावधान</h2>
 <p>Do not pay private agents or personal UPI accounts for a job or guaranteed selection. Never share OTPs, passwords, bank PINs or card details. Apply only through the verified official recruitment website.</p>
 <p>नौकरी या चयन की गारंटी के नाम पर किसी एजेंट/निजी UPI पर पैसे न दें। OTP, पासवर्ड या बैंक PIN साझा न करें।</p>
 </section>
 <section class="description"><h2>Report an Issue / शिकायत करें</h2>
-<p>If this listing has incorrect information, a broken link or a suspected scam, email <a href="mailto:anytasker1998@gmail.com?subject=Free%20Job%20India%20Job%20Report">anytasker1998@gmail.com</a> with the job title and supporting official source.</p>
+<p>If this listing has incorrect information, a broken link or a suspected scam, email <a href="mailto:${CONTACT_EMAIL}?subject=Free%20Job%20India%20Job%20Report">${esc(CONTACT_EMAIL)}</a> with the job title and supporting official source.</p>
 <p>गलत जानकारी या संदिग्ध पोस्ट की शिकायत के लिए नौकरी का नाम और आधिकारिक स्रोत ईमेल करें।</p>
 </section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
