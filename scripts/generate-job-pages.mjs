@@ -155,12 +155,11 @@ function pageFor(id, job, duplicateOf = "") {
       addressCountry: "IN"
     } },
     ...(qualification ? { educationRequirements: qualification } : {}),
-    ...(apply ? { directApply: true } : {}),
     url
   };
   if (posted) schema.datePosted = posted;
   if (last) schema.validThrough = last + "T23:59:00+05:30";
-  if (apply) schema.directApply = true;
+  // An external application URL alone does not establish Schema.org directApply eligibility.
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
   const schemaAllowed = !!(title && org && location && detailsRaw && posted && last && !expired && !duplicateOf);
   const html = `<!doctype html>
