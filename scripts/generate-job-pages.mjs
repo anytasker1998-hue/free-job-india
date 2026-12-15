@@ -206,7 +206,40 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 <div class="overview-item"><span>Last Date</span><strong>${esc(last||'Check notification')}</strong></div>
 </div></section>
 ${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
+<section class="description"><h2>Job Summary / भर्ती का सार</h2>
+<p><strong>Post:</strong> ${esc(title)}</p>
+<p><strong>Recruiting organisation:</strong> ${esc(org||'आधिकारिक नोटिफिकेशन देखें')}</p>
+<p><strong>Location:</strong> ${esc(location||'आधिकारिक नोटिफिकेशन देखें')}</p>
+<p><strong>Qualification:</strong> ${esc(qualification||'आधिकारिक नोटिफिकेशन देखें')}</p>
+<p><strong>Category:</strong> ${esc(clean(job.category||job.categoryHi)||'आधिकारिक नोटिफिकेशन देखें')}</p>
+<p><strong>Salary:</strong> ${esc(salary||'आधिकारिक नोटिफिकेशन देखें')}</p>
+</section>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
+<section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
+<ol>
+<li>Open the recruitment or application link provided below, if available.</li>
+<li>Read the original official notification carefully and confirm eligibility, dates, fees and required documents.</li>
+<li>Complete the application only on the recruiting organisation's official website.</li>
+<li>Review the details before final submission and save the confirmation/receipt.</li>
+<li>If an official link is not provided here, देखें: <strong>आधिकारिक नोटिफिकेशन देखें</strong>.</li>
+</ol>
+<p>These are general steps. Follow the recruiting organisation's instructions if they differ.</p>
+</section>
+<section class="description"><h2>Official Link / आधिकारिक लिंक</h2>
+${apply?'<p><a href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">Open the application / recruitment link ↗</a></p>':'<p>आधिकारिक नोटिफिकेशन देखें। इस पोस्ट में आवेदन लिंक उपलब्ध नहीं है।</p>'}
+<p>Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</p>
+</section>
+<section class="description"><h2>Last Date / अंतिम तारीख</h2>
+<p><strong>${esc(last||'आधिकारिक नोटिफिकेशन देखें')}</strong></p>
+</section>
+<section class="description notice"><h2>Scam Warning / धोखाधड़ी से सावधान</h2>
+<p>Do not pay private agents or personal UPI accounts for a job or guaranteed selection. Never share OTPs, passwords, bank PINs or card details. Apply only through the verified official recruitment website.</p>
+<p>नौकरी या चयन की गारंटी के नाम पर किसी एजेंट/निजी UPI पर पैसे न दें। OTP, पासवर्ड या बैंक PIN साझा न करें।</p>
+</section>
+<section class="description"><h2>Report an Issue / शिकायत करें</h2>
+<p>If this listing has incorrect information, a broken link or a suspected scam, email <a href="mailto:anytasker1998@gmail.com?subject=Free%20Job%20India%20Job%20Report">anytasker1998@gmail.com</a> with the job title and supporting official source.</p>
+<p>गलत जानकारी या संदिग्ध पोस्ट की शिकायत के लिए नौकरी का नाम और आधिकारिक स्रोत ईमेल करें।</p>
+</section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
 <div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><a href="${SITE}">← Back to Free Job India</a></p></div>
 </article></main><footer>Free Job India · Verify all details in the official recruitment notification.</footer></body></html>`;
