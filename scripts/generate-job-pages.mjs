@@ -21,6 +21,13 @@ const indiaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
 
+function timestampIso(value) {
+  const timestamp = Number(value);
+  if (!Number.isFinite(timestamp) || timestamp <= 0 || timestamp > 8640000000000000) return "";
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
+
 function validIsoDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ""))) return "";
   const [y, m, d] = String(value).split("-").map(Number);
@@ -114,8 +121,7 @@ function pageFor(id, job, duplicateOf = "") {
   const salary = clean(job.salary);
   const apply = safeApply(job.applyUrl || job.apply);
   const last = lastDate(job);
-  const created = Number(job.createdAt);
-  const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
+  const posted = timestampIso(job.createdAt);
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
@@ -297,12 +303,9 @@ for (const [id, job] of entries) {
   // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.
   // Expiry changes the rendered page (closed status, no Apply button, no JobPosting schema).
   // Reflect that actual page change in sitemap lastmod on the day it expires.
-  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
   const lastmod = page.expired
     ? indiaToday
-    : Number.isFinite(lastmodValue) && lastmodValue > 0
-      ? new Date(lastmodValue).toISOString().slice(0,10)
-      : indiaToday;
+    : (timestampIso(job.updatedAt) || timestampIso(job.createdAt)).slice(0,10) || indiaToday;
   if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
