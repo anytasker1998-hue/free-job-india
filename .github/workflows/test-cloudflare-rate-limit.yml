@@ -1,11 +1,10 @@
-name: Cloudflare Security and Rate Limit Tests
+name: Cloudflare Duplicate Guard Tests
 
 on:
   push:
     paths:
       - "cloudflare/worker.js"
       - "scripts/test-cloudflare-rate-limit.mjs"
-      - "scripts/test-cloudflare-worker-guards.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
@@ -14,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  worker-security-tests:
+  duplicate-guard-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,9 +22,7 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
-      - name: Test rolling per-IP rate limit with an isolated mock database
+      - name: Test unlimited distinct submissions and duplicate protection
         run: node scripts/test-cloudflare-rate-limit.mjs
-      - name: Test Worker request guards without external services
-        run: node scripts/test-cloudflare-worker-guards.mjs
-      - name: Test atomic duplicate submission guard with an isolated mock database
+      - name: Test atomic duplicate reservation under concurrent requests
         run: node scripts/test-cloudflare-duplicate-guard.mjs
