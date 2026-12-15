@@ -206,7 +206,7 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>${esc(last||'Check notification')}</strong></div>
 </div></section>
-${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</span></div>`:''}
+${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Open Application Link ↗</a><span class="apply-note">Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</span></div>`:''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
  <section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
  <ol>
