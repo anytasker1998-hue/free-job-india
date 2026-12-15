@@ -174,8 +174,8 @@ assert.match(seoGenerator, /duplicateOfById\.set\(id, SITE \+ "jobs\/" \+ encode
   "Duplicate recruitment records must point to the original canonical job URL");
 assert.match(seoGenerator, /"noindex,follow" : "index,follow,max-image-preview:large"/,
   "Duplicate SEO pages must be noindex while canonical pages remain indexable");
-assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\)\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
-  "Only canonical job URLs may enter the jobs sitemap");
+assert.match(seoGenerator, /if\s*\(!page\.expired\s*&&\s*!duplicateOfById\.has\(id\)\)\s*urls\.push\(\{ url: page\.url, lastmod \}\)/,
+  "Only active canonical job URLs may enter the jobs sitemap");
 assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc><lastmod>\$\{x\.lastmod\}<\/lastmod><\/url>/,
   "Generated job sitemap entries must include escaped URLs and lastmod dates");
 assert.match(seoGenerator, /if \(!entries\.length\) throw new Error/,
