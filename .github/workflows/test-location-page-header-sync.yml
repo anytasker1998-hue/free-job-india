@@ -1,0 +1,19 @@
+name: Location page header sync regression
+on:
+  pull_request:
+    paths:
+      - "scripts/sync-location-page-headers.mjs"
+      - "scripts/test-location-page-header-sync.mjs"
+      - ".github/workflows/test-location-page-header-sync.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node scripts/test-location-page-header-sync.mjs
