@@ -39,6 +39,8 @@ try {
   assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), false);
   assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), true, "same IP and fingerprint must be blocked");
   assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-b"), false, "different job must pass");
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), true,
+    "A then B then A must still block the repeated A fingerprint");
   assert.equal(await rejectRecentDuplicate(env, token, "ip-b", "job-a"), false, "another IP must not be blocked by this visitor fingerprint");
   now += 2 * 60 * 1000 + 1;
   assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), false, "fingerprint must be reusable after two minutes");
@@ -58,6 +60,7 @@ try {
 
   console.log("PASS: identical submissions from the same IP blocked for two minutes");
   console.log("PASS: different jobs and different visitors remain allowed");
+  console.log("PASS: A-B-A repeated submissions are detected within the two-minute window");
   console.log("PASS: expired fingerprints can be reused");
   console.log("PASS: concurrent identical requests allow only one reservation");
   console.log("PASS: 100 distinct jobs from one IP remain eligible without a posting-count quota");
