@@ -6,6 +6,8 @@ import { dirname, resolve, relative as relativePath } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
+
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/main.js")]);
 console.log("PASS: main frontend JavaScript parses successfully after on-demand question-bank extraction");
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
