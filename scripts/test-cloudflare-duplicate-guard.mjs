@@ -36,18 +36,18 @@ Date.now = () => now;
 try {
   const env = {};
   const token = "unit-test";
-  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), true);
-  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), "duplicate", "same IP and fingerprint must be blocked");
-  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-b"), true, "different job must pass");
-  assert.equal(await rejectRecentDuplicate(env, token, "ip-b", "job-a"), true, "another IP must not be blocked by this visitor's fingerprint");
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), false);
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), true, "same IP and fingerprint must be blocked");
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-b"), false, "different job must pass");
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-b", "job-a"), false, "another IP must not be blocked by this visitor fingerprint");
   now += 2 * 60 * 1000 + 1;
-  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), true, "fingerprint must be reusable after two minutes");
+  assert.equal(await rejectRecentDuplicate(env, token, "ip-a", "job-a"), false, "fingerprint must be reusable after two minutes");
 
   db.clear();
   now += 1;
   const race = await Promise.all(Array.from({ length: 5 }, () => rejectRecentDuplicate(env, token, "same-ip", "same-job")));
-  assert.equal(race.filter(value => value === true).length, 1, "only one simultaneous identical request may reserve the fingerprint");
-  assert.equal(race.filter(value => value === "duplicate").length, 4);
+  assert.equal(race.filter(value => value === false).length, 1, "only one simultaneous identical request may reserve the fingerprint");
+  assert.equal(race.filter(value => value === true).length, 4);
 
   db.clear();
   now += 1;
