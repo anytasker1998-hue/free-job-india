@@ -17,3 +17,5 @@ jobs:
         with:
           node-version: "24"
       - run: node scripts/test-location-page-header-sync.mjs
+      - name: Dry-run against every tracked state and district page
+        run: node scripts/sync-location-page-headers.mjs
