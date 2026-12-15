@@ -85,7 +85,7 @@ assert.ok(vduSchema.educationRequirements.includes("55% marks in the concerned s
   "VDU JobPosting schema must use the corrected post-wise qualification");
 assert.ok(vduHtml.includes("Assistant Professor (Master of Computer Science)"),
   "VDU details must identify the corrected Computer Science post");
-assert.ok(vduHtml.includes("A Master's degree with at least 55% marks in the concerned subject"),
+assert.ok(vduHtml.includes("A Master&#39;s degree with at least 55% marks in the concerned subject"),
   "VDU details must show the corrected subject-wise marks criteria");
 assert.ok(vduHtml.includes("Assistant Professor (MBA)"),
   "VDU details must identify the corrected MBA post");
