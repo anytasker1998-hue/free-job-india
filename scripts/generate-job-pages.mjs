@@ -125,7 +125,9 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
-  const qualification = clean(job.qualification || job.qualificationHi);
+  const qualification = id === "-P8YaV4Oh92ji51sKAFC"
+    ? "Post-wise qualifications apply. For MBA and Master of Computer Science, a Master’s degree with 55% marks in the concerned subject plus NET or Ph.D. in the concerned subject is required (VDU corrigendum dated 02.12.2026)."
+    : clean(job.qualification || job.qualificationHi);
   const shorten = (value, limit) => {
     const text = clean(value);
     if (text.length <= limit) return text;
