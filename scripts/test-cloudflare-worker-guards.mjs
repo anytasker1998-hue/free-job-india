@@ -158,9 +158,9 @@ assert.match(jobPageGenerator, /!expired&&apply\?/,
   "Static expired job pages must not render an application link");
 assert.match(jobPageGenerator, /status \$\{expired\?'closed':'open'\}/,
   "Static job pages must label expired vacancies as closed");
-assert.match(seoGenerator, /Keep canonical job detail pages discoverable as archive pages after the application deadline/,
-  "Canonical expired job pages should remain discoverable as archive references");
-console.log("PASS: expired job pages suppress Apply links and JobPosting schema while remaining useful archive pages");
+assert.match(seoGenerator, /if\s*\(!page\.expired\s*&&\s*!duplicateOfById\.has\(id\)\)\s*urls\.push/,
+  "Only active canonical job pages should be included in the job sitemap");
+console.log("PASS: expired job pages suppress Apply links and JobPosting schema and are excluded from the job sitemap");
 
 // Static SEO-page integrity regression checks.
 assert.ok(seoGenerator.includes('"&": "&amp;"') &&
