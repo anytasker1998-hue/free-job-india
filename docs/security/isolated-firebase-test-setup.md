@@ -1,11 +1,11 @@
 # Isolated Firebase Test Environment — Setup Checklist
 
-Status: preparation only. No Firebase project, database, service account, Cloudflare Worker, secret, or production setting has been created or changed by this document.
+Status: the user has created the isolated Firebase test project and private Realtime Database. No Cloudflare test Worker or test secret has been created; no production setting has been changed.
 
 ## Non-negotiable isolation
 
-- Create a brand-new Firebase project dedicated to duplicate-protection testing. Do not reuse `free-job-india-e8971`.
-- Create a Realtime Database inside that test project and record its database URL privately.
+- Test project created: Firebase project ID `free-job-india-test` (display name `free-job-india-test`). Do not reuse production project `free-job-india-e8971`.
+- Test Realtime Database created in `us-central1`; database URL is `https://free-job-india-test-default-rtdb.firebaseio.com`. Confirm the project ID in the Firebase Console before configuring Cloudflare.
 - Use a test-only service account and test-only credentials. Never copy the production `FIREBASE_SERVICE_ACCOUNT_JSON` or `TURNSTILE_SECRET`.
 - Use a separate Cloudflare Worker (or a dedicated non-production Worker environment) with a test-only hostname and Turnstile widget.
 - The test Worker must require an explicit `FIREBASE_DATABASE_URL` environment value and fail closed if it is absent. It must not contain a production URL fallback.
@@ -13,12 +13,12 @@ Status: preparation only. No Firebase project, database, service account, Cloudf
 
 ## Firebase Console setup
 
-1. In Firebase Console, create a new project with a clear name such as `free-job-india-duplicate-test`.
-2. Create a Realtime Database in the test project. Keep the database private; do not enable public reads or writes.
-3. Register a separate Web App only if the browser-based form/App Check flow will be tested. Do not reuse production app configuration.
-4. If testing App Check, register the test app with the configured reCAPTCHA Enterprise provider and configure the test hostname separately.
-5. Create a test-only service account with only the database access needed for this isolated project. Store its JSON key outside the repository and outside chat.
-6. Start with default-deny database rules. The Worker service account accesses the database server-side; do not weaken client rules to make tests pass.
+1. The test project `free-job-india-test` and its Realtime Database are already created.
+2. The database was created in `us-central1` using locked mode; the current rules are default-deny (`.read: false`, `.write: false`). Keep them that way.
+3. A Firebase Admin SDK service account exists for this test project, but the console showed `No keys`. A test-only key may be created later only if required, stored securely, and never pasted into chat or committed.
+4. Register a separate Web App only if the browser-based form/App Check flow will be tested. Do not reuse production app configuration.
+5. If testing App Check, register the test app with the configured reCAPTCHA Enterprise provider and configure the test hostname separately.
+6. Do not weaken client database rules to make tests pass; the Worker service account accesses the database server-side.
 
 ## Cloudflare staging setup
 
