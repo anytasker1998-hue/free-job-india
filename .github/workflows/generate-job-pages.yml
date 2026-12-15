@@ -33,10 +33,26 @@ jobs:
         run: |
           test -s jobs-sitemap.xml
           test -n "$(find jobs -type f -name index.html -print -quit)"
-      - name: Upload complete GitHub Pages site
+      - name: Stage only public website files
+        run: |
+          publish_dir="$RUNNER_TEMP/free-job-india-pages"
+          mkdir -p "$publish_dir"
+          cp -a . "$publish_dir/"
+          rm -rf "$publish_dir/.git" "$publish_dir/.github" "$publish_dir/cloudflare" "$publish_dir/scripts"
+          rm -f "$publish_dir/README.md"
+          test -s "$publish_dir/index.html"
+          test -d "$publish_dir/assets"
+          test -d "$publish_dir/data"
+          test -s "$publish_dir/robots.txt"
+          test -s "$publish_dir/sitemap.xml"
+          test -s "$publish_dir/jobs-sitemap.xml"
+          test ! -e "$publish_dir/cloudflare"
+          test ! -e "$publish_dir/scripts"
+          test ! -e "$publish_dir/.github"
+      - name: Upload public website artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/free-job-india-pages
 
   deploy:
     if: github.ref == 'refs/heads/main'
