@@ -78,6 +78,15 @@ assert.doesNotMatch(duplicate.files.get("jobs-sitemap.xml"), /jobs\/duplicate\//
 const unsafe = await run({ unsafe1: { ...active, apply: "data:text/html,hello" } });
 assert.doesNotMatch(unsafe.files.get("jobs/unsafe1/index.html"), /class="apply"/, "unsafe legacy apply URLs must not become links");
 
+const invalidTimestamp = await run({
+  invalidTime: { ...active, createdAt: "not-a-timestamp", updatedAt: "also-invalid" }
+});
+const invalidTimeHtml = invalidTimestamp.files.get("jobs/invalidTime/index.html");
+assert.ok(invalidTimeHtml, "invalid timestamps must not prevent an archive page from generating");
+assert.doesNotMatch(invalidTimeHtml, /application\/ld\+json/, "invalid posting timestamps must suppress JobPosting schema");
+assert.match(invalidTimestamp.files.get("jobs-sitemap.xml"), /jobs\/invalidTime\//,
+  "invalid timestamps must fall back to a safe sitemap lastmod");
+
 for (const bad of [{ ok: false, status: 503 }, { ok: true, status: 200 }]) {
   const beforeWrites = new Map();
   const fakeFetch = async () => ({ ok: bad.ok, status: bad.status, json: async () => ({}) });
