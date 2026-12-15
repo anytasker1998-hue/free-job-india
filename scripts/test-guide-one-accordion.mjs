@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const html=await readFile("index.html","utf8");
+const start=html.indexOf('<section class="panel applicant-guides" id="applicantGuides">');
+const end=html.indexOf("</section>",start);
+assert.ok(start>=0&&end>start,"Applicant guide section exists");
+const section=html.slice(start,end);
+assert.match(section,/<details class="guide-article">\s*<summary aria-expanded="false"><strong>1\./,"Guide 1 uses native details/summary");
+assert.doesNotMatch(section,/<article class="guide-article">/,"Guide 1 is not a static article");
+assert.match(html,/item\.addEventListener\('toggle',sync\)/,"aria-expanded follows the native toggle event");
+assert.match(html,/summary\.setAttribute\('aria-expanded',String\(item\.open\)\)/,"aria-expanded mirrors details.open");
+console.log("PASS: guide 1 is a native keyboard-operable disclosure with synchronized aria-expanded");
