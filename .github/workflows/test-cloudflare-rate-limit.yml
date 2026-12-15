@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "cloudflare/worker.js"
+      - "index.html"
+      - "scripts/test-job-post-form-syntax.mjs"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
@@ -22,6 +24,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Test Job Post frontend JavaScript syntax
+        run: node scripts/test-job-post-form-syntax.mjs
       - name: Test unlimited distinct submissions and duplicate protection
         run: node scripts/test-cloudflare-rate-limit.mjs
       - name: Test atomic duplicate reservation under concurrent requests
