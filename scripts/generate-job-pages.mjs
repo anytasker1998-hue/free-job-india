@@ -207,12 +207,8 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 </div></section>
 ${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 <section class="description"><h2>Job Summary / भर्ती का सार</h2>
-<p><strong>Post:</strong> ${esc(title)}</p>
-<p><strong>Recruiting organisation:</strong> ${esc(org||'आधिकारिक नोटिफिकेशन देखें')}</p>
-<p><strong>Location:</strong> ${esc(location||'आधिकारिक नोटिफिकेशन देखें')}</p>
-<p><strong>Qualification:</strong> ${esc(qualification||'आधिकारिक नोटिफिकेशन देखें')}</p>
-<p><strong>Category:</strong> ${esc(clean(job.category||job.categoryHi)||'आधिकारिक नोटिफिकेशन देखें')}</p>
-<p><strong>Salary:</strong> ${esc(salary||'आधिकारिक नोटिफिकेशन देखें')}</p>
+<p>This recruitment update is for <strong>${esc(title)}</strong> by <strong>${esc(org||'आधिकारिक नोटिफिकेशन देखें')}</strong> at <strong>${esc(location||'आधिकारिक नोटिफिकेशन देखें')}</strong>. Check the qualification and all conditions in the official notification before applying.</p>
+<p>यह भर्ती सूचना ऊपर दिए गए पद और संस्था से संबंधित है। योग्यता और सभी शर्तें आवेदन से पहले आधिकारिक नोटिफिकेशन में जाँचें।</p>
 </section>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
 <section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
