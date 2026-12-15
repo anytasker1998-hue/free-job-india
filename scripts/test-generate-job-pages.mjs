@@ -90,13 +90,21 @@ assert.ok(vduHtml.includes("A Master&#39;s degree with at least 55% marks in the
 assert.ok(vduHtml.includes("Assistant Professor (MBA)"),
   "VDU details must identify the corrected MBA post");
 
+// Incomplete canonical records may still have an informational page, but must not receive JobPosting schema.
+const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: "invalid", lastDate: "" };
+const incomplete = await run({ incomplete1: incompleteJob });
+const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
+assert.ok(incompleteHtml, "incomplete job page may still be generated for review");
+assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//, "canonical informational pages without schema remain discoverable");
+
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
 const expiredHtml = expired.files.get("jobs/expired1/index.html");
 assert.match(expiredHtml, /APPLICATION CLOSED/);
 assert.doesNotMatch(expiredHtml, /class="apply"/, "expired jobs must not show an apply button");
 assert.doesNotMatch(expiredHtml, /application\/ld\+json/, "expired jobs must not emit JobPosting schema");
-assert.match(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "expired archive pages remain in sitemap");
+assert.doesNotMatch(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "expired archive pages must be excluded from sitemap");
 
 const duplicate = await run({
   primary: { ...active, createdAt: now - 1000 },
