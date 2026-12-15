@@ -4,14 +4,13 @@ import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let checked = 0;
 for (const match of scripts) {
   const attrs = match[1] || "";
   const body = match[2] || "";
-  if (/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(attrs) || !body.trim()) continue;
-  // Parse as an ES module so both classic-compatible syntax and import/export
-  // statements are accepted; --check reads source from stdin without executing it.
+  if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(attrs) || !body.trim()) continue;
+  // Parse as an ES module so import/export statements are accepted too.
   const result = spawnSync(process.execPath, ["--check", "--input-type=module"], {
     input: body,
     encoding: "utf8"
