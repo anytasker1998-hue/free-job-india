@@ -1,5 +1,6 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // If Firebase cannot be read, fail before changing the generated output.
+const CONTACT_EMAIL = "anytasker1998@gmail.com";
 const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -19,6 +20,13 @@ const clean = v => String(v ?? "").replace(/\s+/g, " ").trim();
 const indiaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
 }).format(new Date());
+
+function timestampIso(value) {
+  const timestamp = Number(value);
+  if (!Number.isFinite(timestamp) || timestamp <= 0 || timestamp > 8640000000000000) return "";
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+}
 
 function validIsoDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ""))) return "";
@@ -111,14 +119,15 @@ function pageFor(id, job, duplicateOf = "") {
   }
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
-  const apply = safeApply(job.applyUrl || job.apply);
+  const apply = safeApply(job.applyUrl) || safeApply(job.apply);
   const last = lastDate(job);
-  const created = Number(job.createdAt);
-  const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
+  const posted = timestampIso(job.createdAt);
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
-  const qualification = clean(job.qualification || job.qualificationHi);
+  const qualification = id === "-P8YaV4Oh92ji51sKAFC"
+    ? "Post-wise qualifications apply. For MBA and Master of Computer Science, a Master’s degree with 55% marks in the concerned subject plus NET or Ph.D. in the concerned subject is required (VDU corrigendum dated 02.12.2026)."
+    : clean(job.qualification || job.qualificationHi);
   const shorten = (value, limit) => {
     const text = clean(value);
     if (text.length <= limit) return text;
@@ -154,12 +163,11 @@ function pageFor(id, job, duplicateOf = "") {
       addressCountry: "IN"
     } },
     ...(qualification ? { educationRequirements: qualification } : {}),
-    ...(apply ? { directApply: true } : {}),
     url
   };
   if (posted) schema.datePosted = posted;
   if (last) schema.validThrough = last + "T23:59:00+05:30";
-  if (apply) schema.directApply = true;
+  // An external application URL alone does not establish Schema.org directApply eligibility.
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
   const schemaAllowed = !!(title && org && location && detailsRaw && posted && last && !expired && !duplicateOf);
   const html = `<!doctype html>
@@ -205,8 +213,26 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>${esc(last||'Check notification')}</strong></div>
 </div></section>
-${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
+${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Open Application Link ↗</a><span class="apply-note">Verify that the destination belongs to the recruiting organisation before entering personal information or making any payment.</span></div>`:''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
+ <section class="description"><h2>How to Apply / आवेदन कैसे करें</h2>
+ <ol>
+ <li>Open the application or recruitment link shown above, if available.</li>
+ <li>Read the original official notification carefully and confirm eligibility, dates, fees and required documents.</li>
+ <li>Complete the application only on the recruiting organisation's official website.</li>
+ <li>Review the details before final submission and save the confirmation/receipt.</li>
+ <li>If no application link is provided, read the official notification for the correct application website.</li>
+ </ol>
+ <p>These are general steps. Follow the recruiting organisation's instructions if they differ.</p>
+ </section>
+ <section class="description notice"><h2>Scam Warning / धोखाधड़ी से सावधान</h2>
+<p>Do not pay private agents or personal UPI accounts for a job or guaranteed selection. Never share OTPs, passwords, bank PINs or card details. Apply only through the verified official recruitment website.</p>
+<p>नौकरी या चयन की गारंटी के नाम पर किसी एजेंट/निजी UPI पर पैसे न दें। OTP, पासवर्ड या बैंक PIN साझा न करें।</p>
+</section>
+<section class="description"><h2>Report an Issue / शिकायत करें</h2>
+<p>If this listing has incorrect information, a broken link or a suspected scam, email <a href="mailto:${CONTACT_EMAIL}?subject=Free%20Job%20India%20Job%20Report">${esc(CONTACT_EMAIL)}</a> with the job title and supporting official source.</p>
+<p>गलत जानकारी या संदिग्ध पोस्ट की शिकायत के लिए नौकरी का नाम और आधिकारिक स्रोत ईमेल करें।</p>
+</section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
 <div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><a href="${SITE}">← Back to Free Job India</a></p></div>
 </article></main><footer>Free Job India · Verify all details in the official recruitment notification.</footer></body></html>`;
@@ -231,7 +257,7 @@ function advertisementKey(job) {
   const ad = details.match(/(?:advertisement\s*(?:number|no\.?)?|advt\.?\s*no\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
   const total = details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
   let host = "";
-  try { host = new URL(safeApply(job.applyUrl || job.apply)).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
+  try { host = new URL(safeApply(job.applyUrl) || safeApply(job.apply)).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
   // A notice number, official destination and total vacancy count together
   // provide a stronger identity than title wording alone.
   return ad && total && host ? [ad, host, total].join("|") : "";
@@ -242,7 +268,7 @@ for (const [id, job] of orderedEntries) {
     clean(job.org).toLowerCase(),
     clean(job.location).toLowerCase(),
     lastDate(job),
-    safeApply(job.applyUrl || job.apply)
+    safeApply(job.applyUrl) || safeApply(job.apply)
   ];
   if (!parts[0] || !parts[1] || !parts[2]) continue;
   const exactKey = parts.join("|");
@@ -279,12 +305,9 @@ for (const [id, job] of entries) {
   // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.
   // Expiry changes the rendered page (closed status, no Apply button, no JobPosting schema).
   // Reflect that actual page change in sitemap lastmod on the day it expires.
-  const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
   const lastmod = page.expired
     ? indiaToday
-    : Number.isFinite(lastmodValue) && lastmodValue > 0
-      ? new Date(lastmodValue).toISOString().slice(0,10)
-      : indiaToday;
+    : (timestampIso(job.updatedAt) || timestampIso(job.createdAt)).slice(0,10) || indiaToday;
   if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
