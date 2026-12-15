@@ -1890,16 +1890,6 @@ $('qualification').addEventListener('change',event=>{
  else if(changed!==any&&changed.checked&&any){any.checked=false;}
 });
 const postFormOpenedAt=Date.now();
-const POST_DUPLICATE_TTL_MS=24*60*60*1000;
-function postFingerprint(title,org){
- return (String(title||'').trim().toLowerCase().replace(/\s+/g,' ')+'|'+String(org||'').trim().toLowerCase().replace(/\s+/g,' ')).slice(0,400);
-}
-function readPostGuard(){
- try{return JSON.parse(localStorage.getItem('fjiPostGuard')||'{}')||{};}catch(_){return {};}
-}
-function writePostGuard(value){
- try{localStorage.setItem('fjiPostGuard',JSON.stringify(value));}catch(_){}
-}
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
@@ -1944,7 +1934,6 @@ $('postForm').addEventListener('submit',async e=>{
    }
    throw new Error(workerResult.error||('Server rejected the submission ('+workerResponse.status+'). Please try again later.'));
   }
-  writePostGuard({lastSubmittedAt:Date.now(),fingerprint,fingerprintAt:Date.now()});
   window.fjiTrackEvent?.('job_post_submission_success', {submission_status:'pending_review'});
   $('postForm').reset();
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
