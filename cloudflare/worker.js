@@ -140,15 +140,21 @@ function validDate(value) {
     date.toISOString().slice(0, 10) === value;
 }
 
-// Block only an identical job from the same IP for two minutes.
-// There is no per-IP submission-count quota; Turnstile and admin approval
-// remain the primary abuse controls. Only one-way hashes are stored.
+// Enforce a maximum of 200 accepted submissions per IP per India calendar day,
+// while also blocking an identical job from the same IP for two minutes.
+// Only one-way IP and job hashes are stored.
 async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
   const key = await sha256(ip);
   const fingerprintHash = await sha256(fingerprint);
   const endpoint = DB_URL + "/submissionRateLimits/" + key + ".json";
   const now = Date.now();
   const duplicateWindowMs = 2 * 60 * 1000;
+  const dayKey = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date(now));
 
   // Allow several distinct simultaneous posts from one IP to serialize through ETag retries.
   for (let attempt = 0; attempt < 20; attempt++) {
@@ -179,6 +185,12 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
       recentFingerprints[previous.lastFingerprint] = Number(previous.lastFingerprintAt);
     }
     if (recentFingerprints[fingerprintHash]) return true;
+
+    const dailyCount = previous && previous.dayKey === dayKey
+      ? Math.max(0, Number(previous.dailyCount) || 0)
+      : 0;
+    if (dailyCount >= 200) return "limit";
+
     recentFingerprints[fingerprintHash] = now;
 
     const write = await fetch(endpoint, {
@@ -190,6 +202,8 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
       },
       body: JSON.stringify({
         recentFingerprints,
+        dayKey,
+        dailyCount: dailyCount + 1,
         updatedAt: now
       })
     });
@@ -354,8 +368,12 @@ export default {
         applyUrl.toLowerCase(),
         details.toLowerCase().replace(/\s+/g, " ")
       ].join("|");
-      if (await rejectRecentDuplicate(env, accessToken, ip, duplicateFingerprint)) {
+      const submissionGuard = await rejectRecentDuplicate(env, accessToken, ip, duplicateFingerprint);
+      if (submissionGuard === true) {
         return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
+      }
+      if (submissionGuard === "limit") {
+        return json({ ok: false, error: "Daily limit reached: a maximum of 200 job posts per IP is allowed per day. Please try again tomorrow." }, 429, origin);
       }
 
       const record = {
