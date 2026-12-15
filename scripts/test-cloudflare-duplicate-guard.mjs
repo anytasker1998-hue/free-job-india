@@ -47,6 +47,17 @@ try {
 
   db.clear();
   now += 1;
+  for (let i = 0; i < 200; i++) {
+    assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "daily-job-" + i), false);
+  }
+  assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "daily-job-200"), "limit",
+    "the 201st distinct submission from one IP on the same India day must be rejected");
+  now += 24 * 60 * 60 * 1000;
+  assert.equal(await rejectRecentDuplicate(env, token, "daily-limit-ip", "next-day-job"), false,
+    "daily quota must reset on the next India calendar day");
+
+  db.clear();
+  now += 1;
   const race = await Promise.all(Array.from({ length: 5 }, () => rejectRecentDuplicate(env, token, "same-ip", "same-job")));
   assert.equal(race.filter(value => value === false).length, 1, "only one simultaneous identical request may reserve the fingerprint");
   assert.equal(race.filter(value => value === true).length, 4);
@@ -66,6 +77,8 @@ try {
       "distinct submissions must remain allowed without a count quota");
   }
 
+  console.log("PASS: 200 distinct submissions per IP per India calendar day; 201st rejected");
+  console.log("PASS: daily quota resets on the next India calendar day");
   console.log("PASS: identical submissions from the same IP blocked for two minutes");
   console.log("PASS: different jobs and different visitors remain allowed");
   console.log("PASS: A-B-A repeated submissions are detected within the two-minute window");
