@@ -72,22 +72,21 @@ const vdu = await run({
     details: [
       "Assistant Professor (Computer Science): First Class in MCA/M.Sc (Computer Science)/M.Tech (Computer Science).",
       "Assistant Professor (MBA): First Class in MBA."
-    ].join("\\n")
+    ].join("\n")
   }
 });
 const vduHtml = vdu.files.get("jobs/" + vduId + "/index.html");
-assert.match(vduHtml, /Post-wise qualifications apply/, "VDU summary must not retain the old generic qualification");
-assert.match(vduHtml, /55% marks in the concerned subject plus NET or Ph\.D\./, "VDU summary must include the official corrigendum");
-const vduSchemaMatch = vduHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+assert.ok(vduHtml.includes("Post-wise qualifications apply"), "VDU summary must not retain the old generic qualification");
+assert.ok(vduHtml.includes("55% marks in the concerned subject plus NET or Ph.D."), "VDU summary must include the official corrigendum");
+const vduSchemaMatch = vduHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(vduSchemaMatch, "active VDU page must retain valid JobPosting schema");
 const vduSchema = JSON.parse(vduSchemaMatch[1]);
-assert.match(vduSchema.educationRequirements, /55% marks in the concerned subject plus NET or Ph\.D\./,
+assert.ok(vduSchema.educationRequirements.includes("55% marks in the concerned subject plus NET or Ph.D."),
   "VDU JobPosting schema must use the corrected post-wise qualification");
-assert.match(vduHtml, /Assistant Professor \(Master of Computer Science\): A Master's degree with at least 55% marks/,
+assert.ok(vduHtml.includes("Assistant Professor (Master of Computer Science): A Master's degree with at least 55% marks"),
   "VDU details must show corrected Computer Science criteria");
-assert.match(vduHtml, /Assistant Professor \(MBA\): A Master's degree with at least 55% marks/,
+assert.ok(vduHtml.includes("Assistant Professor (MBA): A Master's degree with at least 55% marks"),
   "VDU details must show corrected MBA criteria");
-
 
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
