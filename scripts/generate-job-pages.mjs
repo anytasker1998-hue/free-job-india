@@ -119,7 +119,7 @@ function pageFor(id, job, duplicateOf = "") {
   }
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
-  const apply = safeApply(job.applyUrl || job.apply);
+  const apply = safeApply(job.applyUrl) || safeApply(job.apply);
   const last = lastDate(job);
   const posted = timestampIso(job.createdAt);
   const expired = !!last && last < indiaToday;
@@ -255,7 +255,7 @@ function advertisementKey(job) {
   const ad = details.match(/(?:advertisement\s*(?:number|no\.?)?|advt\.?\s*no\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
   const total = details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
   let host = "";
-  try { host = new URL(safeApply(job.applyUrl || job.apply)).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
+  try { host = new URL(safeApply(job.applyUrl) || safeApply(job.apply)).hostname.toLowerCase().replace(/^www\./, ""); } catch {}
   // A notice number, official destination and total vacancy count together
   // provide a stronger identity than title wording alone.
   return ad && total && host ? [ad, host, total].join("|") : "";
@@ -266,7 +266,7 @@ for (const [id, job] of orderedEntries) {
     clean(job.org).toLowerCase(),
     clean(job.location).toLowerCase(),
     lastDate(job),
-    safeApply(job.applyUrl || job.apply)
+    safeApply(job.applyUrl) || safeApply(job.apply)
   ];
   if (!parts[0] || !parts[1] || !parts[2]) continue;
   const exactKey = parts.join("|");
