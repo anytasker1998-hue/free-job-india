@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve, relative as relativePath } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Run the SEO generator regression suite before unrelated deferred question-bank assertions.
+execFileSync(process.execPath, [resolve(root, "scripts/test-generate-job-pages.mjs")], { stdio: "inherit" });
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/main.js")]);
 console.log("PASS: main frontend JavaScript parses successfully after on-demand question-bank extraction");
@@ -872,5 +875,3 @@ console.log("PASS: generated SEO job pages include skip navigation and visible k
 } finally {
   globalThis.fetch = originalFetch;
 }
-
-execFileSync(process.execPath, [resolve(root, "scripts/test-generate-job-pages.mjs")], { stdio: "inherit" });
