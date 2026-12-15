@@ -27,7 +27,7 @@ The browser sends JSON fields:
 - Optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
 - Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
-The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. There is no per-IP or total job-posting count quota. Distinct valid jobs can be submitted repeatedly; an identical job from the same IP is blocked for two minutes to reduce accidental duplicate submissions. The Worker stores one-way hashes of the IP and job fingerprint, not the raw IP address or full job text in this guard record.
+The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. Each IP address may submit up to 200 distinct valid jobs per India calendar day; the 201st is rejected until the next India calendar day. An identical job from the same IP is also blocked for two minutes to reduce accidental duplicate submissions. The Worker stores one-way hashes of the IP and job fingerprint, not the raw IP address or full job text in this guard record.
 
 Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only the admin approval flow should move a job into public `approvedJobs`.
 
@@ -35,7 +35,7 @@ Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only
 
 The GitHub Actions workflow `.github/workflows/test-cloudflare-rate-limit.yml` runs:
 - `scripts/test-job-post-form-syntax.mjs`: parses the inline JavaScript blocks in the website, including the Job Post submit handler.
-- `scripts/test-cloudflare-rate-limit.mjs`: confirms there is no per-IP posting-count quota, 100 distinct job fingerprints remain eligible, and identical rapid repeats are blocked using an isolated mock database. It also tests 20 simultaneous distinct submissions from one IP.
+- `scripts/test-cloudflare-rate-limit.mjs`: confirms the 200-per-IP-per-India-day cap, next-day reset, 100 distinct job fingerprints remain eligible below the cap, and identical rapid repeats are blocked using an isolated mock database. It also tests 20 simultaneous distinct submissions from one IP.
 - `scripts/test-cloudflare-duplicate-guard.mjs`: checks duplicate detection, expiry, IP isolation, and concurrent identical and distinct submissions.
 
 The separate Worker security-guard workflow checks origin restrictions, honeypots, missing secrets/tokens, invalid dates, request size and other rejected-request paths. These are regression/unit tests. They do not prove that the live Turnstile service, deployed Worker secrets and Firebase database work together end-to-end.
