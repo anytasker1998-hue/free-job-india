@@ -151,7 +151,7 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
   const duplicateWindowMs = 2 * 60 * 1000;
 
   // Allow several distinct simultaneous posts from one IP to serialize through ETag retries.
-  for (let attempt = 0; attempt < 32; attempt++) {
+  for (let attempt = 0; attempt < 20; attempt++) {
     const read = await fetch(endpoint, {
       headers: {
         "Authorization": "Bearer " + accessToken,
