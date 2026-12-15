@@ -1,0 +1,19 @@
+name: SEO job page generator regression
+on:
+  pull_request:
+    paths:
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-generate-job-pages.mjs"
+      - ".github/workflows/test-seo-job-pages.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node scripts/test-generate-job-pages.mjs
