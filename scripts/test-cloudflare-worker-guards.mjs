@@ -872,3 +872,5 @@ console.log("PASS: generated SEO job pages include skip navigation and visible k
 } finally {
   globalThis.fetch = originalFetch;
 }
+
+execFileSync(process.execPath, [resolve(root, "scripts/test-generate-job-pages.mjs")], { stdio: "inherit" });
