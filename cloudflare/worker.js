@@ -161,9 +161,24 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 
     const etag = read.headers.get("ETag") || "null_etag";
     const previous = await read.json();
-    if (previous && previous.lastFingerprint === fingerprintHash &&
+    const recentFingerprints = {};
+    if (previous && previous.recentFingerprints &&
+        typeof previous.recentFingerprints === "object") {
+      for (const [hash, timestamp] of Object.entries(previous.recentFingerprints)) {
+        const submittedAt = Number(timestamp);
+        if (submittedAt > now - duplicateWindowMs && submittedAt <= now) {
+          recentFingerprints[hash] = submittedAt;
+        }
+      }
+    }
+    // Migrate records written by the earlier single-fingerprint guard.
+    if (previous && previous.lastFingerprint &&
         Number(previous.lastFingerprintAt) > now - duplicateWindowMs &&
-        Number(previous.lastFingerprintAt) <= now) return true;
+        Number(previous.lastFingerprintAt) <= now) {
+      recentFingerprints[previous.lastFingerprint] = Number(previous.lastFingerprintAt);
+    }
+    if (recentFingerprints[fingerprintHash]) return true;
+    recentFingerprints[fingerprintHash] = now;
 
     const write = await fetch(endpoint, {
       method: "PUT",
@@ -173,8 +188,7 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
         "If-Match": etag
       },
       body: JSON.stringify({
-        lastFingerprint: fingerprintHash,
-        lastFingerprintAt: now,
+        recentFingerprints,
         updatedAt: now
       })
     });
