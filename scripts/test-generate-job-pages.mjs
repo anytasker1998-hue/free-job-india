@@ -56,7 +56,38 @@ assert.ok(schemaMatch, "valid active job must receive JobPosting JSON-LD");
 const schema = JSON.parse(schemaMatch[1]);
 assert.equal(schema["@type"], "JobPosting");
 assert.equal(schema.directApply, undefined, "external apply links must not imply directApply");
-assert.match(sitemap, /jobs\/active1\//);
+
+assert.match(sitemap, /jobs\\/active1\\//);
+
+// VDU's 02.12.2026 corrigendum applies only to the MBA and Master of Computer
+// Science posts, so the aggregate listing must say post-wise criteria apply
+// rather than presenting the old generic "Any" qualification as authoritative.
+const vduId = "-P8YaV4Oh92ji51sKAFC";
+const vdu = await run({
+  [vduId]: {
+    ...active,
+    title: "VDU Faculty Recruitment",
+    org: "Vikram Dev University",
+    qualification: "Any",
+    details: [
+      "Assistant Professor (Computer Science): First Class in MCA/M.Sc (Computer Science)/M.Tech (Computer Science).",
+      "Assistant Professor (MBA): First Class in MBA."
+    ].join("\\n")
+  }
+});
+const vduHtml = vdu.files.get("jobs/" + vduId + "/index.html");
+assert.match(vduHtml, /Post-wise qualifications apply/, "VDU summary must not retain the old generic qualification");
+assert.match(vduHtml, /55% marks in the concerned subject plus NET or Ph\.D\./, "VDU summary must include the official corrigendum");
+const vduSchemaMatch = vduHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+assert.ok(vduSchemaMatch, "active VDU page must retain valid JobPosting schema");
+const vduSchema = JSON.parse(vduSchemaMatch[1]);
+assert.match(vduSchema.educationRequirements, /55% marks in the concerned subject plus NET or Ph\.D\./,
+  "VDU JobPosting schema must use the corrected post-wise qualification");
+assert.match(vduHtml, /Assistant Professor \(Master of Computer Science\): A Master's degree with at least 55% marks/,
+  "VDU details must show corrected Computer Science criteria");
+assert.match(vduHtml, /Assistant Professor \(MBA\): A Master's degree with at least 55% marks/,
+  "VDU details must show corrected MBA criteria");
+
 
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
