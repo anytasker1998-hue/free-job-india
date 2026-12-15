@@ -57,7 +57,7 @@ const schema = JSON.parse(schemaMatch[1]);
 assert.equal(schema["@type"], "JobPosting");
 assert.equal(schema.directApply, undefined, "external apply links must not imply directApply");
 
-assert.match(sitemap, /jobs\\/active1\\//);
+assert.ok(sitemap.includes("jobs/active1/"));
 
 // VDU's 02.12.2026 corrigendum applies only to the MBA and Master of Computer
 // Science posts, so the aggregate listing must say post-wise criteria apply
