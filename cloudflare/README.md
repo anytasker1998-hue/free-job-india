@@ -35,7 +35,7 @@ Accepted submissions are written with `status: "pending"` to `pendingJobs`. Only
 
 The GitHub Actions workflow `.github/workflows/test-cloudflare-rate-limit.yml` runs:
 - `scripts/test-job-post-form-syntax.mjs`: parses the inline JavaScript blocks in the website, including the Job Post submit handler.
-- `scripts/test-cloudflare-rate-limit.mjs`: confirms there is no per-IP posting-count quota, 100 distinct job fingerprints remain eligible, and identical rapid repeats are blocked using an isolated mock database. It also tests eight simultaneous distinct submissions from one IP.
+- `scripts/test-cloudflare-rate-limit.mjs`: confirms there is no per-IP posting-count quota, 100 distinct job fingerprints remain eligible, and identical rapid repeats are blocked using an isolated mock database. It also tests 20 simultaneous distinct submissions from one IP.
 - `scripts/test-cloudflare-duplicate-guard.mjs`: checks duplicate detection, expiry, IP isolation, and concurrent identical and distinct submissions.
 
 The separate Worker security-guard workflow checks origin restrictions, honeypots, missing secrets/tokens, invalid dates, request size and other rejected-request paths. These are regression/unit tests. They do not prove that the live Turnstile service, deployed Worker secrets and Firebase database work together end-to-end.
