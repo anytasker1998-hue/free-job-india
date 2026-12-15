@@ -68,17 +68,17 @@ try {
   // Concurrent distinct jobs from one IP must all pass despite ETag conflicts.
   database.clear();
   const distinctRace = await Promise.all(
-    Array.from({ length: 8 }, (_, i) => rejectRecentDuplicate(env, token, "203.0.113.13", "parallel-job-" + i))
+    Array.from({ length: 20 }, (_, i) => rejectRecentDuplicate(env, token, "203.0.113.13", "parallel-job-" + i))
   );
-  assert.equal(distinctRace.filter(value => value === false).length, 8,
-    "all simultaneous distinct jobs must be accepted without a posting-count cap");
+  assert.equal(distinctRace.filter(value => value === false).length, 20,
+    "all 20 simultaneous distinct jobs must be accepted without a posting-count cap");
 
   console.log("PASS: 100 distinct jobs from one IP are accepted by the duplicate guard");
   console.log("PASS: identical rapid repeats, including A-B-A, are blocked for two minutes");
   console.log("PASS: different IPs are isolated by one-way hashes");
   console.log("PASS: expired fingerprints can be reused");
   console.log("PASS: concurrent identical submissions allow only one reservation");
-  console.log("PASS: eight simultaneous distinct jobs from one IP all remain eligible");
+  console.log("PASS: 20 simultaneous distinct jobs from one IP all remain eligible");
 } finally {
   globalThis.fetch = originalFetch;
   Date.now = originalNow;
