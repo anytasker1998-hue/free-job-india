@@ -53,6 +53,14 @@ try {
 
   db.clear();
   now += 1;
+  const distinctRace = await Promise.all(
+    Array.from({ length: 8 }, (_, i) => rejectRecentDuplicate(env, token, "same-ip", "parallel-job-" + i))
+  );
+  assert.equal(distinctRace.filter(value => value === false).length, 8,
+    "all simultaneous distinct jobs must be accepted despite ETag conflicts");
+
+  db.clear();
+  now += 1;
   for (let i = 0; i < 100; i++) {
     assert.equal(await rejectRecentDuplicate(env, token, "rate-ip", "unique-job-" + i), false,
       "distinct submissions must remain allowed without a count quota");
@@ -63,6 +71,7 @@ try {
   console.log("PASS: A-B-A repeated submissions are detected within the two-minute window");
   console.log("PASS: expired fingerprints can be reused");
   console.log("PASS: concurrent identical requests allow only one reservation");
+  console.log("PASS: eight simultaneous distinct jobs from one IP all remain eligible");
   console.log("PASS: 100 distinct jobs from one IP remain eligible without a posting-count quota");
 } finally {
   globalThis.fetch = realFetch;
