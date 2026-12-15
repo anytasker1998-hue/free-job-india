@@ -333,11 +333,11 @@ export default {
       // Include normalized job fields so distinct vacancies from one employer
       // remain eligible for submission without a numeric posting cap.
       const duplicateFingerprint = [
-        title.toLowerCase().replace(/\\s+/g, " "),
-        org.toLowerCase().replace(/\\s+/g, " "),
-        location.toLowerCase().replace(/\\s+/g, " "),
+        title.toLowerCase().replace(/\s+/g, " "),
+        org.toLowerCase().replace(/\s+/g, " "),
+        location.toLowerCase().replace(/\s+/g, " "),
         applyUrl.toLowerCase(),
-        details.toLowerCase().replace(/\\s+/g, " ")
+        details.toLowerCase().replace(/\s+/g, " ")
       ].join("|");
       if (await rejectRecentDuplicate(env, accessToken, ip, duplicateFingerprint)) {
         return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
