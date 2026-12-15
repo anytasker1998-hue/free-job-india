@@ -46,6 +46,9 @@ try {
   // Only an identical job from the same IP is blocked during the short duplicate window.
   assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), false);
   assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), true);
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "job-b"), false);
+  assert.equal(await rejectRecentDuplicate(env, token, ip, "same-job"), true,
+    "A-B-A must not bypass the duplicate window");
 
   // Different visitors are isolated by hashed IP keys.
   assert.equal(await rejectRecentDuplicate(env, token, "203.0.113.11", "same-job"), false);
@@ -63,7 +66,7 @@ try {
   assert.equal(results.filter(value => value === true).length, 4);
 
   console.log("PASS: 100 distinct jobs from one IP are accepted by the duplicate guard");
-  console.log("PASS: identical rapid repeats are blocked for two minutes");
+  console.log("PASS: identical rapid repeats, including A-B-A, are blocked for two minutes");
   console.log("PASS: different IPs are isolated by one-way hashes");
   console.log("PASS: expired fingerprints can be reused");
   console.log("PASS: concurrent identical submissions allow only one reservation");
