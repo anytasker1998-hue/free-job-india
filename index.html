@@ -1915,8 +1915,6 @@ $('postForm').addEventListener('submit',async e=>{
  if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
- const now=Date.now(),guard=readPostGuard(),fingerprint=postFingerprint($('title').value,$('org').value);
- }
  if(submitButton)submitButton.disabled=true;
  $('postMsg').textContent='पोस्ट भेजी जा रही है...';
  try{
