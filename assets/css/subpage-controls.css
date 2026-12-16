@@ -12,3 +12,6 @@ html.fji-dark body .notice,html.fji-dark body .note{background:#33291f!important
 html.fji-dark body input,html.fji-dark body textarea,html.fji-dark body select{background:#252c36!important;color:#f3f5f7!important;border-color:#596575!important}
 html.fji-dark body .fji-subpage-controls button{background:#252c36;color:#f3f5f7;border-color:#596575}
 @media(max-width:600px){.fji-subpage-controls{gap:6px}.fji-subpage-controls button{min-height:44px;padding:9px 10px}}
+
+html.fji-language-hi .fji-lang-en{display:none!important}
+html.fji-language-en .fji-lang-hi{display:none!important}
