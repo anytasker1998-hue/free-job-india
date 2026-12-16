@@ -115,9 +115,24 @@ for (const bad of [{ ok: false, status: 503 }, { ok: true, status: 200 }]) {
   assert.equal(beforeWrites.size, 0, "failed or empty API responses must not write or replace sitemap");
 }
 
+// State/district sitemap regression: the homepage belongs in the main-pages sitemap,
+// not again in Odisha's state/district sitemap.
+const siteRoot = "https://anytasker1998-hue.github.io/free-job-india/";
+const homepageUrl = siteRoot;
+const odishaSitemapText = await readFile(resolve(root, "odisha-sitemap.xml"), "utf8");
+const mainPagesSitemapText = await readFile(resolve(root, "main-pages-sitemap.xml"), "utf8");
+const extractLocs = (xml) => [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => match[1]);
+const odishaLocs = extractLocs(odishaSitemapText);
+const mainPageLocs = extractLocs(mainPagesSitemapText);
+assert.ok(mainPageLocs.includes(homepageUrl), "homepage must remain in the main-pages sitemap");
+assert.ok(!odishaLocs.includes(homepageUrl), "homepage must not be duplicated in Odisha sitemap");
+assert.equal(new Set(odishaLocs).size, odishaLocs.length, "Odisha sitemap must not contain duplicate URLs");
+assert.ok(odishaLocs.every((url) => url.startsWith(siteRoot)), "Odisha sitemap URLs must stay on the canonical site");
+
 console.log("PASS: active page, escaped HTML, legacy apply fallback, and safe URL handling");
 console.log("PASS: valid JobPosting JSON-LD and no unsupported directApply claim");
 console.log("PASS: expired archive retained without Apply button or JobPosting schema");
 console.log("PASS: duplicate pages noindex and excluded from sitemap");
 console.log("PASS: unsafe legacy application URLs are not rendered");
 console.log("PASS: API failure and empty approved-job data do not write output");
+console.log("PASS: Odisha sitemap has no duplicate homepage URL and remains on the canonical site");
