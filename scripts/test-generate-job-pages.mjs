@@ -69,36 +69,8 @@ assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs mu
 assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//,
   "incomplete canonical informational pages remain discoverable in the sitemap");
 
-// VDU's 02.12.2026 corrigendum applies only to the MBA and Master of Computer
-// Science posts, so the aggregate listing must say post-wise criteria apply
-// rather than presenting the old generic "Any" qualification as authoritative.
-const vduId = "-P8YaV4Oh92ji51sKAFC";
-const vdu = await run({
-  [vduId]: {
-    ...active,
-    title: "VDU Faculty Recruitment",
-    org: "Vikram Dev University",
-    qualification: "Any",
-    details: [
-      "Assistant Professor (Computer Science): First Class in MCA/M.Sc (Computer Science)/M.Tech (Computer Science).",
-      "Assistant Professor (MBA): First Class in MBA."
-    ].join("\n")
-  }
-});
-const vduHtml = vdu.files.get("jobs/" + vduId + "/index.html");
-assert.ok(vduHtml.includes("Post-wise qualifications apply"), "VDU summary must not retain the old generic qualification");
-assert.ok(vduHtml.includes("55% marks in the concerned subject plus NET or Ph.D."), "VDU summary must include the official corrigendum");
-const vduSchemaMatch = vduHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-assert.ok(vduSchemaMatch, "active VDU page must retain valid JobPosting schema");
-const vduSchema = JSON.parse(vduSchemaMatch[1]);
-assert.ok(vduSchema.educationRequirements.includes("55% marks in the concerned subject plus NET or Ph.D."),
-  "VDU JobPosting schema must use the corrected post-wise qualification");
-assert.ok(vduHtml.includes("Assistant Professor (Master of Computer Science)"),
-  "VDU details must identify the corrected Computer Science post");
-assert.ok(vduHtml.includes("A Master&#39;s degree with at least 55% marks in the concerned subject"),
-  "VDU details must show the corrected subject-wise marks criteria");
-assert.ok(vduHtml.includes("Assistant Professor (MBA)"),
-  "VDU details must identify the corrected MBA post");
+// Do not hardcode VDU qualification corrections until the scanned corrigendum's
+// conflicting signature date has been verified against an authoritative source.
 
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
