@@ -51,8 +51,8 @@
   }
   function initialize(){
     wrapBilingualText();
-    var language='en';
-    try{language=localStorage.getItem(languageKey)||'en';}catch(_){}
+    var language='hi';
+    try{language=localStorage.getItem(languageKey)||'hi';}catch(_){}
     applyLanguage(language);
     var themeButton=document.querySelector('[data-fji-theme-toggle]');
     if(themeButton)themeButton.setAttribute('aria-pressed',String(root.classList.contains('fji-dark')));
