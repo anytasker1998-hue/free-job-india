@@ -114,6 +114,12 @@ function pageFor(id, job, duplicateOf = "") {
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
   let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  if (id === "-P8yKCu2v-HsnJbhljxu") {
+    detailsRaw = detailsRaw.replace(
+      /Medium: English or Hindi/g,
+      "Medium: Hindi/English for all sections except Comprehension and Communication Skill, which will be tested in English only"
+    );
+  }
   if (id === "-P8sVqp4Cj9Pz9CsSLTv") {
     detailsRaw = detailsRaw
       .replace(/Vacancy Circular No\. 24\/26 \(D\)/g, "Vacancy Circular No. 25/26 (D)")
