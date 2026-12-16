@@ -22,11 +22,11 @@
     var nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(node){
-      var parts=node.nodeValue.match(/[\u0900-\u097F][\u0900-\u097F\s.,;:!?()]*|[^\u0900-\u097F]+/gu)||[node.nodeValue];
+      var parts=node.nodeValue.match(/[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^A-Za-z\u0900-\u097F0-9]+/gu)||[node.nodeValue];
       var fragment=document.createDocumentFragment();
       parts.forEach(function(part){
         var span=document.createElement('span');
-        span.className=/[\\u0900-\\u097F]/u.test(part)?'fji-lang-hi':/[A-Za-z]/u.test(part)?'fji-lang-en':'fji-lang-shared';
+        span.className=/[\u0900-\u097F]/u.test(part)?'fji-lang-hi':/[A-Za-z]/u.test(part)?'fji-lang-en':'fji-lang-shared';
         span.textContent=part;
         fragment.appendChild(span);
       });
