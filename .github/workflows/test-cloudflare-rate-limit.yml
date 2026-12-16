@@ -1,6 +1,16 @@
 name: Cloudflare Duplicate Guard Tests
 
 on:
+  pull_request:
+    paths:
+      - "cloudflare/worker.js"
+      - "index.html"
+      - "scripts/test-job-post-form-syntax.mjs"
+      - "scripts/test-cloudflare-rate-limit.mjs"
+      - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-generate-job-pages.mjs"
+      - ".github/workflows/test-cloudflare-rate-limit.yml"
   push:
     paths:
       - "cloudflare/worker.js"
