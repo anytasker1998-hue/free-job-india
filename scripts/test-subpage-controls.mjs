@@ -11,7 +11,7 @@ assert.ok(js.includes("createTreeWalker")&&js.includes("fji-lang-hi")&&js.includ
 const segmentText=(value)=>value.match(/[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^A-Za-z\u0900-\u097F0-9]+/gu)||[];
 const classify=(part)=>/[\u0900-\u097F]/u.test(part)?"hi":/[A-Za-z]/u.test(part)?"en":"shared";
 assert.deepEqual(segmentText("Free Job India / हमारे बारे में").map(classify),["en","shared","en","shared","en","shared","hi","shared","hi","shared","hi"],"Latin and Devanagari words must be separated while whitespace and punctuation remain shared");
-assert.deepEqual(segmentText("12वीं कक्षा, वर्ष 2026").map(classify),["shared","hi","shared","hi","shared","shared","shared","hi","shared","shared","shared"],"Digits and punctuation must remain visible in both language modes");
+assert.deepEqual(segmentText("12वीं कक्षा, वर्ष 2026").map(classify),["shared","hi","shared","hi","shared","hi","shared","shared"],"Digits and punctuation must remain visible in both language modes");
 assert.ok(js.includes("fji-lang-shared"),"Digits and punctuation must use a shared visible span");
 assert.ok(js.includes("document.querySelector('main')")&&js.includes("node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT"),"Language toggle must also hide English-only paragraphs when Hindi is selected");
 assert.doesNotThrow(()=>new Function(js),"Shared subpage controls JavaScript must parse without syntax errors");
