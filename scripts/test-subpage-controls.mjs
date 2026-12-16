@@ -10,5 +10,7 @@ assert.ok(generator.includes("data-fji-theme-toggle")&&generator.includes("data-
 for(const file of ["about.html","contact.html","privacy-policy.html","terms.html","disclaimer.html","cookies.html"]){
  const html=await readFile(file,"utf8");
  assert.ok(html.includes("data-fji-theme-toggle")&&html.includes("data-fji-language-toggle"),`${file} missing controls`);
+ assert.ok(!/OWNER TO CONFIRM|मर्ज से पहले मालिक द्वारा पुष्टि आवश्यक/.test(html),`${file} contains an unresolved owner-confirmation placeholder`);
+ assert.match(html,/[ऀ-ॿ]/,`${file} should include Hindi policy content`);
 }
 console.log("PASS: shared theme/language assets and all six policy pages plus job generator are wired");
