@@ -28,16 +28,17 @@ const classifiers = [
 ];
 const counts = { odia: 0, english: 0, math: 0, pedagogy: 0, evs: 0, social: 0, reasoning: 0 };
 for (const item of ct) {
-  const text = String(item.q || "").toLowerCase();
-  const section = classifiers.find(([, regex]) => regex.test(text))?.[0] || "reasoning";
+  const question = String(item.q || "").toLowerCase();
+  const section = classifiers.find(([, regex]) => regex.test(question))?.[0] || "reasoning";
   counts[section] += 1;
 }
 const minimums = { odia: 15, english: 10, math: 15, pedagogy: 10, evs: 15, social: 20, reasoning: 5 };
 for (const [section, minimum] of Object.entries(minimums)) {
   if (counts[section] < minimum) {
-    throw new Error(\"CT subject pool ${section} has ${counts[section]} questions; at least ${minimum} are required by the configured 90-question balance.\");
+    throw new Error("CT subject pool " + section + " has " + counts[section] +
+      " questions; at least " + minimum + " are required by the configured 90-question balance.");
   }
 }
-console.log(\"PASS: ${ct.length} CT questions; 90-minute mock pattern and all subject minimums met.\");
+console.log("PASS: " + ct.length + " CT questions; 90-minute mock pattern and all subject minimums met.");
 console.log("Classified subject pool counts:", counts);
 console.log("Note: automated keyword classification is a guardrail, not a human syllabus or factual review.");
