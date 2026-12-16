@@ -15,7 +15,7 @@
     var walker=document.createTreeWalker(content,NodeFilter.SHOW_TEXT,{
       acceptNode:function(node){
         var parent=node.parentElement;
-        if(!parent || parent.closest('script,style,noscript,code,pre,a,button,svg'))return NodeFilter.FILTER_REJECT;
+        if(!parent || parent.closest('script,style,noscript,code,pre,button,svg'))return NodeFilter.FILTER_REJECT;
         return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
       }
     });
