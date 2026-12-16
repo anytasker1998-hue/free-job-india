@@ -1,0 +1,23 @@
+name: Duplicate Registry Reference Model Tests
+
+on:
+  pull_request:
+    paths:
+      - 'tests/duplicate-registry-model.test.mjs'
+      - '.github/workflows/duplicate-registry-model-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-model-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run isolated reference-model tests
+        run: node --test tests/duplicate-registry-model.test.mjs
