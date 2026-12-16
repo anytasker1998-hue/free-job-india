@@ -1,0 +1,30 @@
+name: Question Bank Structural and Duplicate Audit
+
+on:
+  pull_request:
+    paths:
+      - "assets/js/question-banks.js"
+      - "scripts/test-question-banks.mjs"
+      - ".github/workflows/test-question-banks.yml"
+  push:
+    paths:
+      - "assets/js/question-banks.js"
+      - "scripts/test-question-banks.mjs"
+      - ".github/workflows/test-question-banks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  question-bank-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Validate question bank structure and exact duplicates
+        run: node scripts/test-question-banks.mjs
