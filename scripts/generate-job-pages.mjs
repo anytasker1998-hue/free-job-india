@@ -326,7 +326,9 @@ for (const item of await readdir("jobs", { withFileTypes: true })) {
   if (!item.isDirectory() || !/^[A-Za-z0-9_-]+$/.test(item.name) || currentJobIds.has(item.name)) continue;
   try {
     const oldFiles = await readdir(path.join("jobs", item.name));
-    if (!oldFiles.includes("index.html")) continue;
+    // A generated page directory contains only its generated index.html.
+    // Preserve any folder that contains additional user or workflow files.
+    if (oldFiles.length !== 1 || oldFiles[0] !== "index.html") continue;
     await rm(path.join("jobs", item.name), { recursive: true, force: true });
     console.log(`Removed obsolete generated page: ${item.name}`);
   } catch (error) {
