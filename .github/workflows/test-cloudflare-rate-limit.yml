@@ -1,6 +1,16 @@
 name: Cloudflare Duplicate Guard Tests
 
 on:
+  pull_request:
+    paths:
+      - "cloudflare/worker.js"
+      - "index.html"
+      - "scripts/test-job-post-form-syntax.mjs"
+      - "scripts/test-cloudflare-rate-limit.mjs"
+      - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-generate-job-pages.mjs"
+      - ".github/workflows/test-cloudflare-rate-limit.yml"
   push:
     paths:
       - "cloudflare/worker.js"
@@ -8,6 +18,8 @@ on:
       - "scripts/test-job-post-form-syntax.mjs"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-generate-job-pages.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
@@ -15,7 +27,7 @@ permissions:
   contents: read
 
 jobs:
-  duplicate-guard-tests:
+  seo-generator-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,6 +36,14 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Test SEO job page generation in an isolated environment
+        run: node scripts/test-generate-job-pages.mjs
+
+  duplicate-guard-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
       - name: Test Job Post frontend JavaScript syntax
         run: node scripts/test-job-post-form-syntax.mjs
       - name: Test unlimited distinct submissions and duplicate protection
