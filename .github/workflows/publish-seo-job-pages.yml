@@ -1,0 +1,78 @@
+name: Manually publish Free Job India SEO pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages-manual-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Generate static job pages and sitemap
+        env:
+          FJI_SITE_URL: ${{ vars.FJI_SITE_URL || 'https://anytasker1998-hue.github.io/free-job-india/' }}
+        run: node scripts/generate-job-pages.mjs
+      - name: Verify generated output
+        run: |
+          test -s jobs-sitemap.xml
+          test -n "$(find jobs -type f -name index.html -print -quit)"
+      - name: Stage public website files only
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish_dir="$RUNNER_TEMP/free-job-india-pages"
+          mkdir -p "$publish_dir"
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              .github/*|cloudflare/*|scripts/*|README.md) continue ;;
+            esac
+            mkdir -p "$publish_dir/$(dirname "$file")"
+            cp -a "$file" "$publish_dir/$file"
+          done < <(git ls-files -z)
+          mkdir -p "$publish_dir/jobs"
+          cp -a jobs/. "$publish_dir/jobs/"
+          cp -a jobs-sitemap.xml "$publish_dir/jobs-sitemap.xml"
+          test -s "$publish_dir/index.html"
+          test -d "$publish_dir/assets"
+          test -d "$publish_dir/data"
+          test -s "$publish_dir/robots.txt"
+          test -s "$publish_dir/sitemap.xml"
+          test -s "$publish_dir/jobs-sitemap.xml"
+          test -n "$(find "$publish_dir/jobs" -type f -name index.html -print -quit)"
+          test ! -e "$publish_dir/.github"
+          test ! -e "$publish_dir/cloudflare"
+          test ! -e "$publish_dir/scripts"
+          test ! -e "$publish_dir/README.md"
+          test ! -e "$publish_dir/.git"
+      - name: Upload public website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/free-job-india-pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
