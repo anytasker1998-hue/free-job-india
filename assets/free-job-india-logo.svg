@@ -1,42 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Free Job India tricolour logo">
-          <defs>
-            <linearGradient id="fjiGoldRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2B5"/><stop offset=".22" stop-color="#D9A441"/><stop offset=".48" stop-color="#FFF0A6"/><stop offset=".72" stop-color="#B77A1B"/><stop offset="1" stop-color="#FFE7A0"/></linearGradient>
-            <linearGradient id="fjiGoldFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#D6A64D"/><stop offset="1" stop-color="#8E5C16"/></linearGradient>
-            <linearGradient id="fjiSaffron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#E87519"/></linearGradient>
-            <linearGradient id="fjiFlagWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F2"/></linearGradient>
-            <linearGradient id="fjiFlagGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BE0A0"/><stop offset="1" stop-color="#087A38"/></linearGradient>
-            <clipPath id="fjiFlagClip"><circle cx="80" cy="80" r="49"/></clipPath>
-            <path id="fjiRingTextPath" d="M 19,77 A 61,61 0 1,1 141,77 A 61,61 0 1,1 19,77"/>
-            <filter id="fjiRoundShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <g filter="url(#fjiRoundShadow)">
-            <circle cx="80" cy="80" r="75" fill="#6E4712"/>
-            <circle cx="80" cy="77" r="73" fill="url(#fjiGoldRing)" stroke="#FFF4C8" stroke-width="1.5"/>
-            <circle cx="80" cy="77" r="65" fill="#102D50" stroke="#8C5D1A" stroke-width="2"/>
-            <circle cx="80" cy="77" r="60" fill="url(#fjiGoldFace)" opacity=".23"/>
-            <circle cx="80" cy="77" r="55" fill="#FFFDF7" stroke="#FBE7B1" stroke-width="1.5"/>
-            <g clip-path="url(#fjiFlagClip)">
-              <rect x="25" y="31" width="110" height="33" fill="url(#fjiSaffron)"/>
-              <rect x="25" y="64" width="110" height="33" fill="url(#fjiFlagWhite)"/>
-              <rect x="25" y="97" width="110" height="34" fill="url(#fjiFlagGreen)"/>
-              <g class="fji-flag-wave">
-                <path d="M18 43 Q43 34 67 43 T116 43 T164 43" fill="none" stroke="#FFF0D8" stroke-width="8" opacity=".25"/>
-                <path d="M18 76 Q43 67 67 76 T116 76 T164 76" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".42"/>
-                <path d="M18 109 Q43 100 67 109 T116 109 T164 109" fill="none" stroke="#D9FFE4" stroke-width="8" opacity=".3"/>
-              </g>
-              <circle cx="80" cy="80" r="15" fill="none" stroke="#17365D" stroke-width="2.3"/>
-              <circle cx="80" cy="80" r="3" fill="#17365D"/>
-              <g stroke="#17365D" stroke-width="1.1" opacity=".9">
-                <path d="M80 65V95 M65 80H95 M69.4 69.4L90.6 90.6 M90.6 69.4L69.4 90.6 M74.3 66L85.7 94 M66 74.3L94 85.7 M85.7 66L74.3 94 M94 74.3L66 85.7"/>
-              </g>
-              <circle cx="80" cy="80" r="24" fill="#102D50" stroke="url(#fjiGoldRing)" stroke-width="3"/>
-              <circle cx="80" cy="80" r="20" fill="none" stroke="#FFF2B5" stroke-width=".8" opacity=".9"/>
-              <text x="80" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="1000" letter-spacing=".3" fill="#FFF2B5" stroke="#8E5C16" stroke-width=".35" paint-order="stroke">SR</text>
-            </g>
-            <circle cx="80" cy="77" r="56" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
-            <text fill="#FFF6D5" font-family="Arial,sans-serif" font-size="8.2" font-weight="900" letter-spacing=".75">
-              <textPath href="#fjiRingTextPath" startOffset="50%" text-anchor="middle" textLength="350" lengthAdjust="spacingAndGlyphs">FREE JOB INDIA • FREE JOB INDIA •</textPath>
-            </text>
-            <circle cx="80" cy="77" r="72" fill="none" stroke="#FFF5CF" stroke-width="1" opacity=".8"/>
-          </g>
-        </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Free Job India logo</title><desc id="desc">Gold circular seal with Indian tricolour, laurel branches and SR initials.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6bd"/><stop offset=".22" stop-color="#d89b20"/><stop offset=".48" stop-color="#fff0a0"/><stop offset=".72" stop-color="#a86610"/><stop offset="1" stop-color="#ffe8a0"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173d82"/><stop offset="1" stop-color="#061b49"/></linearGradient>
+ <linearGradient id="saffron" x2="1" y2="1"><stop stop-color="#ffb044"/><stop offset="1" stop-color="#e94b00"/></linearGradient>
+ <linearGradient id="green" x2="1" y2="1"><stop stop-color="#22d45a"/><stop offset="1" stop-color="#006b2b"/></linearGradient>
+ <clipPath id="flag"><circle cx="256" cy="250" r="174"/></clipPath>
+ <path id="ring" d="M 60,256 A 196,196 0 1,1 452,256 A 196,196 0 1,1 60,256"/>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#shadow)">
+ <circle cx="256" cy="256" r="246" fill="#38200b"/><circle cx="256" cy="250" r="239" fill="url(#gold)" stroke="#fff4c5" stroke-width="6"/>
+ <circle cx="256" cy="250" r="216" fill="url(#navy)" stroke="#70450e" stroke-width="8"/>
+ <circle cx="256" cy="250" r="190" fill="#f9f3e6" stroke="url(#gold)" stroke-width="8"/>
+ <g clip-path="url(#flag)">
+  <path d="M70 72H442V192H70Z" fill="url(#saffron)"/><path d="M70 192H442V312H70Z" fill="#fff"/><path d="M70 312H442V432H70Z" fill="url(#green)"/>
+  <path d="M45 130Q145 90 245 130T445 130M45 250Q145 210 245 250T445 250M45 370Q145 330 245 370T445 370" fill="none" stroke="#fff" stroke-width="25" opacity=".17"/>
+  <circle cx="256" cy="250" r="47" fill="none" stroke="#17365d" stroke-width="7"/><circle cx="256" cy="250" r="8" fill="#17365d"/>
+  <g stroke="#17365d" stroke-width="3.5"><path d="M256 203V297M209 250H303M223 217L289 283M289 217L223 283M238 205L274 295M205 232L307 268M274 205L238 295M307 232L205 268"/></g>
+ </g>
+ <g fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"><path d="M125 337Q91 260 132 185Q151 148 185 131"/><path d="M387 337Q421 260 380 185Q361 148 327 131"/></g>
+ <g fill="#ffd76b" stroke="#9c6415" stroke-width="3">
+  <path d="M126 317q-38-8-43-42 35 5 43 42M112 274q-36-15-32-48 33 12 32 48M112 230q-27-24-13-53 28 20 13 53M135 190q-19-31 4-55 20 27-4 55M386 317q38-8 43-42-35 5-43 42M400 274q36-15 32-48-33 12-32 48M400 230q27-24 13-53-28 20-13 53M377 190q19-31-4-55-20 27 4 55"/>
+  <path d="M256 352l13 26 29 4-21 20 5 29-26-14-26 14 5-29-21-20 29-4z"/>
+ </g>
+ <circle cx="256" cy="250" r="91" fill="url(#navy)" stroke="url(#gold)" stroke-width="13"/><circle cx="256" cy="250" r="76" fill="none" stroke="#fff1a8" stroke-width="3"/>
+ <text x="256" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="73" font-weight="900" fill="#ffe58a" stroke="#8b5814" stroke-width="2" paint-order="stroke">SR</text>
+ <text fill="#fff8df" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="4"><textPath href="#ring" startOffset="50%" text-anchor="middle" textLength="1080" lengthAdjust="spacingAndGlyphs">FREE JOB INDIA • FREE JOB INDIA •</textPath></text>
+ <circle cx="256" cy="250" r="232" fill="none" stroke="#fff4c8" stroke-width="3"/>
+</g></svg>
