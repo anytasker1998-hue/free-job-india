@@ -149,6 +149,12 @@ function pageFor(id, job, duplicateOf = "") {
       "submit the form on or before 22 January 2027"
     );
   }
+  if (id === "-P8t-mb1VHdCUoETwLnw") {
+    detailsRaw = detailsRaw.replace(
+      /(Last Date for Online Application & Fee Payment:)(?:<\/strong>|&lt;\/strong&gt;)?\s*22-01-2027(?:\s*\(Note: Check official fee gateway timeline carefully; complete payment by 21\/22 January 2027\))?/g,
+      "Last Date for Online Fee Payment:</strong> 21-01-2027\nLast Date for Online Application Submission:</strong> 22-01-2027"
+    );
+  }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
       /Medium: English or Hindi/g,
