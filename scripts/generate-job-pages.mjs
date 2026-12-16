@@ -144,7 +144,7 @@ function pageFor(id, job, duplicateOf = "") {
     );
   }
   if (id === "-P8t-mb1VHdCUoETwLnw") {
-    detailsRaw = detailsRaw.replace(/&lt;\\/strong&gt;/g, "</strong>");
+    detailsRaw = detailsRaw.replace(/&lt;\/strong&gt;/g, "</strong>");
     detailsRaw = detailsRaw.replace(
       /(Last Date for Online Application & Fee Payment:)(?:<\/strong>|&lt;\/strong&gt;)?\s*22-01-2027(?:\s*\(Note: Check official fee gateway timeline carefully; complete payment by 21\/22 January 2027\))?/g,
       "Last Date for Online Fee Payment:</strong> 21-01-2027\nLast Date for Online Application Submission:</strong> 22-01-2027"
