@@ -324,9 +324,9 @@ for (const [id, job] of entries) {
 const currentJobIds = new Set(entries.map(([id]) => id));
 for (const item of await readdir("jobs", { withFileTypes: true })) {
   if (!item.isDirectory() || !/^[A-Za-z0-9_-]+$/.test(item.name) || currentJobIds.has(item.name)) continue;
-  const oldPage = path.join("jobs", item.name, "index.html");
   try {
-    await readdir(path.join("jobs", item.name));
+    const oldFiles = await readdir(path.join("jobs", item.name));
+    if (!oldFiles.includes("index.html")) continue;
     await rm(path.join("jobs", item.name), { recursive: true, force: true });
     console.log(`Removed obsolete generated page: ${item.name}`);
   } catch (error) {
