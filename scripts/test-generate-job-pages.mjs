@@ -93,8 +93,8 @@ const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: 
 const incomplete = await run({ incomplete1: incompleteJob });
 const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
 assert.ok(incompleteHtml, "incomplete canonical job may retain an informational page");
-assert.doesNotMatch(incompleteHtml, /application\\/ld\\+json/, "incomplete jobs must not emit JobPosting schema");
-assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\\/incomplete1\\//,
+assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//,
   "incomplete canonical informational pages remain discoverable in the sitemap");
 
 // Job-specific qualification corrections must not be hardcoded without
@@ -116,7 +116,7 @@ const vduHtml = vdu.files.get("jobs/" + vduId + "/index.html");
 assert.ok(vduHtml.includes("<strong>Any</strong>"), "job qualification must come from the approved record");
 assert.ok(vduHtml.includes("First Class in MCA/M.Sc"), "job details must not be replaced by an unverified hardcoded correction");
 assert.doesNotMatch(vduHtml, /55% marks in the concerned subject/, "unverified VDU corrections must not be injected");
-const vduSchemaMatch = vduHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+const vduSchemaMatch = vduHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 assert.ok(vduSchemaMatch, "valid active VDU page must retain JobPosting schema");
 const vduSchema = JSON.parse(vduSchemaMatch[1]);
 assert.equal(vduSchema.educationRequirements, "Any");
@@ -127,7 +127,7 @@ const expiredHtml = expired.files.get("jobs/expired1/index.html");
 assert.match(expiredHtml, /APPLICATION CLOSED/);
 assert.doesNotMatch(expiredHtml, /class="apply"/, "expired jobs must not show an apply button");
 assert.doesNotMatch(expiredHtml, /application\/ld\+json/, "expired jobs must not emit JobPosting schema");
-assert.match(expired.files.get("jobs-sitemap.xml"), /jobs\\/expired1\\//, "canonical expired archive pages must remain discoverable in sitemap");
+assert.match(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "canonical expired archive pages must remain discoverable in sitemap");
 
 const duplicate = await run({
   primary: { ...active, createdAt: now - 1000 },
@@ -177,7 +177,7 @@ const siteRoot = "https://anytasker1998-hue.github.io/free-job-india/";
 const homepageUrl = siteRoot;
 const odishaSitemapText = await readFile(resolve(root, "odisha-sitemap.xml"), "utf8");
 const mainPagesSitemapText = await readFile(resolve(root, "main-pages-sitemap.xml"), "utf8");
-const extractLocs = xml => [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(match => match[1]);
+const extractLocs = xml => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 const odishaLocs = extractLocs(odishaSitemapText);
 const mainPageLocs = extractLocs(mainPagesSitemapText);
 assert.ok(mainPageLocs.includes(homepageUrl), "homepage must remain in the main-pages sitemap");
@@ -193,7 +193,7 @@ const allSitemapUrls = new Map();
 for (const sitemapUrl of indexLocs) {
   assert.ok(sitemapUrl.startsWith(siteRoot), "child sitemap URL must use the canonical site base");
   const relativePath = sitemapUrl.slice(siteRoot.length);
-  assert.ok(/^[a-z0-9-]+-sitemap\\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
+  assert.ok(/^[a-z0-9-]+-sitemap\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
   const childXml = await readFile(resolve(root, relativePath), "utf8");
   assert.ok(childXml.startsWith('<?xml') && childXml.includes("<urlset") && childXml.includes("</urlset>"),
     `child sitemap ${relativePath} must be a valid URL-set document`);
