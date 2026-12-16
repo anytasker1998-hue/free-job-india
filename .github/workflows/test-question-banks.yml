@@ -11,7 +11,9 @@ on:
   push:
     paths:
       - "assets/js/question-banks.js"
+      - "assets/js/main.js"
       - "scripts/test-question-banks.mjs"
+      - "scripts/test-ct-question-balance.mjs"
       - ".github/workflows/test-question-banks.yml"
   workflow_dispatch:
 
