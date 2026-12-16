@@ -49,7 +49,7 @@ function getJobLastDate(job) {
   }
 
   const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
-  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\\s+(" + monthNames + ")\\.?[,]?\\s+(20\\d{2})\\b", "gi"))];
+  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\s+(" + monthNames + ")\.?[,]?\s+(20\\d{2})\\b", "gi"))];
   if (monthDates.length) {
     const [, day, monthName, year] = monthDates[monthDates.length - 1];
     const month = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(monthName.slice(0, 3).toLowerCase()) + 1;
@@ -151,13 +151,13 @@ function pageFor(id, job, duplicateOf = "") {
   }
   if (id === "-P8ssiMsKgcLaacchub4") {
     detailsRaw = detailsRaw.replace(
-      /Specific upper age limits, application fees \\(if any\\), and detailed selection stages are available in the general instructions section on the official BIADA recruitment portal\\./i,
+      /Specific upper age limits, application fees \(if any\), and detailed selection stages are available in the general instructions section on the official BIADA recruitment portal\./i,
       "Maximum Age: 45 years as on 30-11-2026. BIADA employees receive 5 years of age relaxation. Application Fee: ₹1,000 (online, non-refundable)."
     );
   }
   if (id === "-P8stFNwXtHauafKOl39") {
     detailsRaw = detailsRaw.replace(
-      /Unreserved \\/ General:\\s*35% \\(14 Posts\\)\\s*/i,
+      /Unreserved \/ General:\s*35% \(14 Posts\)\s*/i,
       "The official notice does not specify a separate Unreserved/General percentage. "
     );
   }
