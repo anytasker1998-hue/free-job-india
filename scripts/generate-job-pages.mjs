@@ -1,7 +1,15 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // If Firebase cannot be read, fail before changing the generated output.
 const CONTACT_EMAIL = "anytasker1998@gmail.com";
-const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const DEFAULT_SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const SITE = (() => {
+  const configured = process.env.FJI_SITE_URL || DEFAULT_SITE;
+  const parsed = new URL(configured);
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+    throw new Error("FJI_SITE_URL must be a valid HTTPS URL without embedded credentials.");
+  }
+  return parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
+})();
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
