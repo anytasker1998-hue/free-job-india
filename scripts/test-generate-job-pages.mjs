@@ -59,6 +59,16 @@ assert.equal(schema.directApply, undefined, "external apply links must not imply
 
 assert.ok(sitemap.includes("jobs/active1/"));
 
+// Incomplete canonical records may retain an informational archive page,
+// but must not emit JobPosting structured data.
+const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: "invalid", lastDate: "" };
+const incomplete = await run({ incomplete1: incompleteJob });
+const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
+assert.ok(incompleteHtml, "incomplete canonical job may retain an informational page");
+assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//,
+  "incomplete canonical informational pages remain discoverable in the sitemap");
+
 // VDU's 02.12.2026 corrigendum applies only to the MBA and Master of Computer
 // Science posts, so the aggregate listing must say post-wise criteria apply
 // rather than presenting the old generic "Any" qualification as authoritative.
