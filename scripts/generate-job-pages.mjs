@@ -114,6 +114,12 @@ function pageFor(id, job, duplicateOf = "") {
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
   let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  if (id === "-P8tjhYgFr4mSSV-tq5q") {
+    detailsRaw = detailsRaw.replace(
+      /engaging 120 Secondary Stage Resource Persons \(SRPs\) across all blocks of Kalahandi district\./,
+      "engaging 120 Secondary Stage Resource Persons (SRPs) across all blocks of Kalahandi district. IMPORTANT: These are block-wise SRP engagements for existing eligible Government Secondary School TGTs taking additional responsibility; the official notification states that no new permanent or temporary posts are created."
+    );
+  }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
       /Medium: English or Hindi/g,
