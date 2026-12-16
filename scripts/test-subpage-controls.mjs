@@ -8,6 +8,7 @@ for(const key of ["fji-theme","fji-language"])assert.ok(js.includes(key),`Missin
 assert.ok(css.includes("html.fji-dark body"),"Theme styles must activate from the head-applied root class");
 assert.ok(css.includes("html.fji-language-hi .fji-lang-en")&&css.includes("html.fji-language-en .fji-lang-hi"),"Language mode must hide the opposite language");
 assert.ok(js.includes("createTreeWalker")&&js.includes("fji-lang-hi")&&js.includes("fji-lang-en"),"Language toggle must split bilingual policy text into switchable language spans");
+assert.ok(!js.includes("code,pre,a,button,svg"),"Link labels must remain eligible for bilingual language wrapping");
 const segmentText=(value)=>value.match(/[\u0900-\u097F]+|[A-Za-z]+|[0-9]+|[^A-Za-z\u0900-\u097F0-9]+/gu)||[];
 const classify=(part)=>/[\u0900-\u097F]/u.test(part)?"hi":/[A-Za-z]/u.test(part)?"en":"shared";
 assert.deepEqual(segmentText("Free Job India / हमारे बारे में").map(classify),["en","shared","en","shared","en","shared","hi","shared","hi","shared","hi"],"Latin and Devanagari words must be separated while whitespace and punctuation remain shared");
