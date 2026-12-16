@@ -9,7 +9,7 @@ assert.ok(css.includes("html.fji-language-hi .fji-lang-en")&&css.includes("html.
 assert.ok(js.includes("createTreeWalker")&&js.includes("fji-lang-hi")&&js.includes("fji-lang-en"),"Language toggle must split bilingual policy text into switchable language spans");
 const hindiSegments="Free Job India / हमारे बारे में".match(/[\u0900-\u097F][\u0900-\u097F\s.,;:!?()]*|[^\u0900-\u097F]+/gu);
 assert.deepEqual(hindiSegments.map(part=>/[\u0900-\u097F]/u.test(part)?"hi":"en"),["en","hi"],"Language segmentation must identify Devanagari text as Hindi and Latin text as English");
-assert.ok(js.includes(String.raw\`span.className=/[\u0900-\u097F]/u.test(part)?'fji-lang-hi':'fji-lang-en';\`),"Runtime language span classification must use a real Devanagari Unicode range");
+assert.ok(js.includes("span.className=/[\\u0900-\\u097F]/u.test(part)?'fji-lang-hi':'fji-lang-en';","Runtime language span classification must use a real Devanagari Unicode range");
 assert.ok(js.includes("document.querySelector('main')")&&js.includes("node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT"),"Language toggle must also hide English-only paragraphs when Hindi is selected");
 assert.doesNotThrow(()=>new Function(js),"Shared subpage controls JavaScript must parse without syntax errors");
 assert.ok(js.includes("DOMContentLoaded")&&js.includes("aria-label"),"Language wrapping must initialize after policy content loads and expose an accessible toggle");
