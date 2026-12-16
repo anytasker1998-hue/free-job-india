@@ -1,6 +1,19 @@
 name: Policy Pages Validation
 
 on:
+  push:
+    branches:
+      - "draft/policy-pages-bilingual-2026-12-15"
+    paths:
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "index.html"
+      - "scripts/validate-policy-pages.py"
+      - ".github/workflows/policy-pages-validation.yml"
   pull_request:
     branches: [main]
     paths:
