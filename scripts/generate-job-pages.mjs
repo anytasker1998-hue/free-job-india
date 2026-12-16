@@ -58,8 +58,15 @@ function getJobLastDate(job) {
   return "";
 }
 
-function lastDate(job) {
-  return getJobLastDate(job);
+// These two deadlines were checked against the recruiting authorities' official notices.
+// Keep the generated pages and JobPosting validThrough values aligned even if an older
+// approved Firebase record still contains the superseded 31 December date.
+const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
+  ["-P8sFFz1s_VX2neho065", "2026-12-30"], // A&N Police ITI Trade Apprentices
+  ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"]  // ANIIMS Senior Resident / Demonstrator
+]);
+function lastDate(job, id = "") {
+  return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
 }
 function formatDetails(value) {
   let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
@@ -112,7 +119,7 @@ function pageFor(id, job, duplicateOf = "") {
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(job.applyUrl || job.apply);
-  const last = lastDate(job);
+  const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const expired = !!last && last < indiaToday;
@@ -241,7 +248,7 @@ for (const [id, job] of orderedEntries) {
     clean(job.title).toLowerCase(),
     clean(job.org).toLowerCase(),
     clean(job.location).toLowerCase(),
-    lastDate(job),
+    lastDate(job, id),
     safeApply(job.applyUrl || job.apply)
   ];
   if (!parts[0] || !parts[1] || !parts[2]) continue;
