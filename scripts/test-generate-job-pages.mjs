@@ -121,7 +121,7 @@ const siteRoot = "https://anytasker1998-hue.github.io/free-job-india/";
 const homepageUrl = siteRoot;
 const odishaSitemapText = await readFile(resolve(root, "odisha-sitemap.xml"), "utf8");
 const mainPagesSitemapText = await readFile(resolve(root, "main-pages-sitemap.xml"), "utf8");
-const extractLocs = (xml) => [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map((match) => match[1]);
+const extractLocs = (xml) => [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 const odishaLocs = extractLocs(odishaSitemapText);
 const mainPageLocs = extractLocs(mainPagesSitemapText);
 assert.ok(mainPageLocs.includes(homepageUrl), "homepage must remain in the main-pages sitemap");
