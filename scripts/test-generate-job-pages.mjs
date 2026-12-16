@@ -126,6 +126,16 @@ assert.match(duplicateHtml, /noindex,follow/);
 assert.match(duplicateHtml, /canonical/);
 assert.doesNotMatch(duplicate.files.get("jobs-sitemap.xml"), /jobs\/duplicate\//, "duplicate pages must be excluded from sitemap");
 
+// Incomplete canonical records may retain an informational archive page,
+ // but must not emit JobPosting structured data.
+const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: "invalid", lastDate: "" };
+const incomplete = await run({ incomplete1: incompleteJob });
+const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
+assert.ok(incompleteHtml, "incomplete canonical job may retain an informational page");
+assert.doesNotMatch(incompleteHtml, /application\\/ld\\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\\/incomplete1\\//,
+  "incomplete canonical informational pages remain discoverable in the sitemap");
+
 const unsafe = await run({ unsafe1: { ...active, apply: "data:text/html,hello" } });
 assert.doesNotMatch(unsafe.files.get("jobs/unsafe1/index.html"), /class="apply"/, "unsafe legacy apply URLs must not become links");
 
