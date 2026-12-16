@@ -7,6 +7,7 @@ for(const key of ["fji-theme","fji-language"])assert.ok(js.includes(key),`Missin
 assert.ok(css.includes("html.fji-dark body"),"Theme styles must activate from the head-applied root class");
 assert.ok(css.includes("html.fji-language-hi .fji-lang-en")&&css.includes("html.fji-language-en .fji-lang-hi"),"Language mode must hide the opposite language");
 assert.ok(js.includes("createTreeWalker")&&js.includes("fji-lang-hi")&&js.includes("fji-lang-en"),"Language toggle must split bilingual policy text into switchable language spans");
+assert.doesNotThrow(()=>new Function(js),"Shared subpage controls JavaScript must parse without syntax errors");
 assert.ok(js.includes("DOMContentLoaded")&&js.includes("aria-label"),"Language wrapping must initialize after policy content loads and expose an accessible toggle");
 assert.ok(generator.includes("assets/css/subpage-controls.css")&&generator.includes("assets/js/subpage-controls.js"),"Job generator includes shared assets");
 assert.ok(generator.includes("data-fji-theme-toggle")&&generator.includes("data-fji-language-toggle"),"Generated job header contains both controls");
