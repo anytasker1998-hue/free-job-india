@@ -11,7 +11,7 @@ const SITE = (() => {
   return parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
 })();
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const response = await fetch(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
@@ -318,6 +318,22 @@ for (const [id, job] of entries) {
     : (timestampIso(job.updatedAt) || timestampIso(job.createdAt)).slice(0,10) || indiaToday;
   if (!page.expired && !duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
+// Remove only obsolete generated job-page directories. Expired jobs remain in
+// approvedJobs and are still generated above as archive pages. Non-ID folders
+// and files outside jobs/ are never touched.
+const currentJobIds = new Set(entries.map(([id]) => id));
+for (const item of await readdir("jobs", { withFileTypes: true })) {
+  if (!item.isDirectory() || !/^[A-Za-z0-9_-]+$/.test(item.name) || currentJobIds.has(item.name)) continue;
+  const oldPage = path.join("jobs", item.name, "index.html");
+  try {
+    await readdir(path.join("jobs", item.name));
+    await rm(path.join("jobs", item.name), { recursive: true, force: true });
+    console.log(`Removed obsolete generated page: ${item.name}`);
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
+}
+
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
