@@ -1,0 +1,27 @@
+name: Subpage theme and language controls
+on:
+  pull_request:
+    paths:
+      - "assets/css/subpage-controls.css"
+      - "assets/js/subpage-controls.js"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-subpage-controls.mjs"
+      - "about.html"
+      - "contact.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "disclaimer.html"
+      - "cookies.html"
+      - ".github/workflows/test-subpage-controls.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node scripts/test-subpage-controls.mjs
