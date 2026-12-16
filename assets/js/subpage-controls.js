@@ -26,7 +26,7 @@
       var fragment=document.createDocumentFragment();
       parts.forEach(function(part){
         var span=document.createElement('span');
-        span.className=/[\u0900-\u097F]/u.test(part)?'fji-lang-hi':'fji-lang-en';
+        span.className=/[\\u0900-\\u097F]/u.test(part)?'fji-lang-hi':/[A-Za-z]/u.test(part)?'fji-lang-en':'fji-lang-shared';
         span.textContent=part;
         fragment.appendChild(span);
       });
