@@ -160,6 +160,10 @@ function pageFor(id, job, duplicateOf = "") {
   }
   if (id === "-P8stFNwXtHauafKOl39") {
     detailsRaw = detailsRaw.replace(
+      /As per Bihar Social Welfare Department guidelines, the empanelment panel will include representation from the following categories with 40% mandatory reservation for women across all groups\./i,
+      "The official notice specifies the following representation categories, with 40% mandatory reservation for women across all groups."
+    );
+    detailsRaw = detailsRaw.replace(
       /Unreserved \/ General:\s*35% \(14 Posts\)\s*/i,
       "The official notice does not specify a separate Unreserved/General percentage. "
     );
