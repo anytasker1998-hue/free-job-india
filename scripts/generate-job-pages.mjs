@@ -394,5 +394,5 @@ await writeFile("latest-jobs.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
   hasOlderJobsPage: entries.length > 20,
   jobs: latestJobs
-}) + "\\n", "utf8");
+}) + "\n", "utf8");
 console.log(`Generated ${entries.length} job pages; ${urls.length} canonical job URLs added to sitemap; ${duplicateOfById.size} duplicate pages set to noindex.`);
