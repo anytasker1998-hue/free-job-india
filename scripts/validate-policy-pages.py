@@ -101,7 +101,7 @@ else:
     parser = PageParser()
     parser.feed(raw)
     for name in PAGES:
-        if not re.search(r'href=["\\'](?:https://anytasker1998-hue\\.github\\.io/free-job-india/)?' + re.escape(name) + r'["\\']', raw):
+        if not any(urlparse(urljoin(BASE, link)).path.endswith("/" + name) for link in parser.links):
             fail("index.html", f"missing footer link to {name}")
     check_file_links("index.html", parser.links)
 
