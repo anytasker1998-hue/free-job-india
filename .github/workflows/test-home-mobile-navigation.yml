@@ -1,0 +1,19 @@
+name: Homepage mobile navigation
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "scripts/test-home-mobile-navigation.mjs"
+      - ".github/workflows/test-home-mobile-navigation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - run: node scripts/test-home-mobile-navigation.mjs
