@@ -59,6 +59,12 @@ assert.match(customDomain.files.get("jobs/active1/index.html"), /<link rel="cano
   "configured custom HTTPS site URL must be used for canonical job URLs");
 assert.match(customDomain.files.get("jobs-sitemap.xml"), /https:\/\/freejobindia\.online\/jobs\/active1\//,
   "configured custom HTTPS site URL must be used in the job sitemap");
+for (const invalidSiteUrl of ["http://freejobindia.online", "https://user:pass@freejobindia.online", "https://freejobindia.online/?preview=1", "https://freejobindia.online/#section"]) {
+  await assert.rejects(
+    run({ active1: active }, undefined, invalidSiteUrl),
+    /FJI_SITE_URL must be a valid HTTPS URL without embedded credentials/
+  );
+}
 const sitemap = result.files.get("jobs-sitemap.xml");
 assert.ok(html, "active job page must be generated");
 assert.match(html, /Test Recruitment &lt;script&gt;/, "HTML must escape untrusted job titles");
