@@ -149,6 +149,18 @@ function pageFor(id, job, duplicateOf = "") {
       "Last Date for Online Fee Payment: 21-01-2027\nLast Date for Online Application Submission: 22-01-2027"
     );
   }
+  if (id === "-P8ssiMsKgcLaacchub4") {
+    detailsRaw = detailsRaw.replace(
+      /Specific upper age limits, application fees \\(if any\\), and detailed selection stages are available in the general instructions section on the official BIADA recruitment portal\\./i,
+      "Maximum Age: 45 years as on 30-11-2026. BIADA employees receive 5 years of age relaxation. Application Fee: ₹1,000 (online, non-refundable)."
+    );
+  }
+  if (id === "-P8stFNwXtHauafKOl39") {
+    detailsRaw = detailsRaw.replace(
+      /Unreserved \\/ General:\\s*35% \\(14 Posts\\)\\s*/i,
+      "The official notice does not specify a separate Unreserved/General percentage. "
+    );
+  }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
       /Medium: English or Hindi/g,
