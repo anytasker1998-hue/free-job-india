@@ -1,15 +1,11 @@
 name: Manually publish Free Job India SEO pages
-
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: github-pages-manual-publish
   cancel-in-progress: false
-
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
@@ -57,11 +53,16 @@ jobs:
           test ! -e "$publish_dir/scripts"
           test ! -e "$publish_dir/README.md"
           test ! -e "$publish_dir/.git"
+      - name: Rewrite all sitemap and robots URLs for the configured site
+        env:
+          FJI_SITE_URL: ${{ vars.FJI_SITE_URL || 'https://anytasker1998-hue.github.io/free-job-india/' }}
+        run: node scripts/rewrite-sitemap-site-url.mjs "$RUNNER_TEMP/free-job-india-pages"
+      - name: Test custom-domain sitemap rewriting
+        run: node scripts/test-rewrite-sitemap-site-url.mjs
       - name: Upload public website artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/free-job-india-pages
-
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
