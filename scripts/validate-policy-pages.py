@@ -84,9 +84,9 @@ for name in PAGES:
     expected = BASE + name
     if parser.canonical != expected:
         fail(name, f"canonical must be {expected}")
-    if not re.search(r"[\\u0900-\\u097F]", raw):
+    if not any("\u0900" <= char <= "\u097F" for char in raw):
         fail(name, "Hindi/Devanagari content not detected")
-    if re.search(r"TODO|TBD|REPLACE_ME|\\[OWNER\\]", raw, re.I):
+    if re.search(r"TODO|TBD|REPLACE_ME|\[OWNER\]", raw, re.I):
         fail(name, "placeholder text detected")
     duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
     if duplicates:
