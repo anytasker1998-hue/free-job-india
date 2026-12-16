@@ -1,4 +1,5 @@
 name: Cloudflare Duplicate Guard Tests
+# Includes isolated SEO generator regressions, including incomplete canonical job records.
 
 on:
   pull_request:
