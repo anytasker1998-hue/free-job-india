@@ -49,7 +49,7 @@ function getJobLastDate(job) {
   }
 
   const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
-  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\\s+(" + monthNames + ")\\.?[,]?\\s+(20\\d{2})\\b", "gi"))];
+  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\s+(" + monthNames + ")\.?[,]?\s+(20\\d{2})\\b", "gi"))];
   if (monthDates.length) {
     const [, day, monthName, year] = monthDates[monthDates.length - 1];
     const month = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(monthName.slice(0, 3).toLowerCase()) + 1;
@@ -147,6 +147,18 @@ function pageFor(id, job, duplicateOf = "") {
     detailsRaw = detailsRaw.replace(
       /(Last Date for Online Application & Fee Payment:)(?:<\/strong>|&lt;\/strong&gt;)?\s*22-01-2027(?:\s*\(Note: Check official fee gateway timeline carefully; complete payment by 21\/22 January 2027\))?/g,
       "Last Date for Online Fee Payment: 21-01-2027\nLast Date for Online Application Submission: 22-01-2027"
+    );
+  }
+  if (id === "-P8ssiMsKgcLaacchub4") {
+    detailsRaw = detailsRaw.replace(
+      /Specific upper age limits, application fees \(if any\), and detailed selection stages are available in the general instructions section on the official BIADA recruitment portal\./i,
+      "Maximum Age: 45 years as on 30-11-2026. BIADA employees receive 5 years of age relaxation. Application Fee: ₹1,000 (online, non-refundable)."
+    );
+  }
+  if (id === "-P8stFNwXtHauafKOl39") {
+    detailsRaw = detailsRaw.replace(
+      /Unreserved \/ General:\s*35% \(14 Posts\)\s*/i,
+      "The official notice does not specify a separate Unreserved/General percentage. "
     );
   }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
