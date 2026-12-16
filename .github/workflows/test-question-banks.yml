@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - "assets/js/question-banks.js"
+      - "assets/js/main.js"
       - "scripts/test-question-banks.mjs"
+      - "scripts/test-ct-question-balance.mjs"
       - ".github/workflows/test-question-banks.yml"
   push:
     paths:
@@ -28,3 +30,5 @@ jobs:
           node-version: "24"
       - name: Validate question bank structure and exact duplicates
         run: node scripts/test-question-banks.mjs
+      - name: Validate CT subject balance and mock pattern
+        run: node scripts/test-ct-question-balance.mjs
