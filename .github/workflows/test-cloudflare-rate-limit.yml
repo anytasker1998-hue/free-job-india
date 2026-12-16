@@ -10,6 +10,9 @@ on:
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - "scripts/generate-job-pages.mjs"
       - "scripts/test-generate-job-pages.mjs"
+      - "sitemap.xml"
+      - "*-sitemap.xml"
+      - "main-pages-sitemap.xml"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   push:
     paths:
@@ -20,6 +23,9 @@ on:
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - "scripts/generate-job-pages.mjs"
       - "scripts/test-generate-job-pages.mjs"
+      - "sitemap.xml"
+      - "*-sitemap.xml"
+      - "main-pages-sitemap.xml"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
