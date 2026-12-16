@@ -110,7 +110,10 @@ function safeApply(value) {
 }
 function pageFor(id, job, duplicateOf = "") {
   const overrides = OFFICIAL_JOB_OVERRIDES.get(id) || {};
-  const title = clean(overrides.title || job.title) || "Job Details";
+  let title = clean(overrides.title || job.title) || "Job Details";
+  if (id === "-P8t12cCyUCmvtOJLX0f") {
+    title = title.replace(/Assistant\\s*\\/\\s*Associate Professor/gi, "Associate Professor");
+  }
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
   let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
@@ -119,6 +122,14 @@ function pageFor(id, job, duplicateOf = "") {
       /engaging 120 Secondary Stage Resource Persons \(SRPs\) across all blocks of Kalahandi district\./,
       "engaging 120 Secondary Stage Resource Persons (SRPs) across all blocks of Kalahandi district. IMPORTANT: These are block-wise SRP engagements for existing eligible Government Secondary School TGTs taking additional responsibility; the official notification states that no new permanent or temporary posts are created."
     );
+  }
+  if (id === "-P8t12cCyUCmvtOJLX0f") {
+    title = title.replace(/Assistant\\s*\\/\\s*Associate Professor/gi, "Associate Professor");
+    detailsRaw = detailsRaw
+      .replace(/Assistant \/ Associate Professor/gi, "Associate Professor")
+      .replace(/Last Date to Apply:<\\/strong> 21-01-2027 \(Check official portal for final registration\/fee window\)/g, "Last Date to Apply:</strong> 22-01-2027 (online application deadline; fee payment deadline is 21-01-2027)")
+      .replace(/Last Date for Online Application Submission:<\\/strong> 21-01-2027/g, "Last Date for Online Application Submission:</strong> 22-01-2027")
+      .replace(/SUBJECT-WISE & CATEGORY-WISE VACANCY BREAKDOWN[\\s\\S]*?(?=IMPORTANT DATES)/, "SUBJECT-WISE VACANCY BREAKDOWN\\n1. Physics: 05 Posts (UR: 02, SC: 01, EBC: 01, EWS: 01)\\n2. Chemistry: 04 Posts (UR: 01, SC: 01, EBC: 01, BC: 01)\\n3. Mathematics: 03 Posts (UR: 01, SC: 01, EBC: 01)\\nTotal: 12 Posts. Reservation benefits are subject to Bihar domicile requirements. The official subject-wise rows are shown; the printed grand-total UR cell in the notice is inconsistent with those rows.");
   }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
