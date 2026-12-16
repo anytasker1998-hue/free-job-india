@@ -5,7 +5,7 @@ const DEFAULT_SITE = "https://anytasker1998-hue.github.io/free-job-india/";
 const SITE = (() => {
   const configured = process.env.FJI_SITE_URL || DEFAULT_SITE;
   const parsed = new URL(configured);
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new Error("FJI_SITE_URL must be a valid HTTPS URL without embedded credentials.");
   }
   return parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
