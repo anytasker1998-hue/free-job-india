@@ -37,7 +37,7 @@ jobs:
           mkdir -p "$publish_dir"
           while IFS= read -r -d '' file; do
             case "$file" in
-              .github/*|cloudflare/*|scripts/*|README.md) continue ;;
+              .github/*|cloudflare/*|scripts/*|jobs/*|jobs-sitemap.xml|README.md) continue ;;
             esac
             mkdir -p "$publish_dir/$(dirname "$file")"
             cp -a "$file" "$publish_dir/$file"
