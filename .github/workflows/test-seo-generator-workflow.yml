@@ -1,0 +1,25 @@
+name: SEO Generator Workflow Safety Tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/generate-job-pages.yml"
+      - ".github/workflows/test-seo-generator-workflow.yml"
+      - "scripts/test-seo-generator-workflow.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Verify SEO generator workflow is artifact-only
+        run: node scripts/test-seo-generator-workflow.mjs
