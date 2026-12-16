@@ -211,6 +211,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .job-detail-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
 .job-permalink{font-size:13px;color:var(--navy);font-weight:700;margin-left:8px}
 .theme-dark .job-detail-header{background:#202a36;border-color:#46505e}
+.theme-dark .job-detail-header h1,.theme-dark .job-detail-kicker,.theme-dark .job-detail-org,.theme-dark .job-detail-location,.theme-dark .job-detail-footer,.theme-dark .job-detail-footer a{color:#e7edf5}
+.theme-dark .job-description-section,.theme-dark .job-description-section h2,.theme-dark .job-description-section .details,.theme-dark .job-description-section .formatted-details,.theme-dark .job-description-section p,.theme-dark .job-description-section li{background:transparent;color:#e7edf5}
 .theme-dark .job-detail-org,.theme-dark .job-detail-location,.theme-dark .job-overview-item strong{color:#e7edf5}
 .theme-dark .job-overview-item{background:#252c36;border-color:#46505e}
 .theme-dark .job-detail-applybar{background:#1b3326;border-color:#315d42}
@@ -1563,7 +1565,8 @@ async function openRequestedJob(data){
  if(!id)return false;
  $('jobDetailPage').classList.remove('hidden');
  document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.add('hidden'));
- if((data||{})[id]){showJobDetail(id,data[id]);return true;}
+ const cachedJob=(data||{})[id]||livePageItems.find(([jobId])=>jobId===id)?.[1]||fullJobsCache?.[id];
+ if(cachedJob){showJobDetail(id,cachedJob);return true;}
  $('jobDetailContent').textContent='Job details लोड हो रहे हैं...';
  try{const snap=await get(ref(db,'approvedJobs/'+id));showJobDetail(id,snap.val());}catch(err){showJobDetail(id,null);}
  return true;
