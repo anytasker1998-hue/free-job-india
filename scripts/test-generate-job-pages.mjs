@@ -25,7 +25,8 @@ async function run(jobs, response = { ok: true, status: 200 }, siteUrl = "", exi
   const removed = [];
   const fakeReaddir = async dir => dir === "jobs"
     ? existingJobDirs.map(name => ({ name, isDirectory: () => true }))
-    : (dir === "jobs/not-generated" ? ["README.md"] : ["index.html"]);
+    : (dir === "jobs/not-generated" ? ["README.md"]
+      : dir === "jobs/mixed-generated" ? ["index.html", "README.md"] : ["index.html"]);
   const fakeRm = async dir => removed.push(dir);
   const fakeWriteFile = async (file, content) => files.set(file, String(content));
   const fakePath = { join: (...parts) => parts.join("/") };
@@ -71,8 +72,9 @@ for (const invalidSiteUrl of ["http://freejobindia.online", "https://user:pass@f
   );
 }
 const sitemap = result.files.get("jobs-sitemap.xml");
-const cleanup = await run({ active1: active }, undefined, "", ["staleJob1", "not-generated"]);
-assert.deepEqual(cleanup.removed, ["jobs/staleJob1"], "only obsolete generated job pages should be cleaned");
+const cleanup = await run({ active1: active }, undefined, "", ["staleJob1", "not-generated", "mixed-generated"]);
+assert.deepEqual(cleanup.removed, ["jobs/staleJob1"],
+  "only obsolete generated job folders containing index.html alone should be cleaned");
 assert.ok(html, "active job page must be generated");
 assert.match(html, /Test Recruitment &lt;script&gt;/, "HTML must escape untrusted job titles");
 assert.match(html, /https:\/\/example\.gov\.in\/apply/, "legacy apply field must be used when applyUrl is unsafe");
