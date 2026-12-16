@@ -308,7 +308,7 @@ for (const [id, job] of entries) {
   const lastmod = page.expired
     ? indiaToday
     : (timestampIso(job.updatedAt) || timestampIso(job.createdAt)).slice(0,10) || indiaToday;
-  if (!page.expired && !duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
+  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
