@@ -10,6 +10,12 @@ on:
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - "scripts/generate-job-pages.mjs"
       - "scripts/test-generate-job-pages.mjs"
+      - "scripts/rewrite-sitemap-site-url.mjs"
+      - "scripts/test-rewrite-sitemap-site-url.mjs"
+      - ".github/workflows/publish-seo-job-pages.yml"
+      - "scripts/rewrite-sitemap-site-url.mjs"
+      - "scripts/test-rewrite-sitemap-site-url.mjs"
+      - ".github/workflows/publish-seo-job-pages.yml"
       - "sitemap.xml"
       - "*-sitemap.xml"
       - "main-pages-sitemap.xml"
@@ -33,6 +39,18 @@ permissions:
   contents: read
 
 jobs:
+  custom-domain-sitemap-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Test custom-domain sitemap and robots rewriting
+        run: node scripts/test-rewrite-sitemap-site-url.mjs
+
   seo-generator-tests:
     runs-on: ubuntu-latest
     steps:
