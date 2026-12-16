@@ -28,3 +28,8 @@ assert.doesNotMatch(workflow, /actions\/deploy-pages@/,
 console.log("PASS: SEO generation workflow is read-only and artifact-only");
 console.log("PASS: generated pages are retained as a review artifact");
 console.log("PASS: workflow cannot commit, push or deploy website files");
+
+assert.match(workflow, /workflow_dispatch:/,
+  "manual generation trigger must remain available");
+assert.match(workflow, /push:\s*\n\s+paths:/,
+  "relevant source changes must trigger generation");
