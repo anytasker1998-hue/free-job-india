@@ -18,7 +18,7 @@ if (!pattern || Number(pattern[1]) !== 90 || Number(pattern[2]) !== 90 ||
   throw new Error("CT mock pattern must remain 90 questions, 90 minutes, +1 correct and -0.25 incorrect.");
 }
 
-const sectionConfig = appSource.match(/const sections=\\[([^\\]]+)\\];[\\s\\S]*?const weights=\\[([^\\]]+)\\],totalWeight=/);
+const sectionConfig = appSource.match(/const sections=\[([^\]]+)\];[\s\S]*?const weights=\[([^\]]+)\],totalWeight=/);
 if (!sectionConfig) throw new Error("CT full-mock section weights are missing.");
 const sections = [...sectionConfig[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
 const weights = sectionConfig[2].split(",").map(value => Number(value.trim()));
@@ -34,10 +34,10 @@ if (!appSource.includes('<option value="ega">')) {
 }
 
 const classifiers = [
-  ["odia", /[\\u0B00-\\u0B7F]|odia word|odia language/],
+  ["odia", /[\u0B00-\u0B7F]|odia word|odia language/],
   ["english", /synonym|antonym|vocabulary|rapid|grammar|reported speech|past tense|plural|punctuat|phoneme|sound unit|conjunction|preposition|subject and a verb|part of speech|adjective|passive voice|correctly spelt|fill in the blank|closest in meaning|word is called|english language|article|comparative form|grammatically correct/],
   ["ega", /right to education act|national curriculum framework|first president of india|capital of odisha|constitutional body conducts elections|election commission|national anthem|national song|national animal|national bird|national flower|parliament|lok sabha|rajya sabha|prime minister|general information|education commission|educational commission|ncte|ncert|scert|nep 2020|mid day meal|samagra shiksha/],
-  ["math", /percent|\\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\\d+\\/\\d+|cost of|speed|arithmetic mean|fraction|exponent|equation|angle measuring|square root|notebooks cost|how long is the class|\\d+ cm|₹|multiplied|multiply|solve:|calculate|product of|sum of/],
+  ["math", /percent|\d+%|hcf|lcm|ratio|average|simple interest|perimeter|area of|\d+\/\d+|cost of|speed|arithmetic mean|fraction|exponent|equation|angle measuring|square root|notebooks cost|how long is the class|\d+ cm|₹|multiplied|multiply|solve:|calculate|product of|sum of/],
   ["pedagogy", /child|teacher|classroom|piaget|vygotsky|erikson|learning|assessment|inclusive|pedagog|curriculum|bloom|motivation|dyslexia|learner|education|rte act|constructiv|development|facilitator|teaching|student|multiple intelligences|metacognition|moral development|psychosocial|zone of proximal|child.centred|lesson objective/],
   ["evs", /plant|photosynthesis|gas|heart|blood|vitamin|kidney|gravity|renewable|solar|water from soil|environment|science|force|energy|animal|bird|river|lake|dam|national park|temple|planet|earth|hemisphere|boiling point|cell|water vapour|mineral|steel city|district|state animal|state bird|flower|highest peak|tropic of cancer|structural and functional unit of life|sense organ/],
   ["social", /odisha|kalinga|constitution|independence|province|india|war|assembly|utkal|paika|bali jatra|konark|similipal|chilika|hirakud|lingaraj|tara tarini|president|governor|movement|freedom|capital of|first war|legislative|adikabi|chha mana|udayagiri|khandagiri/]
