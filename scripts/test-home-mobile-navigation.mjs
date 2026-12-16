@@ -20,4 +20,13 @@ assert.ok(html.includes("@media(max-width:600px){.fji-category-nav{display:grid;
   "category links should reflow into a two-column mobile grid");
 assert.ok(html.includes("@media(max-width:600px){.fji-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"),
   "qualification links should reflow into a three-column mobile grid");
-console.log("PASS: homepage navigation landmarks, mobile grids and 44px touch targets");
+const footerStart = html.indexOf('<footer class="site-footer">');
+assert.ok(footerStart >= 0, "homepage must retain its site footer");
+const footer = html.slice(footerStart);
+assert.doesNotMatch(html, /data-info-page|id="infoPages"/,
+  "legacy hidden in-page policy views and handlers must remain removed");
+for (const page of ["about.html", "contact.html", "privacy-policy.html", "disclaimer.html", "terms.html", "cookies.html"]) {
+  assert.ok(footer.includes('href="' + page + '"'), "footer must link to standalone " + page);
+  await readFile(page, "utf8");
+}
+console.log("PASS: homepage navigation, policy footer links, and standalone policy files");
