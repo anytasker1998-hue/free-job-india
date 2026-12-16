@@ -32,5 +32,7 @@ jobs:
           node-version: "24"
       - name: Validate question bank structure and exact duplicates
         run: node scripts/test-question-banks.mjs
+      - name: Check main application JavaScript syntax
+        run: node --check assets/js/main.js
       - name: Validate CT subject balance and mock pattern
         run: node scripts/test-ct-question-balance.mjs
