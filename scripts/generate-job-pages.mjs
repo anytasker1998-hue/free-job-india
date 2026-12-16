@@ -69,6 +69,9 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
     title: "RITES Group General Manager / General Manager (Civil) Deputation 2026 – Gurugram / All India",
     location: "Gurugram, Haryana (posting may be anywhere in India or abroad)"
+  }],
+  ["-P8t1VcaAiJwcL1lITOx", {
+    title: "BPSC Assistant Government Questioned Document Examiner Recruitment 2026-27 – Apply Online for 06 Posts"
   }]
 ]);
 function lastDate(job, id = "") {
@@ -160,6 +163,13 @@ function pageFor(id, job, duplicateOf = "") {
       /Unreserved \/ General:\s*35% \(14 Posts\)\s*/i,
       "The official notice does not specify a separate Unreserved/General percentage. "
     );
+  }
+  if (id === "-P8t1VcaAiJwcL1lITOx") {
+    detailsRaw = detailsRaw
+      .replace(/Assistant State Architectural Auditor/gi, "Assistant Government Questioned Document Examiner (Sandigdha Lekhya Parikshak)")
+      .replace(/Postgraduate qualification in relevant subjects may also apply where applicable per notification\.?/i, "")
+      .replace(/₹100\/- \(General \/ Applicable candidates; check official notification for category-specific fee and gateway charges\)\./i,
+        "₹100/- examination fee per candidate, plus applicable bank charges. Additional ₹200/- biometric fee applies if Aadhaar number is not entered as identity proof.");
   }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
