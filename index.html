@@ -17,6 +17,18 @@
 <meta name="twitter:description" id="twitterDescription" content="Government and private job notifications, admit cards, results and employment updates.">
 <link rel="canonical" id="canonicalUrl" href="https://anytasker1998-hue.github.io/free-job-india/">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<script>
+/* Load the generated public job snapshot in parallel with Firebase startup. */
+window.__fjiStaticJobsBootstrap = null;
+fetch(new URL('latest-jobs.json', document.baseURI).href)
+ .then(response => response.ok ? response.json() : null)
+ .then(data => {
+  if (!data || !Array.isArray(data.jobs)) return;
+  window.__fjiStaticJobsBootstrap = data;
+  window.dispatchEvent(new Event('fji-static-jobs-ready'));
+ })
+ .catch(() => {});
+</script>
 <link rel="preconnect" href="https://free-job-india-e8971-default-rtdb.firebaseio.com">
 <link rel="dns-prefetch" href="https://free-job-india-e8971.firebaseapp.com">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317365d'/%3E%3Ccircle cx='32' cy='32' r='25' fill='white'/%3E%3Cpath d='M8 22a26 26 0 0 1 48 0H8' fill='%23ff9933'/%3E%3Cpath d='M8 42a26 26 0 0 0 48 0H8' fill='%23138808'/%3E%3Ctext x='32' y='37' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2317365d'%3ESR%3C/text%3E%3C/svg%3E">
@@ -1565,7 +1577,7 @@ async function openRequestedJob(data){
  if(!id)return false;
  $('jobDetailPage').classList.remove('hidden');
  document.querySelectorAll('#homePage .home-hero,#homePage > .panel').forEach(el=>el.classList.add('hidden'));
- const cachedJob=(data||{})[id]||livePageItems.find(([jobId])=>jobId===id)?.[1]||fullJobsCache?.[id];
+ const cachedJob=(data||{})[id]||livePageItems.find(([jobId])=>jobId===id)?.[1]||window.__fjiStaticJobsCache?.[id]||fullJobsCache?.[id];
  if(cachedJob){showJobDetail(id,cachedJob);return true;}
  $('jobDetailContent').textContent='Job details लोड हो रहे हैं...';
  try{const snap=await get(ref(db,'approvedJobs/'+id));showJobDetail(id,snap.val());}catch(err){showJobDetail(id,null);}
@@ -1943,7 +1955,33 @@ $('postForm').addEventListener('submit',async e=>{
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
  finally{window.fjiResetTurnstile?.();if(submitButton)submitButton.disabled=false;}
 });
-onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{fullJobsCache=null;const id=new URLSearchParams(location.search).get('job');if(id){openRequestedJob({});return;}if(liveMode==='paged'&&livePageNumber===1){const entries=snapshotEntries(snap).reverse();hasOlderJobsPage=entries.length>JOBS_PER_PAGE;livePageItems=entries.slice(0,JOBS_PER_PAGE);renderPagedJobs(livePageItems);}},err=>$('liveJobs').textContent='Jobs load error: '+err.message);
+function applyStaticLatestJobs(payload){
+ const rows=Array.isArray(payload?.jobs)?payload.jobs:[];
+ const cache=Object.fromEntries(rows.filter(x=>x&&typeof x.id==='string'&&x.job&&typeof x.job==='object').map(x=>[x.id,x.job]));
+ window.__fjiStaticJobsCache=cache;
+ const id=new URLSearchParams(location.search).get('job');
+ if(id){openRequestedJob(cache);return;}
+ if(liveMode==='paged'&&!livePageItems.length&&rows.length){
+  livePageItems=rows.slice(0,JOBS_PER_PAGE).map(x=>[x.id,x.job]);
+  hasOlderJobsPage=!!payload.hasOlderJobsPage||rows.length>JOBS_PER_PAGE;
+  renderPagedJobs(livePageItems);
+ }
+}
+window.addEventListener('fji-static-jobs-ready',()=>applyStaticLatestJobs(window.__fjiStaticJobsBootstrap));
+if(window.__fjiStaticJobsBootstrap)applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
+onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{
+ fullJobsCache=null;
+ const entries=snapshotEntries(snap).reverse();
+ const id=new URLSearchParams(location.search).get('job');
+ if(id){openRequestedJob(Object.fromEntries(entries));return;}
+ if(liveMode==='paged'&&livePageNumber===1){
+  hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+  livePageItems=entries.slice(0,JOBS_PER_PAGE);
+  renderPagedJobs(livePageItems);
+ }
+},err=>{
+ if(!livePageItems.length)$('liveJobs').textContent='Jobs load error: '+err.message;
+});
 
 $('adminLoginForm').addEventListener('submit',async e=>{
  e.preventDefault();
