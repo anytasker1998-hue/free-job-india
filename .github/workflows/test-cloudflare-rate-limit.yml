@@ -11,6 +11,12 @@ on:
       - "assets/css/subpage-controls.css"
       - "assets/js/subpage-controls.js"
       - "scripts/test-subpage-controls.mjs"
+      - "about.html"
+      - "contact.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "disclaimer.html"
+      - "cookies.html"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
