@@ -6,6 +6,10 @@ assert.match(html, /<meta name="viewport" content="width=device-width,initial-sc
   "homepage must declare a mobile viewport");
 assert.match(html, /<nav class="mainnav"[^>]*aria-label=/,
   "primary navigation must be a labelled nav landmark");
+assert.match(html, /navs\\.home\\.onclick\\s*=/, "Home navigation button must have a working click handler");
+assert.match(html, /navs\\.post\\.onclick\\s*=\\s*\\(\\)=>showPage\\('post'\\)/, "Post Job button must open the post form");
+assert.match(html, /navs\\.admin\\.onclick\\s*=\\s*\\(\\)=>showPage\\('admin'\\)/, "Admin button must open the admin page");
+assert.match(html, /querySelectorAll\\('\\[data-info\\]'\\)\\.forEach/, "information navigation buttons must have delegated handlers");
 for (const id of ["homeNav", "postNav", "adminNav"]) {
   assert.match(html, new RegExp('id="' + id + '"[^>]*type="button"|type="button"[^>]*id="' + id + '"'),
     "primary navigation must retain " + id + " as a real button");
