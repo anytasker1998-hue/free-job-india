@@ -386,4 +386,13 @@ const sitemap = [
   '</urlset>', ''
 ].join("\n");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
+const latestJobs = [...entries]
+  .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0))
+  .slice(0, 21)
+  .map(([id, job]) => ({ id, job }));
+await writeFile("latest-jobs.json", JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  hasOlderJobsPage: entries.length > 20,
+  jobs: latestJobs
+}) + "\\n", "utf8");
 console.log(`Generated ${entries.length} job pages; ${urls.length} canonical job URLs added to sitemap; ${duplicateOfById.size} duplicate pages set to noindex.`);
