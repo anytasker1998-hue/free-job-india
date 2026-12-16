@@ -108,15 +108,6 @@ function pageFor(id, job, duplicateOf = "") {
   const org = clean(job.org);
   const location = clean(job.location);
   let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
-  // Apply the university's 02.12.2026 corrigendum to the two affected VDU
-  // qualifications so an older approved record cannot publish superseded criteria.
-  if (id === "-P8YaV4Oh92ji51sKAFC") {
-    detailsRaw = detailsRaw
-      .replace(/Assistant Professor\s*\(Computer Science\)\s*:\s*[^\n]+/gi,
-        "Assistant Professor (Master of Computer Science): A Master's degree with at least 55% marks in the concerned subject, plus NET qualification or a Ph.D. in the concerned subject, as per official corrigendum dated 02.12.2026.")
-      .replace(/Assistant Professor\s*\(MBA\)\s*:\s*[^\n]+/gi,
-        "Assistant Professor (MBA): A Master's degree with at least 55% marks in the concerned subject, plus NET qualification or a Ph.D. in the concerned subject, as per official corrigendum dated 02.12.2026.");
-  }
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(job.applyUrl) || safeApply(job.apply);
@@ -125,9 +116,7 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
-  const qualification = id === "-P8YaV4Oh92ji51sKAFC"
-    ? "Post-wise qualifications apply. For MBA and Master of Computer Science, a Master’s degree with 55% marks in the concerned subject plus NET or Ph.D. in the concerned subject is required (VDU corrigendum dated 02.12.2026)."
-    : clean(job.qualification || job.qualificationHi);
+  const qualification = clean(job.qualification || job.qualificationHi);
   const shorten = (value, limit) => {
     const text = clean(value);
     if (text.length <= limit) return text;
