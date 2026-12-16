@@ -8,6 +8,15 @@ on:
       - "scripts/test-job-post-form-syntax.mjs"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - "assets/css/subpage-controls.css"
+      - "assets/js/subpage-controls.js"
+      - "scripts/test-subpage-controls.mjs"
+      - "about.html"
+      - "contact.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "disclaimer.html"
+      - "cookies.html"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
@@ -15,6 +24,18 @@ permissions:
   contents: read
 
 jobs:
+  subpage-controls-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Test bilingual policy controls
+        run: node scripts/test-subpage-controls.mjs
+
   duplicate-guard-tests:
     runs-on: ubuntu-latest
     steps:
