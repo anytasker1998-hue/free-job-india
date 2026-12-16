@@ -127,6 +127,7 @@ function pageFor(id, job, duplicateOf = "") {
     title = title.replace(/Assistant\s*\/\s*Associate Professor/gi, "Associate Professor");
     detailsRaw = detailsRaw
       .replace(/Assistant \/ Associate Professor/gi, "Associate Professor")
+      .replace(/from 22 December 2026 to 21 January 2027/g, "from 22 December 2026 to 22 January 2027")
       .replace(/Last Date to Apply:<\/strong> 21-01-2027 \(Check official portal for final registration\/fee window\)/g, "Last Date to Apply:</strong> 22-01-2027 (online application deadline; fee payment deadline is 21-01-2027)")
       .replace(/Last Date for Online Application Submission:<\/strong> 21-01-2027/g, "Last Date for Online Application Submission:</strong> 22-01-2027")
       .replace(/SUBJECT-WISE & CATEGORY-WISE VACANCY BREAKDOWN[\s\S]*?(?=IMPORTANT DATES)/, "SUBJECT-WISE VACANCY BREAKDOWN\n1. Physics: 05 Posts (UR: 02, SC: 01, EBC: 01, EWS: 01)\n2. Chemistry: 04 Posts (UR: 01, SC: 01, EBC: 01, BC: 01)\n3. Mathematics: 03 Posts (UR: 01, SC: 01, EBC: 01)\nTotal: 12 Posts. Reservation benefits are subject to Bihar domicile requirements. The official subject-wise rows are shown; the printed grand-total UR cell in the notice is inconsistent with those rows.");
