@@ -455,12 +455,12 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <section class="panel applicant-guides" id="applicantGuides">
       <div class="home-section-title"><h2>Job Seeker Guides</h2><span>नौकरी खोजने वालों के लिए उपयोगी मार्गदर्शन</span></div>
       <p>इन सरल गाइड्स को पढ़कर भर्ती नोटिस समझें, आवेदन से पहले जरूरी बातें जाँचें और अपनी तैयारी व्यवस्थित करें। हर भर्ती के नियम अलग हो सकते हैं—अंतिम जानकारी हमेशा आधिकारिक नोटिफिकेशन से लें।</p>
-      <article class="guide-article">
-        <h3>1. सरकारी नौकरी का नोटिफिकेशन कैसे जाँचें?</h3>
+      <details class="guide-article">
+        <summary aria-expanded="false"><strong>1. सरकारी नौकरी का नोटिफिकेशन कैसे जाँचें?</strong></summary>
         <p>किसी भी भर्ती के लिए आवेदन करने से पहले आधिकारिक विज्ञापन डाउनलोड करें। केवल सोशल मीडिया पोस्ट या छोटे सारांश के आधार पर आवेदन न करें।</p>
         <ul><li>विभाग और भर्ती संस्था का नाम तथा विज्ञापन संख्या मिलाएँ।</li><li>कुल पद, श्रेणीवार रिक्तियाँ और पद का नाम पढ़ें।</li><li>शैक्षणिक योग्यता, आयु सीमा और छूट के नियम जाँचें।</li><li>आवेदन शुरू होने और अंतिम तारीख की पुष्टि करें।</li><li>फीस, चयन प्रक्रिया, परीक्षा पैटर्न और जरूरी दस्तावेज पढ़ें।</li><li>आवेदन केवल आधिकारिक वेबसाइट या विज्ञापन में दिए गए पोर्टल से करें।</li></ul>
         <p><strong>याद रखें:</strong> किसी संदेह की स्थिति में संबंधित विभाग की आधिकारिक वेबसाइट पर जारी मूल नोटिफिकेशन को ही प्राथमिकता दें।</p>
-      </article>
+      </details>
       <details class="guide-article">
         <summary><strong>2. ऑनलाइन नौकरी आवेदन करने से पहले क्या तैयार रखें?</strong></summary>
         <p>फॉर्म भरने से पहले नोटिफिकेशन में बताई गई दस्तावेज सूची पढ़ें। आम तौर पर उम्मीदवार को ये चीजें तैयार रखनी पड़ सकती हैं:</p>
@@ -2408,5 +2408,18 @@ body:not(.theme-dark){color-scheme:light}
 .theme-dark .job .details,.theme-dark .job-more .details,.theme-dark .formatted-details p{color:#e3e8ef}
 #themeToggle{touch-action:manipulation;cursor:pointer;pointer-events:auto;position:relative;z-index:2147483002}
 </style>
+
+<script>
+(function(){
+  const guides=document.querySelectorAll('#applicantGuides details.guide-article');
+  guides.forEach(function(item){
+    const summary=item.querySelector('summary');
+    if(!summary)return;
+    const sync=function(){summary.setAttribute('aria-expanded',String(item.open));};
+    sync();
+    item.addEventListener('toggle',sync);
+  });
+})();
+</script>
 </body>
 </html>
