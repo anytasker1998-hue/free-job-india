@@ -63,7 +63,8 @@ function getJobLastDate(job) {
 // approved Firebase record still contains the superseded 31 December date.
 const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
   ["-P8sFFz1s_VX2neho065", "2026-12-30"], // A&N Police ITI Trade Apprentices
-  ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"]  // ANIIMS Senior Resident / Demonstrator
+  ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"], // ANIIMS Senior Resident / Demonstrator
+  ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"]  // Munger PDS Shop Licences: official district notice
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
