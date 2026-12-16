@@ -31,7 +31,7 @@ fetch(new URL('latest-jobs.json', document.baseURI).href)
 </script>
 <link rel="preconnect" href="https://free-job-india-e8971-default-rtdb.firebaseio.com">
 <link rel="dns-prefetch" href="https://free-job-india-e8971.firebaseapp.com">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317365d'/%3E%3Ccircle cx='32' cy='32' r='25' fill='white'/%3E%3Cpath d='M8 22a26 26 0 0 1 48 0H8' fill='%23ff9933'/%3E%3Cpath d='M8 42a26 26 0 0 0 48 0H8' fill='%23138808'/%3E%3Ctext x='32' y='37' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2317365d'%3ESR%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/free-job-india-logo.svg">
 <title>Free Job India | Latest Government & Private Jobs</title>
 <script type="application/ld+json">
 {
@@ -67,7 +67,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 @keyframes fjiWordmarkShine{0%,100%{background-position:0 0}50%{background-position:0 100%}}
 @media(max-width:600px){.brand-logo-area{min-height:120px;max-width:100%}.fji-premium-mark{gap:7px}.fji-logo-icon{width:100px;height:100px}.fji-logo-wordmark{font-size:20px;letter-spacing:0;line-height:1;padding:10px 11px;border-radius:12px;max-width:none}}
 @media(prefers-reduced-motion:reduce){.fji-flag-wave,.fji-logo-icon,.fji-logo-wordmark{animation:none}}
-.brand-logo-area img{display:block;width:100%;max-width:360px;height:auto;max-height:90px;object-fit:contain}
+.brand-logo-area img{display:block;width:100%;max-width:360px;height:auto;max-height:90px;object-fit:contain}.fji-section-mark,.fji-mini-mark{display:inline-block;width:44px;height:44px;object-fit:contain;vertical-align:middle;flex:0 0 auto}.fji-mini-mark{width:38px;height:38px}
 @media(max-width:600px){.brand-logo-area{min-height:42px;max-width:270px}.brand-logo-area img{max-width:250px;max-height:68px}.brand h1{font-size:24px}}
 .brand p{margin:6px 0 0;color:#475467;font-size:13px;font-weight:600}
 .language{position:absolute;right:16px;top:16px;display:flex;gap:5px}
@@ -284,48 +284,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     <div class="language" aria-label="Choose language"><button id="langEn" type="button" onclick="setLanguage('en')">English</button><button id="langHi" class="active" type="button" onclick="setLanguage('hi')">हिंदी</button></div>
     <div class="brand-logo-area" id="fjiBrandLogoArea">
       <div class="fji-premium-mark" role="img" aria-label="Free Job India circular tricolour logo">
-        <svg class="fji-logo-icon" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="fjiGoldRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF2B5"/><stop offset=".22" stop-color="#D9A441"/><stop offset=".48" stop-color="#FFF0A6"/><stop offset=".72" stop-color="#B77A1B"/><stop offset="1" stop-color="#FFE7A0"/></linearGradient>
-            <linearGradient id="fjiGoldFace" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C9"/><stop offset=".45" stop-color="#D6A64D"/><stop offset="1" stop-color="#8E5C16"/></linearGradient>
-            <linearGradient id="fjiSaffron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#E87519"/></linearGradient>
-            <linearGradient id="fjiFlagWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8F2"/></linearGradient>
-            <linearGradient id="fjiFlagGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7BE0A0"/><stop offset="1" stop-color="#087A38"/></linearGradient>
-            <clipPath id="fjiFlagClip"><circle cx="80" cy="80" r="49"/></clipPath>
-            <path id="fjiRingTextPath" d="M 19,77 A 61,61 0 1,1 141,77 A 61,61 0 1,1 19,77"/>
-            <filter id="fjiRoundShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <g filter="url(#fjiRoundShadow)">
-            <circle cx="80" cy="80" r="75" fill="#6E4712"/>
-            <circle cx="80" cy="77" r="73" fill="url(#fjiGoldRing)" stroke="#FFF4C8" stroke-width="1.5"/>
-            <circle cx="80" cy="77" r="65" fill="#102D50" stroke="#8C5D1A" stroke-width="2"/>
-            <circle cx="80" cy="77" r="60" fill="url(#fjiGoldFace)" opacity=".23"/>
-            <circle cx="80" cy="77" r="55" fill="#FFFDF7" stroke="#FBE7B1" stroke-width="1.5"/>
-            <g clip-path="url(#fjiFlagClip)">
-              <rect x="25" y="31" width="110" height="33" fill="url(#fjiSaffron)"/>
-              <rect x="25" y="64" width="110" height="33" fill="url(#fjiFlagWhite)"/>
-              <rect x="25" y="97" width="110" height="34" fill="url(#fjiFlagGreen)"/>
-              <g class="fji-flag-wave">
-                <path d="M18 43 Q43 34 67 43 T116 43 T164 43" fill="none" stroke="#FFF0D8" stroke-width="8" opacity=".25"/>
-                <path d="M18 76 Q43 67 67 76 T116 76 T164 76" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".42"/>
-                <path d="M18 109 Q43 100 67 109 T116 109 T164 109" fill="none" stroke="#D9FFE4" stroke-width="8" opacity=".3"/>
-              </g>
-              <circle cx="80" cy="80" r="15" fill="none" stroke="#17365D" stroke-width="2.3"/>
-              <circle cx="80" cy="80" r="3" fill="#17365D"/>
-              <g stroke="#17365D" stroke-width="1.1" opacity=".9">
-                <path d="M80 65V95 M65 80H95 M69.4 69.4L90.6 90.6 M90.6 69.4L69.4 90.6 M74.3 66L85.7 94 M66 74.3L94 85.7 M85.7 66L74.3 94 M94 74.3L66 85.7"/>
-              </g>
-              <circle cx="80" cy="80" r="24" fill="#102D50" stroke="url(#fjiGoldRing)" stroke-width="3"/>
-              <circle cx="80" cy="80" r="20" fill="none" stroke="#FFF2B5" stroke-width=".8" opacity=".9"/>
-              <text x="80" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="1000" letter-spacing=".3" fill="#FFF2B5" stroke="#8E5C16" stroke-width=".35" paint-order="stroke">SR</text>
-            </g>
-            <circle cx="80" cy="77" r="56" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".8"/>
-            <text fill="#FFF6D5" font-family="Arial,sans-serif" font-size="8.2" font-weight="900" letter-spacing=".75">
-              <textPath href="#fjiRingTextPath" startOffset="50%" text-anchor="middle" textLength="350" lengthAdjust="spacingAndGlyphs">FREE JOB INDIA • FREE JOB INDIA •</textPath>
-            </text>
-            <circle cx="80" cy="77" r="72" fill="none" stroke="#FFF5CF" stroke-width="1" opacity=".8"/>
-          </g>
-        </svg>
+        <img class="fji-logo-icon" src="assets/free-job-india-logo.svg" width="116" height="116" alt="Free Job India logo" decoding="async">
         <span class="fji-logo-wordmark" aria-hidden="true">FREE JOB INDIA</span>
       </div>
     </div>
@@ -495,7 +454,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
     </section>
     <section id="jobDetailPage" class="panel hidden" aria-live="polite">
       <button type="button" class="back-button" id="jobDetailBack">← Back to Jobs</button>
-      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><img class="fji-section-mark" src="assets/free-job-india-logo.svg" width="44" height="44" alt=""><strong>FREE JOB INDIA</strong></div>
       <div id="jobDetailContent"></div>
     </section>
   </section>
@@ -545,7 +504,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 
   <section id="adminPage" class="hidden">
     <div class="panel">
-      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><img class="fji-section-mark" src="assets/free-job-india-logo.svg" width="44" height="44" alt=""><strong>FREE JOB INDIA</strong></div>
       <h2>Admin Login</h2>
       <div id="loginBox">
         <h3>Admin Login</h3>
@@ -596,7 +555,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <section id="resourcePage" class="hidden">
     <div class="panel">
       <button id="backHome" class="back-button" type="button" data-i18n="backHome">← Back to Home</button>
-      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+      <div class="fji-section-brand" role="img" aria-label="Free Job India logo"><img class="fji-section-mark" src="assets/free-job-india-logo.svg" width="44" height="44" alt=""><strong>FREE JOB INDIA</strong></div>
       <h2 id="resourceTitle">Free Resources</h2>
       <div id="resourceBody"></div>
     </div>
@@ -605,7 +564,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <div id="infoPages" class="hidden info-pages">
 <section class="panel info-page hidden" id="aboutPage">
 <button class="backToJobs" type="button">← Back to Jobs</button>
-<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><img class="fji-section-mark" src="assets/free-job-india-logo.svg" width="44" height="44" alt=""><strong>FREE JOB INDIA</strong></div>
 <h2>About Free Job India</h2>
 <p><strong>Free Job India</strong> is an independent employment-information website created to help job seekers find government and private recruitment notices, admit cards, results, answer keys, syllabuses, exam dates and free preparation resources in one place.</p>
 <h3>What we publish</h3><ul><li>Recruitment notices and job details shared for public information.</li><li>Links to official admit-card, result, answer-key and examination pages when available.</li><li>Study resources, practice quizzes and exam-preparation guides.</li><li>Job posts submitted by users, which are reviewed by the site administrator before publication.</li></ul>
@@ -615,7 +574,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 </section>
 <section class="panel info-page hidden" id="contactPage">
 <button class="backToJobs" type="button">← Back to Jobs</button>
-<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><span class="fji-section-mark">SR</span><strong>FREE JOB INDIA</strong></div>
+<div class="fji-section-brand" role="img" aria-label="Free Job India logo"><img class="fji-section-mark" src="assets/free-job-india-logo.svg" width="44" height="44" alt=""><strong>FREE JOB INDIA</strong></div>
 <h2>Contact Free Job India</h2>
 <p>For corrections, broken links, content feedback, job-post questions, privacy requests or other website enquiries, contact us using the details below.</p>
 <p><strong>Email:</strong> <a href="mailto:anytasker1998@gmail.com">anytasker1998@gmail.com</a></p>
@@ -666,7 +625,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-brand"><div class="fji-footer-brandline"><span class="fji-mini-mark" aria-hidden="true">SR</span><strong>FREE JOB INDIA</strong></div><p>Government & Private Job Updates, Admit Cards, Results and Career Resources.</p><p>🇮🇳 नौकरी की जानकारी सबके लिए</p></div>
+    <div class="footer-brand"><div class="fji-footer-brandline"><img class="fji-mini-mark" src="assets/free-job-india-logo.svg" width="38" height="38" alt=""><strong>FREE JOB INDIA</strong></div><p>Government & Private Job Updates, Admit Cards, Results and Career Resources.</p><p>🇮🇳 नौकरी की जानकारी सबके लिए</p></div>
     <div><h3>Website Team</h3><p><strong>Developer:</strong> Saroj Naik</p><p><strong>Director:</strong> Saroj Naik</p><p><strong>Founder:</strong> Rinu Behera</p></div>
     <div><h3>Contact & Location</h3><p><strong>Current Location:</strong> Bhubaneswar, Odisha</p><p><strong>Home District:</strong> Bargarh, Odisha</p><p><a href="https://wa.me/918018733114" target="_blank" rel="noopener noreferrer">WhatsApp: 8018733114</a></p><p><a href="mailto:anytasker1998@gmail.com">Email: anytasker1998@gmail.com</a></p></div>
     <div><h3>Follow Us</h3><p><a href="https://www.instagram.com/sarojnaik175?bqrl=MTRnbzBqczVld3YxdA==" target="_blank" rel="noopener noreferrer">Instagram</a></p><p><a href="https://www.facebook.com/share/19qm1trZ8v/" target="_blank" rel="noopener noreferrer">Facebook</a></p><h3 style="margin-top:16px">Website Policies</h3><div class="policy-links"><a href="https://anytasker1998-hue.github.io/free-job-india/">Home</a><span>·</span><a href="about.html">About</a><span>·</span><a href="contact.html">Contact</a><span>·</span><a href="privacy-policy.html">Privacy Policy</a><span>·</span><a href="disclaimer.html">Disclaimer</a><span>·</span><a href="terms.html">Terms</a><span>·</span><a href="cookies.html">Cookie Policy</a></div></div>
@@ -2229,7 +2188,7 @@ document.addEventListener('fji-language-change',()=>{
 </style>
 <div id="fjiSupportWidget">
  <section id="fjiSupportPanel" role="dialog" aria-label="Free Job India customer support" aria-modal="false">
-  <div class="fji-support-head"><span class="fji-mini-mark" aria-hidden="true">SR</span><strong id="fjiSupportTitle">FREE JOB INDIA सहायता</strong><button id="fjiSupportClose" type="button" aria-label="Close support">×</button></div>
+  <div class="fji-support-head"><img class="fji-mini-mark" src="assets/free-job-india-logo.svg" width="38" height="38" alt=""><strong id="fjiSupportTitle">FREE JOB INDIA सहायता</strong><button id="fjiSupportClose" type="button" aria-label="Close support">×</button></div>
   <div class="fji-support-body">
    <p id="fjiSupportWelcome">नमस्ते! अपना सवाल चुनें। हम तुरंत उपलब्ध जानकारी दिखाएँगे।</p>
    <div class="fji-support-search" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 11px">
