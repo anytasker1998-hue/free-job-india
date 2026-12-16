@@ -318,6 +318,7 @@ for (const [id, job] of entries) {
     : (timestampIso(job.updatedAt) || timestampIso(job.createdAt)).slice(0,10) || indiaToday;
   if (!page.expired && !duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
+// Cleanup is intentionally conservative: never remove a folder with extra files.
 // Remove only obsolete generated job-page directories. Expired jobs remain in
 // approvedJobs and are still generated above as archive pages. Non-ID folders
 // and files outside jobs/ are never touched.
