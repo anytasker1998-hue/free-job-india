@@ -25,7 +25,7 @@ async function run(jobs, response = { ok: true, status: 200 }, siteUrl = "", exi
   const removed = [];
   const fakeReaddir = async dir => dir === "jobs"
     ? existingJobDirs.map(name => ({ name, isDirectory: () => true }))
-    : ["index.html"];
+    : (dir === "jobs/not-generated" ? ["README.md"] : ["index.html"]);
   const fakeRm = async dir => removed.push(dir);
   const fakeWriteFile = async (file, content) => files.set(file, String(content));
   const fakePath = { join: (...parts) => parts.join("/") };
