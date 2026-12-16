@@ -11,7 +11,7 @@ const SITE = (() => {
   return parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
 })();
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const response = await fetch(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
@@ -315,11 +315,14 @@ const currentJobIds = new Set(entries.map(([id]) => id));
 for (const item of await readdir("jobs", { withFileTypes: true })) {
   if (!item.isDirectory() || !/^[A-Za-z0-9_-]+$/.test(item.name) || currentJobIds.has(item.name)) continue;
   try {
-    const oldFiles = await readdir(path.join("jobs", item.name));
-    // A generated page directory contains only its generated index.html.
-    // Preserve any folder that contains additional user or workflow files.
+    const oldPageDir = path.join("jobs", item.name);
+    const oldFiles = await readdir(oldPageDir);
+    // Require the exact generated-page shape and an embedded matching Job ID.
+    // This protects manually authored index-only folders as well as mixed folders.
     if (oldFiles.length !== 1 || oldFiles[0] !== "index.html") continue;
-    await rm(path.join("jobs", item.name), { recursive: true, force: true });
+    const oldHtml = await readFile(path.join(oldPageDir, "index.html"), "utf8");
+    if (!oldHtml.includes("Job ID: " + item.name) || !oldHtml.includes("Free Job India")) continue;
+    await rm(oldPageDir, { recursive: true, force: true });
     console.log(`Removed obsolete generated page: ${item.name}`);
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
