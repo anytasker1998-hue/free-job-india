@@ -132,6 +132,12 @@ function pageFor(id, job, duplicateOf = "") {
       .replace(/Last Date for Online Application Submission:<\/strong> 21-01-2027/g, "Last Date for Online Application Submission:</strong> 22-01-2027")
       .replace(/SUBJECT-WISE & CATEGORY-WISE VACANCY BREAKDOWN[\s\S]*?(?=IMPORTANT DATES)/, "SUBJECT-WISE VACANCY BREAKDOWN\n1. Physics: 05 Posts (UR: 02, SC: 01, EBC: 01, EWS: 01)\n2. Chemistry: 04 Posts (UR: 01, SC: 01, EBC: 01, BC: 01)\n3. Mathematics: 03 Posts (UR: 01, SC: 01, EBC: 01)\nTotal: 12 Posts. Reservation benefits are subject to Bihar domicile requirements. The official subject-wise rows are shown; the printed grand-total UR cell in the notice is inconsistent with those rows.\n");
   }
+  if (id === "-P8t-mb1VHdCUoETwLnw") {
+    detailsRaw = detailsRaw.replace(
+      /Last Date for Online Application & Fee Payment:<\\/strong> 22-01-2027 \\(Note: Check official fee gateway timeline carefully; complete payment by 21\\/22 January 2027\\)/g,
+      "Last Date for Online Fee Payment:</strong> 21-01-2027\\nLast Date for Online Application Submission:</strong> 22-01-2027"
+    );
+  }
   if (id === "-P8yKCu2v-HsnJbhljxu") {
     detailsRaw = detailsRaw.replace(
       /Medium: English or Hindi/g,
