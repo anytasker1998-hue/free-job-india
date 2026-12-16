@@ -87,9 +87,18 @@ assert.equal(schema.directApply, undefined, "external apply links must not imply
 
 assert.ok(sitemap.includes("jobs/active1/"));
 
-// VDU's 02.12.2026 corrigendum applies only to the MBA and Master of Computer
-// Science posts, so the aggregate listing must say post-wise criteria apply
-// rather than presenting the old generic "Any" qualification as authoritative.
+// Incomplete canonical records may retain an informational page,
+// but must not emit JobPosting structured data.
+const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: "invalid", lastDate: "" };
+const incomplete = await run({ incomplete1: incompleteJob });
+const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
+assert.ok(incompleteHtml, "incomplete canonical job may retain an informational page");
+assert.doesNotMatch(incompleteHtml, /application\\/ld\\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\\/incomplete1\\//,
+  "incomplete canonical informational pages remain discoverable in the sitemap");
+
+// Job-specific qualification corrections must not be hardcoded without
+// a verified, current official source. The generator must use approved data.
 const vduId = "-P8YaV4Oh92ji51sKAFC";
 const vdu = await run({
   [vduId]: {
@@ -104,19 +113,13 @@ const vdu = await run({
   }
 });
 const vduHtml = vdu.files.get("jobs/" + vduId + "/index.html");
-assert.ok(vduHtml.includes("Post-wise qualifications apply"), "VDU summary must not retain the old generic qualification");
-assert.ok(vduHtml.includes("55% marks in the concerned subject plus NET or Ph.D."), "VDU summary must include the official corrigendum");
-const vduSchemaMatch = vduHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-assert.ok(vduSchemaMatch, "active VDU page must retain valid JobPosting schema");
+assert.ok(vduHtml.includes("<strong>Any</strong>"), "job qualification must come from the approved record");
+assert.ok(vduHtml.includes("First Class in MCA/M.Sc"), "job details must not be replaced by an unverified hardcoded correction");
+assert.doesNotMatch(vduHtml, /55% marks in the concerned subject/, "unverified VDU corrections must not be injected");
+const vduSchemaMatch = vduHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+assert.ok(vduSchemaMatch, "valid active VDU page must retain JobPosting schema");
 const vduSchema = JSON.parse(vduSchemaMatch[1]);
-assert.ok(vduSchema.educationRequirements.includes("55% marks in the concerned subject plus NET or Ph.D."),
-  "VDU JobPosting schema must use the corrected post-wise qualification");
-assert.ok(vduHtml.includes("Assistant Professor (Master of Computer Science)"),
-  "VDU details must identify the corrected Computer Science post");
-assert.ok(vduHtml.includes("A Master&#39;s degree with at least 55% marks in the concerned subject"),
-  "VDU details must show the corrected subject-wise marks criteria");
-assert.ok(vduHtml.includes("Assistant Professor (MBA)"),
-  "VDU details must identify the corrected MBA post");
+assert.equal(vduSchema.educationRequirements, "Any");
 
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
@@ -124,7 +127,7 @@ const expiredHtml = expired.files.get("jobs/expired1/index.html");
 assert.match(expiredHtml, /APPLICATION CLOSED/);
 assert.doesNotMatch(expiredHtml, /class="apply"/, "expired jobs must not show an apply button");
 assert.doesNotMatch(expiredHtml, /application\/ld\+json/, "expired jobs must not emit JobPosting schema");
-assert.doesNotMatch(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "expired archive pages must be excluded from sitemap");
+assert.match(expired.files.get("jobs-sitemap.xml"), /jobs\\/expired1\\//, "canonical expired archive pages must remain discoverable in sitemap");
 
 const duplicate = await run({
   primary: { ...active, createdAt: now - 1000 },
@@ -166,4 +169,42 @@ console.log("PASS: valid JobPosting JSON-LD and no unsupported directApply claim
 console.log("PASS: expired archive retained without Apply button or JobPosting schema");
 console.log("PASS: duplicate pages noindex and excluded from sitemap");
 console.log("PASS: unsafe legacy application URLs are not rendered");
+
 console.log("PASS: API failure and empty approved-job data do not write output");
+
+// Validate the state and district sitemap and every child sitemap in the index.
+const siteRoot = "https://anytasker1998-hue.github.io/free-job-india/";
+const homepageUrl = siteRoot;
+const odishaSitemapText = await readFile(resolve(root, "odisha-sitemap.xml"), "utf8");
+const mainPagesSitemapText = await readFile(resolve(root, "main-pages-sitemap.xml"), "utf8");
+const extractLocs = xml => [...xml.matchAll(/<loc>(.*?)<\\/loc>/g)].map(match => match[1]);
+const odishaLocs = extractLocs(odishaSitemapText);
+const mainPageLocs = extractLocs(mainPagesSitemapText);
+assert.ok(mainPageLocs.includes(homepageUrl), "homepage must remain in the main-pages sitemap");
+assert.ok(!odishaLocs.includes(homepageUrl), "homepage must not be duplicated in Odisha sitemap");
+assert.equal(new Set(odishaLocs).size, odishaLocs.length, "Odisha sitemap must not contain duplicate URLs");
+assert.ok(odishaLocs.every(url => url.startsWith(siteRoot)), "Odisha sitemap URLs must stay on the canonical site");
+
+const sitemapIndexText = await readFile(resolve(root, "sitemap.xml"), "utf8");
+const indexLocs = extractLocs(sitemapIndexText);
+assert.equal(indexLocs.length, 39, "sitemap index must list all 39 child sitemaps");
+assert.equal(new Set(indexLocs).size, indexLocs.length, "sitemap index must not repeat child sitemaps");
+const allSitemapUrls = new Map();
+for (const sitemapUrl of indexLocs) {
+  assert.ok(sitemapUrl.startsWith(siteRoot), "child sitemap URL must use the canonical site base");
+  const relativePath = sitemapUrl.slice(siteRoot.length);
+  assert.ok(/^[a-z0-9-]+-sitemap\\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
+  const childXml = await readFile(resolve(root, relativePath), "utf8");
+  assert.ok(childXml.startsWith('<?xml') && childXml.includes("<urlset") && childXml.includes("</urlset>"),
+    `child sitemap ${relativePath} must be a valid URL-set document`);
+  const childLocs = extractLocs(childXml);
+  assert.equal(new Set(childLocs).size, childLocs.length, `${relativePath} must not repeat URLs internally`);
+  for (const url of childLocs) {
+    assert.ok(url.startsWith(siteRoot), `${relativePath} contains a noncanonical URL`);
+    assert.ok(!allSitemapUrls.has(url),
+      `URL ${url} is duplicated in ${relativePath} and ${allSitemapUrls.get(url)}`);
+    allSitemapUrls.set(url, relativePath);
+  }
+}
+console.log("PASS: state sitemap has no duplicate homepage URL and remains canonical");
+console.log("PASS: all 39 child sitemaps are valid, canonical, and globally URL-unique");
