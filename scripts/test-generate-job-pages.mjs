@@ -95,8 +95,8 @@ const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: 
 const incomplete = await run({ incomplete1: incompleteJob });
 const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
 assert.ok(incompleteHtml, "incomplete job page may still be generated for review");
-assert.doesNotMatch(incompleteHtml, /application\\/ld\\+json/, "incomplete jobs must not emit JobPosting schema");
-assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\\/incomplete1\\//, "canonical informational pages without schema remain discoverable");
+assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//, "canonical informational pages without schema remain discoverable");
 
 const expiredJob = { ...active, title: "Expired Job", lastDate: "2000-01-01", apply: "https://example.gov.in/apply" };
 const expired = await run({ expired1: expiredJob });
