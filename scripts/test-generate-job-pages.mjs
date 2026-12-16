@@ -138,7 +138,7 @@ const allSitemapUrls = new Map();
 for (const sitemapUrl of indexLocs) {
   assert.ok(sitemapUrl.startsWith(siteRoot), "child sitemap URL must use the canonical site base");
   const relativePath = sitemapUrl.slice(siteRoot.length);
-  assert.ok(/^[a-z0-9-]+-sitemap\\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
+  assert.ok(/^[a-z0-9-]+-sitemap\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
   const childXml = await readFile(resolve(root, relativePath), "utf8");
   assert.ok(childXml.startsWith('<?xml') && childXml.includes("<urlset") && childXml.includes("</urlset>"),
     `child sitemap ${relativePath} must be a valid URL-set document`);
