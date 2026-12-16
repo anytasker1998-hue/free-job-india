@@ -10,12 +10,13 @@
     if(button){button.setAttribute('aria-pressed',String(dark));button.textContent='◐ Black / White';}
   }
   function wrapBilingualText(){
-    if(!document.body || root.getAttribute('data-fji-language-wrapped')==='true')return;
-    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    var content=document.querySelector('main')||document.body;
+    if(!content || root.getAttribute('data-fji-language-wrapped')==='true')return;
+    var walker=document.createTreeWalker(content,NodeFilter.SHOW_TEXT,{
       acceptNode:function(node){
         var parent=node.parentElement;
         if(!parent || parent.closest('script,style,noscript,code,pre,a,button,svg'))return NodeFilter.FILTER_REJECT;
-        return /[\\u0900-\\u097F]/.test(node.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+        return node.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
       }
     });
     var nodes=[];
