@@ -132,8 +132,8 @@ const incompleteJob = { ...active, title: "Incomplete Job", org: "", createdAt: 
 const incomplete = await run({ incomplete1: incompleteJob });
 const incompleteHtml = incomplete.files.get("jobs/incomplete1/index.html");
 assert.ok(incompleteHtml, "incomplete canonical job may retain an informational page");
-assert.doesNotMatch(incompleteHtml, /application\\/ld\\+json/, "incomplete jobs must not emit JobPosting schema");
-assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\\/incomplete1\\//,
+assert.doesNotMatch(incompleteHtml, /application\/ld\+json/, "incomplete jobs must not emit JobPosting schema");
+assert.match(incomplete.files.get("jobs-sitemap.xml"), /jobs\/incomplete1\//,
   "incomplete canonical informational pages remain discoverable in the sitemap");
 
 const unsafe = await run({ unsafe1: { ...active, apply: "data:text/html,hello" } });
