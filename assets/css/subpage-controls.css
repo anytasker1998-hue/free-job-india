@@ -1,0 +1,14 @@
+/* Shared subpage theme and controls. Theme preference matches the homepage key: fji-theme. */
+.fji-subpage-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px auto 0}
+.fji-subpage-controls button{min-height:40px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#17365d;font:700 13px Arial,sans-serif;cursor:pointer}
+.fji-subpage-controls button:focus-visible{outline:3px solid #ff9933;outline-offset:3px}
+html.fji-dark{color-scheme:dark}
+html.fji-dark body{background:#101318!important;color:#edf0f4!important}
+html.fji-dark body header,html.fji-dark body main,html.fji-dark body article,html.fji-dark body section,html.fji-dark body .card,html.fji-dark body .job,html.fji-dark body .overview,html.fji-dark body .description{background-color:#1b2028!important;color:#edf0f4!important;border-color:#46505e!important}
+html.fji-dark body h1,html.fji-dark body h2,html.fji-dark body h3,html.fji-dark body strong{color:#f3f5f7}
+html.fji-dark body p,html.fji-dark body li,html.fji-dark body .muted,html.fji-dark body footer{color:#d0d6df}
+html.fji-dark body a{color:#8ab4f8}
+html.fji-dark body .notice,html.fji-dark body .note{background:#33291f!important;color:#fff0df!important}
+html.fji-dark body input,html.fji-dark body textarea,html.fji-dark body select{background:#252c36!important;color:#f3f5f7!important;border-color:#596575!important}
+html.fji-dark body .fji-subpage-controls button{background:#252c36;color:#f3f5f7;border-color:#596575}
+@media(max-width:600px){.fji-subpage-controls{gap:6px}.fji-subpage-controls button{min-height:44px;padding:9px 10px}}
