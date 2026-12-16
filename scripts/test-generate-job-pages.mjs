@@ -109,7 +109,7 @@ const expiredHtml = expired.files.get("jobs/expired1/index.html");
 assert.match(expiredHtml, /APPLICATION CLOSED/);
 assert.doesNotMatch(expiredHtml, /class="apply"/, "expired jobs must not show an apply button");
 assert.doesNotMatch(expiredHtml, /application\/ld\+json/, "expired jobs must not emit JobPosting schema");
-assert.match(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "expired archive pages remain in sitemap");
+assert.doesNotMatch(expired.files.get("jobs-sitemap.xml"), /jobs\/expired1\//, "expired archive pages must be excluded from sitemap");
 
 const duplicate = await run({
   primary: { ...active, createdAt: now - 1000 },
