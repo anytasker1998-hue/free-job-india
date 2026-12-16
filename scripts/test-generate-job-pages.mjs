@@ -7,13 +7,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const generatorPath = resolve(root, "scripts/generate-job-pages.mjs");
 const original = await readFile(generatorPath, "utf8");
 const source = original
-  .replace('import { mkdir, writeFile } from "node:fs/promises";', "")
+  .replace('import { mkdir, readdir, rm, writeFile } from "node:fs/promises";', "")
   .replace('import path from "node:path";', "");
-assert.ok(!source.includes('import { mkdir, writeFile }'));
+assert.ok(!source.includes('import { mkdir, readdir, rm, writeFile }'));
 assert.ok(!source.includes('import path from "node:path"'));
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 
-async function run(jobs, response = { ok: true, status: 200 }, siteUrl = "") {
+async function run(jobs, response = { ok: true, status: 200 }, siteUrl = "", existingJobDirs = []) {
   const files = new Map();
   const directories = [];
   const fakeFetch = async () => ({
@@ -22,19 +22,24 @@ async function run(jobs, response = { ok: true, status: 200 }, siteUrl = "") {
     json: async () => jobs
   });
   const fakeMkdir = async (dir, options) => directories.push({ dir, options });
+  const removed = [];
+  const fakeReaddir = async dir => dir === "jobs"
+    ? existingJobDirs.map(name => ({ name, isDirectory: () => true }))
+    : ["index.html"];
+  const fakeRm = async dir => removed.push(dir);
   const fakeWriteFile = async (file, content) => files.set(file, String(content));
   const fakePath = { join: (...parts) => parts.join("/") };
-  const execute = new AsyncFunction("fetch", "mkdir", "writeFile", "path", "URL", source);
+  const execute = new AsyncFunction("fetch", "mkdir", "readdir", "rm", "writeFile", "path", "URL", source);
   const previousSiteUrl = process.env.FJI_SITE_URL;
   if (siteUrl) process.env.FJI_SITE_URL = siteUrl;
   else delete process.env.FJI_SITE_URL;
   try {
-    await execute(fakeFetch, fakeMkdir, fakeWriteFile, fakePath, URL);
+    await execute(fakeFetch, fakeMkdir, fakeReaddir, fakeRm, fakeWriteFile, fakePath, URL);
   } finally {
     if (previousSiteUrl === undefined) delete process.env.FJI_SITE_URL;
     else process.env.FJI_SITE_URL = previousSiteUrl;
   }
-  return { files, directories };
+  return { files, directories, removed };
 }
 
 const now = Date.parse("2026-12-15T00:00:00Z");
@@ -66,6 +71,8 @@ for (const invalidSiteUrl of ["http://freejobindia.online", "https://user:pass@f
   );
 }
 const sitemap = result.files.get("jobs-sitemap.xml");
+const cleanup = await run({ active1: active }, undefined, "", ["staleJob1", "not-generated"]);
+assert.deepEqual(cleanup.removed, ["jobs/staleJob1"], "only obsolete generated job pages should be cleaned");
 assert.ok(html, "active job page must be generated");
 assert.match(html, /Test Recruitment &lt;script&gt;/, "HTML must escape untrusted job titles");
 assert.match(html, /https:\/\/example\.gov\.in\/apply/, "legacy apply field must be used when applyUrl is unsafe");
