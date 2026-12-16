@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 const css=await readFile("assets/css/subpage-controls.css","utf8");
 const js=await readFile("assets/js/subpage-controls.js","utf8");
 const generator=await readFile("scripts/generate-job-pages.mjs","utf8");
+assert.ok(js.includes("var language='hi';")&&js.includes("localStorage.getItem(languageKey)||'hi'"),"Subpage default language must match the homepage Hindi default");
 for(const key of ["fji-theme","fji-language"])assert.ok(js.includes(key),`Missing preference key ${key}`);
 assert.ok(css.includes("html.fji-dark body"),"Theme styles must activate from the head-applied root class");
 assert.ok(css.includes("html.fji-language-hi .fji-lang-en")&&css.includes("html.fji-language-en .fji-lang-hi"),"Language mode must hide the opposite language");
