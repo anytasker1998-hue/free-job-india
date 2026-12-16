@@ -1,0 +1,30 @@
+name: Validate SEO job page generator
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/generate-job-pages.mjs'
+      - '.github/workflows/validate-seo-job-generator.yml'
+  pull_request:
+    paths:
+      - 'scripts/generate-job-pages.mjs'
+      - '.github/workflows/validate-seo-job-generator.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Check generator JavaScript syntax
+        run: node --check scripts/generate-job-pages.mjs

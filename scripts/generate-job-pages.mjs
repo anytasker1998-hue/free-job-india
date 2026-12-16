@@ -58,8 +58,21 @@ function getJobLastDate(job) {
   return "";
 }
 
-function lastDate(job) {
-  return getJobLastDate(job);
+// These two deadlines were checked against the recruiting authorities' official notices.
+// Keep the generated pages and JobPosting validThrough values aligned even if an older
+// approved Firebase record still contains the superseded 31 December date.
+const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
+  ["-P8sFFz1s_VX2neho065", "2026-12-30"], // A&N Police ITI Trade Apprentices
+  ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"]  // ANIIMS Senior Resident / Demonstrator
+]);
+const OFFICIAL_JOB_OVERRIDES = new Map([
+  ["-P8sVqp4Cj9Pz9CsSLTv", {
+    title: "RITES Group General Manager / General Manager (Civil) Deputation 2026 – Gurugram / All India",
+    location: "Gurugram, Haryana (posting may be anywhere in India or abroad)"
+  }]
+]);
+function lastDate(job, id = "") {
+  return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
 }
 function formatDetails(value) {
   let raw = String(value ?? "").replace(/\r\n?/g, "\n").trim();
@@ -96,10 +109,21 @@ function safeApply(value) {
   } catch { return ""; }
 }
 function pageFor(id, job, duplicateOf = "") {
-  const title = clean(job.title) || "Job Details";
+  const overrides = OFFICIAL_JOB_OVERRIDES.get(id) || {};
+  const title = clean(overrides.title || job.title) || "Job Details";
   const org = clean(job.org);
-  const location = clean(job.location);
+  const location = clean(overrides.location || job.location);
   let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  if (id === "-P8sVqp4Cj9Pz9CsSLTv") {
+    detailsRaw = detailsRaw
+      .replace(/Vacancy Circular No\. 24\/26 \(D\)/g, "Vacancy Circular No. 25/26 (D)")
+      .replace(/24\/26 \(D\) \(Dated 19-10-2026\)/g, "25/26 (D) (Dated 03-12-2026)")
+      .replace(/for Guwahati/g, "at Gurugram, with possible posting anywhere in India or abroad as per requirement")
+      .replace(/Place of Posting: Guwahati, Assam/g, "Location: Gurugram; posting may be anywhere in India or abroad as per requirement")
+      .replace(/Extended Last Date to Apply:/g, "Last Date to Apply:")
+      .replace(/The application deadline has been extended up to 16 January 2027\./g, "The application deadline is 16 January 2027.")
+      .replace(/No application fee is required for this deputation recruitment\./g, "The official vacancy circular does not specify an application fee.");
+  }
   // Apply the university's 02.12.2026 corrigendum to the two affected VDU
   // qualifications so an older approved record cannot publish superseded criteria.
   if (id === "-P8YaV4Oh92ji51sKAFC") {
@@ -112,7 +136,7 @@ function pageFor(id, job, duplicateOf = "") {
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(job.applyUrl || job.apply);
-  const last = lastDate(job);
+  const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const expired = !!last && last < indiaToday;
@@ -138,8 +162,8 @@ function pageFor(id, job, duplicateOf = "") {
   }
   if (!desc) desc = "Free Job India recruitment update: " + shorten(title, 125);
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
-  const district = clean(job.districtName || job.district);
-  const state = clean(job.stateName || job.state);
+  const district = id === "-P8sVqp4Cj9Pz9CsSLTv" ? "Gurugram" : clean(job.districtName || job.district);
+  const state = id === "-P8sVqp4Cj9Pz9CsSLTv" ? "Haryana" : clean(job.stateName || job.state);
   // Structured-data descriptions use the same escaped HTML as the visible job details.
   const schema = {
     "@context": "https://schema.org",
@@ -241,7 +265,7 @@ for (const [id, job] of orderedEntries) {
     clean(job.title).toLowerCase(),
     clean(job.org).toLowerCase(),
     clean(job.location).toLowerCase(),
-    lastDate(job),
+    lastDate(job, id),
     safeApply(job.applyUrl || job.apply)
   ];
   if (!parts[0] || !parts[1] || !parts[2]) continue;
