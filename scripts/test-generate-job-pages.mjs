@@ -129,6 +129,29 @@ assert.ok(!odishaLocs.includes(homepageUrl), "homepage must not be duplicated in
 assert.equal(new Set(odishaLocs).size, odishaLocs.length, "Odisha sitemap must not contain duplicate URLs");
 assert.ok(odishaLocs.every((url) => url.startsWith(siteRoot)), "Odisha sitemap URLs must stay on the canonical site");
 
+// Validate every sitemap listed by the sitemap index and reject duplicate URLs across files.
+const sitemapIndexText = await readFile(resolve(root, "sitemap.xml"), "utf8");
+const indexLocs = extractLocs(sitemapIndexText);
+assert.equal(indexLocs.length, 39, "sitemap index must list all 39 child sitemaps");
+assert.equal(new Set(indexLocs).size, indexLocs.length, "sitemap index must not repeat child sitemaps");
+const allSitemapUrls = new Map();
+for (const sitemapUrl of indexLocs) {
+  assert.ok(sitemapUrl.startsWith(siteRoot), "child sitemap URL must use the canonical site base");
+  const relativePath = sitemapUrl.slice(siteRoot.length);
+  assert.ok(/^[a-z0-9-]+-sitemap\\.xml$/.test(relativePath), "child sitemap must resolve to a root sitemap file");
+  const childXml = await readFile(resolve(root, relativePath), "utf8");
+  assert.ok(childXml.startsWith('<?xml') && childXml.includes("<urlset") && childXml.includes("</urlset>"),
+    `child sitemap ${relativePath} must be a valid URL-set document`);
+  const childLocs = extractLocs(childXml);
+  assert.equal(new Set(childLocs).size, childLocs.length, `${relativePath} must not repeat URLs internally`);
+  for (const url of childLocs) {
+    assert.ok(url.startsWith(siteRoot), `${relativePath} contains a noncanonical URL`);
+    assert.ok(!allSitemapUrls.has(url),
+      `URL ${url} is duplicated in ${relativePath} and ${allSitemapUrls.get(url)}`);
+    allSitemapUrls.set(url, relativePath);
+  }
+}
+
 console.log("PASS: active page, escaped HTML, legacy apply fallback, and safe URL handling");
 console.log("PASS: valid JobPosting JSON-LD and no unsupported directApply claim");
 console.log("PASS: expired archive retained without Apply button or JobPosting schema");
@@ -136,3 +159,4 @@ console.log("PASS: duplicate pages noindex and excluded from sitemap");
 console.log("PASS: unsafe legacy application URLs are not rendered");
 console.log("PASS: API failure and empty approved-job data do not write output");
 console.log("PASS: Odisha sitemap has no duplicate homepage URL and remains on the canonical site");
+console.log("PASS: all 39 child sitemaps are valid, canonical, and globally URL-unique");
