@@ -6,7 +6,7 @@ This workflow notifies Google about eligible **JobPosting pages only**. It does 
 
 1. In Google Cloud project `free-job-india-e8971`, enable **Web Search Indexing API** and **Google Site Verification API**.
 2. Use the existing service account:
-   `google-indexing-api@free-job-india.iam.gserviceaccount.com`
+   `google-indexing-api@free-job-india-e8971.iam.gserviceaccount.com`
    (Always confirm the exact `client_email` in the downloaded JSON key; never guess or edit it.)
 3. Keep the JSON key outside the repository. Do not paste it into chat, commit it, or upload it as a public file.
 4. If Search Console's **Add user** form says **Email not found**, use the HTML-file verification helper below. Google documents Site Verification API file tokens for URL-prefix properties. This registers the authenticated service-account identity as a verified owner when Google accepts the verification.
