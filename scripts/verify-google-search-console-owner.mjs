@@ -59,6 +59,9 @@ async function googleRequest(url, accessToken, body) {
 }
 
 const mode = process.argv[2];
+if (mode !== "create-file" && mode !== "verify") {
+  throw new Error("Choose exactly one mode: create-file or verify.");
+}
 const keyPath = process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE;
 if (!keyPath) {
   throw new Error("Set GOOGLE_SERVICE_ACCOUNT_KEY_FILE to the path of your downloaded service-account JSON file.");
@@ -102,6 +105,9 @@ if (mode === "create-file") {
     accessToken,
     { site }
   );
+  if (result.site?.identifier !== SITE_PREFIX || result.site?.type !== "SITE") {
+    throw new Error("Google response did not confirm the expected URL-prefix property; ownership is not confirmed.");
+  }
   if (!Array.isArray(result.owners) || !result.owners.includes(key.client_email)) {
     throw new Error("Google did not return the service-account email in the verified owners list; ownership is not confirmed.");
   }
