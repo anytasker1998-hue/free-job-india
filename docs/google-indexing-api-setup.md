@@ -14,10 +14,23 @@ This workflow notifies Google about eligible **JobPosting pages only**. It does 
 
 ## Verify the service account as an owner (HTML-file method)
 
-Run these commands locally from a fresh clone of this repository. Replace the key path with the location of your downloaded JSON key. The key stays on your own computer.
+Run these commands on a computer with **Node.js 24 or newer** and Git installed. First clone the repository, then open a terminal in its folder. Replace the key path with the location of your downloaded JSON key. The key stays on your own computer.
 
 ```bash
+git clone https://github.com/anytasker1998-hue/free-job-india.git
+cd free-job-india
+node --version
 export GOOGLE_SERVICE_ACCOUNT_KEY_FILE="/absolute/path/to/service-account.json"
+node scripts/verify-google-search-console-owner.mjs create-file
+```
+
+**Windows PowerShell:** use these commands instead (edit the JSON key path):
+
+```powershell
+git clone https://github.com/anytasker1998-hue/free-job-india.git
+Set-Location free-job-india
+node --version
+$env:GOOGLE_SERVICE_ACCOUNT_KEY_FILE = "C:\\Users\\YOUR-USER\\Downloads\\free-job-india-e8971-6b8840bf37ec.json"
 node scripts/verify-google-search-console-owner.mjs create-file
 ```
 
@@ -25,10 +38,17 @@ The command asks Google's Site Verification API for a FILE token and creates the
 
 `https://anytasker1998-hue.github.io/free-job-india/`
 
-Wait until the exact file URL opens publicly and shows the verification text. Then run:
+Wait until the exact file URL opens publicly and shows the verification text. Then run the verification command in the same terminal session.
 
 ```bash
 export GOOGLE_SITE_VERIFICATION_TOKEN_FILE="the-exact-filename-printed-by-create-file.html"
+node scripts/verify-google-search-console-owner.mjs verify
+```
+
+In **Windows PowerShell**, use:
+
+```powershell
+$env:GOOGLE_SITE_VERIFICATION_TOKEN_FILE = "the-exact-filename-printed-by-create-file.html"
 node scripts/verify-google-search-console-owner.mjs verify
 ```
 
