@@ -14,7 +14,7 @@ This workflow notifies Google about eligible **JobPosting pages only**. It does 
 
 ## Verify the service account as an owner (HTML-file method)
 
-Run these commands on a computer with **Node.js 24 or newer** and Git installed. First clone the repository, then open a terminal in its folder. Replace the key path with the location of your downloaded JSON key. The key stays on your own computer.
+These instructions become available from `main` only after PR #99 and then PR #100 have been reviewed and merged (in that order). Do not merge them until you have reviewed and approved the changes. After both are merged, run these commands on a computer with **Node.js 24 or newer** and Git installed. Replace the key path with the location of your downloaded JSON key. The key stays on your own computer.
 
 ```bash
 git clone https://github.com/anytasker1998-hue/free-job-india.git
@@ -30,7 +30,7 @@ node scripts/verify-google-search-console-owner.mjs create-file
 git clone https://github.com/anytasker1998-hue/free-job-india.git
 Set-Location free-job-india
 node --version
-$env:GOOGLE_SERVICE_ACCOUNT_KEY_FILE = "C:\\Users\\YOUR-USER\\Downloads\\free-job-india-e8971-6b8840bf37ec.json"
+$env:GOOGLE_SERVICE_ACCOUNT_KEY_FILE = "C:/Users/YOUR-USER/Downloads/free-job-india-e8971-6b8840bf37ec.json"
 node scripts/verify-google-search-console-owner.mjs create-file
 ```
 
