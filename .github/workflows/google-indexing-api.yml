@@ -1,0 +1,31 @@
+name: Notify Google Indexing API (JobPosting only)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Once daily; the default Google publish quota is 200 URLs/day.
+    - cron: "23 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-indexing-api-job-postings
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Notify Google about eligible JobPosting pages
+        env:
+          GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/notify-google-indexing-api.mjs
