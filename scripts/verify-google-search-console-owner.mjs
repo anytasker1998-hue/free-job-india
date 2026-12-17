@@ -1,5 +1,5 @@
 import { createSign } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -63,7 +63,7 @@ const keyPath = process.env.GOOGLE_SERVICE_ACCOUNT_KEY_FILE;
 if (!keyPath) {
   throw new Error("Set GOOGLE_SERVICE_ACCOUNT_KEY_FILE to the path of your downloaded service-account JSON file.");
 }
-const key = JSON.parse(await (await import("node:fs/promises")).readFile(resolve(keyPath), "utf8"));
+const key = JSON.parse(await readFile(resolve(keyPath), "utf8"));
 if (!key.client_email || !key.private_key) {
   throw new Error("The service-account JSON must contain client_email and private_key.");
 }
@@ -84,18 +84,18 @@ if (mode === "create-file") {
   console.log("Next: commit and deploy this file at the repository root, then wait until it is publicly reachable.");
   console.log("Do not delete the verification file after successful verification.");
 } else if (mode === "verify") {
-  const tokenResponse = await googleRequest(SITE_VERIFICATION_API + "/token", accessToken, {
-    site,
-    verificationMethod: "FILE"
-  });
-  const tokenFileUrl = new URL(tokenResponse.token, SITE_PREFIX).href;
+  const tokenFile = process.env.GOOGLE_SITE_VERIFICATION_TOKEN_FILE;
+  if (!tokenFile || basename(tokenFile) !== tokenFile || !tokenFile.endsWith(".html")) {
+    throw new Error("Set GOOGLE_SITE_VERIFICATION_TOKEN_FILE to the exact filename created by create-file.");
+  }
+  const tokenFileUrl = new URL(tokenFile, SITE_PREFIX).href;
   const fileResponse = await fetch(tokenFileUrl, { headers: { accept: "text/plain" } });
   if (!fileResponse.ok) {
     throw new Error("Verification file is not publicly reachable (HTTP " + fileResponse.status + "): " + tokenFileUrl);
   }
   const fileText = await fileResponse.text();
-  if (!fileText.includes("google-site-verification: " + tokenResponse.token)) {
-    throw new Error("The public verification file content does not match Google's token. No verification request was sent.");
+  if (!fileText.includes("google-site-verification: " + tokenFile)) {
+    throw new Error("The public verification file content does not match the expected token. No verification request was sent.");
   }
   const result = await googleRequest(
     SITE_VERIFICATION_API + "/webResource?verificationMethod=FILE",
@@ -105,6 +105,4 @@ if (mode === "create-file") {
   console.log("Verified site ownership for service account.");
   console.log("Verified site: " + result.site.identifier);
   console.log("Owners: " + (result.owners || []).join(", "));
-} else {
-  throw new Error("Usage: node scripts/verify-google-search-console-owner.mjs <create-file|verify>");
 }
