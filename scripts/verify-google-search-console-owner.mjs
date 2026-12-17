@@ -76,7 +76,7 @@ if (mode === "create-file") {
     site,
     verificationMethod: "FILE"
   });
-  if (!result.token || basename(result.token) !== result.token || !result.token.endsWith(".html")) {
+  if (result.method !== "FILE" || !result.token || basename(result.token) !== result.token || !result.token.endsWith(".html")) {
     throw new Error("Google returned an unexpected FILE verification token; no file was written.");
   }
   await writeFile(resolve(process.cwd(), result.token), "google-site-verification: " + result.token + "\n", { flag: "wx" });
