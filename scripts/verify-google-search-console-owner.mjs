@@ -102,7 +102,10 @@ if (mode === "create-file") {
     accessToken,
     { site }
   );
+  if (!Array.isArray(result.owners) || !result.owners.includes(key.client_email)) {
+    throw new Error("Google did not return the service-account email in the verified owners list; ownership is not confirmed.");
+  }
   console.log("Verified site ownership for service account.");
   console.log("Verified site: " + result.site.identifier);
-  console.log("Owners: " + (result.owners || []).join(", "));
+  console.log("Owners: " + result.owners.join(", "));
 }
