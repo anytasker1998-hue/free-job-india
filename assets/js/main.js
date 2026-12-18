@@ -49,6 +49,18 @@
    applyTheme(body.classList.contains('theme-dark')?'light':'dark');
   });
  }
+ const eyeBtn=document.getElementById('eyeProtectionToggle');
+ if(eyeBtn){
+  function applyEyeProtection(enabled){
+   document.documentElement.classList.toggle('eye-protection',enabled);
+   eyeBtn.setAttribute('aria-pressed',String(enabled));
+   eyeBtn.textContent=enabled?'👁 Eye Care On':'👁 Eye Care';
+   try{localStorage.setItem('fji-eye-protection',enabled?'on':'off')}catch(e){}
+  }
+  let eyeEnabled=false;try{eyeEnabled=localStorage.getItem('fji-eye-protection')==='on'}catch(e){}
+  applyEyeProtection(eyeEnabled);
+  eyeBtn.addEventListener('click',()=>applyEyeProtection(!document.documentElement.classList.contains('eye-protection')));
+ }
 
  let questions=[];
  let sharedPracticeQuestions=[];
