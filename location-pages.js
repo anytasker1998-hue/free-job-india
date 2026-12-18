@@ -1,17 +1,22 @@
-// Load the site's basic GA4 measurement on all state, district and directory pages.
-if(typeof window!=='undefined'&&!window.__fjiAnalyticsLoaded){
- window.__fjiAnalyticsLoaded=true;
- window.dataLayer=window.dataLayer||[];
- window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
- window.gtag('js',new Date());
- window.gtag('config','G-9BD370Z2PW',{allow_google_signals:false,allow_ad_personalization_signals:false});
- const gaScript=document.createElement('script');
- gaScript.async=true;
- gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
- document.head.appendChild(gaScript);
+// Defer analytics until after the page's initial render to reduce mobile main-thread contention.
+if(typeof window!=='undefined'&&!window.__fjiAnalyticsScheduled){
+ window.__fjiAnalyticsScheduled=true;
+ const loadAnalytics=()=>{
+  if(window.__fjiAnalyticsLoaded)return;
+  window.__fjiAnalyticsLoaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+  window.gtag('js',new Date());
+  window.gtag('config','G-9BD370Z2PW',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const gaScript=document.createElement('script');
+  gaScript.async=true;
+  gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+  document.head.appendChild(gaScript);
+ };
+ const schedule=callback=>window.requestIdleCallback?window.requestIdleCallback(callback,{timeout:4000}):window.setTimeout(callback,1800);
+ if(document.readyState==='complete')schedule(loadAnalytics);
+ else window.addEventListener('load',()=>schedule(loadAnalytics),{once:true});
 }
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 const ROOT='https://anytasker1998-hue.github.io/free-job-india/';
 const STATE_CODES={"andaman-nicobar":"AN","andhra-pradesh":"AP","arunachal-pradesh":"AR","assam":"AS","bihar":"BR","chandigarh":"CH","chhattisgarh":"CG","dadra-nagar-haveli-daman-diu":"DN","delhi":"DL","goa":"GA","gujarat":"GJ","haryana":"HR","himachal-pradesh":"HP","jammu-and-kashmir":"JK","jharkhand":"JH","karnataka":"KA","kerala":"KL","ladakh":"LA","lakshadweep":"LD","madhya-pradesh":"MP","maharashtra":"MH","manipur":"MN","meghalaya":"ML","mizoram":"MZ","nagaland":"NL","odisha":"OD","puducherry":"PY","punjab":"PB","rajasthan":"RJ","sikkim":"SK","tamil-nadu":"TN","telangana":"TS","tripura":"TR","uttar-pradesh":"UP","uttarakhand":"UK","west-bengal":"WB"};
@@ -92,7 +97,7 @@ function showApprovedJobs(data){
  const jobs=Object.entries(data||{}).map(([id,j])=>[id,normalizedLegacyJob(j)]).filter(([id,j])=>matchesLocation(j)).sort((a,b)=>Number(b[1]?.createdAt||0)-Number(a[1]?.createdAt||0));
  const main=document.querySelector('main');if(!main)return;
  let section=document.getElementById('fjiLocationJobs');
- if(!section){section=document.createElement('section');section.id='fjiLocationJobs';section.className='card';const first=main.querySelector('.card');if(first)first.insertAdjacentElement('afterend',section);else main.prepend(section);}
+ if(!section){section=document.createElement('section');section.id='fjiLocationJobs';section.className='card';main.append(section);}
  const place=districtSlug?districtName.replace(/\b\w/g,c=>c.toUpperCase()):stateName;
  section.innerHTML='<h2>Latest Approved Jobs in '+esc(place)+'</h2><p>Latest Government &amp; Private Jobs | Admit Card | Results | Employment Updates</p><p><a class="cta" href="'+targetUrl+'">See only '+esc(place)+' jobs on main portal</a> <a href="'+ROOT+'">Home</a></p>'+(jobs.length?jobs.map(([id,j])=>'<article class="fji-location-job"><h3><a href="'+ROOT+'?job='+encodeURIComponent(id)+'">'+esc(j.title||'Job Notification')+'</a></h3><p><b>'+esc(j.org||'')+'</b></p><p>📍 '+esc(j.location||'')+'</p>'+(j.qualification?'<p><b>Qualification:</b> '+esc(j.qualification)+'</p>':'')+(j.category?'<p><b>Sector:</b> '+esc(j.category)+'</p>':'')+(j.salary?'<p><b>Salary:</b> '+esc(j.salary)+'</p>':'')+(j.lastDate?'<p><b>Last Date:</b> '+esc(j.lastDate)+'</p>':'')+(/^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate||''))&&j.lastDate<new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())?'<p><b>Status:</b> APPLICATION CLOSED</p>':'')+(/^https?:\/\/\S+$/i.test(String(j.applyUrl||j.apply||''))?'<p><a class="cta" href="'+esc(j.applyUrl||j.apply)+'" target="_blank" rel="noopener">Official Apply Link</a></p>':'')+'</article>').join(''):'<p class="note">अभी इस '+(districtSlug?'जिले':'राज्य')+' के लिए कोई approved और active job उपलब्ध नहीं है। नौकरी approve होने पर यहाँ अपने-आप दिखाई देगी।</p>');
  const css=document.getElementById('fji-location-css');if(!css){const st=document.createElement('style');st.id='fji-location-css';st.textContent='.fji-location-job{border:1px solid #dce3eb;border-radius:9px;padding:14px;margin:12px 0;background:#fff}.fji-location-job h3{margin:0 0 8px;font-size:18px}.fji-location-job p{margin:6px 0}';document.head.append(st);}
@@ -120,7 +125,7 @@ function showLocationLoadError(){
   const main=document.querySelector('main');
   if(main){
    target=document.createElement('section');target.id='fjiLocationJobs';target.className='card';
-   const first=main.querySelector('.card');if(first)first.insertAdjacentElement('afterend',target);else main.prepend(target);
+   main.append(target);
   }
  }
  if(target)target.innerHTML='<h2>Latest Approved Jobs</h2><p class="note">Jobs डेटा लोड नहीं हो पाया। कृपया कुछ देर बाद पुनः प्रयास करें।</p>';
@@ -133,6 +138,10 @@ if(!isJobPage){
   const workerLoaded=await loadApprovedJobsFallback();
   if(workerLoaded)return;
   try{
+   const [{initializeApp},{getDatabase,ref,onValue}]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js')
+   ]);
    const app=initializeApp(config,'fji-location-'+stateSlug+'-'+districtSlug);
    const db=getDatabase(app);
    onValue(ref(db,'approvedJobs'),snap=>{
