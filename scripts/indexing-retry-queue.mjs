@@ -67,6 +67,6 @@ export function isTransientStatus(status) {
 export function isDailyQuotaExceeded(status, body) {
   const message = typeof body === "string"
     ? body
-    : String(body?.error?.message ?? body?.message ?? "");
+    : String(body?.error?.message ?? body?.error?.status ?? body?.message ?? "");
   return status === 429 && /quota exceeded|publish requests per day|resource_exhausted/i.test(message);
 }
