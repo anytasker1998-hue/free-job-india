@@ -320,24 +320,38 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 .theme-dark .top-controls #langEn,.theme-dark .top-controls #langHi{background:#252c36;color:#edf0f4;border-color:#596579}
 .theme-dark .top-controls #langEn.active,.theme-dark .top-controls #langHi.active{background:#edf0f4;color:#17365d}
 </style>
-<!-- Google Analytics 4: basic measurement only; advertising signals disabled. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW"></script>
+<!-- Google Analytics 4 is queued immediately but loaded after the initial page render. -->
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9BD370Z2PW', {
+  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+  window.fjiTrackEvent = function(name, params) {
+    window.gtag('event', name, params || {});
+  };
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-9BD370Z2PW', {
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
-  // Track useful site actions without collecting names, emails, or form contents.
-  window.fjiTrackEvent = function(name, params) {
-    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
-  };
   document.addEventListener('click', function(event) {
     const link = event.target && event.target.closest ? event.target.closest('a.action.apply') : null;
     if (link) window.fjiTrackEvent('job_apply_click', {link_domain: (function(){try{return new URL(link.href).hostname;}catch(_){return 'unknown';}})()});
   });
+  (function deferAnalyticsScript(){
+    const loadAnalytics = function(){
+      if (window.__fjiAnalyticsLoaded) return;
+      window.__fjiAnalyticsLoaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+      document.head.appendChild(script);
+    };
+    const schedule = function(){
+      if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, {timeout: 4000});
+      else window.setTimeout(loadAnalytics, 1800);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, {once: true});
+  })();
 </script>
   <link rel="preload" as="script" href="assets/js/main.js">
 </head>
