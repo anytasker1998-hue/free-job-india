@@ -35,6 +35,8 @@ jobs:
           fi
       - name: Generate static job pages and sitemap
         run: node scripts/generate-job-pages.mjs
+      - name: Validate generated SEO output before publishing
+        run: node scripts/validate-generated-seo.mjs
       - name: Commit generated pages
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
