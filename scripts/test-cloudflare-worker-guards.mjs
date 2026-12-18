@@ -672,9 +672,9 @@ console.log("PASS: bilingual on-demand question audio uses built-in browser spee
 
 // Question records moved to the on-demand JSON bank file; inspect that source, not main.js.
 const examQuestions = [...frontendBanks.matchAll(/\{\s*"q"\s*:\s*"([^"]*)"\s*,\s*"o"\s*:\s*\[([^\]]*)\]\s*,\s*"a"\s*:\s*(\d+)(?:\s*,\s*"e"\s*:\s*"([^"]*)")?(?:\s*,\s*"practiceSection"\s*:\s*"[^"]*")?\s*\}/g)];
-assert.equal(examQuestions.length, 1089, "Lazy-loaded question banks should contain 1089 exam questions; category-detection examples are not exam questions");
+assert.equal(examQuestions.length, 1088, "Lazy-loaded question banks should contain 1088 exam questions; category-detection examples are not exam questions");
 const questionKeys = examQuestions.map(match => match[1].trim().toLowerCase() + "|" + match[2].replace(/\\s+/g, "").toLowerCase());
-assert.equal(new Set(questionKeys).size, 1089, "All 1089 question-and-option sets should be unique; per-bank duplicate checks also run in test-question-bank.mjs");
+assert.equal(new Set(questionKeys).size, 1088, "All 1088 question-and-option sets should be unique; per-bank duplicate checks also run in test-question-bank.mjs");
 for (const match of examQuestions) {
   const options = [...match[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)];
   assert.equal(options.length, 4, "Every question must have exactly four options");
