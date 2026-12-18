@@ -15,6 +15,21 @@ on:
       - "scripts/test-cloudflare-worker-guards.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare/worker.js"
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "index.html"
+      - "scripts/test-cloudflare-rate-limit.mjs"
+      - "scripts/test-cloudflare-worker-guards.mjs"
+      - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
 permissions:
