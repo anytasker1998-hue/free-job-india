@@ -1,0 +1,112 @@
+import { readFile, readdir, stat } from "node:fs/promises";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const JOBS_DIR = path.join(ROOT, "jobs");
+const errors = [];
+const check = (condition, message) => { if (!condition) errors.push(message); };
+const decode = value => { try { return decodeURIComponent(value); } catch { return value; } };
+
+const dirs = (await readdir(JOBS_DIR, { withFileTypes: true })).filter(x => x.isDirectory());
+check(dirs.length > 0, "No generated job-page directories found.");
+
+const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
+check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
+const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
+const sitemapSet = new Set(sitemapUrls);
+check(sitemapUrls.length > 0, "jobs-sitemap.xml contains no URLs.");
+check(sitemapSet.size === sitemapUrls.length, "jobs-sitemap.xml contains duplicate URLs.");
+
+let schemaCount = 0;
+let expiredCount = 0;
+let indexableCount = 0;
+const pageIds = new Set();
+
+for (const dir of dirs) {
+  const id = dir.name;
+  const file = path.join(JOBS_DIR, id, "index.html");
+  try {
+    await stat(file);
+    const html = await readFile(file, "utf8");
+    pageIds.add(id);
+
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] || "";
+    const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
+    const isNoindex = /noindex/i.test(robots);
+    const isExpired = /class="status closed"/i.test(html);
+    const expectedUrl = SITE + "jobs/" + encodeURIComponent(id) + "/";
+
+    check(canonical.length > 0, id + ": canonical URL is missing.");
+    check(canonical === expectedUrl || (isNoindex && canonical.startsWith(SITE + "jobs/")), id + ": canonical URL does not match its job page.");
+    check(robots.length > 0, id + ": robots meta tag is missing.");
+
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    if (isExpired) {
+      expiredCount++;
+      check(blocks.length === 0, id + ": expired job must not publish JobPosting JSON-LD.");
+    }
+    if (!isNoindex) {
+      indexableCount++;
+      check(sitemapSet.has(expectedUrl), id + ": indexable canonical page is missing from jobs-sitemap.xml.");
+    } else {
+      check(!sitemapSet.has(expectedUrl), id + ": noindex duplicate must not appear in jobs-sitemap.xml.");
+    }
+
+    for (const block of blocks) {
+      let data;
+      try { data = JSON.parse(block[1]); }
+      catch { errors.push(id + ": JSON-LD is not valid JSON."); continue; }
+      check(data && data["@context"] === "https://schema.org", id + ": JSON-LD @context must be schema.org.");
+      check(data && data["@type"] === "JobPosting", id + ": unexpected JSON-LD type on job detail page.");
+      check(typeof data.title === "string" && data.title.trim().length > 0, id + ": JobPosting.title is required.");
+      check(typeof data.description === "string" && data.description.trim().length > 0, id + ": JobPosting.description is required.");
+      check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && typeof data.hiringOrganization.name === "string" && data.hiringOrganization.name.trim(), id + ": hiringOrganization.name is required.");
+      check(data.jobLocation && data.jobLocation["@type"] === "Place" && data.jobLocation.address, id + ": jobLocation.address is required.");
+      check(data.jobLocation?.address?.addressCountry === "IN", id + ": jobLocation.addressCountry must be IN.");
+      check(typeof data.datePosted === "string" && !Number.isNaN(Date.parse(data.datePosted)), id + ": datePosted must be a valid date.");
+      check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
+      if (data.datePosted && data.validThrough && Date.parse(data.datePosted) > Date.parse(data.validThrough)) {
+        errors.push(id + ": datePosted is later than validThrough.");
+      }
+      check(data.url === canonical, id + ": JobPosting.url must match the canonical URL.");
+      check(!isExpired, id + ": expired job must not publish JobPosting JSON-LD.");
+      schemaCount++;
+    }
+    check(blocks.length <= 1, id + ": multiple JobPosting JSON-LD blocks found.");
+  } catch (error) {
+    errors.push(id + ": unable to read generated page (" + error.message + ").");
+  }
+}
+
+const latest = JSON.parse(await readFile(path.join(ROOT, "latest-jobs.json"), "utf8"));
+check(Array.isArray(latest.jobs), "latest-jobs.json must contain a jobs array.");
+const latestIds = new Set();
+for (const entry of latest.jobs || []) {
+  check(entry && typeof entry.id === "string" && entry.job && typeof entry.job === "object", "latest-jobs.json contains an invalid job entry.");
+  if (!entry?.id) continue;
+  check(!latestIds.has(entry.id), "latest-jobs.json contains duplicate job ID " + entry.id + ".");
+  latestIds.add(entry.id);
+  check(pageIds.has(entry.id), "latest-jobs.json references a missing page: " + entry.id + ".");
+}
+for (const url of sitemapUrls) {
+  check(url.startsWith(SITE + "jobs/"), "Sitemap contains a URL outside the job-page path: " + url);
+  const id = decode(url.slice((SITE + "jobs/").length).replace(/\/$/, ""));
+  check(pageIds.has(id), "Sitemap URL has no generated page: " + url);
+}
+
+console.log("SEO output validation summary:");
+console.log("- Generated job pages: " + dirs.length);
+console.log("- Indexable pages in sitemap: " + indexableCount);
+console.log("- Expired pages without JobPosting schema: " + expiredCount);
+console.log("- Validated JobPosting JSON-LD blocks: " + schemaCount);
+console.log("- Sitemap URLs: " + sitemapUrls.length);
+console.log("- Latest-job entries: " + (latest.jobs || []).length);
+
+if (errors.length) {
+  console.error("\nValidation failed (" + errors.length + " issue(s)):");
+  for (const error of errors) console.error("- " + error);
+  process.exitCode = 1;
+} else {
+  console.log("\nAll generated SEO output checks passed.");
+}

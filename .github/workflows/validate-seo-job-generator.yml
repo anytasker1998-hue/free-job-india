@@ -7,17 +7,25 @@ on:
       - main
     paths:
       - 'scripts/generate-job-pages.mjs'
+      - 'scripts/validate-generated-seo.mjs'
       - '.github/workflows/validate-seo-job-generator.yml'
+      - 'jobs/**/index.html'
+      - 'jobs-sitemap.xml'
+      - 'latest-jobs.json'
   pull_request:
     paths:
       - 'scripts/generate-job-pages.mjs'
+      - 'scripts/validate-generated-seo.mjs'
       - '.github/workflows/validate-seo-job-generator.yml'
+      - 'jobs/**/index.html'
+      - 'jobs-sitemap.xml'
+      - 'latest-jobs.json'
 
 permissions:
   contents: read
 
 jobs:
-  syntax-check:
+  seo-output-validation:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -28,3 +36,7 @@ jobs:
           node-version: "24"
       - name: Check generator JavaScript syntax
         run: node --check scripts/generate-job-pages.mjs
+      - name: Check SEO validator JavaScript syntax
+        run: node --check scripts/validate-generated-seo.mjs
+      - name: Validate generated job pages, JobPosting JSON-LD, sitemap and latest jobs
+        run: node scripts/validate-generated-seo.mjs
