@@ -335,14 +335,15 @@
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
     const heading=currentLang==='en'?'Previous-year papers, answer keys and official archives':'पिछले वर्षों के प्रश्नपत्र, उत्तर-कुंजी और आधिकारिक आर्काइव';
     const links=[
-     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
-     [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
-     [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official website and exam information','https://www.ibps.in/'],
-     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-Openings'],
-     [['ctCategory'],'SAMS Odisha / SCERT — Current D.El.Ed Prospectus & Entrance Syllabus','https://scert.samsodisha.gov.in/Prospectus.aspx'],
-     [['opscPrelimsCategory'],'OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
-     [['osscCglCategory'],'OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
-     [['odishaPoliceCategory'],'Odisha Police — Official recruitment notices and rules','https://police.odisha.gov.in/en/sun/recruitment']
+     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives (question papers / answer keys when published)','https://ssc.gov.in/home/archives'],
+     [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official notices and CBT response-sheet updates','https://rrbbbs.gov.in/notice.php'],
+     [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official notifications and exam information handouts','https://www.ibps.in/'],
+     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Official recruitment notices and exam handouts','https://sbi.bank.in/web/careers/current-Openings'],
+     [['ctCategory'],'Odisha SCERT / SAMS — D.El.Ed prospectus and entrance resources','https://scert.samsodisha.gov.in/Prospectus.aspx'],
+     [['opscPrelimsCategory'],'OPSC — Official examination resources and question-paper notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
+     [['osscCglCategory'],'OSSC — Official examination resources and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
+     [['odishaPoliceCategory'],'Odisha Police — Official recruitment and examination notices','https://police.odisha.gov.in/en/sun/recruitment'],
+     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],'National Digital Library of India — supplementary previous-paper / study collections','https://ndl.iitkgp.ac.in/ndl_cd']
     ];
     const studyHeading=currentLang==='en'?'Study plan for selected exam':'चुनी हुई परीक्षा की तैयारी योजना';
     const noteEl=document.createElement('p');noteEl.className='resource-intro';noteEl.textContent=note;box.appendChild(noteEl);
