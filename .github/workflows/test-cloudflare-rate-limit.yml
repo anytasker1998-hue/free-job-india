@@ -1,11 +1,34 @@
-name: Cloudflare Duplicate Guard Tests
+name: Cloudflare Security and Duplicate Guard Tests
 
 on:
   push:
     paths:
       - "cloudflare/worker.js"
       - "index.html"
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "scripts/test-cloudflare-worker-guards.mjs"
       - "scripts/test-job-post-form-syntax.mjs"
+      - "scripts/test-cloudflare-rate-limit.mjs"
+      - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - ".github/workflows/test-cloudflare-rate-limit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "cloudflare/worker.js"
+      - "index.html"
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "scripts/test-job-post-form-syntax.mjs"
+      - "scripts/test-cloudflare-worker-guards.mjs"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
@@ -26,6 +49,8 @@ jobs:
           node-version: "24"
       - name: Test Job Post frontend JavaScript syntax
         run: node scripts/test-job-post-form-syntax.mjs
+      - name: Test Cloudflare Worker request guards and public policy pages
+        run: node scripts/test-cloudflare-worker-guards.mjs
       - name: Test unlimited distinct submissions and duplicate protection
         run: node scripts/test-cloudflare-rate-limit.mjs
       - name: Test atomic duplicate reservation under concurrent requests
