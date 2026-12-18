@@ -326,7 +326,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 <header>
   <div class="flag-strip" aria-hidden="true"></div>
   <div class="brand">
-    <div class="top-controls" aria-label="Display and language controls">
+    <div class="top-controls" role="group" aria-label="Display and language controls">
       <button id="themeToggle" type="button" aria-label="Toggle dark and light theme">☾ Dark Mode</button>
       <button id="eyeProtectionToggle" type="button" aria-label="Toggle eye protection mode" aria-pressed="false">👁 Eye Care</button>
       <button id="langEn" type="button" onclick="setLanguage('en')">English</button>
@@ -2235,6 +2235,12 @@ document.addEventListener('fji-language-change',()=>{
  .panel{padding:13px;margin:10px 0}
  .row{grid-template-columns:1fr}
 }
+/* Keep the homepage brand mark compact and its category links visually centered. */
+.brand-logo-area{max-width:none}
+.fji-premium-mark{gap:2px}
+.fji-logo-wordmark{padding:0 4px}
+.fji-category-nav{width:100%;justify-content:center;text-align:center;margin-inline:auto}
+@media(max-width:600px){.fji-premium-mark{gap:1px}.fji-logo-icon{width:66px;height:66px}.fji-logo-wordmark{font-size:17px;padding:0 3px}}
 </style>
 <div id="fjiSupportWidget">
  <section id="fjiSupportPanel" role="dialog" aria-label="Free Job India customer support" aria-modal="false">
