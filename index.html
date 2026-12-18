@@ -268,6 +268,55 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .theme-dark .job-detail-applybar span{color:#d9e6dd}
 @media(max-width:600px){.job-detail-header{padding:17px 14px}.job-overview,.job-description-section{padding:13px}.job-overview-grid{grid-template-columns:1fr 1fr;gap:7px}.job-overview-item{padding:9px}.job-overview-item strong{font-size:12px}.job-detail-footer{align-items:flex-start;flex-direction:column}.job-detail-applybar{align-items:flex-start}}
 
+
+/* Android-first responsive layout: keep controls and navigation inside narrow viewports. */
+@media (max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body{font-size:14px}
+  .brand{padding:10px 10px 12px}
+  .top-controls{position:static;left:auto;top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));justify-content:center;gap:6px;margin:0 auto 8px;width:100%;max-width:100%}
+  .top-controls button{min-height:38px;max-width:100%;padding:7px 9px;font-size:11px;white-space:nowrap}
+  .brand-logo-area{width:100%;max-width:100%;min-height:58px;margin:0 auto}
+  .fji-premium-mark{max-width:100%;gap:3px}
+  .fji-logo-icon{width:56px;height:56px}
+  .fji-logo-wordmark{font-size:clamp(15px,4.6vw,19px);letter-spacing:0;padding:5px 2px;white-space:nowrap}
+  .brand p{font-size:11px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;margin:5px auto 0}
+  nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+  nav.mainnav button{min-width:0;min-height:44px;padding:8px 5px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+  .fji-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:6px;padding:8px}
+  .fji-category-nav a{display:flex;min-width:0;min-height:42px;align-items:center;justify-content:center;text-align:center;padding:7px 5px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+  .fji-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}
+  .fji-qualification-nav strong{grid-column:1/-1;text-align:left;padding:3px 2px}
+  .fji-qualification-nav a{display:flex;min-width:0;min-height:40px;align-items:center;justify-content:center;text-align:center;padding:6px 3px;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+  .statebar{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:8px 10px;scrollbar-width:thin}
+  main,.info-pages{width:100%;max-width:100%;margin:12px auto;padding:0 10px}
+  .panel,.home-hero{padding:12px;margin:10px 0;border-radius:8px}
+  .jobs{grid-template-columns:minmax(0,1fr);gap:10px}
+  .job{min-width:0;padding:12px}
+  .job h3{font-size:16px;overflow-wrap:anywhere}
+  .job p,.job .details,.formatted-details{overflow-wrap:anywhere;word-break:normal}
+  .home-section-title{align-items:flex-start;flex-wrap:wrap}
+  .home-section-title h2{font-size:18px}
+  .site-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+  #mainContent,.resource-sidebar{min-width:0;width:100%}
+  .resource-sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px}
+  .resource-sidebar button{min-width:0;min-height:44px;margin:0;padding:8px 7px;font-size:12px;overflow-wrap:anywhere}
+  .sidebar-heading,.sidebar-note{grid-column:1/-1}
+  .row,.form-grid,.post-layout{grid-template-columns:minmax(0,1fr)}
+  input,textarea,select{max-width:100%;min-width:0;font-size:16px}
+  button,.action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .daily-banner{grid-template-columns:minmax(0,1fr);padding:0 10px}
+  .footer-inner{grid-template-columns:minmax(0,1fr);padding:20px 14px;gap:16px}
+  .policy-links{justify-content:flex-start}
+}
+@media(max-width:360px){
+  .top-controls{grid-template-columns:repeat(2,minmax(0,1fr));max-width:290px}
+  .top-controls button{width:100%;padding:7px 4px;font-size:10px}
+  .fji-logo-icon{width:48px;height:48px}
+  .fji-logo-wordmark{font-size:15px}
+  .fji-qualification-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 <style>
 /* Mobile usability hardening: single-column content, readable controls and touch targets */
