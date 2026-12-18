@@ -178,6 +178,58 @@
      const mockSelect=document.getElementById('examCategory');
      if(mockSelect){mockSelect.value=selected;mockSelect.dispatchEvent(new Event('change'));}
    };
+   if(type==='syllabus'){
+    const section=document.createElement('section');
+    section.className='resource-pattern-directory';
+    const heading=document.createElement('h3');
+    heading.textContent=currentLang==='en'?'Approved jobs & syllabus links':'स्वीकृत नौकरियाँ और सिलेबस लिंक';
+    const intro=document.createElement('p');
+    intro.className='resource-intro';
+    intro.textContent=currentLang==='en'?'This directory updates automatically from approved jobs. Open a recruitment notice and check its Syllabus section when available. Always confirm the subject-wise syllabus from the latest official notification.':'यह सूची स्वीकृत नौकरियों से अपने-आप अपडेट होती है। भर्ती नोटिस खोलें और उपलब्ध होने पर उसका Syllabus भाग देखें। विषयवार सिलेबस की पुष्टि हमेशा नवीनतम आधिकारिक नोटिफिकेशन से करें।';
+    const status=document.createElement('p');
+    status.className='resource-intro';
+    status.setAttribute('role','status');
+    status.textContent=currentLang==='en'?'Loading approved syllabus links…':'स्वीकृत सिलेबस लिंक लोड हो रहे हैं…';
+    const list=document.createElement('div');
+    section.append(heading,intro,status,list);
+    box.appendChild(section);
+    try{
+      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
+      if(!response.ok)throw new Error('Approved jobs could not be loaded');
+      const records=await response.json();
+      const jobs=Object.entries(records&&typeof records==='object'?records:{})
+        .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
+        .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0}))
+        .sort((a,b)=>b.createdAt-a.createdAt||a.title.localeCompare(b.title));
+      if(!jobs.length){
+        status.textContent=currentLang==='en'?'No approved syllabus links are available yet.':'अभी कोई स्वीकृत सिलेबस लिंक उपलब्ध नहीं है।';
+      }else{
+        const groups=new Map();
+        jobs.forEach(job=>{const key=job.category||'Other';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(job);});
+        status.textContent=(currentLang==='en'?'Automatically listed from approved jobs: ':'स्वीकृत नौकरियों से अपने-आप जोड़े गए लिंक: ')+jobs.length;
+        [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([category,items])=>{
+          const group=document.createElement('section');
+          group.className='resource-pattern-group';
+          const subheading=document.createElement('h4');
+          subheading.textContent=category;
+          const ul=document.createElement('ul');
+          items.forEach(job=>{
+            const li=document.createElement('li');
+            const link=document.createElement('a');
+            link.href='jobs/'+encodeURIComponent(job.id)+'/';
+            link.textContent=job.title;
+            if(job.org){const org=document.createElement('span');org.textContent=' — '+job.org;li.append(link,org);}else li.appendChild(link);
+            ul.appendChild(li);
+          });
+          group.append(subheading,ul);
+          list.appendChild(group);
+        });
+      }
+    }catch(error){
+      console.error('Free Job India syllabus directory failed:',error);
+      status.textContent=currentLang==='en'?'Approved syllabus links could not be loaded. Please try again later.':'स्वीकृत सिलेबस लिंक लोड नहीं हो सके। कृपया बाद में फिर प्रयास करें।';
+    }
+   }
    if(type==='pattern'){
     const section=document.createElement('section');
     section.className='resource-pattern-directory';
