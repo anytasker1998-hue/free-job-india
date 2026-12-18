@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  extractJobUrls, hasJobPostingSchema, inspectJobPage, normalizeQueue,
+  updateRetryQueue, removeFromRetryQueue, isTransientStatus
+} from "../indexing-retry-queue.mjs";
+
+const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
+test("extracts only job URLs within the site", () => {
+  const xml = "<loc>" + prefix + "jobs/a/</loc><loc>https://example.com/jobs/b</loc>";
+  assert.deepEqual(extractJobUrls(xml, prefix), [prefix + "jobs/a/"]);
+});
+test("recognizes direct JobPosting JSON-LD", () => {
+  assert.equal(hasJobPostingSchema('<script type="application/ld+json">{"@type":"JobPosting"}</script>'), true);
+});
+test("recognizes JobPosting inside @graph", () => {
+  assert.equal(hasJobPostingSchema('<script type="application/ld+json">{"@graph":[{"@type":"JobPosting"}]}</script>'), true);
+});
+test("ignores malformed JSON-LD", () => {
+  assert.equal(hasJobPostingSchema('<script type="application/ld+json">{bad}</script>'), false);
+});
+test("accepts matching canonical and JobPosting", () => {
+  const url = prefix + "jobs/a/";
+  const html = '<link rel="canonical" href="' + url + '"><script type="application/ld+json">{"@type":"JobPosting"}</script>';
+  assert.equal(inspectJobPage(html, url), "eligible");
+});
+test("rejects missing or mismatched canonical", () => {
+  assert.equal(inspectJobPage('<script type="application/ld+json">{"@type":"JobPosting"}</script>', prefix + "jobs/a/"), "canonical-mismatch");
+});
+test("rejects noindex pages", () => {
+  const url = prefix + "jobs/a/";
+  const html = '<link rel="canonical" href="' + url + '"><meta name="robots" content="noindex"><script type="application/ld+json">{"@type":"JobPosting"}</script>';
+  assert.equal(inspectJobPage(html, url), "noindex");
+});
+test("normalizes malformed queue entries and deduplicates URLs", () => {
+  assert.deepEqual(normalizeQueue([{url:"https://x.test/a",attempts:1},{url:"https://x.test/a",attempts:2},{url:"bad"}]), [{url:"https://x.test/a",attempts:2,lastStatus:null,lastError:""}]);
+});
+test("increments retry count and drops URLs at the retry limit", () => {
+  let q = [];
+  for (let i=0;i<4;i++) q = updateRetryQueue(q, "https://x.test/a", {status:503,error:"busy"});
+  assert.equal(q[0].attempts, 4);
+  q = updateRetryQueue(q, "https://x.test/a", {status:503,error:"busy"});
+  assert.deepEqual(q, []);
+});
+test("removes resolved URLs and classifies temporary statuses", () => {
+  const q = updateRetryQueue([], "https://x.test/a");
+  assert.deepEqual(removeFromRetryQueue(q, "https://x.test/a"), []);
+  assert.equal(isTransientStatus(429), true);
+  assert.equal(isTransientStatus(503), true);
+  assert.equal(isTransientStatus(404), false);
+});
