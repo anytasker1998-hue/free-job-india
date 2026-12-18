@@ -335,7 +335,7 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 .job-brand-link img{width:76px;height:76px;object-fit:contain}
 .job-brand-header p{margin:4px 0 0;color:#475467;font-size:13px;font-weight:600}
 .job-language-links{position:absolute;right:14px;top:12px;display:flex;gap:6px;font-size:12px}
-.job-language-links a{color:#17365d;font-weight:700}
+.job-language-links a{color:#17365d;font-weight:700}.job-brand-link{gap:4px}.job-brand-link img{width:68px;height:68px}.job-language-links{position:static;display:flex;gap:4px}.job-language-links button{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;background:#fff;color:#17365d;font-size:11px;font-weight:700;cursor:pointer}
 .job-category-nav,.job-qualification-nav{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-bottom:1px solid #dce3eb}
 .job-category-nav a,.job-qualification-nav a{display:inline-block;padding:7px 10px;border:1px solid #d7e1ec;border-radius:6px;background:#f8fafc;color:#174b87;text-decoration:none;font-size:12px;font-weight:700}
 .job-qualification-nav{background:#f8fafc}
