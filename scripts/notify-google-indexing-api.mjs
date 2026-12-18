@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
   extractJobUrls, inspectJobPage, normalizeQueue, updateRetryQueue,
-  removeFromRetryQueue, isTransientStatus, MAX_DAILY_NOTIFICATIONS
+  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, MAX_DAILY_NOTIFICATIONS
 } from "./indexing-retry-queue.mjs";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -62,7 +62,8 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
   const token = await createAccessToken(serviceAccount, fetchImpl);
   let sent = 0, skipped = 0, failed = 0;
 
-  for (const url of urls) {
+  for (let urlIndex = 0; urlIndex < urls.length; urlIndex++) {
+    const url = urls[urlIndex];
     try {
       const pageResponse = await fetchImpl(url, { headers: { accept: "text/html" } });
       if (!pageResponse.ok) {
@@ -91,6 +92,23 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (isDailyQuotaExceeded(response.status, result)) {
+          queue = updateRetryQueue(queue, url, { status: response.status, error: JSON.stringify(result) });
+          const alreadyQueued = new Set(queue.map(item => item.url));
+          for (const deferredUrl of urls.slice(urlIndex + 1)) {
+            if (!alreadyQueued.has(deferredUrl)) {
+              queue.push({
+                url: deferredUrl,
+                attempts: 0,
+                lastStatus: 429,
+                lastError: "Deferred because the daily Google Indexing API quota was exhausted before this URL was attempted."
+              });
+            }
+          }
+          failed++;
+          console.error("QUOTA EXHAUSTED; deferred remaining URLs without sending more API requests.");
+          break;
+        }
         if (isTransientStatus(response.status)) {
           queue = updateRetryQueue(queue, url, { status: response.status, error: JSON.stringify(result) });
           failed++;
