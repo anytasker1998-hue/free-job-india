@@ -41,11 +41,30 @@ fetch(new URL('latest-jobs.json', document.baseURI).href)
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Free Job India",
-  "url": "https://anytasker1998-hue.github.io/free-job-india/",
-  "description": "Government and private job notifications, admit cards, results and employment updates across India.",
-  "inLanguage": ["hi", "en"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://anytasker1998-hue.github.io/free-job-india/#organization",
+      "name": "Free Job India",
+      "url": "https://anytasker1998-hue.github.io/free-job-india/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://anytasker1998-hue.github.io/free-job-india/assets/free-job-india-icon-192.png"
+      },
+      "description": "Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://anytasker1998-hue.github.io/free-job-india/#website",
+      "name": "Free Job India",
+      "url": "https://anytasker1998-hue.github.io/free-job-india/",
+      "description": "Government and private job notifications, admit cards, results and employment updates across India.",
+      "inLanguage": ["hi", "en"],
+      "publisher": {
+        "@id": "https://anytasker1998-hue.github.io/free-job-india/#organization"
+      }
+    }
+  ]
 }
 </script>
 <style>
