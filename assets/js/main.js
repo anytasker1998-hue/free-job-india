@@ -125,6 +125,63 @@
    if(type==='mock'||type==='daily'){title.textContent=labels[currentLang==='en'?'en':'hi'][type];renderQuiz(box,type);return;}
    const item=content[type];
    title.textContent=currentLang==='en'?item[0]:item[1];
+   if(type==='eligibility'){
+    const section=document.createElement('section');
+    section.className='resource-pattern-directory';
+    const heading=document.createElement('h3');
+    heading.textContent=currentLang==='en'?'Job-wise eligibility from approved jobs':'स्वीकृत नौकरियों के अनुसार योग्यता';
+    const intro=document.createElement('p');
+    intro.className='resource-intro';
+    intro.textContent=currentLang==='en'?'Eligibility is shown only when it is present in an approved job record. Missing details are not guessed; open the job notice to verify the official requirements.':'योग्यता वही दिखाई जाएगी जो स्वीकृत नौकरी के रिकॉर्ड में दी गई है। जो जानकारी उपलब्ध नहीं है, उसका अनुमान नहीं लगाया जाएगा; आधिकारिक शर्तों के लिए भर्ती नोटिस खोलें।';
+    const status=document.createElement('p');
+    status.className='resource-intro';status.setAttribute('role','status');
+    status.textContent=currentLang==='en'?'Loading approved job eligibility…':'स्वीकृत नौकरियों की योग्यता लोड हो रही है…';
+    const list=document.createElement('div');
+    section.append(heading,intro,status,list);box.appendChild(section);
+    try{
+      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
+      if(!response.ok)throw new Error('Approved jobs could not be loaded');
+      const records=await response.json();
+      const jobs=Object.entries(records&&typeof records==='object'?records:{})
+       .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
+       .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0,qualification:String(job.qualification||job.eligibility||'').trim(),ageLimit:String(job.ageLimit||job.age||'').trim(),details:String(job.details||job.description||'')}))
+       .sort((a,b)=>b.createdAt-a.createdAt||a.title.localeCompare(b.title));
+      if(!jobs.length){
+       status.textContent=currentLang==='en'?'No approved jobs are available yet.':'अभी कोई स्वीकृत नौकरी उपलब्ध नहीं है।';
+      }else{
+       status.textContent=(currentLang==='en'?'Eligibility from approved job records: ':'स्वीकृत नौकरी रिकॉर्ड से योग्यता: ')+jobs.length;
+       jobs.forEach(job=>{
+        const card=document.createElement('article');card.className='job';
+        const title=document.createElement('h4');title.textContent=job.title;card.appendChild(title);
+        if(job.org){const org=document.createElement('p');org.className='small';org.textContent=job.org;card.appendChild(org);}
+        const addDetail=(label,value)=>{
+         if(!value)return;
+         const line=document.createElement('p');
+         const strong=document.createElement('strong');strong.textContent=label+' ';
+         line.append(strong,document.createTextNode(value));card.appendChild(line);
+        };
+        let qualification=job.qualification;
+        let ageLimit=job.ageLimit;
+        if(!qualification){
+         const match=job.details.match(/(?:eligibility(?:\s+criteria)?|educational\s+qualification|qualification|योग्यता|शैक्षणिक\s+योग्यता)\s*[:：-]?([\s\S]{1,1200}?)(?=\n\s*(?:age\s*limit|आयु\s*सीमा|application\s*fee|आवेदन\s*शुल्क|selection\s*process|चयन\s*प्रक्रिया|how\s+to\s+apply|आवेदन\s+प्रक्रिया|important\s+dates|महत्वपूर्ण\s+तिथियाँ)\s*[:：-]?|$)/i);
+         if(match)qualification=match[1].trim();
+        }
+        if(!ageLimit){
+         const match=job.details.match(/(?:age\s*limit|आयु\s*सीमा)\s*[:：-]?([\s\S]{1,500}?)(?=\n\s*(?:application\s*fee|आवेदन\s*शुल्क|selection\s*process|चयन\s*प्रक्रिया|how\s+to\s+apply|आवेदन\s+प्रक्रिया|important\s*dates|महत्वपूर्ण\s*तिथियाँ)\s*[:：-]?|$)/i);
+         if(match)ageLimit=match[1].trim();
+        }
+        addDetail(currentLang==='en'?'Qualification / eligibility:':'योग्यता:',qualification||(currentLang==='en'?'Not specified in this approved job record.':'इस स्वीकृत नौकरी के रिकॉर्ड में उल्लेख नहीं है।'));
+        if(ageLimit)addDetail(currentLang==='en'?'Age limit:':'आयु सीमा:',ageLimit);
+        const link=document.createElement('a');link.href='jobs/'+encodeURIComponent(job.id)+'/';link.textContent=currentLang==='en'?'Open job details / official notice':'नौकरी का विवरण / आधिकारिक नोटिस खोलें';card.appendChild(link);
+        list.appendChild(card);
+       });
+      }
+    }catch(error){
+      console.error('Free Job India eligibility directory failed:',error);
+      status.textContent=currentLang==='en'?'Approved job eligibility could not be loaded. Please try again later.':'स्वीकृत नौकरियों की योग्यता लोड नहीं हो सकी। कृपया बाद में फिर प्रयास करें।';
+    }
+    return;
+   }
    const categories=['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory','ctCategory','generalCategory'];
    const resourceSectors={ssc:['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],railway:['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],banking:['ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory'],odisha:['ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],general:['generalCategory']};
    const resourceSectorNames=currentLang==='en'?{ssc:'SSC',railway:'Railway',banking:'Banking',odisha:'Odisha State Exams',general:'General Practice'}:{ssc:'SSC परीक्षाएँ',railway:'रेलवे परीक्षाएँ',banking:'बैंकिंग परीक्षाएँ',odisha:'ओडिशा राज्य परीक्षाएँ',general:'सामान्य अभ्यास'};
