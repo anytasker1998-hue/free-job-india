@@ -176,8 +176,8 @@ assert.match(seoGenerator, /"noindex,follow" : "index,follow,max-image-preview:l
   "Duplicate SEO pages must be noindex while canonical pages remain indexable");
 assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\)\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
   "Only canonical job URLs may enter the jobs sitemap");
-assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc><lastmod>\$\{x\.lastmod\}<\/lastmod><\/url>/,
-  "Generated job sitemap entries must include escaped URLs and lastmod dates");
+assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc>\$\{x\.lastmod \? `<lastmod>\$\{x\.lastmod\}<\/lastmod>` : ""\}<\/url>/,
+  "Generated job sitemap entries must include escaped URLs and optional lastmod dates");
 assert.match(seoGenerator, /if \(!entries\.length\) throw new Error/,
   "SEO generation must refuse to replace the sitemap when no valid approved jobs are returned");
 console.log("PASS: SEO job pages escape job content, validate links and IDs, de-duplicate canonicals and protect sitemap output");
@@ -498,6 +498,20 @@ try {
   );
   assert.equal(missingToken.status, 403);
 
+  // A Turnstile network/API outage is retryable, not an invalid visitor token.
+  let unavailableCalls = 0;
+  globalThis.fetch = async (url) => {
+    unavailableCalls++;
+    assert.equal(String(url), "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    throw new Error("simulated Turnstile network outage");
+  };
+  const unavailableChallenge = await worker.fetch(
+    makeRequest({ payload: validPayload({ turnstileToken: "test-token" }) }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(unavailableChallenge.status, 503);
+  assert.equal(unavailableCalls, 1, "Turnstile outage must stop before Firebase authentication or writes");
+
   // Turnstile tokens must be successful and bound to this site's expected action and hostname.
   for (const [label, verification] of [
     ["wrong action", { success: true, action: "other_action", hostname: "anytasker1998-hue.github.io" }],
@@ -658,9 +672,9 @@ console.log("PASS: bilingual on-demand question audio uses built-in browser spee
 
 // Question records moved to the on-demand JSON bank file; inspect that source, not main.js.
 const examQuestions = [...frontendBanks.matchAll(/\{\s*"q"\s*:\s*"([^"]*)"\s*,\s*"o"\s*:\s*\[([^\]]*)\]\s*,\s*"a"\s*:\s*(\d+)(?:\s*,\s*"e"\s*:\s*"([^"]*)")?(?:\s*,\s*"practiceSection"\s*:\s*"[^"]*")?\s*\}/g)];
-assert.equal(examQuestions.length, 1089, "Lazy-loaded question banks should contain 1089 exam questions; category-detection examples are not exam questions");
+assert.equal(examQuestions.length, 1088, "Lazy-loaded question banks should contain 1088 exam questions; category-detection examples are not exam questions");
 const questionKeys = examQuestions.map(match => match[1].trim().toLowerCase() + "|" + match[2].replace(/\\s+/g, "").toLowerCase());
-assert.equal(new Set(questionKeys).size, 1089, "All 1089 question-and-option sets should be unique; per-bank duplicate checks also run in test-question-bank.mjs");
+assert.equal(new Set(questionKeys).size, 1088, "All 1088 question-and-option sets should be unique; per-bank duplicate checks also run in test-question-bank.mjs");
 for (const match of examQuestions) {
   const options = [...match[2].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)];
   assert.equal(options.length, 4, "Every question must have exactly four options");

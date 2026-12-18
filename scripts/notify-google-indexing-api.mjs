@@ -2,8 +2,8 @@ import { createSign } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
-  extractJobUrls, inspectJobPage, normalizeQueue, updateRetryQueue,
-  removeFromRetryQueue, isTransientStatus, MAX_DAILY_NOTIFICATIONS
+  extractJobEntries, selectUrlsToNotify, inspectJobPage, normalizeQueue, normalizeSentHistory, updateRetryQueue,
+  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, MAX_DAILY_NOTIFICATIONS
 } from "./indexing-retry-queue.mjs";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -12,6 +12,7 @@ const PUBLISH_URL = "https://indexing.googleapis.com/v3/urlNotifications:publish
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SCOPE = "https://www.googleapis.com/auth/indexing";
 const QUEUE_PATH = "scripts/data/indexing-retry-queue.json";
+const HISTORY_PATH = "scripts/data/indexing-notified.json";
 
 function b64url(value) { return Buffer.from(value).toString("base64url"); }
 
@@ -43,6 +44,14 @@ async function saveQueue(queue) {
   await writeFile(QUEUE_PATH, JSON.stringify(normalizeQueue(queue), null, 2) + "\n");
 }
 
+async function readHistory() {
+  try { return normalizeSentHistory(JSON.parse(await readFile(HISTORY_PATH, "utf8"))); }
+  catch (error) { if (error.code === "ENOENT") return {}; throw new Error("Could not read notification history: " + error.message); }
+}
+async function saveHistory(history) {
+  await writeFile(HISTORY_PATH, JSON.stringify(normalizeSentHistory(history), null, 2) + "\n");
+}
+
 export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON } = {}) {
   if (!serviceAccountJson) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
   let serviceAccount;
@@ -52,17 +61,22 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
 
   const sitemapResponse = await fetchImpl(SITEMAP_URL, { headers: { accept: "application/xml,text/xml" } });
   if (!sitemapResponse.ok) throw new Error("Job sitemap fetch failed: HTTP " + sitemapResponse.status);
-  const sitemapUrls = [...new Set(extractJobUrls(await sitemapResponse.text(), SITE_PREFIX))];
-  if (!sitemapUrls.length) throw new Error("No job URLs found in jobs-sitemap.xml; refusing to send notifications.");
+  const entries = extractJobEntries(await sitemapResponse.text(), SITE_PREFIX);
+  if (!entries.length) throw new Error("No job URLs found in jobs-sitemap.xml; refusing to send notifications.");
 
   let queue = await readQueue();
+  const history = await readHistory();
   const queuedUrls = queue.map(item => item.url);
-  const urls = [...new Set([...queuedUrls, ...sitemapUrls])].slice(0, MAX_DAILY_NOTIFICATIONS);
-  console.log("Found " + sitemapUrls.length + " sitemap URLs and " + queuedUrls.length + " queued retries; processing up to " + urls.length + " today.");
+  const newOnly = process.env.INDEXING_NEW_ONLY === "true";
+  const urls = selectUrlsToNotify(entries, history, queuedUrls, newOnly).slice(0, MAX_DAILY_NOTIFICATIONS);
+  console.log("Found " + entries.length + " sitemap URLs, " + queuedUrls.length + " queued retries; mode=" + (newOnly ? "new-only" : "retry-and-changes") + ", processing " + urls.length + ".");
+  if (!urls.length) return { sent: 0, skipped: 0, failed: 0, queued: queue.length };
   const token = await createAccessToken(serviceAccount, fetchImpl);
   let sent = 0, skipped = 0, failed = 0;
 
-  for (const url of urls) {
+  for (let urlIndex = 0; urlIndex < urls.length; urlIndex++) {
+    const url = urls[urlIndex];
+    const sitemapEntry = entries.find(entry => entry.url === url);
     try {
       const pageResponse = await fetchImpl(url, { headers: { accept: "text/html" } });
       if (!pageResponse.ok) {
@@ -72,6 +86,7 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
           console.error("RETRY HTTP " + pageResponse.status + " " + url);
         } else {
           queue = removeFromRetryQueue(queue, url);
+          history[url] = sitemapEntry?.lastmod || "";
           skipped++;
           console.log("SKIP HTTP " + pageResponse.status + " " + url);
         }
@@ -80,6 +95,7 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
       const verdict = inspectJobPage(await pageResponse.text(), url);
       if (verdict !== "eligible") {
         queue = removeFromRetryQueue(queue, url);
+        history[url] = sitemapEntry?.lastmod || "";
         skipped++;
         console.log("SKIP " + verdict + " " + url);
         continue;
@@ -91,17 +107,36 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (isDailyQuotaExceeded(response.status, result)) {
+          queue = updateRetryQueue(queue, url, { status: response.status, error: JSON.stringify(result) });
+          const alreadyQueued = new Set(queue.map(item => item.url));
+          for (const deferredUrl of urls.slice(urlIndex + 1)) {
+            if (!alreadyQueued.has(deferredUrl)) {
+              queue.push({
+                url: deferredUrl,
+                attempts: 0,
+                lastStatus: 429,
+                lastError: "Deferred because the daily Google Indexing API quota was exhausted before this URL was attempted."
+              });
+            }
+          }
+          failed++;
+          console.error("QUOTA EXHAUSTED; deferred remaining URLs without sending more API requests.");
+          break;
+        }
         if (isTransientStatus(response.status)) {
           queue = updateRetryQueue(queue, url, { status: response.status, error: JSON.stringify(result) });
           failed++;
           console.error("RETRY API HTTP " + response.status + " " + url);
         } else {
           queue = removeFromRetryQueue(queue, url);
+          history[url] = sitemapEntry?.lastmod || "";
           skipped++;
           console.error("SKIP permanent API HTTP " + response.status + " " + url);
         }
       } else {
         queue = removeFromRetryQueue(queue, url);
+        history[url] = sitemapEntry?.lastmod || "";
         sent++;
         console.log("NOTIFIED " + url);
       }
@@ -113,6 +148,7 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
     }
   }
   await saveQueue(queue);
+  await saveHistory(history);
   console.log("Summary: notified=" + sent + ", skipped=" + skipped + ", failed=" + failed + ", queued_for_retry=" + queue.length + ".");
   if (failed > 0) process.exitCode = 1;
   return { sent, skipped, failed, queued: queue.length };

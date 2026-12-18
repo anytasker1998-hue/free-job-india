@@ -7,6 +7,34 @@ export function extractJobUrls(xml, sitePrefix) {
     .filter(url => url.startsWith(sitePrefix + "jobs/"));
 }
 
+export function extractJobEntries(xml, sitePrefix) {
+  return [...xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)]
+    .map(match => {
+      const block = match[1];
+      const url = block.match(/<loc>\s*(https:\/\/[^<]+)\s*<\/loc>/i)?.[1]?.trim() || "";
+      const lastmod = block.match(/<lastmod>\s*([^<]+)\s*<\/lastmod>/i)?.[1]?.trim() || "";
+      return { url, lastmod };
+    })
+    .filter(entry => entry.url.startsWith(sitePrefix + "jobs/"));
+}
+
+export function normalizeSentHistory(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value)
+    .filter(([url, lastmod]) => /^https:\/\//.test(url) && typeof lastmod === "string")
+    .map(([url, lastmod]) => [url, lastmod.slice(0, 40)]));
+}
+
+export function selectUrlsToNotify(entries, history, queuedUrls = [], newOnly = false) {
+  const queued = new Set(queuedUrls);
+  const changed = entries.filter(entry => {
+    if (queued.has(entry.url)) return false;
+    if (!Object.prototype.hasOwnProperty.call(history, entry.url)) return true;
+    return Boolean(entry.lastmod) && entry.lastmod !== history[entry.url];
+  }).map(entry => entry.url);
+  return newOnly ? changed : [...new Set([...queuedUrls, ...changed])];
+}
+
 export function hasJobPostingSchema(html) {
   const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   for (const block of blocks) {
@@ -61,4 +89,12 @@ export function removeFromRetryQueue(queue, url) {
 
 export function isTransientStatus(status) {
   return status === 408 || status === 429 || status >= 500;
+}
+
+
+export function isDailyQuotaExceeded(status, body) {
+  const message = typeof body === "string"
+    ? body
+    : String(body?.error?.message ?? body?.error?.status ?? body?.message ?? "");
+  return status === 429 && /quota exceeded|publish requests per day|resource_exhausted/i.test(message);
 }

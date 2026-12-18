@@ -9,8 +9,11 @@ on:
       - ".github/workflows/google-indexing-api.yml"
   workflow_dispatch:
   schedule:
-    # Once daily; the default Google publish quota is 200 URLs/day.
+    # Retry queued URLs and detect changed JobPosting pages once daily.
     - cron: "23 2 * * *"
+  workflow_run:
+    workflows: ["Generate SEO job pages"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -34,12 +37,14 @@ jobs:
 
   notify:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -47,14 +52,16 @@ jobs:
       - name: Notify Google about eligible JobPosting pages
         env:
           GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
+          INDEXING_NEW_ONLY: ${{ github.event_name == 'workflow_run' && 'true' || 'false' }}
         run: node scripts/notify-google-indexing-api.mjs
       - name: Persist retry queue
         if: always()
         run: |
-          if ! git diff --quiet -- scripts/data/indexing-retry-queue.json; then
+          if ! git diff --quiet -- scripts/data/indexing-retry-queue.json scripts/data/indexing-notified.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add scripts/data/indexing-retry-queue.json
-            git commit -m "chore: update Google indexing retry queue"
+            git add scripts/data/indexing-retry-queue.json scripts/data/indexing-notified.json
+            git commit -m "chore: update Google indexing notification state"
+            git pull --rebase origin main
             git push
           fi
