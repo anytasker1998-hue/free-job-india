@@ -31,10 +31,7 @@ jobs:
         run: |
           if [ ! -f assets/free-job-india-icon-192.png ]; then
             python -m pip install cairosvg
-            python - <<'PY'
-            import cairosvg
-            cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192)
-            PY
+            python -c "import cairosvg; cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192)"
           fi
       - name: Generate static job pages and sitemap
         run: node scripts/generate-job-pages.mjs
