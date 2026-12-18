@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  extractJobUrls, hasJobPostingSchema, inspectJobPage, normalizeQueue,
+  extractJobUrls, extractJobEntries, selectUrlsToNotify, hasJobPostingSchema, inspectJobPage, normalizeQueue,
   updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded
 } from "../indexing-retry-queue.mjs";
 
@@ -9,6 +9,20 @@ const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
 test("extracts only job URLs within the site", () => {
   const xml = "<loc>" + prefix + "jobs/a/</loc><loc>https://example.com/jobs/b</loc>";
   assert.deepEqual(extractJobUrls(xml, prefix), [prefix + "jobs/a/"]);
+});
+test("extracts job sitemap URLs with lastmod metadata", () => {
+  const xml = '<urlset><url><loc>' + prefix + 'jobs/new/</loc><lastmod>2026-12-18</lastmod></url><url><loc>https://example.com/jobs/x/</loc></url></urlset>';
+  assert.deepEqual(extractJobEntries(xml, prefix), [{ url: prefix + "jobs/new/", lastmod: "2026-12-18" }]);
+});
+test("selects only new or changed URLs and avoids duplicates", () => {
+  const entries = [
+    { url: prefix + "jobs/old/", lastmod: "2026-12-10" },
+    { url: prefix + "jobs/changed/", lastmod: "2026-12-18" },
+    { url: prefix + "jobs/new/", lastmod: "2026-12-18" }
+  ];
+  const history = { [prefix + "jobs/old/"]: "2026-12-10", [prefix + "jobs/changed/"]: "2026-12-11" };
+  assert.deepEqual(selectUrlsToNotify(entries, history, [], true), [prefix + "jobs/changed/", prefix + "jobs/new/"]);
+  assert.deepEqual(selectUrlsToNotify(entries, history, [prefix + "jobs/new/"], true), [prefix + "jobs/changed/"]);
 });
 test("recognizes direct JobPosting JSON-LD", () => {
   assert.equal(hasJobPostingSchema('<script type="application/ld+json">{"@type":"JobPosting"}</script>'), true);
