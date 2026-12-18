@@ -1,147 +1,121 @@
 import { createSign } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import {
+  extractJobUrls, inspectJobPage, normalizeQueue, updateRetryQueue,
+  removeFromRetryQueue, isTransientStatus, MAX_DAILY_NOTIFICATIONS
+} from "./indexing-retry-queue.mjs";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
 const SITEMAP_URL = new URL("jobs-sitemap.xml", SITE_PREFIX).href;
 const PUBLISH_URL = "https://indexing.googleapis.com/v3/urlNotifications:publish";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SCOPE = "https://www.googleapis.com/auth/indexing";
+const QUEUE_PATH = "scripts/data/indexing-retry-queue.json";
 
-function b64url(value) {
-  return Buffer.from(value).toString("base64url");
-}
+function b64url(value) { return Buffer.from(value).toString("base64url"); }
 
-function createAccessToken(serviceAccount) {
+export async function createAccessToken(serviceAccount, fetchImpl = fetch) {
   const now = Math.floor(Date.now() / 1000);
   const header = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claims = b64url(JSON.stringify({
-    iss: serviceAccount.client_email,
-    scope: SCOPE,
-    aud: TOKEN_URL,
-    iat: now,
-    exp: now + 3600
+    iss: serviceAccount.client_email, scope: SCOPE, aud: TOKEN_URL, iat: now, exp: now + 3600
   }));
   const unsigned = header + "." + claims;
   const signer = createSign("RSA-SHA256");
-  signer.update(unsigned);
-  signer.end();
+  signer.update(unsigned); signer.end();
   const assertion = unsigned + "." + signer.sign(serviceAccount.private_key, "base64url");
-  return fetch(TOKEN_URL, {
+  const response = await fetchImpl(TOKEN_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion
-    })
-  }).then(async response => {
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok || !body.access_token) {
-      throw new Error("Google OAuth token request failed (HTTP " + response.status + "): " +
-        JSON.stringify(body).slice(0, 1000));
-    }
-    return body.access_token;
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion })
   });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.access_token) throw new Error("Google OAuth token request failed (HTTP " + response.status + "): " + JSON.stringify(body).slice(0, 1000));
+  return body.access_token;
 }
 
-function extractJobUrls(xml) {
-  return [...xml.matchAll(/<loc>\s*(https:\/\/[^<]+)\s*<\/loc>/g)]
-    .map(match => match[1].trim())
-    .filter(url => url.startsWith(SITE_PREFIX + "jobs/"));
+async function readQueue() {
+  try { return normalizeQueue(JSON.parse(await readFile(QUEUE_PATH, "utf8"))); }
+  catch (error) { if (error.code === "ENOENT") return []; throw new Error("Could not read retry queue: " + error.message); }
+}
+async function saveQueue(queue) {
+  await writeFile(QUEUE_PATH, JSON.stringify(normalizeQueue(queue), null, 2) + "\n");
 }
 
-function hasJobPostingSchema(html) {
-  const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  for (const block of blocks) {
+export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON } = {}) {
+  if (!serviceAccountJson) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
+  let serviceAccount;
+  try { serviceAccount = JSON.parse(serviceAccountJson); }
+  catch { throw new Error("GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON is not valid JSON."); }
+  if (!serviceAccount.client_email || !serviceAccount.private_key) throw new Error("Service-account JSON must contain client_email and private_key.");
+
+  const sitemapResponse = await fetchImpl(SITEMAP_URL, { headers: { accept: "application/xml,text/xml" } });
+  if (!sitemapResponse.ok) throw new Error("Job sitemap fetch failed: HTTP " + sitemapResponse.status);
+  const sitemapUrls = [...new Set(extractJobUrls(await sitemapResponse.text(), SITE_PREFIX))];
+  if (!sitemapUrls.length) throw new Error("No job URLs found in jobs-sitemap.xml; refusing to send notifications.");
+
+  let queue = await readQueue();
+  const queuedUrls = queue.map(item => item.url);
+  const urls = [...new Set([...queuedUrls, ...sitemapUrls])].slice(0, MAX_DAILY_NOTIFICATIONS);
+  console.log("Found " + sitemapUrls.length + " sitemap URLs and " + queuedUrls.length + " queued retries; processing up to " + urls.length + " today.");
+  const token = await createAccessToken(serviceAccount, fetchImpl);
+  let sent = 0, skipped = 0, failed = 0;
+
+  for (const url of urls) {
     try {
-      const data = JSON.parse(block[1].trim());
-      const nodes = Array.isArray(data) ? data : [data];
-      const containsJobPosting = node => {
-        if (!node || typeof node !== "object") return false;
-        const type = node["@type"];
-        if (type === "JobPosting" || (Array.isArray(type) && type.includes("JobPosting"))) return true;
-        if (Array.isArray(node["@graph"])) return node["@graph"].some(containsJobPosting);
-        return false;
-      };
-      if (nodes.some(containsJobPosting)) return true;
-    } catch {
-      // Ignore malformed JSON-LD blocks; another block may still be valid.
-    }
-  }
-  return false;
-}
-
-const rawKey = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON;
-if (!rawKey) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
-let serviceAccount;
-try {
-  serviceAccount = JSON.parse(rawKey);
-} catch {
-  throw new Error("GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON is not valid JSON.");
-}
-if (!serviceAccount.client_email || !serviceAccount.private_key) {
-  throw new Error("Service-account JSON must contain client_email and private_key.");
-}
-
-const sitemapResponse = await fetch(SITEMAP_URL, { headers: { accept: "application/xml,text/xml" } });
-if (!sitemapResponse.ok) throw new Error("Job sitemap fetch failed: HTTP " + sitemapResponse.status);
-const urls = [...new Set(extractJobUrls(await sitemapResponse.text()))];
-if (!urls.length) throw new Error("No job URLs found in jobs-sitemap.xml; refusing to send notifications.");
-if (urls.length > 200) throw new Error("Job URL count (" + urls.length + ") exceeds the default 200/day API quota; no requests sent.");
-
-console.log("Found " + urls.length + " job URLs in the job sitemap.");
-const token = await createAccessToken(serviceAccount);
-let sent = 0;
-let skipped = 0;
-let failed = 0;
-
-for (const url of urls) {
-  try {
-    const pageResponse = await fetch(url, { headers: { accept: "text/html" } });
-    if (!pageResponse.ok) {
-      skipped++;
-      console.log("SKIP HTTP " + pageResponse.status + " " + url);
-      continue;
-    }
-    const html = await pageResponse.text();
-    const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1]
-      || html.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i)?.[1];
-    if (!canonical || canonical.replace(/\/$/, "") !== url.replace(/\/$/, "")) {
-      skipped++;
-      console.log("SKIP canonical mismatch/missing " + url);
-      continue;
-    }
-    if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
-      skipped++;
-      console.log("SKIP noindex " + url);
-      continue;
-    }
-    if (!hasJobPostingSchema(html)) {
-      skipped++;
-      console.log("SKIP no JobPosting JSON-LD " + url);
-      continue;
-    }
-
-    const response = await fetch(PUBLISH_URL, {
-      method: "POST",
-      headers: {
-        authorization: "Bearer " + token,
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({ url, type: "URL_UPDATED" })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) {
+      const pageResponse = await fetchImpl(url, { headers: { accept: "text/html" } });
+      if (!pageResponse.ok) {
+        if (isTransientStatus(pageResponse.status)) {
+          queue = updateRetryQueue(queue, url, { status: pageResponse.status, error: "Job page returned HTTP " + pageResponse.status });
+          failed++;
+          console.error("RETRY HTTP " + pageResponse.status + " " + url);
+        } else {
+          queue = removeFromRetryQueue(queue, url);
+          skipped++;
+          console.log("SKIP HTTP " + pageResponse.status + " " + url);
+        }
+        continue;
+      }
+      const verdict = inspectJobPage(await pageResponse.text(), url);
+      if (verdict !== "eligible") {
+        queue = removeFromRetryQueue(queue, url);
+        skipped++;
+        console.log("SKIP " + verdict + " " + url);
+        continue;
+      }
+      const response = await fetchImpl(PUBLISH_URL, {
+        method: "POST",
+        headers: { authorization: "Bearer " + token, "content-type": "application/json" },
+        body: JSON.stringify({ url, type: "URL_UPDATED" })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (isTransientStatus(response.status)) {
+          queue = updateRetryQueue(queue, url, { status: response.status, error: JSON.stringify(result) });
+          failed++;
+          console.error("RETRY API HTTP " + response.status + " " + url);
+        } else {
+          queue = removeFromRetryQueue(queue, url);
+          skipped++;
+          console.error("SKIP permanent API HTTP " + response.status + " " + url);
+        }
+      } else {
+        queue = removeFromRetryQueue(queue, url);
+        sent++;
+        console.log("NOTIFIED " + url);
+      }
+      await new Promise(resolve => setTimeout(resolve, 350));
+    } catch (error) {
+      queue = updateRetryQueue(queue, url, { error: error.message });
       failed++;
-      console.error("FAILED HTTP " + response.status + " " + url + " " + JSON.stringify(result).slice(0, 500));
-    } else {
-      sent++;
-      console.log("NOTIFIED " + url);
+      console.error("RETRY " + url + ": " + error.message);
     }
-    await new Promise(resolve => setTimeout(resolve, 350));
-  } catch (error) {
-    failed++;
-    console.error("FAILED " + url + ": " + error.message);
   }
+  await saveQueue(queue);
+  console.log("Summary: notified=" + sent + ", skipped=" + skipped + ", failed=" + failed + ", queued_for_retry=" + queue.length + ".");
+  if (failed > 0) process.exitCode = 1;
+  return { sent, skipped, failed, queued: queue.length };
 }
 
-console.log("Summary: notified=" + sent + ", skipped=" + skipped + ", failed=" + failed + ".");
-if (failed > 0) process.exitCode = 1;
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) await runNotifier();
