@@ -1,0 +1,33 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://anytasker1998-hue.github.io/free-job-india/",
+        "https://anytasker1998-hue.github.io/free-job-india/about.html",
+        "https://anytasker1998-hue.github.io/free-job-india/odisha/",
+        "https://anytasker1998-hue.github.io/free-job-india/odisha/khordha/",
+        "https://anytasker1998-hue.github.io/free-job-india/career-guides.html"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "throttlingMethod": "simulate",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "cpuSlowdownMultiplier": 4
+        }
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

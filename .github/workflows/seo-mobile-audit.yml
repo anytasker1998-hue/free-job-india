@@ -1,0 +1,46 @@
+name: SEO Metadata and Mobile Lighthouse Audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "scripts/audit-page-metadata.mjs"
+      - ".lighthouserc.json"
+      - ".github/workflows/seo-mobile-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "**/*.html"
+      - "scripts/audit-page-metadata.mjs"
+      - ".lighthouserc.json"
+      - ".github/workflows/seo-mobile-audit.yml"
+  schedule:
+    - cron: "41 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    name: Audit titles, descriptions and canonicals
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Audit all HTML pages
+        run: node scripts/audit-page-metadata.mjs
+
+  mobile-lighthouse:
+    name: Mobile Lighthouse (Core Web Vitals diagnostics)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run Lighthouse on key website pages
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: .lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
