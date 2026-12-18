@@ -871,8 +871,8 @@ assert.match(frontend, /nav\.mainnav button\{min-height:44px\}/,
   "Mobile navigation buttons must meet a 44px minimum touch height");
 assert.match(frontend, /\.resource-sidebar button\{min-height:42px\}/,
   "Mobile resource buttons must remain comfortably tappable");
-assert.match(frontend, /<div class="language" aria-label="Choose language">/,
-  "Language controls must have an accessible group label");
+assert.match(frontend, /<div class="top-controls" role="group" aria-label="Display and language controls">/,
+  "Display and language controls must have an accessible group label");
 console.log("PASS: keyboard skip link, visible focus, reduced-motion support and mobile touch targets");
 
 const generatedJobPageStart = seoGenerator.indexOf("const html = `");
