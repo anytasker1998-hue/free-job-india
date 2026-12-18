@@ -62,3 +62,11 @@ export function removeFromRetryQueue(queue, url) {
 export function isTransientStatus(status) {
   return status === 408 || status === 429 || status >= 500;
 }
+
+
+export function isDailyQuotaExceeded(status, body) {
+  const message = typeof body === "string"
+    ? body
+    : String(body?.error?.message ?? body?.message ?? "");
+  return status === 429 && /quota exceeded|publish requests per day|resource_exhausted/i.test(message);
+}
