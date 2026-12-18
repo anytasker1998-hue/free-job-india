@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   extractJobUrls, hasJobPostingSchema, inspectJobPage, normalizeQueue,
-  updateRetryQueue, removeFromRetryQueue, isTransientStatus
+  updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded
 } from "../indexing-retry-queue.mjs";
 
 const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -48,4 +48,11 @@ test("removes resolved URLs and classifies temporary statuses", () => {
   assert.equal(isTransientStatus(429), true);
   assert.equal(isTransientStatus(503), true);
   assert.equal(isTransientStatus(404), false);
+});
+
+test("detects daily Google Indexing API quota exhaustion", () => {
+  assert.equal(isDailyQuotaExceeded(429, { error: { message: "Quota exceeded for quota metric Publish requests per day" } }), true);
+  assert.equal(isDailyQuotaExceeded(429, { error: { status: "RESOURCE_EXHAUSTED" } }), true);
+  assert.equal(isDailyQuotaExceeded(429, { error: { message: "Invalid request" } }), false);
+  assert.equal(isDailyQuotaExceeded(503, { error: { message: "Quota exceeded" } }), false);
 });
