@@ -8,11 +8,11 @@ export function extractJobUrls(xml, sitePrefix) {
 }
 
 export function extractJobEntries(xml, sitePrefix) {
-  return [...xml.matchAll(/<url\\b[^>]*>([\\s\\S]*?)<\\/url>/gi)]
+  return [...xml.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/gi)]
     .map(match => {
       const block = match[1];
-      const url = block.match(/<loc>\\s*(https:\\/\\/[^<]+)\\s*<\\/loc>/i)?.[1]?.trim() || "";
-      const lastmod = block.match(/<lastmod>\\s*([^<]+)\\s*<\\/lastmod>/i)?.[1]?.trim() || "";
+      const url = block.match(/<loc>\s*(https:\/\/[^<]+)\s*<\/loc>/i)?.[1]?.trim() || "";
+      const lastmod = block.match(/<lastmod>\s*([^<]+)\s*<\/lastmod>/i)?.[1]?.trim() || "";
       return { url, lastmod };
     })
     .filter(entry => entry.url.startsWith(sitePrefix + "jobs/"));
@@ -21,7 +21,7 @@ export function extractJobEntries(xml, sitePrefix) {
 export function normalizeSentHistory(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value)
-    .filter(([url, lastmod]) => /^https:\\/\\//.test(url) && typeof lastmod === "string")
+    .filter(([url, lastmod]) => /^https:\/\//.test(url) && typeof lastmod === "string")
     .map(([url, lastmod]) => [url, lastmod.slice(0, 40)]));
 }
 
