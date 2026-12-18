@@ -2465,5 +2465,71 @@ body:not(.theme-dark){color-scheme:light}
 .theme-dark .job .details,.theme-dark .job-more .details,.theme-dark .formatted-details p{color:#e3e8ef}
 #themeToggle{touch-action:manipulation;cursor:pointer;pointer-events:auto;position:relative;z-index:2147483002}
 </style>
+
+<style id="fji-home-brand-wordmark-visibility">
+/* Keep the brand icon and FREE JOB INDIA wordmark together on every viewport. */
+#fjiBrandLogoArea{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:76px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  padding:4px 10px!important;
+  overflow:visible!important;
+}
+#fjiBrandLogoArea .fji-premium-mark{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+}
+#fjiBrandLogoArea .fji-logo-icon{
+  display:block!important;
+  width:72px!important;
+  height:72px!important;
+  max-width:72px!important;
+  flex:0 0 72px!important;
+  object-fit:contain!important;
+}
+#fjiBrandLogoArea .fji-logo-wordmark{
+  display:inline-block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:4px 0!important;
+  color:#17365d!important;
+  -webkit-text-fill-color:#17365d!important;
+  font-size:clamp(18px,3.2vw,30px)!important;
+  font-weight:800!important;
+  line-height:1.1!important;
+  letter-spacing:.2px!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+}
+body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media(max-width:600px){
+  #fjiBrandLogoArea{min-height:64px!important;padding:3px 8px!important}
+  #fjiBrandLogoArea .fji-premium-mark{gap:6px!important}
+  #fjiBrandLogoArea .fji-logo-icon{
+    width:56px!important;height:56px!important;max-width:56px!important;flex-basis:56px!important
+  }
+  #fjiBrandLogoArea .fji-logo-wordmark{
+    font-size:17px!important;letter-spacing:0!important
+  }
+}
+</style>
+
 </body>
 </html>
