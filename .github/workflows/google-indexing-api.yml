@@ -1,6 +1,12 @@
 name: Notify Google Indexing API (JobPosting only)
 
 on:
+  pull_request:
+    paths:
+      - "scripts/indexing-retry-queue.mjs"
+      - "scripts/tests/indexing-retry-queue.test.mjs"
+      - "scripts/notify-google-indexing-api.mjs"
+      - ".github/workflows/google-indexing-api.yml"
   workflow_dispatch:
   schedule:
     # Once daily; the default Google publish quota is 200 URLs/day.
@@ -14,10 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  notify:
-    if: github.ref == 'refs/heads/main'
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -27,6 +31,19 @@ jobs:
           node-version: "24"
       - name: Test indexing retry queue
         run: node --test scripts/tests/indexing-retry-queue.test.mjs
+
+  notify:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
       - name: Notify Google about eligible JobPosting pages
         env:
           GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
