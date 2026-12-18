@@ -102,6 +102,16 @@ function showApprovedJobs(data){
  section.innerHTML='<h2>Latest Approved Jobs in '+esc(place)+'</h2><p>Latest Government &amp; Private Jobs | Admit Card | Results | Employment Updates</p><p><a class="cta" href="'+targetUrl+'">See only '+esc(place)+' jobs on main portal</a> <a href="'+ROOT+'">Home</a></p>'+(jobs.length?jobs.map(([id,j])=>'<article class="fji-location-job"><h3><a href="'+ROOT+'?job='+encodeURIComponent(id)+'">'+esc(j.title||'Job Notification')+'</a></h3><p><b>'+esc(j.org||'')+'</b></p><p>📍 '+esc(j.location||'')+'</p>'+(j.qualification?'<p><b>Qualification:</b> '+esc(j.qualification)+'</p>':'')+(j.category?'<p><b>Sector:</b> '+esc(j.category)+'</p>':'')+(j.salary?'<p><b>Salary:</b> '+esc(j.salary)+'</p>':'')+(j.lastDate?'<p><b>Last Date:</b> '+esc(j.lastDate)+'</p>':'')+(/^\d{4}-\d{2}-\d{2}$/.test(String(j.lastDate||''))&&j.lastDate<new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())?'<p><b>Status:</b> APPLICATION CLOSED</p>':'')+(/^https?:\/\/\S+$/i.test(String(j.applyUrl||j.apply||''))?'<p><a class="cta" href="'+esc(j.applyUrl||j.apply)+'" target="_blank" rel="noopener">Official Apply Link</a></p>':'')+'</article>').join(''):'<p class="note">अभी इस '+(districtSlug?'जिले':'राज्य')+' के लिए कोई approved और active job उपलब्ध नहीं है। नौकरी approve होने पर यहाँ अपने-आप दिखाई देगी।</p>');
  const css=document.getElementById('fji-location-css');if(!css){const st=document.createElement('style');st.id='fji-location-css';st.textContent='.fji-location-job{border:1px solid #dce3eb;border-radius:9px;padding:14px;margin:12px 0;background:#fff}.fji-location-job h3{margin:0 0 8px;font-size:18px}.fji-location-job p{margin:6px 0}';document.head.append(st);}
 }
+function ensureLocationPagePreferences(){
+ const cssHref=ROOT+'assets/css/site-preferences.css';
+ if(![...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.href===cssHref)){
+  const link=document.createElement('link');link.rel='stylesheet';link.href=cssHref;document.head.append(link);
+ }
+ if(!document.getElementById('fji-page-preferences')&&!document.querySelector('script[data-fji-page-preferences]')){
+  const script=document.createElement('script');script.src=ROOT+'assets/js/site-preferences.js';script.dataset.fjiPagePreferences='true';script.defer=true;document.head.append(script);
+ }
+}
+ensureLocationPagePreferences();
 installBrand();
 async function loadApprovedJobsFallback(){
  try{
