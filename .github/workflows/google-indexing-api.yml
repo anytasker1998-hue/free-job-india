@@ -7,7 +7,7 @@ on:
     - cron: "23 2 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: google-indexing-api-job-postings
@@ -25,7 +25,19 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Test indexing retry queue
+        run: node --test scripts/tests/indexing-retry-queue.test.mjs
       - name: Notify Google about eligible JobPosting pages
         env:
           GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
         run: node scripts/notify-google-indexing-api.mjs
+      - name: Persist retry queue
+        if: always()
+        run: |
+          if ! git diff --quiet -- scripts/data/indexing-retry-queue.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/data/indexing-retry-queue.json
+            git commit -m "chore: update Google indexing retry queue"
+            git push
+          fi
