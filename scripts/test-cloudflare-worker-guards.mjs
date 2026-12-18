@@ -176,8 +176,8 @@ assert.match(seoGenerator, /"noindex,follow" : "index,follow,max-image-preview:l
   "Duplicate SEO pages must be noindex while canonical pages remain indexable");
 assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\)\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
   "Only canonical job URLs may enter the jobs sitemap");
-assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc><lastmod>\$\{x\.lastmod\}<\/lastmod><\/url>/,
-  "Generated job sitemap entries must include escaped URLs and lastmod dates");
+assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc>\$\{x\.lastmod \? `<lastmod>\$\{x\.lastmod\}<\/lastmod>` : ""\}<\/url>/,
+  "Generated job sitemap entries must include escaped URLs and optional lastmod dates");
 assert.match(seoGenerator, /if \(!entries\.length\) throw new Error/,
   "SEO generation must refuse to replace the sitemap when no valid approved jobs are returned");
 console.log("PASS: SEO job pages escape job content, validate links and IDs, de-duplicate canonicals and protect sitemap output");
