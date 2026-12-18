@@ -61,20 +61,32 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .brand{padding:15px 16px 13px;text-align:center;position:relative}
 .brand h1{margin:0;color:var(--navy);font-size:28px;letter-spacing:.4px}
 .brand-logo-area{display:flex;justify-content:center;align-items:center;min-height:82px;margin:0 auto;max-width:520px}
-.fji-premium-mark{display:flex;align-items:center;justify-content:center;gap:14px;padding:0;margin:0 auto}
+.fji-premium-mark{display:flex;align-items:center;justify-content:center;gap:5px;padding:0;margin:0 auto}
 .fji-logo-wordmark{display:block;flex:0 0 auto;margin:0;padding:12px 17px;max-width:none;white-space:nowrap;font-size:32px;font-weight:800;line-height:1;letter-spacing:.9px;text-align:left;border:0;border-radius:0;background:transparent;box-shadow:none;color:#17365D;background-clip:initial;text-shadow:none;filter:none;position:relative;overflow:visible;animation:none}
 .fji-logo-wordmark{background-image:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-fill-color:#17365D;-webkit-text-stroke:0;text-shadow:none}
-.fji-logo-icon{display:block;width:116px;height:116px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 6px 7px #8B641F55);animation:fjiLogoSpin 18s linear infinite}
+.fji-logo-icon{display:block;width:92px;height:92px;flex:0 0 auto;overflow:visible;filter:drop-shadow(0 6px 7px #8B641F55);animation:fjiLogoSpin 18s linear infinite}
 .fji-flag-wave{animation:fjiFlagWave 3.8s ease-in-out infinite alternate;transform-origin:80px 80px}
 @keyframes fjiFlagWave{0%{transform:translateX(-3px) skewY(-1deg)}50%{transform:translateX(2px) skewY(1deg)}100%{transform:translateX(-1px) skewY(-.5deg)}}
 @keyframes fjiLogoSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes fjiWordmarkFloat{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
 @keyframes fjiWordmarkShine{0%,100%{background-position:0 0}50%{background-position:0 100%}}
-@media(max-width:600px){.brand-logo-area{min-height:120px;max-width:100%}.fji-premium-mark{gap:7px}.fji-logo-icon{width:100px;height:100px}.fji-logo-wordmark{font-size:20px;letter-spacing:0;line-height:1;padding:10px 11px;border-radius:12px;max-width:none}}
+@media(max-width:600px){.brand-logo-area{min-height:82px;max-width:100%}.fji-premium-mark{gap:3px}.fji-logo-icon{width:72px;height:72px}.fji-logo-wordmark{font-size:18px;letter-spacing:0;line-height:1;padding:6px 4px;border-radius:0;max-width:none}}
 @media(prefers-reduced-motion:reduce){.fji-flag-wave,.fji-logo-icon,.fji-logo-wordmark{animation:none}}
 .brand-logo-area img{display:block;width:100%;max-width:360px;height:auto;max-height:90px;object-fit:contain}.fji-section-mark,.fji-mini-mark{display:inline-block;width:44px;height:44px;object-fit:contain;vertical-align:middle;flex:0 0 auto}.fji-mini-mark{width:38px;height:38px}
 @media(max-width:600px){.brand-logo-area{min-height:42px;max-width:270px}.brand-logo-area img{max-width:250px;max-height:68px}.brand h1{font-size:24px}}
-.brand p{margin:6px 0 0;color:#475467;font-size:13px;font-weight:600}
+.brand p{margin:4px 0 0;color:#475467;font-size:12px;font-weight:600}
+.theme-dark .fji-logo-wordmark{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.theme-dark .brand p{color:#e3e8ef}
+.theme-dark .fji-category-nav{background:#1b2028;border-color:#46505e}
+.theme-dark .fji-category-nav a{background:#252c36;color:#e7eef8;border-color:#596579}
+.theme-dark .fji-qualification-nav{background:#1b2028;border-color:#46505e}
+.theme-dark .fji-qualification-nav strong{color:#edf0f4}
+.theme-dark .fji-qualification-nav a{background:#20352a;color:#d6f5df;border-color:#426b50}
+.theme-dark .festival-greeting{background:#252c36;color:#edf0f4;border-color:#596579}
+.eye-protection::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:rgba(255,177,74,.12)}
+body{font-size:14px}
+h2{font-size:19px}
+.job h3{font-size:16px}
 .language{position:absolute;right:16px;top:16px;display:flex;gap:5px}
 .language button{padding:7px 10px;background:#fff;color:var(--navy);border:1px solid #cbd5e1;border-radius:6px;font-size:12px}
 .language button.active{background:var(--navy);color:#fff}
@@ -141,8 +153,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .resource-sidebar button{display:block;width:100%;min-height:44px;text-align:left;margin:5px 0;padding:10px 9px;background:#f5f7fa;color:var(--navy);border:1px solid #e1e7ef;font-size:13px}
 .resource-sidebar button:hover,.resource-sidebar button.active{background:#fff1e2;border-color:var(--saffron)}
 .sidebar-note{font-size:11px;color:var(--muted);line-height:1.4;margin:12px 4px 3px}
-.top-controls{position:absolute;left:16px;top:16px}
-.top-controls button{font-size:12px;padding:7px 9px;background:#222;color:#fff}
+.top-controls{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:5}
+.top-controls button{font-size:11px;padding:6px 8px;background:#222;color:#fff}
 .back-button{margin-bottom:14px;background:#5b6472;font-size:12px}
 .resource-intro{color:var(--muted);font-size:14px;line-height:1.6}
 .quiz-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
@@ -205,7 +217,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 .fji-qualification-nav a{display:inline-block;padding:7px 10px;border:1px solid #cfe0d2;border-radius:6px;background:#f0f8f1;color:#17613a;text-decoration:none;font-size:12px;font-weight:700}
 .fji-qualification-nav a:hover{background:#e0f2e3;border-color:var(--green)}
 @media(max-width:600px){.fji-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.fji-qualification-nav strong{grid-column:1/-1;text-align:center}.fji-qualification-nav a{text-align:center;padding:8px 3px;font-size:11px}}
-@media(max-width:600px){.fji-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.fji-category-nav a{text-align:center;padding:9px 4px;font-size:11px}}
+@media(max-width:600px){.fji-category-nav{display:flex;justify-content:center;gap:5px;padding:7px 8px}.fji-category-nav a{text-align:center;padding:7px 8px;font-size:11px;flex:0 1 auto}}
 
 /* Professional recruitment detail page */
 .job-detail{max-width:900px;margin:0 auto;color:var(--ink,#263445)}
@@ -285,7 +297,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 <header>
   <div class="flag-strip" aria-hidden="true"></div>
   <div class="brand">
-    <div class="top-controls"><button id="themeToggle" type="button" aria-label="Toggle black and white theme">◐ Black / White</button></div>
+    <div class="top-controls"><button id="themeToggle" type="button" aria-label="Toggle dark and light theme">☾ Dark Mode</button><button id="eyeProtectionToggle" type="button" aria-label="Toggle eye protection mode" aria-pressed="false">👁 Eye Care</button></div>
     <div class="language" aria-label="Choose language"><button id="langEn" type="button" onclick="setLanguage('en')">English</button><button id="langHi" class="active" type="button" onclick="setLanguage('hi')">हिंदी</button></div>
     <div class="brand-logo-area" id="fjiBrandLogoArea">
       <div class="fji-premium-mark" role="img" aria-label="Free Job India circular tricolour logo">
@@ -325,7 +337,7 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
   <button id="postNav" type="button" data-i18n="postjob">Post Job</button>
   <button id="adminNav" type="button" data-i18n="admin">Admin</button>
 </nav>
-<section id="dailyBanner" class="daily-banner" aria-live="polite"><div class="daily-motivation"><span class="banner-kicker">🌟 आज की प्रेरणा</span><strong id="motivationText">✨ आज की मेहनत, कल की सफलता बनेगी।</strong><span id="motivationCount" class="motivation-count">1 / 5</span></div><div id="festivalText" class="festival-greeting"><span class="festival-emoji">🇮🇳</span><strong id="festivalTitle">FREE JOB INDIA की ओर से शुभकामनाएँ</strong><span id="festivalMessage">आपका दिन मंगलमय हो!</span></div></section>
+<section id="dailyBanner" class="daily-banner" aria-live="polite"><div class="daily-motivation"><span class="banner-kicker">🌟 आज की प्रेरणा</span><strong id="motivationText">✨ आज की मेहनत, कल की सफलता बनेगी।</strong><span id="motivationCount" class="motivation-count">1 / 5</span></div><div id="festivalText" class="festival-greeting"><span class="festival-emoji">🇮🇳</span><span id="festivalMessage">आपका दिन मंगलमय हो!</span></div></section>
 <div class="statebar" aria-label="राज्य के अनुसार नौकरी">
   <button type="button" data-state="AN">AN</button><button type="button" data-state="AP">AP</button><button type="button" data-state="AR">AR</button><button type="button" data-state="AS">AS</button><button type="button" data-state="BR">BR</button><button type="button" data-state="CH">CH</button><button type="button" data-state="CG">CG</button><button type="button" data-state="DN">DN</button><button type="button" data-state="DL">DL</button><button type="button" data-state="GA">GA</button><button type="button" data-state="GJ">GJ</button><button type="button" data-state="HR">HR</button><button type="button" data-state="HP">HP</button><button type="button" data-state="JK">JK</button><button type="button" data-state="JH">JH</button><button type="button" data-state="KA">KA</button><button type="button" data-state="KL">KL</button><button type="button" data-state="LA">LA</button><button type="button" data-state="LD">LD</button><button type="button" data-state="MH">MH</button><button type="button" data-state="MN">MN</button><button type="button" data-state="ML">ML</button><button type="button" data-state="MZ">MZ</button><button type="button" data-state="NL">NL</button><button type="button" data-state="OD">OD</button><button type="button" data-state="PY">PY</button><button type="button" data-state="PB">PB</button><button type="button" data-state="RJ">RJ</button><button type="button" data-state="SK">SK</button><button type="button" data-state="TN">TN</button><button type="button" data-state="TS">TS</button><button type="button" data-state="TR">TR</button><button type="button" data-state="UP">UP</button><button type="button" data-state="UK">UK</button><button type="button" data-state="WB">WB</button><button type="button" data-state="MP">MP</button>
 </div>
