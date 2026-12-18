@@ -498,6 +498,20 @@ try {
   );
   assert.equal(missingToken.status, 403);
 
+  // A Turnstile network/API outage is retryable, not an invalid visitor token.
+  let unavailableCalls = 0;
+  globalThis.fetch = async (url) => {
+    unavailableCalls++;
+    assert.equal(String(url), "https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    throw new Error("simulated Turnstile network outage");
+  };
+  const unavailableChallenge = await worker.fetch(
+    makeRequest({ payload: validPayload({ turnstileToken: "test-token" }) }),
+    { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+  );
+  assert.equal(unavailableChallenge.status, 503);
+  assert.equal(unavailableCalls, 1, "Turnstile outage must stop before Firebase authentication or writes");
+
   // Turnstile tokens must be successful and bound to this site's expected action and hostname.
   for (const [label, verification] of [
     ["wrong action", { success: true, action: "other_action", hostname: "anytasker1998-hue.github.io" }],
