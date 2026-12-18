@@ -1,0 +1,41 @@
+name: Policy Pages Validation
+
+on:
+  push:
+    branches:
+      - "fix/policy-pages-current-main-2026-12-18"
+    paths:
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "index.html"
+      - "scripts/validate-policy-pages.py"
+      - ".github/workflows/policy-pages-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "about.html"
+      - "contact.html"
+      - "cookies.html"
+      - "disclaimer.html"
+      - "privacy-policy.html"
+      - "terms.html"
+      - "index.html"
+      - "scripts/validate-policy-pages.py"
+      - ".github/workflows/policy-pages-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-policy-pages:
+    name: Validate policy pages and links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+      - name: Validate policy pages
+        run: python3 scripts/validate-policy-pages.py
