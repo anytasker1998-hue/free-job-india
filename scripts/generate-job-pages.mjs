@@ -376,13 +376,13 @@ for (const [id, job] of entries) {
     ? indiaToday
     : Number.isFinite(lastmodValue) && lastmodValue > 0
       ? new Date(lastmodValue).toISOString().slice(0,10)
-      : indiaToday;
+      : "";
   if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls.map(x => `  <url><loc>${esc(x.url)}</loc><lastmod>${x.lastmod}</lastmod></url>`),
+  ...urls.map(x => `  <url><loc>${esc(x.url)}</loc>${x.lastmod ? `<lastmod>${x.lastmod}</lastmod>` : ""}</url>`),
   '</urlset>', ''
 ].join("\n");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
