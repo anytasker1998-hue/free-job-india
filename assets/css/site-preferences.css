@@ -16,3 +16,53 @@ html.fji-dark-mode .language button{background:#252f3d!important;color:#edf4ff!i
 html.fji-dark-mode .language button.active{background:#42618a!important;color:#fff!important}
 html.fji-dark-mode .brand{background:#151a22!important}
 html.fji-dark-mode .brand p{color:#d8e0ea!important}
+
+/* Dark-mode coverage for dynamically injected state and district job pages. */
+html.fji-dark-mode .fji-loc-nav,
+html.theme-dark .fji-loc-nav{
+ background:#151a22!important;color:#edf0f4!important;border-color:#3d4857!important
+}
+html.fji-dark-mode .fji-loc-row a,
+html.theme-dark .fji-loc-row a{
+ background:#252f3d!important;color:#e6efff!important;border-color:#526176!important
+}
+html.fji-dark-mode .fji-loc-row a:hover,
+html.fji-dark-mode .fji-loc-row a:focus-visible,
+html.theme-dark .fji-loc-row a:hover,
+html.theme-dark .fji-loc-row a:focus-visible{
+ background:#35465d!important;color:#fff!important;border-color:#8ba8cf!important
+}
+html.fji-dark-mode .fji-loc-quals,
+html.theme-dark .fji-loc-quals{
+ background:#1d3328!important;border-color:#426b50!important
+}
+html.fji-dark-mode .fji-loc-quals strong,
+html.theme-dark .fji-loc-quals strong{color:#f1f5fa!important}
+html.fji-dark-mode .card,
+html.fji-dark-mode .fji-location-job,
+html.theme-dark .card,
+html.theme-dark .fji-location-job{
+ background:#1b2028!important;color:#edf0f4!important;border-color:#46505e!important
+}
+html.fji-dark-mode .fji-location-job h3,
+html.fji-dark-mode .fji-location-job p,
+html.fji-dark-mode .card h1,
+html.fji-dark-mode .card h2,
+html.fji-dark-mode .card p,
+html.fji-dark-mode .card li,
+html.theme-dark .fji-location-job h3,
+html.theme-dark .fji-location-job p,
+html.theme-dark .card h1,
+html.theme-dark .card h2,
+html.theme-dark .card p,
+html.theme-dark .card li{color:#edf0f4!important}
+html.fji-dark-mode .card a:not(.cta),
+html.fji-dark-mode .fji-location-job a:not(.cta),
+html.theme-dark .card a:not(.cta),
+html.theme-dark .fji-location-job a:not(.cta){color:#9fc5ff!important}
+html.fji-dark-mode .note,
+html.theme-dark .note{background:#33291f!important;color:#fff0df!important;border-color:#d9852c!important}
+html.fji-dark-mode footer,
+html.theme-dark footer{background:#151a22!important;color:#cbd5e1!important}
+html.fji-dark-mode .cta,
+html.theme-dark .cta{background:#294b72!important;color:#fff!important;border-color:#526b8a!important}
