@@ -88,7 +88,23 @@
  document.addEventListener('fji-language-change',e=>{currentLang=e.detail.lang;});
  function t(k){const node=document.querySelector('[data-i18n="'+k+'"]');try{return (translations[currentLang]&&translations[currentLang][k])||(node?node.textContent:k)}catch(e){return node?node.textContent:k}}
  async function showResource(type){
-    try{await ensureQuestionBanksLoaded();}catch(error){console.error('Free Job India question-bank load failed:',error);alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');return;}
+    try{await ensureQuestionBanksLoaded();}catch(error){
+      console.error('Free Job India question-bank load failed:',error);
+      if(type==='mock'||type==='daily'){
+        const title=document.getElementById('resourceTitle'),box=document.getElementById('resourceBody');
+        document.getElementById('homePage').classList.add('hidden');
+        document.getElementById('postPage').classList.add('hidden');
+        document.getElementById('adminPage').classList.add('hidden');
+        document.getElementById('resourcePage').classList.remove('hidden');
+        document.querySelectorAll('[data-resource]').forEach(b=>b.classList.toggle('active',b.dataset.resource===type));
+        title.textContent=labels[currentLang==='en'?'en':'hi'][type];
+        if(typeof window.fjiEmergencyExam==='function')window.fjiEmergencyExam(box,type,true);
+        else box.innerHTML='<p role="alert">'+(currentLang==='en'?'The full question bank could not load. Please refresh and try again.':'पूरा प्रश्न बैंक लोड नहीं हुआ। कृपया Refresh करके फिर प्रयास करें।')+'</p>';
+      }else{
+        alert(currentLang==='en'?'Practice questions could not be loaded. Please check your connection and try again.':'अभ्यास प्रश्न लोड नहीं हो सके। कृपया इंटरनेट कनेक्शन जाँचकर फिर प्रयास करें।');
+      }
+      return;
+    }
    if(window.__fjiActiveExamTimer&&!confirm(currentLang==='en'?'Leave this test? Your answers are saved on this device and you can resume before the timer expires.':'क्या आप परीक्षा छोड़ना चाहते हैं? आपके उत्तर इसी डिवाइस में सेव रहेंगे और समय पूरा होने से पहले दोबारा शुरू कर सकते हैं।'))return;
    if(window.__fjiActiveExamTimer){clearInterval(window.__fjiActiveExamTimer);window.__fjiActiveExamTimer=null;}
    if(window.__fjiExamLanguageRefresh){document.removeEventListener('fji-language-change',window.__fjiExamLanguageRefresh);window.__fjiExamLanguageRefresh=null;}
