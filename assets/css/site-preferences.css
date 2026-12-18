@@ -1,1 +1,18 @@
 #fji-page-preferences{position:fixed;right:10px;top:10px;z-index:2147482000;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#fji-page-preferences button{border:1px solid #cbd5e1;border-radius:7px;background:#17365d;color:#fff;padding:7px 10px;font:700 12px/1.2 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0002}html.fji-dark-mode,html.fji-dark-mode body{background:#101318!important;color:#edf0f4!important;color-scheme:dark}html.fji-dark-mode main,html.fji-dark-mode section,html.fji-dark-mode article,html.fji-dark-mode .card,html.fji-dark-mode .panel,html.fji-dark-mode .wrap,html.fji-dark-mode .content,html.fji-dark-mode .directory,html.fji-dark-mode .guide-card{background-color:#1b2028!important;color:#edf0f4!important;border-color:#46505e!important}html.fji-dark-mode h1,html.fji-dark-mode h2,html.fji-dark-mode h3,html.fji-dark-mode p,html.fji-dark-mode li,html.fji-dark-mode strong{color:#edf0f4}html.fji-dark-mode a{color:#9fc5ff}html.fji-eye-care:after{content:"";position:fixed;inset:0;z-index:2147481000;pointer-events:none;background:rgba(255,177,74,.12)}@media(max-width:600px){#fji-page-preferences{right:6px;top:6px;gap:4px}#fji-page-preferences button{padding:6px 7px;font-size:11px}}
+/* Consistent dark-mode navigation contrast on desktop and mobile. */
+html.fji-dark-mode .fji-category-nav,html.fji-dark-mode .fji-qualification-nav{background:#151a22!important;border-color:#3d4857!important;color:#edf2f8!important}
+html.fji-dark-mode .fji-category-nav a{background:#252f3d!important;color:#e6efff!important;border-color:#526176!important}
+html.fji-dark-mode .fji-category-nav a:hover,html.fji-dark-mode .fji-category-nav a:focus-visible{background:#35465d!important;color:#fff!important;border-color:#8ba8cf!important}
+html.fji-dark-mode .fji-qualification-nav strong{color:#f1f5fa!important}
+html.fji-dark-mode .fji-qualification-nav a{background:#20392d!important;color:#dcf8e5!important;border-color:#4c795c!important}
+html.fji-dark-mode .fji-qualification-nav a:hover,html.fji-dark-mode .fji-qualification-nav a:focus-visible{background:#2c513c!important;color:#fff!important;border-color:#80b391!important}
+html.fji-dark-mode nav.mainnav{background:#17283e!important;border-top-color:#d9852c!important;border-bottom-color:#268a42!important}
+html.fji-dark-mode nav.mainnav button{background:transparent!important;color:#f4f7fc!important}
+html.fji-dark-mode nav.mainnav button:hover,html.fji-dark-mode nav.mainnav button.active{background:#30445f!important;color:#fff!important}
+html.fji-dark-mode .statebar{background:#151a22!important;border-color:#3d4857!important}
+html.fji-dark-mode .statebar button{background:#252f3d!important;color:#e6efff!important;border-color:#526176!important}
+html.fji-dark-mode .statebar button:hover,html.fji-dark-mode .statebar button.active{background:#294b36!important;color:#e1f8e8!important;border-color:#5d936c!important}
+html.fji-dark-mode .language button{background:#252f3d!important;color:#edf4ff!important;border-color:#526176!important}
+html.fji-dark-mode .language button.active{background:#42618a!important;color:#fff!important}
+html.fji-dark-mode .brand{background:#151a22!important}
+html.fji-dark-mode .brand p{color:#d8e0ea!important}
