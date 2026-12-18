@@ -282,18 +282,68 @@
       status.textContent=currentLang==='en'?'Approved recruitment links could not be loaded. Please try again later.':'स्वीकृत भर्ती लिंक लोड नहीं हो सके। कृपया बाद में फिर प्रयास करें।';
     }
    }
+   if(type==='selection'){
+    const section=document.createElement('section');
+    section.className='resource-pattern-directory';
+    const heading=document.createElement('h3');
+    heading.textContent=currentLang==='en'?'Exam-wise selection process':'परीक्षा के अनुसार चयन प्रक्रिया';
+    const intro=document.createElement('p');
+    intro.className='resource-intro';
+    intro.textContent=currentLang==='en'?'Selection stages are shown from each approved recruitment record when supplied. Open the recruitment details for the official notification; stages differ by post and notification.':'जहाँ भर्ती रिकॉर्ड में चयन चरण दिए गए हैं, वे परीक्षा/पद के अनुसार दिखेंगे। आधिकारिक नोटिफिकेशन के लिए भर्ती विवरण खोलें; चयन चरण पद और नोटिफिकेशन के अनुसार अलग होते हैं।';
+    const status=document.createElement('p');
+    status.className='resource-intro';status.setAttribute('role','status');
+    status.textContent=currentLang==='en'?'Loading approved recruitment selection details…':'स्वीकृत भर्तियों की चयन प्रक्रिया लोड हो रही है…';
+    const list=document.createElement('div');
+    section.append(heading,intro,status,list);box.appendChild(section);
+    try{
+      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
+      if(!response.ok)throw new Error('Approved jobs could not be loaded');
+      const records=await response.json();
+      const jobs=Object.entries(records&&typeof records==='object'?records:{})
+       .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
+       .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0,details:String(job.details||job.description||''),selectionProcess:String(job.selectionProcess||job.selection||'').trim()}))
+       .sort((a,b)=>b.createdAt-a.createdAt||a.title.localeCompare(b.title));
+      if(!jobs.length){status.textContent=currentLang==='en'?'No approved recruitment records are available yet.':'अभी कोई स्वीकृत भर्ती उपलब्ध नहीं है।';}
+      else{
+       status.textContent=(currentLang==='en'?'Automatically updated from approved jobs: ':'स्वीकृत भर्तियों से अपने-आप अपडेट: ')+jobs.length;
+       const groups=new Map();jobs.forEach(job=>{if(!groups.has(job.category))groups.set(job.category,[]);groups.get(job.category).push(job);});
+       [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([category,items])=>{
+        const group=document.createElement('section');group.className='resource-pattern-group';
+        const sub=document.createElement('h4');sub.textContent=category;group.appendChild(sub);
+        items.forEach(job=>{
+         const card=document.createElement('article');card.className='job';
+         const title=document.createElement('h4');title.textContent=job.title;card.appendChild(title);
+         if(job.org){const org=document.createElement('p');org.className='small';org.textContent=job.org;card.appendChild(org);}
+         let process=job.selectionProcess;
+         if(!process){
+          const match=job.details.match(/(?:selection process|चयन प्रक्रिया|चयन के चरण|चयन पद्धति)\s*[:：-]?([\s\S]{0,900}?)(?=\n\s*(?:eligibility|योग्यता|how to apply|आवेदन|important dates|महत्वपूर्ण तिथियाँ|\d+\s*[.)])\s*[:：-]?|$)/i);
+          if(match)process=match[1].replace(/https?:\/\/\S+/g,'').trim();
+         }
+         const processLabel=document.createElement('strong');processLabel.textContent=currentLang==='en'?'Selection process:':'चयन प्रक्रिया:';card.appendChild(processLabel);
+         const processText=document.createElement('p');processText.className='resource-intro';
+         processText.textContent=process|| (currentLang==='en'?'Not specified in the approved job record. Open the official notification to confirm the stages.':'स्वीकृत भर्ती रिकॉर्ड में चरण उपलब्ध नहीं हैं। सही चरणों के लिए आधिकारिक नोटिफिकेशन खोलें।');
+         card.appendChild(processText);
+         const detailLink=document.createElement('a');detailLink.href='jobs/'+encodeURIComponent(job.id)+'/';detailLink.textContent=currentLang==='en'?'Open recruitment details / notification':'भर्ती विवरण / नोटिफिकेशन खोलें';card.appendChild(detailLink);
+         group.appendChild(card);
+        });
+        list.appendChild(group);
+       });
+      }
+    }catch(error){console.error('Free Job India selection-process directory failed:',error);status.textContent=currentLang==='en'?'Selection details could not be loaded. Please try again later.':'चयन प्रक्रिया लोड नहीं हो सकी। कृपया बाद में फिर प्रयास करें।';}
+   }
    if(type==='papers'){
     const note=currentLang==='en'?'Use official portals first. Some authorities show a candidate’s own question paper and response sheet only for a limited period after an exam or after login. Not every past paper is publicly downloadable.':'पहले आधिकारिक पोर्टल देखें। कुछ संस्थाएँ उम्मीदवार का प्रश्नपत्र और Response Sheet परीक्षा के बाद सीमित समय या लॉगिन के जरिए दिखाती हैं। हर पुराना पेपर सार्वजनिक रूप से डाउनलोड नहीं होता।';
-    const heading=currentLang==='en'?'Official papers, answer keys and study resources':'आधिकारिक प्रश्नपत्र, उत्तर-कुंजी और अध्ययन सामग्री';
+    const heading=currentLang==='en'?'Previous-year papers, answer keys and official archives':'पिछले वर्षों के प्रश्नपत्र, उत्तर-कुंजी और आधिकारिक आर्काइव';
     const links=[
-     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives / Notices','https://ssc.gov.in/home/archives'],
-     [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official Notices & CBT response updates','https://rrbbbs.gov.in/notice.php'],
-     [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official website and exam information','https://www.ibps.in/'],
-     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Acquaint Yourself booklets / Information Handouts','https://sbi.bank.in/web/careers/current-Openings'],
-     [['ctCategory'],'SAMS Odisha / SCERT — Current D.El.Ed Prospectus & Entrance Syllabus','https://scert.samsodisha.gov.in/Prospectus.aspx'],
-     [['opscPrelimsCategory'],'OPSC — Official syllabus, previous question papers and notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
-     [['osscCglCategory'],'OSSC — Official previous question papers, mock tests and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
-     [['odishaPoliceCategory'],'Odisha Police — Official recruitment notices and rules','https://police.odisha.gov.in/en/sun/recruitment']
+     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory'],'SSC — Official Archives (question papers / answer keys when published)','https://ssc.gov.in/home/archives'],
+     [['railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory'],'RRB Bhubaneswar — Official notices and CBT response-sheet updates','https://rrbbbs.gov.in/notice.php'],
+     [['ibpsPoCategory','ibpsClerkCategory'],'IBPS — Official notifications and exam information handouts','https://www.ibps.in/'],
+     [['sbiPoCategory','sbiClerkCategory'],'SBI Careers — Official recruitment notices and exam handouts','https://sbi.bank.in/web/careers/current-Openings'],
+     [['ctCategory'],'Odisha SCERT / SAMS — D.El.Ed prospectus and entrance resources','https://scert.samsodisha.gov.in/Prospectus.aspx'],
+     [['opscPrelimsCategory'],'OPSC — Official examination resources and question-paper notices','https://www.opsc.gov.in/Public/OPSC/Default.aspx'],
+     [['osscCglCategory'],'OSSC — Official examination resources and notices','https://ossc.gov.in/Public/OSSC/Default.aspx'],
+     [['odishaPoliceCategory'],'Odisha Police — Official recruitment and examination notices','https://police.odisha.gov.in/en/sun/recruitment'],
+     [['sscCglCategory','sscChslCategory','sscMtsCategory','sscGdCategory','railNtpcCategory','railGroupDCategory','railAlpCategory','railTechnicianCategory','ibpsPoCategory','ibpsClerkCategory','sbiPoCategory','sbiClerkCategory','ctCategory','opscPrelimsCategory','osscCglCategory','odishaPoliceCategory'],'National Digital Library of India — supplementary previous-paper / study collections','https://ndl.iitkgp.ac.in/ndl_cd']
     ];
     const studyHeading=currentLang==='en'?'Study plan for selected exam':'चुनी हुई परीक्षा की तैयारी योजना';
     const noteEl=document.createElement('p');noteEl.className='resource-intro';noteEl.textContent=note;box.appendChild(noteEl);
