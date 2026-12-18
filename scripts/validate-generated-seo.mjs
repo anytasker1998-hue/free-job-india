@@ -46,6 +46,11 @@ for (const dir of dirs) {
       expiredCount++;
       check(blocks.length === 0, id + ": expired job must not publish JobPosting JSON-LD.");
     }
+    if (isNoindex) {
+      check(blocks.length === 0, id + ": noindex duplicate must not publish JobPosting JSON-LD.");
+    } else if (!isExpired) {
+      check(blocks.length === 1, id + ": active indexable job must publish exactly one JobPosting JSON-LD block.");
+    }
     if (!isNoindex) {
       indexableCount++;
       check(sitemapSet.has(expectedUrl), id + ": indexable canonical page is missing from jobs-sitemap.xml.");
