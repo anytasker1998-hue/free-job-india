@@ -137,15 +137,15 @@
       "e": "The Mahanadi flows along the northern side of Cuttack; the city lies between the Mahanadi and Kathajodi rivers. / महानदी कटक के उत्तरी भाग से बहती है; कटक महानदी और काठजोड़ी के बीच स्थित है।"
     },
     {
-      "q": "Hirakud Dam is built on which river? | हीराकुंड बाँध किस नदी पर बना है?",
+      "q": "The Brahmani River is formed by the confluence of which two rivers near Vedavyas? | वेदव्यास के पास किन दो नदियों के संगम से ब्राह्मणी नदी बनती है?",
       "o": [
-        "Brahmani / ब्राह्मणी",
-        "Mahanadi / महानदी",
-        "Baitarani / बैतरणी",
-        "Rushikulya / ऋषिकुल्या"
+        "Sankh and South Koel / शंख और दक्षिण कोयल",
+        "Mahanadi and Kathajodi / महानदी और काठजोड़ी",
+        "Baitarani and Brahmani / बैतरणी और ब्राह्मणी",
+        "Daya and Bhargavi / दया और भार्गवी"
       ],
-      "a": 1,
-      "e": "Hirakud Dam is constructed across the Mahanadi River in Odisha. / हीराकुंड बाँध ओडिशा में महानदी पर बनाया गया है।"
+      "a": 0,
+      "e": "The Brahmani, Odisha's second-largest river, is formed where the Sankh and South Koel meet at Vedavyas near Rourkela in Sundargarh district. / ब्राह्मणी ओडिशा की दूसरी सबसे बड़ी नदी है। इसका निर्माण सुंदरगढ़ जिले में राउरकेला के पास वेदव्यास में शंख और दक्षिण कोयल नदियों के संगम से होता है।"
     },
     {
       "q": "Odisha became a separate province in which year? | ओडिशा अलग प्रांत किस वर्ष बना?",
