@@ -9998,15 +9998,15 @@
       "e": "12% of the number is 96. Number = 96÷0.12 = 800. / संख्या का 12% = 96 है। इसलिए संख्या = 96÷0.12 = 800।"
     },
     {
-      "q": "Which account is commonly used by individuals for deposits and withdrawals? | व्यक्ति जमा और निकासी के लिए सामान्यतः कौन-सा खाता उपयोग करता है?",
+      "q": "What does IMPS stand for in Indian digital banking? | भारतीय डिजिटल बैंकिंग में IMPS का पूरा नाम क्या है?",
       "o": [
-        "Savings account",
-        "Suspense account",
-        "Nostro account",
-        "Cash credit account"
+        "Immediate Payment Service",
+        "Indian Money Processing System",
+        "Instant Merchant Payment Scheme",
+        "Interbank Monthly Payment Service"
       ],
       "a": 0,
-      "e": "A savings account is commonly used by individuals to deposit money, withdraw funds and earn interest, subject to the bank's terms. / बचत खाता व्यक्ति जमा, निकासी और बैंक की शर्तों के अनुसार ब्याज पाने के लिए उपयोग करते हैं।"
+      "e": "IMPS stands for Immediate Payment Service. It enables instant interbank fund transfers through participating banks. / IMPS का पूरा नाम Immediate Payment Service है। यह भाग लेने वाले बैंकों के माध्यम से तुरंत अंतर-बैंक धन हस्तांतरण की सुविधा देता है।"
     },
     {
       "q": "Which bank deposit keeps a lump sum invested for an agreed tenure? | कौन-सी बैंक जमा राशि को निश्चित अवधि के लिए एकमुश्त निवेशित रखती है?",
