@@ -3346,15 +3346,15 @@
       "practiceSection": "social"
     },
     {
-      "q": "The famous Sun Temple at Konark is located in which Odisha district? | प्रसिद्ध कोणार्क सूर्य मंदिर ओडिशा के किस जिले में स्थित है?",
+      "q": "Which constitutional body conducts elections to the Lok Sabha and State Legislative Assemblies in India? | भारत में लोकसभा और राज्य विधानसभाओं के चुनाव कौन-सा संवैधानिक निकाय कराता है?",
       "o": [
-        "Puri / पुरी",
-        "Khordha / खुर्दा",
-        "Ganjam / गंजाम",
-        "Balasore / बालासोर"
+        "Union Public Service Commission / संघ लोक सेवा आयोग",
+        "Election Commission of India / भारत निर्वाचन आयोग",
+        "Finance Commission / वित्त आयोग",
+        "National Human Rights Commission / राष्ट्रीय मानवाधिकार आयोग"
       ],
-      "a": 0,
-      "e": "The Konark Sun Temple is located in Puri district of Odisha. / कोणार्क सूर्य मंदिर ओडिशा के पुरी जिले में स्थित है।",
+      "a": 1,
+      "e": "The Election Commission of India is responsible for conducting elections to Parliament and State Legislatures. / भारत निर्वाचन आयोग संसद और राज्य विधानसभाओं के चुनाव कराने के लिए जिम्मेदार है।",
       "practiceSection": "social"
     },
     {
