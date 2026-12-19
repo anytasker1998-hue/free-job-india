@@ -1439,15 +1439,15 @@
       "e": "Perimeter = 2 × (length + width) = 2 × (8 + 5) = 26 cm. / परिमाप = 2 × (लंबाई + चौड़ाई) = 2 × (8 + 5) = 26 सेमी।"
     },
     {
-      "q": "Which article of the Constitution guarantees protection of life and personal liberty? | संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है?",
+      "q": "Which Article of the Indian Constitution protects a person against being prosecuted and punished for the same offence more than once? | भारतीय संविधान का कौन-सा अनुच्छेद एक ही अपराध के लिए दोबारा अभियोजन और दंड से सुरक्षा देता है?",
       "o": [
-        "Article 14",
-        "Article 19",
-        "Article 21",
-        "Article 32"
+        "Article 19(1)(a) / अनुच्छेद 19(1)(क)",
+        "Article 20(2) / अनुच्छेद 20(2)",
+        "Article 21 / अनुच्छेद 21",
+        "Article 22 / अनुच्छेद 22"
       ],
-      "a": 2,
-      "e": "Article 21 protects life and personal liberty. / अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है।"
+      "a": 1,
+      "e": "Article 20(2) provides protection against double jeopardy: a person cannot be prosecuted and punished for the same offence more than once. / अनुच्छेद 20(2) दोहरे दंड से सुरक्षा देता है: किसी व्यक्ति पर एक ही अपराध के लिए एक से अधिक बार अभियोजन और दंड नहीं लगाया जा सकता।"
     },
     {
       "q": "IPC (the former criminal code, replaced by BNS in 2024) stands for: | IPC (पूर्व आपराधिक संहिता, जिसे 2024 में BNS ने प्रतिस्थापित किया) का पूरा नाम क्या है?",
@@ -1505,15 +1505,15 @@
       "e": "A cognizable offence can be reported at a police station, where the officer in charge records the information as an FIR under the applicable criminal procedure. | संज्ञेय अपराध की सूचना पुलिस थाने में दी जाती है, जहाँ प्रभारी अधिकारी लागू आपराधिक प्रक्रिया के अनुसार FIR दर्ज करता है।"
     },
     {
-      "q": "The right to life and personal liberty is guaranteed by Article: | जीवन और व्यक्तिगत स्वतंत्रता का अधिकार किस अनुच्छेद में है?",
+      "q": "Which Article of the Indian Constitution abolishes untouchability? | भारतीय संविधान का कौन-सा अनुच्छेद अस्पृश्यता का उन्मूलन करता है?",
       "o": [
-        "14",
-        "19",
-        "21",
-        "25"
+        "Article 14 / अनुच्छेद 14",
+        "Article 15 / अनुच्छेद 15",
+        "Article 17 / अनुच्छेद 17",
+        "Article 19 / अनुच्छेद 19"
       ],
       "a": 2,
-      "e": "Article 21 of the Indian Constitution protects the right to life and personal liberty, except according to a procedure established by law. | भारतीय संविधान का अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता के अधिकार की रक्षा करता है; इससे वंचित करना कानून द्वारा स्थापित प्रक्रिया के अनुसार ही हो सकता है।"
+      "e": "Article 17 abolishes untouchability and forbids its practice in any form. / अनुच्छेद 17 अस्पृश्यता का उन्मूलन करता है और किसी भी रूप में इसके आचरण को निषिद्ध करता है।"
     },
     {
       "q": "Which is the largest brackish water lagoon in India? | भारत की सबसे बड़ी खारे-मीठे पानी की लैगून कौन-सी है?",
@@ -3906,15 +3906,15 @@
       "e": "Utkal Sammilani was founded in 1903 and became an important organisation in the movement to unite Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀ ୧୯୦୩ ମସିହାରେ ପ୍ରତିଷ୍ଠିତ ହୋଇଥିଲା ଏବଂ ଓଡ଼ିଆଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ଆନ୍ଦୋଳନରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଥିଲା।"
     },
     {
-      "q": "Which constitutional body conducts elections to the Lok Sabha and State Legislative Assemblies? | लोकसभा और राज्य विधानसभाओं के चुनाव कौन-सा संवैधानिक निकाय कराता है?",
+      "q": "Which Article of the Indian Constitution directs the State to organise village panchayats? | भारतीय संविधान का कौन-सा अनुच्छेद राज्य को ग्राम पंचायतों के संगठन का निर्देश देता है?",
       "o": [
-        "Election Commission of India / भारत निर्वाचन आयोग",
-        "Union Public Service Commission / संघ लोक सेवा आयोग",
-        "Finance Commission / वित्त आयोग",
-        "NITI Aayog / नीति आयोग"
+        "Article 32 / अनुच्छेद 32",
+        "Article 40 / अनुच्छेद 40",
+        "Article 44 / अनुच्छेद 44",
+        "Article 51 / अनुच्छेद 51"
       ],
-      "a": 0,
-      "e": "Article 324 assigns election superintendence, direction and control to the Election Commission of India. / अनुच्छेद 324 चुनावों का अधीक्षण, निर्देशन और नियंत्रण निर्वाचन आयोग को देता है।"
+      "a": 1,
+      "e": "Article 40, a Directive Principle of State Policy, directs the State to organise village panchayats and endow them with necessary powers and authority. / अनुच्छेद 40 राज्य के नीति-निर्देशक तत्वों में है और ग्राम पंचायतों के संगठन तथा उन्हें आवश्यक शक्तियाँ देने का निर्देश देता है।"
     },
     {
       "q": "Which word is a synonym of ‘ଶୀଘ୍ର’? | ‘ଶୀଘ୍ର’ର ସମାର୍ଥକ ଶବ୍ଦ କେଉଁଟି?",
@@ -4766,15 +4766,15 @@
       "e": "Cost per pen = ₹180 ÷ 12 = ₹15. Profit per pen = ₹3. Profit percentage = (3 ÷ 15) × 100 = 20%. | प्रति पेन लागत = ₹180 ÷ 12 = ₹15। प्रति पेन लाभ = ₹3। लाभ प्रतिशत = (3 ÷ 15) × 100 = 20%।"
     },
     {
-      "q": "Which of the following is the SI unit of electric current? | विद्युत धारा की SI इकाई क्या है?",
+      "q": "What is the SI base unit of luminous intensity? | ज्योति तीव्रता की SI मूल इकाई क्या है?",
       "o": [
-        "Volt",
-        "Ohm",
-        "Ampere",
-        "Watt"
+        "Lux / लक्स",
+        "Candela / कैंडेला",
+        "Lumen / ल्यूमेन",
+        "Watt / वाट"
       ],
-      "a": 2,
-      "e": "Electric current is measured in ampere (A), the SI base unit of electric current. | विद्युत धारा को एम्पीयर (A) में मापा जाता है। एम्पीयर विद्युत धारा की SI मूल इकाई है।"
+      "a": 1,
+      "e": "The candela (cd) is the SI base unit of luminous intensity. Lux measures illuminance and lumen measures luminous flux. / कैंडेला (cd) ज्योति तीव्रता की SI मूल इकाई है। लक्स प्रदीप्ति और ल्यूमेन ज्योति फ्लक्स मापता है।"
     },
     {
       "q": "A number multiplied by 9 gives 72. What is the number? | एक संख्या को 9 से गुणा करने पर 72 मिलता है। संख्या क्या है?",
