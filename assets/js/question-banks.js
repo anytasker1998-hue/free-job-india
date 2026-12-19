@@ -6057,15 +6057,15 @@
       "e": "Plants absorb carbon dioxide during photosynthesis and use it, along with water and light, to make sugars. | प्रकाश संश्लेषण के दौरान पौधे कार्बन डाइऑक्साइड लेते हैं और पानी व प्रकाश की सहायता से शर्करा बनाते हैं।"
     },
     {
-      "q": "Find 15% of 200. | 200 का 15% ज्ञात करें।",
+      "q": "At standard atmospheric pressure (1 atm), water boils at approximately: | मानक वायुमंडलीय दबाव (1 atm) पर पानी लगभग किस तापमान पर उबलता है?",
       "o": [
-        "20",
-        "25",
-        "30",
-        "35"
+        "90°C",
+        "95°C",
+        "100°C",
+        "110°C"
       ],
       "a": 2,
-      "e": "15% of 200 = (15 ÷ 100) × 200 = 30. | 200 का 15% = (15 ÷ 100) × 200 = 30 होता है।"
+      "e": "At 1 atm (101.325 kPa), the boiling point of pure water is 100°C. The boiling point changes with pressure. / 1 atm (101.325 kPa) दबाव पर शुद्ध पानी का क्वथनांक 100°C होता है। दबाव बदलने पर क्वथनांक भी बदलता है।"
     },
     {
       "q": "The opposite of 'Victory' is: | 'Victory' का विलोम है:",
@@ -6387,15 +6387,15 @@
       "e": "Indira Gandhi became India's first woman Prime Minister in 1966. / इंदिरा गांधी 1966 में भारत की पहली महिला प्रधानमंत्री बनीं।"
     },
     {
-      "q": "Which planet is commonly called the Red Planet? | किस ग्रह को सामान्यतः लाल ग्रह कहा जाता है?",
+      "q": "Which planet is the largest in the Solar System? | सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",
       "o": [
-        "Venus / शुक्र",
-        "Mars / मंगल",
+        "Earth / पृथ्वी",
+        "Saturn / शनि",
         "Jupiter / बृहस्पति",
-        "Mercury / बुध"
+        "Neptune / वरुण"
       ],
-      "a": 1,
-      "e": "Mars appears reddish because iron minerals in its soil have oxidized (rusted). / मंगल की सतह पर लौह खनिजों के ऑक्सीकरण के कारण यह लाल दिखाई देता है।"
+      "a": 2,
+      "e": "Jupiter is the largest planet in the Solar System. / बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।"
     },
     {
       "q": "Which animal is popularly called the 'ship of the desert'? | किस जानवर को 'रेगिस्तान का जहाज' कहा जाता है?",
