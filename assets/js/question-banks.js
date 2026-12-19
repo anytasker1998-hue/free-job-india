@@ -1096,15 +1096,15 @@
       "e": "12 = 2²×3, 18 = 2×3² and 30 = 2×3×5. LCM = 2²×3²×5 = 180. / अभाज्य गुणनखंडों की उच्चतम घातों का गुणनफल 2²×3²×5 = 180 है।"
     },
     {
-      "q": "A 150 m train passes a 250 m platform in 20 seconds. Its speed is: | 150 मीटर लंबी ट्रेन 250 मीटर के प्लेटफॉर्म को 20 सेकंड में पार करती है। गति है:",
+      "q": "Directive Principles of State Policy are contained in which Part of the Indian Constitution? | भारतीय संविधान के किस भाग में राज्य के नीति-निर्देशक तत्व दिए गए हैं?",
       "o": [
-        "54 km/h",
-        "60 km/h",
-        "72 km/h",
-        "80 km/h"
+        "Part III / भाग III",
+        "Part IV / भाग IV",
+        "Part IVA / भाग IVA",
+        "Part V / भाग V"
       ],
-      "a": 2,
-      "e": "Total distance = 400 m. Speed = 400/20 = 20 m/s = 72 km/h. / कुल दूरी 400 मीटर है। गति 20 मीटर/सेकंड = 72 किमी/घंटा है।"
+      "a": 1,
+      "e": "The Directive Principles of State Policy are contained in Part IV of the Constitution, beginning with Article 36. / राज्य के नीति-निर्देशक तत्व संविधान के भाग IV में हैं, जिसकी शुरुआत अनुच्छेद 36 से होती है।"
     },
     {
       "q": "If selling price is ₹960 after a 20% loss, cost price is: | 20% हानि के बाद विक्रय मूल्य ₹960 है। क्रय मूल्य क्या है?",
