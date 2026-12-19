@@ -8177,15 +8177,15 @@
       "e": "Rubber has high electrical resistance, so it is commonly used as an electrical insulating material. | रबर का विद्युत प्रतिरोध अधिक होता है, इसलिए इसका उपयोग विद्युत कुचालक पदार्थ के रूप में किया जाता है।"
     },
     {
-      "q": "Ohm is the unit of: | ओम किसकी इकाई है?",
+      "q": "What is the SI unit of electrical resistivity? | विद्युत प्रतिरोधकता की SI इकाई क्या है?",
       "o": [
-        "Current",
-        "Voltage",
-        "Resistance",
-        "Power"
+        "Ohm / ओम",
+        "Ohm-metre / ओम-मीटर",
+        "Siemens / सीमेंस",
+        "Farad / फैरड"
       ],
-      "a": 2,
-      "e": "Electrical resistance is measured in ohms (Ω). | विद्युत प्रतिरोध को ओम (Ω) में मापा जाता है।"
+      "a": 1,
+      "e": "Electrical resistivity is measured in ohm-metre (Ω·m) in the SI system. / SI पद्धति में विद्युत प्रतिरोधकता की इकाई ओम-मीटर (Ω·m) है।"
     },
     {
       "q": "The frequency of AC supply in India is: | भारत में AC सप्लाई की आवृत्ति कितनी है?",
@@ -8353,15 +8353,15 @@
       "e": "A fuse is connected in series and melts if current exceeds its rating, opening the circuit to protect wiring and equipment. Correct answer: Protect against overcurrent. | फ्यूज श्रेणीक्रम में लगाया जाता है। निर्धारित सीमा से अधिक धारा आने पर यह पिघलकर परिपथ खोलता है और तारों/उपकरणों की रक्षा करता है। सही उत्तर: Protect against overcurrent।"
     },
     {
-      "q": "Which law relates voltage, current and resistance? | वोल्टेज, धारा और प्रतिरोध में संबंध किस नियम से मिलता है?",
+      "q": "Which law states that the induced electromotive force is proportional to the rate of change of magnetic flux? | कौन-सा नियम बताता है कि प्रेरित विद्युत वाहक बल चुंबकीय फ्लक्स के परिवर्तन की दर के समानुपाती होता है?",
       "o": [
-        "Newton's law",
-        "Ohm's law",
-        "Faraday's law",
-        "Hooke's law"
+        "Ohm's law / ओम का नियम",
+        "Faraday's law / फैराडे का नियम",
+        "Lenz's law / लेंज़ का नियम",
+        "Joule's law / जूल का नियम"
       ],
       "a": 1,
-      "e": "Ohm's law states V=IR: voltage equals current multiplied by resistance, at constant physical conditions. Correct answer: Ohm's law. | ओम का नियम V=IR है: स्थिर भौतिक परिस्थितियों में वोल्टेज = धारा×प्रतिरोध। सही उत्तर: Ohm's law।"
+      "e": "Faraday's law of electromagnetic induction states that induced emf is proportional to the rate of change of magnetic flux linkage. / विद्युतचुंबकीय प्रेरण का फैराडे नियम बताता है कि प्रेरित विद्युत वाहक बल चुंबकीय फ्लक्स-लिंकेज के परिवर्तन की दर के समानुपाती होता है।"
     },
     {
       "q": "Which instrument measures voltage? | वोल्टेज मापने का यंत्र है:",
@@ -8496,37 +8496,37 @@
       "e": "LED stands for Light Emitting Diode, a semiconductor device that emits light when forward biased. / LED का पूरा नाम Light Emitting Diode है; यह फॉरवर्ड बायस होने पर प्रकाश उत्सर्जित करता है।"
     },
     {
-      "q": "A generator converts mechanical energy into: | जनरेटर यांत्रिक ऊर्जा को किसमें बदलता है?",
+      "q": "An electric motor converts electrical energy into which form of energy? | विद्युत मोटर विद्युत ऊर्जा को किस ऊर्जा में बदलती है?",
       "o": [
-        "Electrical energy / विद्युत ऊर्जा",
+        "Mechanical energy / यांत्रिक ऊर्जा",
         "Chemical energy / रासायनिक ऊर्जा",
-        "Sound only / केवल ध्वनि",
-        "Nuclear energy / नाभिकीय ऊर्जा"
+        "Nuclear energy / नाभिकीय ऊर्जा",
+        "Sound energy only / केवल ध्वनि ऊर्जा"
       ],
       "a": 0,
-      "e": "An electrical generator converts mechanical energy into electrical energy. / जनरेटर यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है।"
+      "e": "An electric motor converts electrical energy into mechanical motion. / विद्युत मोटर विद्युत ऊर्जा को यांत्रिक गति में बदलती है।"
     },
     {
-      "q": "A 12 V supply is connected across a 4 Ω resistor. What current flows? | 12 वोल्ट की सप्लाई को 4 ओम प्रतिरोध से जोड़ने पर कितनी धारा बहेगी?",
+      "q": "A 60 W lamp is connected to a 120 V supply. What current does it draw? | 60 W का लैम्प 120 V सप्लाई से जुड़ा है। उसमें कितनी धारा बहेगी?",
       "o": [
-        "2 A",
-        "3 A",
-        "4 A",
-        "8 A"
+        "0.25 A",
+        "0.5 A",
+        "1 A",
+        "2 A"
       ],
       "a": 1,
-      "e": "By Ohm's law, I = V ÷ R = 12 ÷ 4 = 3 A. / ओम के नियम से I = V ÷ R = 12 ÷ 4 = 3 एम्पियर।"
+      "e": "Using P = VI, current I = P ÷ V = 60 ÷ 120 = 0.5 A. / P = VI से धारा I = P ÷ V = 60 ÷ 120 = 0.5 एम्पियर।"
     },
     {
-      "q": "Which equation represents Ohm's law? | ओम का नियम किस समीकरण से व्यक्त होता है?",
+      "q": "Which electronic component allows current to flow mainly in one direction? | कौन-सा इलेक्ट्रॉनिक घटक मुख्यतः धारा को एक ही दिशा में बहने देता है?",
       "o": [
-        "V = IR",
-        "P = VI²",
-        "R = I/V",
-        "V = I/R²"
+        "Resistor / प्रतिरोधक",
+        "Diode / डायोड",
+        "Capacitor / संधारित्र",
+        "Inductor / प्रेरक"
       ],
-      "a": 0,
-      "e": "Ohm's law states that voltage V equals current I multiplied by resistance R: V = IR, under constant physical conditions. / ओम का नियम है V = IR, जब भौतिक परिस्थितियाँ स्थिर हों।"
+      "a": 1,
+      "e": "A semiconductor diode conducts mainly in the forward direction and blocks current in the reverse direction under normal operating conditions. / अर्धचालक डायोड सामान्य संचालन में मुख्यतः अग्र दिशा में धारा प्रवाहित करता है और विपरीत दिशा में रोकता है।"
     },
     {
       "q": "In a simple series circuit, which quantity is the same through every component? | साधारण श्रेणी परिपथ में प्रत्येक घटक से कौन-सी राशि समान रहती है?",
@@ -8551,15 +8551,15 @@
       "e": "Each parallel branch is connected across the same two nodes, so the voltage across each branch is equal. / समानांतर शाखाएँ समान दो बिंदुओं के बीच जुड़ी होती हैं, इसलिए प्रत्येक शाखा पर वोल्टेज समान होता है।"
     },
     {
-      "q": "A conventional electrical fuse is designed to melt when: | सामान्य विद्युत फ्यूज कब पिघलने के लिए बनाया जाता है?",
+      "q": "Which protective device automatically disconnects a circuit during overload and can be reset? | कौन-सा सुरक्षा उपकरण ओवरलोड में परिपथ को स्वतः काट देता है और फिर रीसेट किया जा सकता है?",
       "o": [
-        "Current exceeds its safe rating",
-        "Voltage becomes zero",
-        "Frequency doubles",
-        "Switch is open"
+        "MCB / मिनिएचर सर्किट ब्रेकर",
+        "Capacitor / संधारित्र",
+        "Voltmeter / वोल्टमीटर",
+        "Indicator lamp / संकेतक लैम्प"
       ],
       "a": 0,
-      "e": "Excess current heats the fuse element; it melts and opens the circuit to protect equipment. / अधिक धारा से फ्यूज तार गर्म होकर पिघलता है और परिपथ तोड़कर उपकरणों की रक्षा करता है।"
+      "e": "A miniature circuit breaker (MCB) trips automatically during overload or short circuit and can be reset after the fault is cleared. / मिनिएचर सर्किट ब्रेकर (MCB) ओवरलोड या शॉर्ट सर्किट में स्वतः ट्रिप करता है और खराबी दूर होने पर रीसेट किया जा सकता है।"
     },
     {
       "q": "Direct current (DC) flows in which manner? | दिष्ट धारा (DC) किस प्रकार बहती है?",
@@ -8606,15 +8606,15 @@
       "e": "Friction opposes relative motion or the tendency of relative motion between contacting surfaces. / घर्षण संपर्क सतहों के बीच सापेक्ष गति या गति की प्रवृत्ति का विरोध करता है।"
     },
     {
-      "q": "If a small driving gear turns a larger driven gear, the driven gear generally rotates: | यदि छोटा चालक गियर बड़े चालित गियर को घुमाए, तो बड़ा गियर सामान्यतः कैसे घूमेगा?",
+      "q": "In a DC generator, which component helps produce a unidirectional output at the brushes? | DC जनरेटर में ब्रशों पर एकदिश आउटपुट पाने में कौन-सा घटक मदद करता है?",
       "o": [
-        "Faster",
-        "Slower",
-        "At infinite speed",
-        "Without rotation"
+        "Slip rings / स्लिप रिंग",
+        "Commutator / कम्यूटेटर",
+        "Field winding / फील्ड वाइंडिंग",
+        "Bearing / बेयरिंग"
       ],
       "a": 1,
-      "e": "For two meshing gears, the larger driven gear makes fewer rotations for the same movement of the smaller driver, so it rotates more slowly. / बड़े चालित गियर के दाँत अधिक होते हैं, इसलिए समान चालक गति पर वह धीमी गति से घूमता है।"
+      "e": "A commutator reverses the armature coil connections every half turn, making the output at the brushes unidirectional. / कम्यूटेटर प्रत्येक आधे चक्कर पर आर्मेचर कॉइल के संपर्क बदलता है, जिससे ब्रशों पर एकदिश आउटपुट मिलता है।"
     }
   ],
   "railTechnicianQuestions": [
