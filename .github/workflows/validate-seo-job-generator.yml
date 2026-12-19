@@ -6,12 +6,12 @@ on:
     branches:
       - main
     paths:
-      - 'scripts/generate-job-pages.mjs'
-      - 'scripts/validate-generated-seo.mjs'
+      # Run output validation only after the generator publishes its complete output.
       - '.github/workflows/validate-seo-job-generator.yml'
       - 'jobs/**/index.html'
       - 'jobs-sitemap.xml'
       - 'latest-jobs.json'
+      - 'approved-job-manifest.json'
   pull_request:
     paths:
       - 'scripts/generate-job-pages.mjs'
