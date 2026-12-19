@@ -6354,15 +6354,15 @@
       "e": "RAM is volatile memory, so its contents are lost when power is switched off. / RAM अस्थायी (volatile) मेमोरी है; बिजली बंद होने पर इसका डेटा मिट जाता है।"
     },
     {
-      "q": "Which type of memory loses its contents when power is switched off? | बिजली बंद होने पर किस प्रकार की memory का data मिट जाता है?",
+      "q": "Which storage device uses flash memory and has no moving mechanical parts? | कौन-सा स्टोरेज उपकरण फ्लैश मेमोरी का उपयोग करता है और इसमें कोई चलने वाला यांत्रिक भाग नहीं होता?",
       "o": [
-        "ROM",
-        "RAM",
-        "DVD",
-        "Hard disk"
+        "HDD / हार्ड डिस्क",
+        "SSD / सॉलिड-स्टेट ड्राइव",
+        "DVD / डीवीडी",
+        "Magnetic tape / चुंबकीय टेप"
       ],
       "a": 1,
-      "e": "RAM is volatile memory, so its contents are normally lost when power is removed. / RAM volatile memory है; बिजली बंद होने पर इसका data सामान्यतः मिट जाता है।"
+      "e": "A solid-state drive (SSD) stores data in flash memory and has no moving mechanical parts. / सॉलिड-स्टेट ड्राइव (SSD) डेटा को फ्लैश मेमोरी में रखती है और इसमें चलने वाले यांत्रिक भाग नहीं होते।"
     },
     {
       "q": "A bus covers 150 km in 3 hours. What is its average speed? | एक बस 3 घंटे में 150 किमी चलती है। उसकी औसत गति क्या है?",
