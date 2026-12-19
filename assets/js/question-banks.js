@@ -2640,15 +2640,15 @@
       "e": "त्वचा में सूर्य के UVB प्रकाश की मदद से विटामिन D बनता है। / UVB exposure enables vitamin D synthesis in the skin."
     },
     {
-      "q": "Which organ filters the blood and produces urine? | कौन-सा अंग रक्त को छानकर मूत्र बनाता है?",
+      "q": "What is the structural and functional unit of the human kidney? | मानव गुर्दे की संरचनात्मक और क्रियात्मक इकाई क्या है?",
       "o": [
-        "Lungs / फेफड़े",
-        "Kidneys / गुर्दे",
-        "Stomach / आमाशय",
-        "Heart / हृदय"
+        "Neuron / न्यूरॉन",
+        "Nephron / नेफ्रॉन",
+        "Alveolus / वायुकोष्ठ",
+        "Villus / रसांकुर"
       ],
       "a": 1,
-      "e": "गुर्दे रक्त को छानकर अपशिष्ट और अतिरिक्त पानी हटाते हैं तथा मूत्र बनाते हैं। / Kidneys filter blood and produce urine."
+      "e": "A nephron is the microscopic structural and functional unit of the kidney. It filters blood and helps form urine. / नेफ्रॉन गुर्दे की सूक्ष्म संरचनात्मक और क्रियात्मक इकाई है। यह रक्त को छानने और मूत्र बनाने में मदद करता है।"
     },
     {
       "q": "Which force pulls objects toward the centre of the Earth? | कौन-सा बल वस्तुओं को पृथ्वी के केंद्र की ओर खींचता है?",
@@ -3227,15 +3227,15 @@
       "practiceSection": "math"
     },
     {
-      "q": "Which gas is released during photosynthesis? | प्रकाश संश्लेषण के दौरान कौन-सी गैस निकलती है?",
+      "q": "The oxygen released into the air during photosynthesis comes mainly from the splitting of which substance? | प्रकाश संश्लेषण के दौरान वायु में छोड़ी जाने वाली ऑक्सीजन मुख्यतः किस पदार्थ के विघटन से आती है?",
       "o": [
         "Carbon dioxide / कार्बन डाइऑक्साइड",
-        "Oxygen / ऑक्सीजन",
-        "Nitrogen / नाइट्रोजन",
-        "Hydrogen / हाइड्रोजन"
+        "Glucose / ग्लूकोज़",
+        "Water / जल",
+        "Chlorophyll / क्लोरोफिल"
       ],
-      "a": 1,
-      "e": "Plants release oxygen as a by-product of photosynthesis. / प्रकाश संश्लेषण में पौधे उप-उत्पाद के रूप में ऑक्सीजन छोड़ते हैं।",
+      "a": 2,
+      "e": "During the light reactions of photosynthesis, water molecules are split and oxygen is released. / प्रकाश संश्लेषण की प्रकाश अभिक्रियाओं में जल के अणु टूटते हैं और ऑक्सीजन निकलती है।",
       "practiceSection": "evs"
     },
     {
@@ -3251,15 +3251,15 @@
       "practiceSection": "evs"
     },
     {
-      "q": "Which vitamin is produced in the skin in sunlight? | सूर्य के प्रकाश में त्वचा में कौन-सा विटामिन बनता है?",
+      "q": "Deficiency of which vitamin causes beriberi? | किस विटामिन की कमी से बेरी-बेरी रोग होता है?",
       "o": [
-        "Vitamin A",
-        "Vitamin B12",
-        "Vitamin C",
-        "Vitamin D"
+        "Vitamin B1 (Thiamine) / विटामिन B1 (थायमिन)",
+        "Vitamin B12 / विटामिन B12",
+        "Vitamin C / विटामिन C",
+        "Vitamin D / विटामिन D"
       ],
-      "a": 3,
-      "e": "Sunlight helps the skin synthesize vitamin D. / सूर्य का प्रकाश त्वचा में विटामिन D बनने में मदद करता है।",
+      "a": 0,
+      "e": "Beriberi is caused by deficiency of vitamin B1, also called thiamine. / बेरी-बेरी रोग विटामिन B1 की कमी से होता है, जिसे थायमिन भी कहते हैं।",
       "practiceSection": "evs"
     },
     {
@@ -3860,15 +3860,15 @@
       "e": "Stomata are tiny pores, usually controlled by guard cells, that regulate gas exchange and transpiration in leaves. / रंध्र पत्तियों के सूक्ष्म छिद्र हैं, जिनका नियंत्रण रक्षक कोशिकाएँ करती हैं; ये गैसों के आदान-प्रदान और वाष्पोत्सर्जन को नियंत्रित करते हैं।"
     },
     {
-      "q": "Which plant tissue transports water and dissolved minerals from roots to the leaves? | पौधे का कौन-सा ऊतक जड़ों से पत्तियों तक जल और घुले खनिज पहुँचाता है?",
+      "q": "Which plant tissue transports soluble food made in leaves to other parts of the plant? | पत्तियों में बने घुलनशील भोजन को पौधे के अन्य भागों तक कौन-सा ऊतक पहुँचाता है?",
       "o": [
-        "Phloem / फ्लोएम",
         "Xylem / जाइलम",
+        "Phloem / फ्लोएम",
         "Epidermis / एपिडर्मिस",
         "Cortex / कॉर्टेक्स"
       ],
       "a": 1,
-      "e": "Xylem conducts water and dissolved mineral salts from the roots to the aerial parts of a plant. / जाइलम जड़ों से जल और घुले खनिज लवणों को पौधे के ऊपरी भागों तक पहुँचाता है।",
+      "e": "Phloem transports soluble products of photosynthesis from leaves to growing and storage parts of the plant. This movement is called translocation. / फ्लोएम पत्तियों में बने घुलनशील भोजन को पौधे के बढ़ते और भंडारण वाले भागों तक पहुँचाता है। इस प्रक्रिया को स्थानांतरण कहते हैं।",
       "practiceSection": "evs"
     },
     {
