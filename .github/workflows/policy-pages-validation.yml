@@ -1,9 +1,9 @@
 name: Policy Pages Validation
 
 on:
+  workflow_dispatch:
   push:
-    branches:
-      - "fix/policy-pages-current-main-2026-12-18"
+    branches: [main]
     paths:
       - "about.html"
       - "contact.html"
