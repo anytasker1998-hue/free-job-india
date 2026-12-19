@@ -115,15 +115,15 @@
   ],
   "opscPrelimsQuestions": [
     {
-      "q": "What is the capital of Odisha? | ओडिशा की राजधानी क्या है?",
+      "q": "Which river is a major source of water for the Hirakud project in Odisha? | ओडिशा की हीराकुंड परियोजना के लिए प्रमुख जल स्रोत कौन-सी नदी है?",
       "o": [
-        "Cuttack / कटक",
-        "Bhubaneswar / भुवनेश्वर",
-        "Puri / पुरी",
-        "Rourkela / राउरकेला"
+        "Brahmani / ब्राह्मणी",
+        "Mahanadi / महानदी",
+        "Baitarani / बैतरणी",
+        "Subarnarekha / सुवर्णरेखा"
       ],
       "a": 1,
-      "e": "Bhubaneswar is Odisha's capital today. Cuttack was the capital when Odisha became a separate province in 1936; the capital shifted to Bhubaneswar in 1948. / आज ओडिशा की राजधानी भुवनेश्वर है। 1936 में अलग प्रांत बनने के समय कटक राजधानी था; 1948 में राजधानी भुवनेश्वर स्थानांतरित हुई।"
+      "e": "Hirakud Dam is built across the Mahanadi River near Sambalpur in Odisha. / हीराकुंड बाँध ओडिशा में संबलपुर के पास महानदी पर बनाया गया है।"
     },
     {
       "q": "Cuttack’s historic core lies between which two rivers? | कटक का ऐतिहासिक मुख्य भाग किन दो नदियों के बीच स्थित है?",
@@ -3346,15 +3346,15 @@
       "practiceSection": "social"
     },
     {
-      "q": "The capital of Odisha is: | ओडिशा की राजधानी है:",
+      "q": "Which constitutional body conducts elections to the Lok Sabha and State Legislative Assemblies in India? | भारत में लोकसभा और राज्य विधानसभाओं के चुनाव कौन-सा संवैधानिक निकाय कराता है?",
       "o": [
-        "Cuttack / कटक",
-        "Puri / पुरी",
-        "Bhubaneswar / भुवनेश्वर",
-        "Sambalpur / संबलपुर"
+        "Union Public Service Commission / संघ लोक सेवा आयोग",
+        "Election Commission of India / भारत निर्वाचन आयोग",
+        "Finance Commission / वित्त आयोग",
+        "National Human Rights Commission / राष्ट्रीय मानवाधिकार आयोग"
       ],
-      "a": 2,
-      "e": "Bhubaneswar is the capital of Odisha. / भुवनेश्वर ओडिशा की राजधानी है।",
+      "a": 1,
+      "e": "The Election Commission of India is responsible for conducting elections to Parliament and State Legislatures. / भारत निर्वाचन आयोग संसद और राज्य विधानसभाओं के चुनाव कराने के लिए जिम्मेदार है।",
       "practiceSection": "social"
     },
     {
@@ -3816,15 +3816,15 @@
       "e": "‘ଗଗନ’ is a synonym of ‘ଆକାଶ’; both mean sky. / ‘गगन’ और ‘आकाश’ दोनों का अर्थ आसमान है।"
     },
     {
-      "q": "Find 25% of 360. | 360 का 25% ज्ञात करें।",
+      "q": "A shopkeeper buys an item for ₹500 and sells it for ₹575. What is the profit percentage? | एक दुकानदार ₹500 में वस्तु खरीदकर ₹575 में बेचता है। लाभ प्रतिशत कितना है?",
       "o": [
-        "80",
-        "90",
-        "100",
-        "120"
+        "10%",
+        "12%",
+        "15%",
+        "20%"
       ],
-      "a": 1,
-      "e": "25% is one-fourth; 360 ÷ 4 = 90. / 25% एक-चौथाई है; 360 ÷ 4 = 90।"
+      "a": 2,
+      "e": "Profit = ₹575 − ₹500 = ₹75. Profit percentage = (75 ÷ 500) × 100 = 15%. / लाभ = ₹75। लाभ प्रतिशत = (75 ÷ 500) × 100 = 15%।"
     },
     {
       "q": "The HCF of 24 and 36 is: | 24 और 36 का महत्तम समापवर्तक है:",
@@ -4249,15 +4249,15 @@
       "e": "Each term is twice the previous term plus 1: 5×2+1=11, 11×2+1=23, 23×2+1=47; therefore 47×2+1=95. / हर अगली संख्या पिछली संख्या का दोगुना करके 1 जोड़ने से मिलती है; इसलिए 47×2+1=95।"
     },
     {
-      "q": "Who was the first President of India? | भारत के प्रथम राष्ट्रपति कौन थे?",
+      "q": "Who was the first woman President of India? | भारत की पहली महिला राष्ट्रपति कौन थीं?",
       "o": [
-        "Dr. Rajendra Prasad",
-        "Dr. S. Radhakrishnan",
-        "Zakir Husain",
-        "V. V. Giri"
+        "Pratibha Patil / प्रतिभा पाटिल",
+        "Indira Gandhi / इंदिरा गांधी",
+        "Droupadi Murmu / द्रौपदी मुर्मू",
+        "Sarojini Naidu / सरोजिनी नायडू"
       ],
       "a": 0,
-      "e": "Dr. Rajendra Prasad was the first President of independent India, serving from 1950 to 1962. / डॉ. राजेंद्र प्रसाद स्वतंत्र भारत के प्रथम राष्ट्रपति थे। उन्होंने 1950 से 1962 तक पद संभाला।"
+      "e": "Pratibha Patil became the first woman President of India in 2007. / प्रतिभा पाटिल 2007 में भारत की पहली महिला राष्ट्रपति बनीं।"
     },
     {
       "q": "A train 120 m long crosses a pole in 6 seconds. Find its speed. | 120 मीटर लंबी ट्रेन खंभे को 6 सेकंड में पार करती है। गति ज्ञात करें।",
@@ -5736,15 +5736,15 @@
       "e": "Selling price = marked price − discount = ₹500 − 10% of ₹500 = ₹500 − ₹50 = ₹450. | विक्रय मूल्य = अंकित मूल्य − छूट = ₹500 − ₹500 का 10% = ₹500 − ₹50 = ₹450।"
     },
     {
-      "q": "What is 25% of 240? | 240 का 25% कितना है?",
+      "q": "A car travels 150 km at a constant speed of 50 km/h. How long does the journey take? | एक कार 50 किमी/घंटा की स्थिर गति से 150 किमी चलती है। यात्रा में कितना समय लगेगा?",
       "o": [
-        "40",
-        "50",
-        "60",
-        "70"
+        "2 hours / 2 घंटे",
+        "2.5 hours / 2.5 घंटे",
+        "3 hours / 3 घंटे",
+        "4 hours / 4 घंटे"
       ],
       "a": 2,
-      "e": "25% means one-fourth. 240 ÷ 4 = 60. / 25% का अर्थ एक-चौथाई है। 240 ÷ 4 = 60।"
+      "e": "Time = distance ÷ speed = 150 ÷ 50 = 3 hours. / समय = दूरी ÷ गति = 150 ÷ 50 = 3 घंटे।"
     },
     {
       "q": "Find the simple interest on ₹1,000 at 5% per year for 2 years. | ₹1,000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?",
@@ -5758,15 +5758,15 @@
       "e": "Simple interest = P × R × T ÷ 100 = 1000 × 5 × 2 ÷ 100 = ₹100. / साधारण ब्याज = मूलधन × दर × समय ÷ 100 = ₹100।"
     },
     {
-      "q": "Two numbers are in the ratio 3:5 and their sum is 64. What is the smaller number? | दो संख्याओं का अनुपात 3:5 है और योग 64 है। छोटी संख्या क्या है?",
+      "q": "Two numbers are in the ratio 2:3 and their sum is 75. What is the smaller number? | दो संख्याओं का अनुपात 2:3 है और योग 75 है। छोटी संख्या क्या है?",
       "o": [
-        "18",
-        "21",
-        "24",
-        "40"
+        "25",
+        "30",
+        "35",
+        "45"
       ],
-      "a": 2,
-      "e": "Total parts = 3 + 5 = 8. One part = 64 ÷ 8 = 8; smaller number = 3 × 8 = 24. / कुल भाग 8 हैं। एक भाग 8 और छोटी संख्या 3 × 8 = 24 है।"
+      "a": 1,
+      "e": "Total parts = 2 + 3 = 5. One part = 75 ÷ 5 = 15; smaller number = 2 × 15 = 30. / कुल भाग 5 हैं। एक भाग 15 है; छोटी संख्या 2 × 15 = 30 है।"
     },
     {
       "q": "Find the average of 8, 12, 16 and 20. | 8, 12, 16 और 20 का औसत ज्ञात करें।",
@@ -6211,15 +6211,15 @@
       "e": "The Arithmetic Logic Unit (ALU) performs these operations. / Arithmetic Logic Unit (ALU) ये कार्य करता है।"
     },
     {
-      "q": "Find the next number: 5, 10, 20, 40, __. | अगली संख्या ज्ञात करें: 5, 10, 20, 40, __।",
+      "q": "Find the next number: 3, 6, 11, 18, 27, __. | अगली संख्या ज्ञात करें: 3, 6, 11, 18, 27, __।",
       "o": [
-        "45",
-        "60",
-        "70",
-        "80"
+        "34",
+        "36",
+        "38",
+        "40"
       ],
-      "a": 3,
-      "e": "Each term doubles; 40 × 2 = 80. / प्रत्येक पद दोगुना है; 40 × 2 = 80।"
+      "a": 2,
+      "e": "The differences are 3, 5, 7 and 9; the next difference is 11. So 27 + 11 = 38. / अंतर 3, 5, 7 और 9 हैं; अगला अंतर 11 होगा। इसलिए 27 + 11 = 38।"
     },
     {
       "q": "What is 9 × 8? | 9 × 8 कितना होता है?",
@@ -6233,15 +6233,15 @@
       "e": "9 multiplied by 8 equals 72. / 9 को 8 से गुणा करने पर 72 मिलता है।"
     },
     {
-      "q": "Which part of a plant mainly absorbs water from soil? | पौधे का कौन-सा भाग मुख्यतः मिट्टी से पानी सोखता है?",
+      "q": "Which plant tissue transports water from roots to other parts? | पौधों में जड़ों से अन्य भागों तक पानी कौन-सा ऊतक पहुँचाता है?",
       "o": [
-        "Leaf / पत्ती",
-        "Flower / फूल",
-        "Root / जड़",
-        "Stem / तना"
+        "Phloem / फ्लोएम",
+        "Xylem / जाइलम",
+        "Epidermis / एपिडर्मिस",
+        "Cortex / कॉर्टेक्स"
       ],
-      "a": 2,
-      "e": "Root hairs absorb water and minerals from soil. / जड़ के रोम मिट्टी से पानी और खनिज सोखते हैं।"
+      "a": 1,
+      "e": "Xylem conducts water and dissolved minerals from roots toward the stem and leaves. / जाइलम जड़ों से तने और पत्तियों की ओर पानी तथा घुले खनिज पहुँचाता है।"
     },
     {
       "q": "Which is the national animal of India? | भारत का राष्ट्रीय पशु कौन-सा है?",
@@ -6343,15 +6343,15 @@
       "e": "Three-fourths of 80 = 80 × 3 ÷ 4 = 60. / 80 × 3 ÷ 4 = 60।"
     },
     {
-      "q": "What is the full form of CPU? | CPU का पूरा नाम क्या है?",
+      "q": "Which type of computer memory loses its data when power is switched off? | बिजली बंद होने पर कंप्यूटर की किस प्रकार की मेमोरी का डेटा मिट जाता है?",
       "o": [
-        "Central Processing Unit",
-        "Computer Power Utility",
-        "Central Program User",
-        "Control Processing Unit"
+        "ROM",
+        "RAM",
+        "Hard disk",
+        "DVD"
       ],
-      "a": 0,
-      "e": "CPU stands for Central Processing Unit; it executes instructions and processes data. / CPU का पूरा नाम Central Processing Unit है; यह निर्देशों को चलाता और data process करता है।"
+      "a": 1,
+      "e": "RAM is volatile memory, so its contents are lost when power is switched off. / RAM अस्थायी (volatile) मेमोरी है; बिजली बंद होने पर इसका डेटा मिट जाता है।"
     },
     {
       "q": "Which type of memory loses its contents when power is switched off? | बिजली बंद होने पर किस प्रकार की memory का data मिट जाता है?",
@@ -6387,15 +6387,15 @@
       "e": "Indira Gandhi became India's first woman Prime Minister in 1966. / इंदिरा गांधी 1966 में भारत की पहली महिला प्रधानमंत्री बनीं।"
     },
     {
-      "q": "Which is the largest planet in the Solar System? | सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",
+      "q": "Which planet is commonly called the Red Planet? | किस ग्रह को सामान्यतः लाल ग्रह कहा जाता है?",
       "o": [
-        "Earth",
-        "Saturn",
-        "Jupiter",
-        "Neptune"
+        "Venus / शुक्र",
+        "Mars / मंगल",
+        "Jupiter / बृहस्पति",
+        "Mercury / बुध"
       ],
-      "a": 2,
-      "e": "Jupiter is the largest planet in the Solar System by diameter and mass. / बृहस्पति व्यास और द्रव्यमान दोनों के आधार पर सौरमंडल का सबसे बड़ा ग्रह है।"
+      "a": 1,
+      "e": "Mars appears reddish because iron minerals in its soil have oxidized (rusted). / मंगल की सतह पर लौह खनिजों के ऑक्सीकरण के कारण यह लाल दिखाई देता है।"
     },
     {
       "q": "Which animal is popularly called the 'ship of the desert'? | किस जानवर को 'रेगिस्तान का जहाज' कहा जाता है?",
@@ -7326,15 +7326,15 @@
       "e": "An ammeter measures current in amperes and is connected in series so the circuit current passes through it. Correct answer: Ammeter / एमीटर. | एमीटर धारा को एम्पियर में मापता है और श्रेणीक्रम में जोड़ा जाता है ताकि परिपथ की धारा इससे गुजरे। सही उत्तर: Ammeter / एमीटर।"
     },
     {
-      "q": "The SI unit of force is: | बल की SI इकाई है:",
+      "q": "What is the SI unit of work? | कार्य की SI इकाई क्या है?",
       "o": [
+        "Newton / न्यूटन",
         "Joule / जूल",
         "Watt / वाट",
-        "Newton / न्यूटन",
         "Pascal / पास्कल"
       ],
-      "a": 2,
-      "e": "The SI unit of force is newton (N). From F=ma, 1 N accelerates a 1 kg mass at 1 m/s². Correct answer: Newton / न्यूटन. | बल की SI इकाई न्यूटन (N) है। F=ma के अनुसार 1 N, 1 kg द्रव्यमान को 1 m/s² त्वरण देता है। सही उत्तर: Newton / न्यूटन।"
+      "a": 1,
+      "e": "The SI unit of work is the joule (J); one joule equals one newton-metre. / कार्य की SI इकाई जूल (J) है; एक जूल एक न्यूटन-मीटर के बराबर है।"
     },
     {
       "q": "If 5 notebooks cost ₹175, cost of 8 notebooks? | 5 कॉपी की कीमत ₹175 है, 8 कॉपी की कीमत?",
@@ -7526,15 +7526,15 @@
       "e": "The Engineering Department of Indian Railways is responsible for track inspection, maintenance and related civil engineering works. | भारतीय रेलवे का इंजीनियरिंग विभाग पटरियों के निरीक्षण, रखरखाव और संबंधित सिविल इंजीनियरिंग कार्यों के लिए जिम्मेदार होता है।"
     },
     {
-      "q": "What is 3/5 of 250? | 250 का 3/5 कितना है?",
+      "q": "What is 2/7 of 210? | 210 का 2/7 कितना है?",
       "o": [
-        "100",
-        "125",
-        "150",
-        "175"
+        "50",
+        "55",
+        "60",
+        "70"
       ],
       "a": 2,
-      "e": "To find 3/5 of 250, divide 250 by 5 to get 50, then multiply by 3: 50 × 3 = 150. | 250 का 3/5 निकालने के लिए 250 को 5 से भाग दें: 50। फिर 50 × 3 = 150।"
+      "e": "210 ÷ 7 = 30, and 30 × 2 = 60. / 210 ÷ 7 = 30 और 30 × 2 = 60।"
     },
     {
       "q": "Find the odd one out. | अलग चुनें।",
@@ -7691,15 +7691,15 @@
       "e": "The watt (W) is the SI unit of power. One watt equals one joule of energy transferred per second. | वाट (W) शक्ति की SI इकाई है। एक वाट प्रति सेकंड एक जूल ऊर्जा स्थानांतरित होने के बराबर है।"
     },
     {
-      "q": "Which metal is liquid at ordinary room temperature? | सामान्य कमरे के तापमान पर कौन-सी धातु द्रव होती है?",
+      "q": "Which non-metal is liquid at ordinary room temperature? | सामान्य कमरे के तापमान पर कौन-सा अधातु द्रव होता है?",
       "o": [
-        "Iron / लोहा",
-        "Mercury / पारा",
-        "Copper / तांबा",
-        "Aluminium / एल्युमिनियम"
+        "Sulphur / गंधक",
+        "Carbon / कार्बन",
+        "Bromine / ब्रोमीन",
+        "Iodine / आयोडीन"
       ],
-      "a": 1,
-      "e": "Mercury is a metal that is liquid at ordinary room temperature. | पारा ऐसी धातु है जो सामान्य कमरे के तापमान पर द्रव अवस्था में रहती है।"
+      "a": 2,
+      "e": "Bromine is a non-metal that is liquid at ordinary room temperature. / ब्रोमीन ऐसा अधातु है जो सामान्य कमरे के तापमान पर द्रव होता है।"
     },
     {
       "q": "A 2 kg object has a mass of: | 2 किलोग्राम वस्तु का द्रव्यमान कितना है?",
@@ -8397,15 +8397,15 @@
       "e": "Radiator coolant, usually a water-antifreeze mixture, carries heat away from the engine and helps prevent freezing and corrosion. Correct answer: Coolant mixture. | रेडिएटर का कूलेंट, सामान्यतः पानी-एंटीफ्रीज़ मिश्रण, इंजन की गर्मी बाहर निकालता है और जमने/जंग से बचाता है। सही उत्तर: Coolant mixture।"
     },
     {
-      "q": "Which device converts mechanical energy into electrical energy? | यांत्रिक ऊर्जा को विद्युत ऊर्जा में कौन बदलता है?",
+      "q": "Which electrical device is used to increase or decrease alternating voltage? | प्रत्यावर्ती वोल्टेज को बढ़ाने या घटाने के लिए किस विद्युत उपकरण का उपयोग होता है?",
       "o": [
-        "Motor",
-        "Generator",
-        "Transformer",
-        "Capacitor"
+        "Rectifier / रेक्टिफायर",
+        "Transformer / ट्रांसफॉर्मर",
+        "Fuse / फ्यूज",
+        "Generator / जनरेटर"
       ],
       "a": 1,
-      "e": "A generator converts mechanical energy into electrical energy using electromagnetic induction. Correct answer: Generator. | जनरेटर विद्युतचुंबकीय प्रेरण से यांत्रिक ऊर्जा को विद्युत ऊर्जा में बदलता है। सही उत्तर: Generator।"
+      "e": "A transformer changes the voltage level of alternating current by electromagnetic induction. / ट्रांसफॉर्मर विद्युतचुंबकीय प्रेरण द्वारा प्रत्यावर्ती धारा का वोल्टेज स्तर बदलता है।"
     },
     {
       "q": "The SI unit of electrical conductance is: | विद्युत चालकता (Conductance) की SI इकाई क्या है?",
@@ -8817,15 +8817,15 @@
       "e": "Energy = power × time = 2 × 3 = 6 kWh. / ऊर्जा = 2 × 3 = 6 kWh।"
     },
     {
-      "q": "The unit of capacitance is: | धारिता की इकाई है:",
+      "q": "Which component protects an electrical circuit by melting when excessive current flows? | अधिक धारा प्रवाहित होने पर पिघलकर विद्युत परिपथ की रक्षा कौन-सा घटक करता है?",
       "o": [
-        "Farad / फैरड",
-        "Henry / हेनरी",
-        "Ohm / ओम",
-        "Tesla / टेस्ला"
+        "Capacitor / संधारित्र",
+        "Fuse / फ्यूज",
+        "Transformer / ट्रांसफॉर्मर",
+        "Inductor / प्रेरक"
       ],
-      "a": 0,
-      "e": "The farad (F) is the SI unit of capacitance. One farad equals one coulomb per volt. | फैरड (F) धारिता की SI इकाई है। एक फैरड एक वोल्ट पर एक कूलॉम के बराबर है।"
+      "a": 1,
+      "e": "A fuse contains a low-melting-point element that melts when current exceeds its safe rating, opening the circuit. / फ्यूज का कम गलनांक वाला तार सुरक्षित सीमा से अधिक धारा पर पिघलकर परिपथ तोड़ देता है।"
     },
     {
       "q": "Which logic gate gives output 1 only when all inputs are 1? | कौन-सा लॉजिक गेट तभी आउटपुट 1 देता है जब सभी इनपुट 1 हों?",
@@ -9457,15 +9457,15 @@
       "e": "For equal investment periods, profit is divided in the ratio of capital invested: 20,000:30,000 = 2:3. | समान अवधि के निवेश में लाभ पूँजी के अनुपात में बाँटा जाता है: 20,000:30,000 = 2:3।"
     },
     {
-      "q": "What does NPA stand for in banking? | बैंकिंग में NPA का पूरा नाम क्या है?",
+      "q": "In banking, what does CASA refer to? | बैंकिंग में CASA का क्या अर्थ है?",
       "o": [
-        "Non-Performing Asset / गैर-निष्पादित परिसंपत्ति",
-        "National Payment Account / राष्ट्रीय भुगतान खाता",
-        "Net Profit Adjustment / शुद्ध लाभ समायोजन",
-        "New Pension Allocation / नया पेंशन आवंटन"
+        "Current Account and Savings Account / चालू खाता और बचत खाता",
+        "Cash and Security Arrangement / नकद और प्रतिभूति व्यवस्था",
+        "Credit and Saving Advance / ऋण और बचत अग्रिम",
+        "Current Asset and Secured Advance / चालू परिसंपत्ति और सुरक्षित अग्रिम"
       ],
       "a": 0,
-      "e": "A Non-Performing Asset (NPA) is a loan or advance classified as non-performing under the applicable prudential norms when repayment remains overdue for the prescribed period. / Non-Performing Asset (NPA) ऐसा ऋण या अग्रिम है जिसे निर्धारित अवधि तक भुगतान बकाया रहने पर लागू नियमों के अनुसार गैर-निष्पादित वर्गीकृत किया जाता है।"
+      "e": "CASA refers to Current Account and Savings Account deposits held by a bank. / CASA से आशय बैंक में जमा चालू खाते और बचत खाते की राशि से है।"
     },
     {
       "q": "Find the next number: 2, 5, 11, 23, __ | अगली संख्या ज्ञात करें।",
@@ -9721,15 +9721,15 @@
       "e": "A fixed deposit keeps a lump sum with a bank for an agreed tenure at an agreed interest rate, subject to the bank's terms. / सावधि जमा में एकमुश्त राशि बैंक में तय अवधि और तय ब्याज दर पर रखी जाती है; शर्तें बैंक के नियमों पर निर्भर करती हैं।"
     },
     {
-      "q": "Which authority regulates insurance companies in India? | भारत में बीमा कंपनियों का नियमन कौन-सा प्राधिकरण करता है?",
+      "q": "Which regulator oversees the securities market in India? | भारत में प्रतिभूति बाजार का नियमन कौन करता है?",
       "o": [
-        "Reserve Bank of India (RBI) / भारतीय रिज़र्व बैंक",
-        "Securities and Exchange Board of India (SEBI) / भारतीय प्रतिभूति और विनिमय बोर्ड",
-        "Insurance Regulatory and Development Authority of India (IRDAI) / भारतीय बीमा विनियामक और विकास प्राधिकरण",
-        "National Bank for Agriculture and Rural Development (NABARD) / नाबार्ड"
+        "RBI / भारतीय रिज़र्व बैंक",
+        "SEBI / भारतीय प्रतिभूति और विनिमय बोर्ड",
+        "IRDAI / भारतीय बीमा विनियामक और विकास प्राधिकरण",
+        "PFRDA / पेंशन निधि विनियामक और विकास प्राधिकरण"
       ],
-      "a": 2,
-      "e": "IRDAI regulates and supervises the insurance sector in India. / IRDAI भारत में बीमा क्षेत्र का नियमन और पर्यवेक्षण करता है।"
+      "a": 1,
+      "e": "SEBI regulates India's securities market and protects investors while promoting market development. / SEBI भारत के प्रतिभूति बाजार का नियमन करता है और निवेशकों के हितों की रक्षा करता है।"
     },
     {
       "q": "If 30% of a number is 72, the number is: | किसी संख्या का 30% = 72 है। संख्या क्या है?",
@@ -11698,15 +11698,15 @@
       "e": "The cell is the basic structural and functional unit of living organisms. / कोशिका जीवों की मूल संरचनात्मक और क्रियात्मक इकाई है।"
     },
     {
-      "q": "Which blood cells help in clotting? | रक्त का थक्का जमाने में कौन-सी कोशिकाएँ मदद करती हैं?",
+      "q": "Which component of blood primarily carries oxygen? | रक्त का कौन-सा घटक मुख्य रूप से ऑक्सीजन पहुँचाता है?",
       "o": [
-        "Red blood cells",
-        "White blood cells",
-        "Platelets",
-        "Neurons"
+        "Platelets / प्लेटलेट्स",
+        "Red blood cells / लाल रक्त कोशिकाएँ",
+        "White blood cells / श्वेत रक्त कोशिकाएँ",
+        "Plasma proteins / प्लाज़्मा प्रोटीन"
       ],
-      "a": 2,
-      "e": "Platelets gather at damaged blood vessels and help form a clot to reduce bleeding; red cells mainly transport oxygen. Correct answer: Platelets. | प्लेटलेट्स घायल रक्तवाहिका पर जमा होकर थक्का बनाते हैं और रक्तस्राव घटाते हैं। लाल रक्त कोशिकाएँ मुख्यतः ऑक्सीजन पहुँचाती हैं। सही उत्तर: Platelets।"
+      "a": 1,
+      "e": "Haemoglobin in red blood cells binds and transports most oxygen in the blood. / लाल रक्त कोशिकाओं में मौजूद हीमोग्लोबिन रक्त में अधिकांश ऑक्सीजन को बाँधकर पहुँचाता है।"
     },
     {
       "q": "The normal human body temperature is approximately: | मानव शरीर का सामान्य तापमान लगभग कितना है?",
@@ -11929,15 +11929,15 @@
       "e": "The 1930 Dandi March protested the British salt tax and became a major action in Gandhi's Civil Disobedience Movement. Correct answer: Civil Disobedience Movement. | 1930 का दांडी मार्च ब्रिटिश नमक कर के विरोध में था और गांधीजी के सविनय अवज्ञा आंदोलन का प्रमुख कदम बना। सही उत्तर: Civil Disobedience Movement।"
     },
     {
-      "q": "Which Indian state has the largest area? | क्षेत्रफल के आधार पर भारत का सबसे बड़ा राज्य कौन-सा है?",
+      "q": "Which is the smallest Indian state by area? | क्षेत्रफल के आधार पर भारत का सबसे छोटा राज्य कौन-सा है?",
       "o": [
-        "Madhya Pradesh",
-        "Maharashtra",
-        "Rajasthan",
-        "Uttar Pradesh"
+        "Sikkim / सिक्किम",
+        "Tripura / त्रिपुरा",
+        "Goa / गोवा",
+        "Manipur / मणिपुर"
       ],
       "a": 2,
-      "e": "Rajasthan is India's largest state by area; Madhya Pradesh is second largest. Correct answer: Rajasthan. | क्षेत्रफल के आधार पर राजस्थान भारत का सबसे बड़ा राज्य है; मध्य प्रदेश दूसरे स्थान पर है। सही उत्तर: Rajasthan।"
+      "e": "Goa is the smallest Indian state by area. / क्षेत्रफल के आधार पर गोवा भारत का सबसे छोटा राज्य है।"
     },
     {
       "q": "Which is the smallest continent by land area? | क्षेत्रफल के आधार पर सबसे छोटा महाद्वीप कौन-सा है?",
