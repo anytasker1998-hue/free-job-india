@@ -445,15 +445,15 @@
       "e": "The Odisha Legislative Assembly is located in Bhubaneswar. / ओडिशा विधानसभा भुवनेश्वर में स्थित है।"
     },
     {
-      "q": "Which river is commonly referred to in Odisha general knowledge as the 'Sorrow of Odisha' because of its historic floods? | ओडिशा सामान्य ज्ञान में ऐतिहासिक बाढ़ के कारण किस नदी को आमतौर पर 'ओडिशा का शोक' कहा जाता है?",
+      "q": "According to Odisha's Water Resources Department, flood impacts in which river system were reduced considerably after Hirakud Dam was commissioned in 1958? | ଓଡ଼ିଶାର ଜଳସମ୍ପଦ ବିଭାଗ ଅନୁସାରେ 1958 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ କେଉଁ ନଦୀ ପ୍ରଣାଳୀରେ ବନ୍ୟାର ପ୍ରଭାବ ଯଥେଷ୍ଟ କମିଥିଲା?",
       "o": [
-        "Mahanadi",
-        "Brahmani",
-        "Baitarani",
-        "Subarnarekha"
+        "Mahanadi system / ମହାନଦୀ ପ୍ରଣାଳୀ",
+        "Brahmani system / ବ୍ରାହ୍ମଣୀ ପ୍ରଣାଳୀ",
+        "Baitarani system / ବୈତରଣୀ ପ୍ରଣାଳୀ",
+        "Subarnarekha system / ସୁବର୍ଣ୍ଣରେଖା ପ୍ରଣାଳୀ"
       ],
       "a": 0,
-      "e": "The Mahanadi caused recurrent destructive floods before major flood-control works such as Hirakud Dam. / हीराकुंड बाँध जैसी बड़ी बाढ़-नियंत्रण परियोजनाओं से पहले महानदी में बार-बार विनाशकारी बाढ़ आती थी।"
+      "e": "Odisha's Water Resources Department records that after Hirakud Dam was commissioned in 1958, flood miseries in the Mahanadi system's delta were reduced considerably. / ଓଡ଼ିଶା ଜଳସମ୍ପଦ ବିଭାଗର ତଥ୍ୟ ଅନୁସାରେ 1958 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ ମହାନଦୀ ପ୍ରଣାଳୀର ଡେଲ୍ଟା ଅଞ୍ଚଳରେ ବନ୍ୟା ଜନିତ ଦୁର୍ଭୋଗ ଯଥେଷ୍ଟ କମିଥିଲା।"
     },
     {
       "q": "Which river enters Odisha after flowing through West Bengal? | पश्चिम बंगाल से होकर बहने के बाद कौन-सी नदी ओडिशा में प्रवेश करती है?",
