@@ -6521,15 +6521,15 @@
       "e": "The Reserve Bank of India issues banknotes in India, except the one-rupee note, which is issued by the Government of India. The other pairs are mismatched. | भारतीय रिज़र्व बैंक भारत में बैंकनोट जारी करता है; एक रुपये का नोट भारत सरकार जारी करती है। बाकी जोड़े गलत मिलाए गए हैं।"
     },
     {
-      "q": "Which force primarily guards the India–Pakistan border in peacetime? | शांतिकाल में भारत-पाकिस्तान सीमा की मुख्यतः रक्षा कौन-सा बल करता है?",
+      "q": "A person walks 6 km west and then 8 km north. How far is the person from the starting point? | एक व्यक्ति 6 किमी पश्चिम और फिर 8 किमी उत्तर जाता है। प्रारंभिक स्थान से दूरी कितनी है?",
       "o": [
-        "BSF",
-        "CISF",
-        "NDRF",
-        "NSG"
+        "8 km / 8 किमी",
+        "10 km / 10 किमी",
+        "12 km / 12 किमी",
+        "14 km / 14 किमी"
       ],
-      "a": 0,
-      "e": "The Border Security Force (BSF) guards the international border. / सीमा सुरक्षा बल (BSF) अंतरराष्ट्रीय सीमा की रक्षा करता है।"
+      "a": 1,
+      "e": "The movements form a right triangle. Distance = √(6² + 8²) = √100 = 10 km. / चाल से समकोण त्रिभुज बनता है। दूरी = √(6² + 8²) = √100 = 10 किमी।"
     },
     {
       "q": "A person runs 400 m in 80 seconds. Speed in m/s? | कोई व्यक्ति 80 सेकंड में 400 मीटर दौड़ता है। गति m/s में?",
@@ -6587,26 +6587,26 @@
       "e": "Red blood cells contain haemoglobin, which binds and transports most of the oxygen in blood. / लाल रक्त कोशिकाओं में हीमोग्लोबिन होता है, जो रक्त में अधिकांश ऑक्सीजन को बाँधकर पहुँचाता है."
     },
     {
-      "q": "Which organ filters blood and helps form urine? | कौन-सा अंग रक्त को छानकर मूत्र बनाने में मदद करता है?",
+      "q": "Which organ produces insulin to help regulate blood glucose? | रक्त में ग्लूकोज़ नियंत्रित करने में मदद के लिए इंसुलिन कौन-सा अंग बनाता है?",
       "o": [
-        "Heart / हृदय",
-        "Lungs / फेफड़े",
-        "Kidneys / गुर्दे",
-        "Stomach / आमाशय"
+        "Liver / यकृत",
+        "Pancreas / अग्न्याशय",
+        "Kidney / गुर्दा",
+        "Spleen / प्लीहा"
       ],
-      "a": 2,
-      "e": "The kidneys filter wastes and excess water from the blood to form urine. / गुर्दे रक्त से अपशिष्ट और अतिरिक्त जल छानकर मूत्र बनाते हैं।"
+      "a": 1,
+      "e": "The pancreas produces insulin, a hormone that helps regulate blood glucose levels. / अग्न्याशय इंसुलिन हार्मोन बनाता है, जो रक्त में ग्लूकोज़ का स्तर नियंत्रित करने में मदद करता है।"
     },
     {
-      "q": "Which organ filters blood to produce urine? | मूत्र बनाने के लिए रक्त को कौन-सा अंग छानता है?",
+      "q": "Which organ produces bile that helps digest fats? | वसा के पाचन में मदद करने वाला पित्त कौन-सा अंग बनाता है?",
       "o": [
-        "Heart / हृदय",
+        "Stomach / आमाशय",
         "Liver / यकृत",
-        "Kidney / गुर्दा",
-        "Lung / फेफड़ा"
+        "Pancreas / अग्न्याशय",
+        "Kidney / गुर्दा"
       ],
-      "a": 2,
-      "e": "The kidneys filter waste and excess water from the blood, producing urine. | गुर्दे रक्त से अपशिष्ट पदार्थ और अतिरिक्त पानी छानकर मूत्र बनाते हैं।"
+      "a": 1,
+      "e": "The liver produces bile, which helps the small intestine digest and absorb fats. The gallbladder stores and concentrates bile. / यकृत पित्त बनाता है, जो छोटी आँत में वसा के पाचन और अवशोषण में मदद करता है। पित्ताशय पित्त को जमा और गाढ़ा करता है।"
     },
     {
       "q": "The National Anthem of India was written by: | भारत का राष्ट्रगान किसने लिखा?",
@@ -6653,15 +6653,15 @@
       "e": "Dispur is Assam's capital and lies within the Guwahati metropolitan area. Correct answer: Dispur. | दिसपुर असम की राजधानी है और गुवाहाटी महानगरीय क्षेत्र में स्थित है। सही उत्तर: Dispur।"
     },
     {
-      "q": "If 8 men complete work in 6 days, total man-days are: | 8 व्यक्ति 6 दिन में काम करते हैं। कुल man-days कितने हैं?",
+      "q": "A triangle has a base of 10 cm and a perpendicular height of 6 cm. Find its area. | एक त्रिभुज का आधार 10 सेमी और लंबवत ऊँचाई 6 सेमी है। क्षेत्रफल ज्ञात करें।",
       "o": [
-        "14",
-        "36",
-        "48",
-        "56"
+        "16 cm² / 16 वर्ग सेमी",
+        "24 cm² / 24 वर्ग सेमी",
+        "30 cm² / 30 वर्ग सेमी",
+        "60 cm² / 60 वर्ग सेमी"
       ],
       "a": 2,
-      "e": "Man-days = workers×days = 8×6=48. This is the total amount of labour represented in person-days. Correct answer: 48. | Man-days = मजदूर×दिन = 8×6=48। यह व्यक्ति-दिनों में कुल श्रम की मात्रा है। सही उत्तर: 48।"
+      "e": "Area of a triangle = ½ × base × height = ½ × 10 × 6 = 30 cm². / त्रिभुज का क्षेत्रफल = ½ × आधार × ऊँचाई = ½ × 10 × 6 = 30 वर्ग सेमी।"
     },
     {
       "q": "Which Indian award is given for gallantry in wartime? | युद्धकालीन वीरता के लिए कौन-सा भारतीय पुरस्कार दिया जाता है?",
@@ -6675,15 +6675,15 @@
       "e": "Param Vir Chakra is India's highest wartime gallantry award, for exceptional bravery or self-sacrifice in the presence of the enemy. Correct answer: Param Vir Chakra. | परम वीर चक्र भारत का सर्वोच्च युद्धकालीन वीरता पुरस्कार है, जो शत्रु के सामने असाधारण बहादुरी या बलिदान के लिए दिया जाता है। सही उत्तर: Param Vir Chakra।"
     },
     {
-      "q": "Which is the longest river in India? | भारत की सबसे लंबी नदी कौन-सी है?",
+      "q": "Which river is generally identified as the longest river flowing within India? | भारत की सीमाओं के भीतर बहने वाली सबसे लंबी नदी सामान्यतः किसे माना जाता है?",
       "o": [
-        "Yamuna",
-        "Ganga",
-        "Godavari",
-        "Narmada"
+        "Godavari / गोदावरी",
+        "Ganga / गंगा",
+        "Narmada / नर्मदा",
+        "Krishna / कृष्णा"
       ],
       "a": 1,
-      "e": "The Ganga is commonly identified as India's longest river in standard general-knowledge references; definitions of river length can affect comparisons. Correct answer: Ganga. | सामान्य ज्ञान में गंगा को भारत की सबसे लंबी नदी माना जाता है। नदी की लंबाई मापने की परिभाषा से तुलना बदल सकती है। सही उत्तर: Ganga।"
+      "e": "The Ganga is generally identified as the longest river flowing within India. / गंगा को सामान्यतः भारत की सीमाओं के भीतर बहने वाली सबसे लंबी नदी माना जाता है।"
     },
     {
       "q": "Which is the SI unit of work and energy? | कार्य और ऊर्जा की SI इकाई क्या है?",
@@ -6752,15 +6752,15 @@
       "e": "White blood cells are key components of the immune system. / श्वेत रक्त कोशिकाएँ प्रतिरक्षा तंत्र का महत्वपूर्ण हिस्सा हैं।"
     },
     {
-      "q": "Which force is primarily responsible for guarding India's border with China? | चीन से लगी भारत की सीमा की सुरक्षा मुख्यतः कौन-सा बल करता है?",
+      "q": "Which Indian force is responsible for security at major airports and many critical industrial installations? | प्रमुख हवाई अड्डों और कई महत्वपूर्ण औद्योगिक प्रतिष्ठानों की सुरक्षा के लिए कौन-सा भारतीय बल जिम्मेदार है?",
       "o": [
-        "Border Security Force (BSF) / सीमा सुरक्षा बल",
-        "Indo-Tibetan Border Police (ITBP) / भारत-तिब्बत सीमा पुलिस",
-        "Central Industrial Security Force (CISF) / केंद्रीय औद्योगिक सुरक्षा बल",
-        "Central Reserve Police Force (CRPF) / केंद्रीय रिजर्व पुलिस बल"
+        "BSF / सीमा सुरक्षा बल",
+        "CISF / केंद्रीय औद्योगिक सुरक्षा बल",
+        "ITBP / भारत-तिब्बत सीमा पुलिस",
+        "SSB / सशस्त्र सीमा बल"
       ],
       "a": 1,
-      "e": "The ITBP is the border-guarding force deployed along India's mountainous border with China. / ITBP भारत-चीन की पर्वतीय सीमा पर तैनात सीमा सुरक्षा बल है।"
+      "e": "The Central Industrial Security Force (CISF) provides security to airports and many critical public-sector and industrial installations. / केंद्रीय औद्योगिक सुरक्षा बल (CISF) हवाई अड्डों तथा कई महत्वपूर्ण सार्वजनिक क्षेत्र और औद्योगिक प्रतिष्ठानों को सुरक्षा प्रदान करता है।"
     },
     {
       "q": "Which vitamin is essential for normal blood clotting? | सामान्य रक्त का थक्का जमने के लिए कौन-सा विटामिन आवश्यक है?",
@@ -6840,15 +6840,15 @@
       "e": "A right angle measures exactly 90 degrees. / समकोण का माप ठीक 90 डिग्री होता है।"
     },
     {
-      "q": "Who wrote the Indian national anthem, “Jana Gana Mana”? | भारत का राष्ट्रगान “जन गण मन” किसने लिखा?",
+      "q": "Which Article of the Indian Constitution provides for the office of the President of India? | भारतीय संविधान का कौन-सा अनुच्छेद भारत के राष्ट्रपति के पद का प्रावधान करता है?",
       "o": [
-        "Bankim Chandra Chatterjee",
-        "Rabindranath Tagore",
-        "Sarojini Naidu",
-        "Subramania Bharati"
+        "Article 52 / अनुच्छेद 52",
+        "Article 53 / अनुच्छेद 53",
+        "Article 54 / अनुच्छेद 54",
+        "Article 56 / अनुच्छेद 56"
       ],
-      "a": 1,
-      "e": "Rabindranath Tagore wrote “Jana Gana Mana”. / “जन गण मन” की रचना रवीन्द्रनाथ टैगोर ने की थी।"
+      "a": 0,
+      "e": "Article 52 states that there shall be a President of India. Article 53 deals with the executive power of the Union. / अनुच्छेद 52 में भारत के राष्ट्रपति के पद का प्रावधान है। अनुच्छेद 53 संघ की कार्यपालिका शक्ति से संबंधित है।"
     },
     {
       "q": "Which Article of the Constitution protects life and personal liberty? | संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है?",
