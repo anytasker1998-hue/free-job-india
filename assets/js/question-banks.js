@@ -8817,15 +8817,15 @@
       "e": "Energy = power × time = 2 × 3 = 6 kWh. / ऊर्जा = 2 × 3 = 6 kWh।"
     },
     {
-      "q": "Which component protects an electrical circuit by melting when excessive current flows? | अधिक धारा प्रवाहित होने पर पिघलकर विद्युत परिपथ की रक्षा कौन-सा घटक करता है?",
+      "q": "Which device automatically disconnects a circuit during overload or short circuit and can be reset? | ओवरलोड या शॉर्ट सर्किट में कौन-सा उपकरण परिपथ को स्वतः काटता है और रीसेट किया जा सकता है?",
       "o": [
-        "Capacitor / संधारित्र",
         "Fuse / फ्यूज",
-        "Transformer / ट्रांसफॉर्मर",
-        "Inductor / प्रेरक"
+        "Miniature Circuit Breaker (MCB) / मिनिएचर सर्किट ब्रेकर",
+        "Capacitor / संधारित्र",
+        "Voltmeter / वोल्टमीटर"
       ],
       "a": 1,
-      "e": "A fuse contains a low-melting-point element that melts when current exceeds its safe rating, opening the circuit. / फ्यूज का कम गलनांक वाला तार सुरक्षित सीमा से अधिक धारा पर पिघलकर परिपथ तोड़ देता है।"
+      "e": "An MCB trips automatically during an overcurrent fault and can be reset after the fault is cleared; a fuse must be replaced after it melts. / अधिक धारा की खराबी पर MCB स्वतः ट्रिप करता है और खराबी दूर होने पर रीसेट किया जा सकता है; पिघले हुए फ्यूज को बदलना पड़ता है।"
     },
     {
       "q": "Which logic gate gives output 1 only when all inputs are 1? | कौन-सा लॉजिक गेट तभी आउटपुट 1 देता है जब सभी इनपुट 1 हों?",
@@ -8960,15 +8960,15 @@
       "e": "A wattmeter measures electrical power in a circuit, usually in watts. / वाटमीटर विद्युत परिपथ में शक्ति को सामान्यतः वाट में मापता है।"
     },
     {
-      "q": "A fuse is connected in which wire of a domestic circuit? | घरेलू परिपथ में फ्यूज किस तार में जोड़ा जाता है?",
+      "q": "Which conductor connects the exposed metal body of an appliance to earth for safety? | सुरक्षा के लिए उपकरण के खुले धातु भाग को अर्थ से कौन-सा तार जोड़ता है?",
       "o": [
-        "Neutral / न्यूट्रल",
-        "Earth / अर्थ",
-        "Live / लाइव",
-        "Any wire / कोई भी तार"
+        "Live wire / लाइव तार",
+        "Neutral wire / न्यूट्रल तार",
+        "Protective earth wire / अर्थ तार",
+        "Phase winding / फेज वाइंडिंग"
       ],
       "a": 2,
-      "e": "A fuse is placed in the live wire so that, if excess current flows, it disconnects the appliance from the live supply. / फ्यूज लाइव तार में लगाया जाता है ताकि अधिक धारा आने पर उपकरण की लाइव सप्लाई कट जाए।"
+      "e": "The protective earth conductor connects exposed conductive parts to earth, providing a low-resistance path for fault current so protective devices can disconnect the supply. / सुरक्षात्मक अर्थ तार उपकरण के खुले धातु भागों को धरती से जोड़ता है और खराबी की धारा के लिए कम प्रतिरोध वाला मार्ग देता है, ताकि सुरक्षा उपकरण सप्लाई काट सकें।"
     },
     {
       "q": "Which device converts alternating current (AC) into direct current (DC)? | कौन-सा उपकरण प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है?",
