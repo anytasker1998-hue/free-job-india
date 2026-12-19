@@ -7,6 +7,7 @@ on:
       - "assets/js/main.js"
       - "scripts/test-question-banks.mjs"
       - "scripts/test-ct-question-balance.mjs"
+      - "scripts/test-mock-test-engine.mjs"
       - ".github/workflows/test-question-banks.yml"
   push:
     paths:
@@ -36,3 +37,5 @@ jobs:
         run: node --check assets/js/main.js
       - name: Validate CT subject balance and mock pattern
         run: node scripts/test-ct-question-balance.mjs
+      - name: Run mock-test timer, resume, scoring and history regression checks
+        run: node scripts/test-mock-test-engine.mjs
