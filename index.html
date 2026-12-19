@@ -1691,6 +1691,21 @@ document.addEventListener('click',event=>{
  history.pushState({},'',target.href);
  openRequestedJob({[id]:cached});
 });
+// Open job-card links in-place: preserve the already-rendered job data and avoid a full page reload.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href]');
+ if(!link||link.target==='_blank')return;
+ let target;
+ try{target=new URL(link.href,location.href);}catch(_){return;}
+ const sitePath=new URL(SITE_URL).pathname;
+ if(target.origin!==location.origin||target.pathname!==sitePath)return;
+ const id=target.searchParams.get('job');
+ if(!id)return;
+ event.preventDefault();
+ history.pushState({},'',jobDetailUrl(id));
+ const cached=window.__fjiStaticJobsCache?.[id]||livePageItems.find(([jobId])=>jobId===id)?.[1]||fullJobsCache?.[id];
+ openRequestedJob(cached?{[id]:cached}:{});
+},true);
 async function openRequestedJob(data){
  const id=new URLSearchParams(location.search).get('job');
  if(!id)return false;
