@@ -1241,15 +1241,15 @@
       "e": "Police primarily protect the public, prevent and investigate crime, and maintain law and order. / पुलिस का मुख्य कार्य जनता की सुरक्षा करना, अपराध रोकना व उनकी जाँच करना तथा कानून-व्यवस्था बनाए रखना है।"
     },
     {
-      "q": "Which Article abolishes untouchability? | अस्पृश्यता किस अनुच्छेद से समाप्त होती है?",
+      "q": "Which Article of the Indian Constitution guarantees protection of life and personal liberty? | भारतीय संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता का संरक्षण देता है?",
       "o": [
-        "14",
-        "17",
-        "19",
-        "21"
+        "Article 14 / अनुच्छेद 14",
+        "Article 19 / अनुच्छेद 19",
+        "Article 21 / अनुच्छेद 21",
+        "Article 32 / अनुच्छेद 32"
       ],
-      "a": 1,
-      "e": "Article 17 of the Constitution of India abolishes untouchability and forbids its practice in any form. / भारतीय संविधान का अनुच्छेद 17 अस्पृश्यता को समाप्त करता है और इसके किसी भी रूप में व्यवहार को निषिद्ध करता है।"
+      "a": 2,
+      "e": "Article 21 protects life and personal liberty, except according to procedure established by law. / अनुच्छेद 21 कानून द्वारा स्थापित प्रक्रिया के अनुसार जीवन और व्यक्तिगत स्वतंत्रता का संरक्षण करता है।"
     },
     {
       "q": "The capital of Odisha is: | ओडिशा की राजधानी है:",
@@ -3027,15 +3027,15 @@
       "e": "‘Good’ is irregular: good, better, best. The comparative form is ‘better’. / ‘Good’ का अनियमित रूप good, better, best है; comparative रूप ‘better’ है।"
     },
     {
-      "q": "Choose the antonym of ‘transparent’. | ‘Transparent’ का विलोम चुनें।",
+      "q": "Choose the antonym of 'Victory'. | 'Victory' का विलोम चुनें।",
       "o": [
-        "Clear / स्पष्ट",
-        "Visible / दिखाई देने वाला",
-        "Opaque / अपारदर्शी",
-        "Bright / चमकीला"
+        "Success / सफलता",
+        "Triumph / विजय",
+        "Defeat / हार",
+        "Achievement / उपलब्धि"
       ],
       "a": 2,
-      "e": "Transparent means allowing light to pass through; opaque means not allowing light to pass through. / Transparent का अर्थ प्रकाश पार होने देना और opaque का अर्थ प्रकाश पार न होने देना है।"
+      "e": "Victory means success in a contest or battle; defeat means losing, so it is the antonym. / Victory का अर्थ जीत है; Defeat का अर्थ हार है, इसलिए यह विलोम है।"
     },
     {
       "q": "Identify the adverb: ‘The child spoke softly.’ | वाक्य में क्रिया-विशेषण पहचानें: ‘The child spoke softly.’",
@@ -3287,15 +3287,15 @@
       "practiceSection": "evs"
     },
     {
-      "q": "Which of the following is a renewable source of energy? | निम्नलिखित में से कौन-सा नवीकरणीय ऊर्जा स्रोत है?",
+      "q": "The ozone layer is mainly found in which layer of Earth's atmosphere? | ओजोन परत मुख्यतः वायुमंडल की किस परत में पाई जाती है?",
       "o": [
-        "Coal / कोयला",
-        "Diesel / डीजल",
-        "Wind energy / पवन ऊर्जा",
-        "Natural gas / प्राकृतिक गैस"
+        "Troposphere / क्षोभमंडल",
+        "Stratosphere / समतापमंडल",
+        "Mesosphere / मध्यमंडल",
+        "Thermosphere / तापमंडल"
       ],
-      "a": 2,
-      "e": "Wind energy is renewable because wind is naturally replenished. Coal, diesel and natural gas are fossil fuels and are non-renewable. / पवन ऊर्जा नवीकरणीय है क्योंकि हवा प्राकृतिक रूप से लगातार उपलब्ध होती है। कोयला, डीजल और प्राकृतिक गैस जीवाश्म ईंधन हैं तथा अनवीकरणीय हैं।",
+      "a": 1,
+      "e": "The ozone layer is concentrated in the stratosphere, where it absorbs much of the Sun's harmful ultraviolet radiation. / ओजोन परत समतापमंडल में केंद्रित होती है और सूर्य की हानिकारक पराबैंगनी किरणों का बड़ा भाग अवशोषित करती है।",
       "practiceSection": "evs"
     },
     {
@@ -4634,15 +4634,15 @@
       "e": "The Battle of Plassey was fought in 1757 between the forces of the East India Company and Nawab Siraj-ud-Daulah. / प्लासी का युद्ध 1757 में ईस्ट इंडिया कंपनी की सेना और नवाब सिराजुद्दौला के बीच लड़ा गया था।"
     },
     {
-      "q": "Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक मात्रा में कौन-सी गैस है?",
+      "q": "What is the chemical formula of ozone? | ओजोन का रासायनिक सूत्र क्या है?",
       "o": [
-        "Oxygen",
-        "Carbon dioxide",
-        "Nitrogen",
-        "Hydrogen"
+        "O",
+        "O₂",
+        "O₃",
+        "CO₂"
       ],
       "a": 2,
-      "e": "Nitrogen makes up about 78% of dry air in Earth's atmosphere, making it the most abundant gas. / पृथ्वी के वायुमंडल की शुष्क हवा में लगभग 78% नाइट्रोजन होती है, इसलिए यह सबसे अधिक मात्रा वाली गैस है।"
+      "e": "An ozone molecule contains three oxygen atoms, so its chemical formula is O₃. / ओजोन के एक अणु में ऑक्सीजन के तीन परमाणु होते हैं, इसलिए इसका रासायनिक सूत्र O₃ है।"
     },
     {
       "q": "A shopkeeper marks an article 25% above cost price and gives a 10% discount. Find the profit percentage. | एक दुकानदार वस्तु का अंकित मूल्य लागत से 25% अधिक रखता है और 10% छूट देता है। लाभ प्रतिशत ज्ञात करें।",
@@ -5384,15 +5384,15 @@
       "e": "A person who writes poems is called a poet. / कविता लिखने वाले व्यक्ति को Poet यानी कवि कहा जाता है।"
     },
     {
-      "q": "Which vitamin is produced in the skin in sunlight? | धूप में त्वचा में कौन-सा विटामिन बनता है?",
+      "q": "Deficiency of which vitamin can cause night blindness? | किस विटामिन की कमी से रतौंधी हो सकती है?",
       "o": [
-        "Vitamin A",
-        "Vitamin B12",
-        "Vitamin C",
-        "Vitamin D"
+        "Vitamin A / विटामिन A",
+        "Vitamin B1 / विटामिन B1",
+        "Vitamin C / विटामिन C",
+        "Vitamin K / विटामिन K"
       ],
-      "a": 3,
-      "e": "Sunlight's UVB rays help the skin synthesize vitamin D. Production varies with season, time, location and skin exposure. / सूर्य के प्रकाश की UVB किरणें त्वचा में विटामिन D बनने में मदद करती हैं। इसका निर्माण मौसम, समय, स्थान और त्वचा के संपर्क पर निर्भर करता है।"
+      "a": 0,
+      "e": "Vitamin A is needed for normal vision; its deficiency can cause night blindness. / सामान्य दृष्टि के लिए विटामिन A आवश्यक है; इसकी कमी से रतौंधी हो सकती है।"
     },
     {
       "q": "Complete the series: 2, 6, 12, 20, 30, __ | श्रेणी पूरी करें।",
@@ -5714,15 +5714,15 @@
       "e": "The interior angles of every Euclidean triangle total 180°. / प्रत्येक समतलीय त्रिभुज के आंतरिक कोणों का योग 180° होता है।"
     },
     {
-      "q": "Which gas is most abundant in Earth's atmosphere? | पृथ्वी के वायुमंडल में सबसे अधिक कौन-सी गैस है?",
+      "q": "Which layer of Earth's atmosphere is closest to the planet's surface? | पृथ्वी की सतह के सबसे निकट वायुमंडल की कौन-सी परत है?",
       "o": [
-        "Oxygen / ऑक्सीजन",
-        "Carbon dioxide / कार्बन डाइऑक्साइड",
-        "Nitrogen / नाइट्रोजन",
-        "Argon / आर्गन"
+        "Stratosphere / समतापमंडल",
+        "Mesosphere / मध्यमंडल",
+        "Troposphere / क्षोभमंडल",
+        "Thermosphere / तापमंडल"
       ],
       "a": 2,
-      "e": "Nitrogen makes up about 78% of dry air. / शुष्क वायु में लगभग 78% नाइट्रोजन होती है।"
+      "e": "The troposphere is the lowest atmospheric layer and lies directly above Earth's surface. / क्षोभमंडल वायुमंडल की सबसे निचली परत है और पृथ्वी की सतह के ठीक ऊपर स्थित है।"
     },
     {
       "q": "A shopkeeper marks an item at ₹500 and gives a 10% discount. What is the selling price? | दुकानदार ₹500 अंकित मूल्य पर 10% छूट देता है। विक्रय मूल्य क्या होगा?",
@@ -6244,15 +6244,15 @@
       "e": "Xylem conducts water and dissolved minerals from roots toward the stem and leaves. / जाइलम जड़ों से तने और पत्तियों की ओर पानी तथा घुले खनिज पहुँचाता है।"
     },
     {
-      "q": "Which is the national animal of India? | भारत का राष्ट्रीय पशु कौन-सा है?",
+      "q": "Which is the national bird of India? | भारत का राष्ट्रीय पक्षी कौन-सा है?",
       "o": [
-        "Lion / सिंह",
-        "Bengal Tiger / बंगाल टाइगर",
-        "Elephant / हाथी",
-        "Leopard / तेंदुआ"
+        "Peacock / मोर",
+        "Parrot / तोता",
+        "Swan / हंस",
+        "Eagle / गरुड़"
       ],
-      "a": 1,
-      "e": "The Bengal tiger is India's national animal. / बंगाल टाइगर भारत का राष्ट्रीय पशु है।"
+      "a": 0,
+      "e": "The Indian peacock is the national bird of India. / भारतीय मोर भारत का राष्ट्रीय पक्षी है।"
     },
     {
       "q": "Find the next number: 2, 4, 8, 16, __ | अगली संख्या ज्ञात करें।",
@@ -6277,15 +6277,15 @@
       "e": "Most clouds, rainfall and storms occur in the troposphere, the lowest layer of the atmosphere. / अधिकांश बादल, वर्षा और तूफान वायुमंडल की सबसे निचली परत क्षोभ मंडल में होते हैं।"
     },
     {
-      "q": "Complete the series: 2, 6, 12, 20, 30, __ | श्रृंखला पूरी करें: 2, 6, 12, 20, 30, __",
+      "q": "Complete the series: 1, 3, 6, 10, 15, __. | श्रेणी पूरी करें: 1, 3, 6, 10, 15, __।",
       "o": [
-        "36",
-        "40",
-        "42",
-        "44"
+        "18",
+        "20",
+        "21",
+        "24"
       ],
       "a": 2,
-      "e": "The terms are products of consecutive numbers: 1×2, 2×3, 3×4, 4×5, 5×6. The next is 6×7 = 42. | पद लगातार संख्याओं के गुणनफल हैं: 1×2, 2×3, 3×4, 4×5, 5×6। अगला पद 6×7 = 42 होगा।"
+      "e": "The differences are 2, 3, 4 and 5; the next difference is 6. Therefore, 15 + 6 = 21. / अंतर 2, 3, 4 और 5 हैं; अगला अंतर 6 होगा। इसलिए 15 + 6 = 21।"
     },
     {
       "q": "Which continent has the largest land area? | क्षेत्रफल के आधार पर सबसे बड़ा महाद्वीप कौन-सा है?",
@@ -6488,15 +6488,15 @@
       "e": "Worker-days = number of workers × number of days = 8 × 6 = 48 worker-days. | मजदूर-दिन = मजदूरों की संख्या × दिनों की संख्या = 8 × 6 = 48 मजदूर-दिन।"
     },
     {
-      "q": "Which organ pumps blood in the human body? | मानव शरीर में रक्त पंप करने वाला अंग कौन-सा है?",
+      "q": "Which organ filters blood and produces urine? | कौन-सा अंग रक्त को छानकर मूत्र बनाता है?",
       "o": [
-        "Lungs",
-        "Kidney",
-        "Heart",
-        "Liver"
+        "Heart / हृदय",
+        "Liver / यकृत",
+        "Kidney / गुर्दा",
+        "Lungs / फेफड़े"
       ],
       "a": 2,
-      "e": "The heart is a muscular organ that pumps blood through the circulatory system to deliver oxygen and nutrients around the body. | हृदय एक मांसपेशीय अंग है, जो रक्त को पूरे शरीर में पंप करके ऑक्सीजन और पोषक तत्व पहुँचाता है।"
+      "e": "The kidneys filter wastes and excess water from blood to form urine. / गुर्दे रक्त से अपशिष्ट और अतिरिक्त पानी छानकर मूत्र बनाते हैं।"
     },
     {
       "q": "The 1857 uprising began at: | 1857 का विद्रोह कहाँ से शुरू हुआ?",
@@ -6543,15 +6543,15 @@
       "e": "Speed = 400 ÷ 80 = 5 m/s. / गति = 400 ÷ 80 = 5 मीटर/सेकंड।"
     },
     {
-      "q": "Which vitamin deficiency causes scurvy? | किस विटामिन की कमी से स्कर्वी होता है?",
+      "q": "Rickets in children is mainly caused by deficiency of which vitamin? | बच्चों में रिकेट्स मुख्यतः किस विटामिन की कमी से होता है?",
       "o": [
-        "Vitamin A",
-        "Vitamin B1",
-        "Vitamin C",
-        "Vitamin D"
+        "Vitamin A / विटामिन A",
+        "Vitamin B12 / विटामिन B12",
+        "Vitamin C / विटामिन C",
+        "Vitamin D / विटामिन D"
       ],
-      "a": 2,
-      "e": "Scurvy is caused by vitamin C deficiency. / स्कर्वी विटामिन C की कमी से होता है।"
+      "a": 3,
+      "e": "Vitamin D deficiency can cause rickets, a condition that affects bone mineralisation in children. / विटामिन D की कमी से बच्चों में रिकेट्स हो सकता है, जो हड्डियों के खनिजीकरण को प्रभावित करता है।"
     },
     {
       "q": "The national song of India is: | भारत का राष्ट्रीय गीत है:",
@@ -6906,15 +6906,15 @@
       "e": "Nitrogen makes up about 78% of dry air, the largest share of the atmosphere. / शुष्क वायु में नाइट्रोजन लगभग 78% होती है, जो सबसे बड़ा हिस्सा है।"
     },
     {
-      "q": "How many chambers are present in the human heart? | मानव हृदय में कितने कक्ष होते हैं?",
+      "q": "Which blood vessel carries oxygenated blood from the lungs to the heart? | फेफड़ों से हृदय तक ऑक्सीजन युक्त रक्त कौन-सी रक्तवाहिका लाती है?",
       "o": [
-        "Two",
-        "Three",
-        "Four",
-        "Five"
+        "Pulmonary artery / फुफ्फुसीय धमनी",
+        "Pulmonary vein / फुफ्फुसीय शिरा",
+        "Aorta / महाधमनी",
+        "Vena cava / महाशिरा"
       ],
-      "a": 2,
-      "e": "The human heart has four chambers: two atria and two ventricles. / मानव हृदय में चार कक्ष होते हैं—दो आलिंद और दो निलय।"
+      "a": 1,
+      "e": "Pulmonary veins carry oxygenated blood from the lungs to the left atrium of the heart. / फुफ्फुसीय शिराएँ फेफड़ों से ऑक्सीजन युक्त रक्त हृदय के बाएँ आलिंद तक लाती हैं।"
     },
     {
       "q": "What is 8 × 9? | 8 × 9 कितना होता है?",
@@ -7183,15 +7183,15 @@
       "e": "The train’s speed is 100 m ÷ 5 s = 20 m/s. Converting to km/h: 20 × 3.6 = 72 km/h. | ट्रेन की गति 100 ÷ 5 = 20 मीटर/सेकंड है। किमी/घंटा में बदलने पर 20 × 3.6 = 72 किमी/घंटा होगा।"
     },
     {
-      "q": "Which instrument is used to measure atmospheric pressure? | वायुमंडलीय दबाव मापने का यंत्र?",
+      "q": "Which instrument measures relative humidity in the air? | हवा की सापेक्ष आर्द्रता मापने का यंत्र कौन-सा है?",
       "o": [
         "Barometer / बैरोमीटर",
-        "Ammeter / एमीटर",
         "Hygrometer / हाइग्रोमीटर",
-        "Voltmeter / वोल्टमीटर"
+        "Anemometer / एनीमोमीटर",
+        "Ammeter / एमीटर"
       ],
-      "a": 0,
-      "e": "A barometer measures atmospheric pressure. | बैरोमीटर वायुमंडलीय दबाव मापने का यंत्र है।"
+      "a": 1,
+      "e": "A hygrometer measures the moisture content or relative humidity of air. / हाइग्रोमीटर हवा की नमी या सापेक्ष आर्द्रता मापता है।"
     },
     {
       "q": "Which railway zone has its headquarters at Bhubaneswar? | किस रेलवे ज़ोन का मुख्यालय भुवनेश्वर में है?",
@@ -7205,15 +7205,15 @@
       "e": "East Coast Railway has its headquarters at Bhubaneswar, Odisha. Correct answer: East Coast Railway. | East Coast Railway का मुख्यालय भुवनेश्वर, ओडिशा में है। सही उत्तर: East Coast Railway।"
     },
     {
-      "q": "Which metal is liquid at ordinary room temperature? | सामान्य कमरे के तापमान पर कौन-सी धातु तरल होती है?",
+      "q": "Which metal has the highest electrical conductivity at room temperature? | कमरे के तापमान पर किस धातु की विद्युत चालकता सबसे अधिक होती है?",
       "o": [
-        "Iron / लोहा",
-        "Mercury / पारा",
+        "Copper / ताँबा",
         "Aluminium / एल्युमिनियम",
-        "Copper / ताँबा"
+        "Silver / चाँदी",
+        "Iron / लोहा"
       ],
-      "a": 1,
-      "e": "Mercury is a metal that remains liquid at ordinary room temperature. / पारा ऐसी धातु है जो सामान्य कमरे के तापमान पर तरल अवस्था में रहती है."
+      "a": 2,
+      "e": "Silver has the highest electrical conductivity among metals at room temperature. / कमरे के तापमान पर धातुओं में चाँदी की विद्युत चालकता सबसे अधिक होती है।"
     },
     {
       "q": "The first passenger train in India ran between: | भारत की पहली यात्री ट्रेन किन स्थानों के बीच चली?",
@@ -7548,15 +7548,15 @@
       "e": "Square, triangle and circle are geometrical shapes. A table is a piece of furniture, so it is the odd one out. | वर्ग, त्रिभुज और वृत्त ज्यामितीय आकृतियाँ हैं। मेज फर्नीचर है, इसलिए यह अलग है।"
     },
     {
-      "q": "Which gas is essential for human respiration? | मानव श्वसन के लिए कौन-सी गैस आवश्यक है?",
+      "q": "Which gas turns lime water milky? | कौन-सी गैस चूने के पानी को दूधिया कर देती है?",
       "o": [
-        "Nitrogen",
-        "Oxygen",
-        "Carbon dioxide",
-        "Hydrogen"
+        "Oxygen / ऑक्सीजन",
+        "Nitrogen / नाइट्रोजन",
+        "Carbon dioxide / कार्बन डाइऑक्साइड",
+        "Hydrogen / हाइड्रोजन"
       ],
-      "a": 1,
-      "e": "Oxygen is required by human cells for cellular respiration, the process that releases energy from food. | मानव कोशिकाओं को भोजन से ऊर्जा प्राप्त करने की प्रक्रिया यानी कोशिकीय श्वसन के लिए ऑक्सीजन की आवश्यकता होती है।"
+      "a": 2,
+      "e": "Carbon dioxide reacts with lime water to form insoluble calcium carbonate, making it appear milky. / कार्बन डाइऑक्साइड चूने के पानी से अभिक्रिया करके अघुलनशील कैल्शियम कार्बोनेट बनाती है, जिससे पानी दूधिया दिखता है।"
     },
     {
       "q": "What is the main function of sleepers in a railway track? | रेलवे ट्रैक में स्लीपर का मुख्य कार्य क्या है?",
@@ -7581,15 +7581,15 @@
       "e": "Worker-days = number of workers × number of days = 12 × 10 = 120 worker-days. | मजदूर-दिन = मजदूरों की संख्या × दिनों की संख्या = 12 × 10 = 120 मजदूर-दिन।"
     },
     {
-      "q": "Which is the largest planet in our solar system? | सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",
+      "q": "Which planet has the shortest orbital period around the Sun? | सूर्य के चारों ओर सबसे कम परिक्रमण अवधि किस ग्रह की है?",
       "o": [
-        "Earth",
-        "Saturn",
-        "Jupiter",
-        "Mars"
+        "Mercury / बुध",
+        "Venus / शुक्र",
+        "Earth / पृथ्वी",
+        "Mars / मंगल"
       ],
-      "a": 2,
-      "e": "Jupiter is the largest planet in our solar system, both in diameter and mass. | बृहस्पति (Jupiter) हमारे सौरमंडल का सबसे बड़ा ग्रह है; इसका व्यास और द्रव्यमान दोनों सबसे अधिक हैं।"
+      "a": 0,
+      "e": "Mercury is closest to the Sun and completes one revolution in about 88 Earth days. / बुध सूर्य के सबसे निकट है और लगभग 88 पृथ्वी-दिनों में एक परिक्रमा पूरी करता है।"
     },
     {
       "q": "A train travels 90 km in 1.5 hours. Speed is: | ट्रेन 1.5 घंटे में 90 किमी चलती है। गति?",
@@ -7867,15 +7867,15 @@
       "e": "Railway rails are made mainly from high-strength steel designed to withstand heavy repeated wheel loads and wear. Correct answer: Steel / इस्पात. | रेलवे पटरियाँ मुख्यतः उच्च-शक्ति वाले इस्पात से बनती हैं, जो भारी पहियों का बार-बार भार और घिसाव सहता है। सही उत्तर: Steel / इस्पात।"
     },
     {
-      "q": "Find the next number: 3, 6, 12, 24, __ | अगली संख्या ज्ञात करें।",
+      "q": "Find the next number: 2, 5, 10, 17, 26, __. | अगली संख्या ज्ञात करें: 2, 5, 10, 17, 26, __।",
       "o": [
+        "35",
         "36",
-        "42",
-        "48",
-        "54"
+        "37",
+        "38"
       ],
       "a": 2,
-      "e": "Each term is double the previous one: 3×2=6, 6×2=12, 12×2=24; next is 24×2=48. / हर पद पिछले पद का दोगुना है; अगला 24×2=48 है।"
+      "e": "The differences are 3, 5, 7 and 9; the next difference is 11. Therefore, 26 + 11 = 37. / अंतर 3, 5, 7 और 9 हैं; अगला अंतर 11 होगा। इसलिए 26 + 11 = 37।"
     },
     {
       "q": "Which organ purifies blood in the human body? | मानव शरीर में रक्त को छानने वाला अंग कौन-सा है?",
@@ -7889,15 +7889,15 @@
       "e": "Kidneys filter blood, remove wastes and excess water, and produce urine; they also help balance salts and fluids. Correct answer: Kidney / गुर्दा. | गुर्दे रक्त छानकर अपशिष्ट और अतिरिक्त पानी हटाते हैं तथा मूत्र बनाते हैं। वे लवण और द्रव संतुलन भी रखते हैं। सही उत्तर: Kidney / गुर्दा।"
     },
     {
-      "q": "Which instrument measures electric current? | विद्युत धारा मापने के लिए कौन-सा उपकरण उपयोग होता है?",
+      "q": "In which unit is electrical energy commonly measured for household billing? | घरेलू बिजली बिल में विद्युत ऊर्जा सामान्यतः किस इकाई में मापी जाती है?",
       "o": [
-        "Voltmeter",
-        "Ammeter",
-        "Barometer",
-        "Thermometer"
+        "Watt / वाट",
+        "Kilowatt-hour / किलोवाट-घंटा",
+        "Ampere / एम्पियर",
+        "Volt / वोल्ट"
       ],
       "a": 1,
-      "e": "An ammeter measures electric current. / एमीटर विद्युत धारा मापता है।"
+      "e": "Electrical energy supplied to homes is commonly billed in kilowatt-hours (kWh), often called units. / घरों में दी गई विद्युत ऊर्जा का बिल सामान्यतः किलोवाट-घंटा (kWh), जिसे यूनिट भी कहते हैं, में बनता है।"
     },
     {
       "q": "What is the chemical symbol of iron? | लोहे का रासायनिक प्रतीक क्या है?",
@@ -7977,15 +7977,15 @@
       "e": "The SI unit of energy is the joule (J). One joule is the work done when a force of one newton moves an object one metre in its direction. / ऊर्जा की SI इकाई जूल (J) है। एक जूल वह कार्य है जब एक न्यूटन बल किसी वस्तु को अपनी दिशा में एक मीटर ले जाए।"
     },
     {
-      "q": "Which of these is a good conductor of electricity? | इनमें से विद्युत का अच्छा चालक कौन है?",
+      "q": "Which of the following is an electrical insulator? | निम्नलिखित में से कौन विद्युतरोधी है?",
       "o": [
-        "Rubber",
-        "Dry wood",
-        "Copper",
-        "Plastic"
+        "Copper / ताँबा",
+        "Aluminium / एल्युमिनियम",
+        "Rubber / रबर",
+        "Iron / लोहा"
       ],
       "a": 2,
-      "e": "Copper has high electrical conductivity and is widely used in electrical wiring. / ताँबा विद्युत का अच्छा चालक है और तारों में व्यापक रूप से उपयोग होता है।"
+      "e": "Rubber is an electrical insulator because it strongly resists the flow of electric current. / रबर विद्युतरोधी है क्योंकि यह विद्युत धारा के प्रवाह का बहुत अधिक प्रतिरोध करता है।"
     },
     {
       "q": "What is the value of 2⁵? | 2⁵ का मान कितना है?",
@@ -8078,15 +8078,15 @@
       "e": "ALP stands for Assistant Loco Pilot. An Assistant Loco Pilot assists the Loco Pilot in operating a train. | ALP का पूरा नाम Assistant Loco Pilot है। सहायक लोको पायलट ट्रेन चलाने में लोको पायलट की सहायता करता है।"
     },
     {
-      "q": "Which instrument measures electric current? | विद्युत धारा मापने का यंत्र?",
+      "q": "Which instrument measures potential difference between two points in a circuit? | परिपथ में दो बिंदुओं के बीच विभवांतर मापने का यंत्र कौन-सा है?",
       "o": [
-        "Voltmeter",
-        "Ammeter",
-        "Barometer",
-        "Thermometer"
+        "Ammeter / एमीटर",
+        "Voltmeter / वोल्टमीटर",
+        "Barometer / बैरोमीटर",
+        "Galvanometer / गैल्वेनोमीटर"
       ],
       "a": 1,
-      "e": "An ammeter measures electric current and is connected in series in a circuit. | एमीटर विद्युत धारा मापता है और इसे परिपथ में श्रेणीक्रम (series) में जोड़ा जाता है।"
+      "e": "A voltmeter measures potential difference and is connected in parallel across the component. / वोल्टमीटर विभवांतर मापता है और घटक के समानांतर जोड़ा जाता है।"
     },
     {
       "q": "The SI unit of resistance is: | प्रतिरोध की SI इकाई?",
@@ -8100,15 +8100,15 @@
       "e": "The SI unit of electrical resistance is the ohm, represented by the symbol Ω. | विद्युत प्रतिरोध की SI इकाई ओम है, जिसका संकेत Ω है।"
     },
     {
-      "q": "Which device converts electrical energy into mechanical energy? | विद्युत ऊर्जा को यांत्रिक ऊर्जा में कौन बदलता है?",
+      "q": "Which element is widely used as a semiconductor in electronic devices? | इलेक्ट्रॉनिक उपकरणों में अर्धचालक के रूप में किस तत्व का व्यापक उपयोग होता है?",
       "o": [
-        "Generator",
-        "Electric motor",
-        "Transformer",
-        "Battery"
+        "Copper / ताँबा",
+        "Silicon / सिलिकॉन",
+        "Aluminium / एल्युमिनियम",
+        "Silver / चाँदी"
       ],
       "a": 1,
-      "e": "An electric motor converts electrical energy into mechanical energy using magnetic effects. | विद्युत मोटर चुंबकीय प्रभावों की सहायता से विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है।"
+      "e": "Silicon is widely used as a semiconductor material in electronic components and integrated circuits. / सिलिकॉन का उपयोग इलेक्ट्रॉनिक घटकों और इंटीग्रेटेड सर्किट में अर्धचालक पदार्थ के रूप में व्यापक रूप से होता है।"
     },
     {
       "q": "What is the value of 12 × 15? | 12 × 15 का मान?",
@@ -9347,15 +9347,15 @@
       "e": "NEFT stands for National Electronic Funds Transfer. It is an electronic system used to transfer money between bank accounts in India. / NEFT का पूरा नाम National Electronic Funds Transfer है। यह भारत में बैंक खातों के बीच इलेक्ट्रॉनिक रूप से धन भेजने की प्रणाली है।"
     },
     {
-      "q": "Find the next term: 5, 11, 23, 47, __ | अगला पद?",
+      "q": "A sum of ₹800 is divided in the ratio 3:5. What is the larger share? | ₹800 को 3:5 के अनुपात में बाँटा जाता है। बड़ा हिस्सा कितना होगा?",
       "o": [
-        "89",
-        "93",
-        "95",
-        "97"
+        "₹300",
+        "₹400",
+        "₹500",
+        "₹600"
       ],
       "a": 2,
-      "e": "Each term is obtained by multiplying the previous term by 2 and adding 1: 5×2+1=11, 11×2+1=23, 23×2+1=47. Therefore, 47×2+1=95. / हर अगला पद पिछले पद को 2 से गुणा करके 1 जोड़ने पर मिलता है: 5×2+1=11, 11×2+1=23, 23×2+1=47। इसलिए अगला पद 47×2+1=95 है।"
+      "e": "Total parts = 3 + 5 = 8. One part = ₹800 ÷ 8 = ₹100; larger share = 5 × ₹100 = ₹500. / कुल भाग 8 हैं। एक भाग ₹100 है; बड़ा हिस्सा 5 × ₹100 = ₹500 होगा।"
     },
     {
       "q": "Income is ₹50,000 and 30% is saved. Expenditure? | आय ₹50,000 है और 30% बचत है। खर्च?",
@@ -9866,15 +9866,15 @@
       "e": "पूर्व दिशा की ओर मुँह करके खड़े व्यक्ति के बाईं ओर उत्तर दिशा होती है। इसलिए बाएँ मुड़ने पर व्यक्ति उत्तर की ओर होगा। | When a person faces east, their left-hand side is north. After turning left, the person faces north."
     },
     {
-      "q": "Which account is generally used by businesses for frequent transactions? | व्यवसायों में बार-बार लेनदेन के लिए सामान्यतः कौन-सा खाता होता है?",
+      "q": "Which type of bank account is commonly used by individuals for everyday deposits and withdrawals while earning interest? | ब्याज प्राप्त करते हुए रोज़मर्रा की जमा और निकासी के लिए व्यक्ति सामान्यतः कौन-सा बैंक खाता उपयोग करते हैं?",
       "o": [
-        "Fixed Deposit",
-        "Current Account",
-        "Recurring Deposit",
-        "Loan Account"
+        "Current Account / चालू खाता",
+        "Savings Account / बचत खाता",
+        "Fixed Deposit / सावधि जमा",
+        "Loan Account / ऋण खाता"
       ],
       "a": 1,
-      "e": "A current account is intended for frequent deposits and withdrawals, especially for business transactions. / चालू खाता बार-बार जमा और निकासी के लिए बनाया जाता है और विशेष रूप से व्यावसायिक लेन-देन में उपयोगी है।"
+      "e": "A savings account is commonly used by individuals for routine deposits and withdrawals and generally earns interest. / बचत खाता व्यक्तियों के नियमित जमा और निकासी के लिए उपयोग होता है और सामान्यतः इस पर ब्याज मिलता है।"
     },
     {
       "q": "Find the simple interest on ₹2,000 at 10% for 1 year. | ₹2,000 पर 10% वार्षिक दर से 1 वर्ष का साधारण ब्याज?",
@@ -10341,15 +10341,15 @@
   ],
   "sbiPoQuestions": [
     {
-      "q": "A number is increased by 20% and then decreased by 20%. Net change? | किसी संख्या में पहले 20% वृद्धि और फिर 20% कमी हो। कुल परिवर्तन?",
+      "q": "If 40% of a number is 80, what is the number? | यदि किसी संख्या का 40% 80 है, तो संख्या क्या है?",
       "o": [
-        "No change",
-        "4% increase",
-        "4% decrease",
-        "8% decrease"
+        "160",
+        "180",
+        "200",
+        "240"
       ],
       "a": 2,
-      "e": "Take the original number as 100. After a 20% increase it becomes 120; reducing 120 by 20% gives 96. The net change is a 4% decrease. / मूल संख्या 100 मानें। 20% बढ़ने पर 120 होगा; फिर 120 का 20% घटाने पर 96 बचेगा। कुल 4% कमी है।"
+      "e": "Let the number be x. 0.40x = 80, so x = 80 ÷ 0.40 = 200. / संख्या x मानें। 0.40x = 80, इसलिए x = 80 ÷ 0.40 = 200।"
     },
     {
       "q": "Find the next term: 2, 6, 12, 20, 30, __ | अगला पद ज्ञात करें।",
@@ -10715,15 +10715,15 @@
       "e": "SEBI regulates India's securities market, protects investors and promotes orderly market development. Correct answer: SEBI. | SEBI भारत के प्रतिभूति बाजार का नियमन करता है, निवेशकों की रक्षा करता है और बाजार के व्यवस्थित विकास को बढ़ावा देता है। सही उत्तर: SEBI।"
     },
     {
-      "q": "What is the full form of NEFT? | NEFT का पूरा नाम क्या है?",
+      "q": "What is the full form of RTGS? | RTGS का पूरा नाम क्या है?",
       "o": [
-        "National Electronic Funds Transfer",
-        "New Economy Finance Transaction",
-        "National Exchange Fund Tool",
-        "Net Enabled Financial Transfer"
+        "Real Time Gross Settlement / रियल टाइम ग्रॉस सेटलमेंट",
+        "Rapid Transfer Gateway Service",
+        "Reserve Transaction Guarantee System",
+        "Real Transfer General Service"
       ],
       "a": 0,
-      "e": "NEFT means National Electronic Funds Transfer, an electronic bank-to-bank transfer system settled in batches. Correct answer: National Electronic Funds Transfer. | NEFT का पूरा नाम National Electronic Funds Transfer है। यह इलेक्ट्रॉनिक बैंक-से-बैंक हस्तांतरण प्रणाली है जिसका निपटान बैचों में होता है। सही उत्तर: National Electronic Funds Transfer।"
+      "e": "RTGS stands for Real Time Gross Settlement, an electronic funds transfer system that settles transactions individually in real time. / RTGS का पूरा नाम Real Time Gross Settlement है; इसमें लेन-देन का निपटान वास्तविक समय में अलग-अलग होता है।"
     },
     {
       "q": "If x:y=3:4 and y:z=2:5, then x:z is: | यदि x:y=3:4 और y:z=2:5, तो x:z क्या होगा?",
@@ -10803,15 +10803,15 @@
       "e": "A balance sheet reports a company's assets, liabilities and shareholders' equity as at a particular date. / बैलेंस शीट किसी निश्चित तारीख पर कंपनी की संपत्तियाँ, देनदारियाँ और शेयरधारकों की इक्विटी दिखाती है।"
     },
     {
-      "q": "Choose the word closest in meaning to 'Prudent'. | 'Prudent' के निकट अर्थ वाला शब्द चुनें।",
+      "q": "Choose the word closest in meaning to 'Mitigate'. | 'Mitigate' के निकट अर्थ वाला शब्द चुनें।",
       "o": [
-        "Careless",
-        "Wise",
-        "Hasty",
-        "Wasteful"
+        "Worsen / बिगाड़ना",
+        "Alleviate / कम करना",
+        "Intensify / तीव्र करना",
+        "Provoke / उकसाना"
       ],
       "a": 1,
-      "e": "Prudent means showing care and good judgement; careful or wise is the closest meaning. Correct answer: Wise. | Prudent का अर्थ सावधानी और अच्छे विवेक से काम लेना है; Careful या Wise इसका निकट अर्थ है। सही उत्तर: Wise।"
+      "e": "Mitigate means to make something less severe or harmful; alleviate is a close synonym. / Mitigate का अर्थ किसी चीज़ की गंभीरता या हानि कम करना है; Alleviate इसका निकट समानार्थी है।"
     },
     {
       "q": "A marked price is ₹2,000 and discount is 15%. Find the selling price. | अंकित मूल्य ₹2,000 और छूट 15% है। विक्रय मूल्य ज्ञात करें।",
@@ -11344,15 +11344,15 @@
       "e": "12.5% = 1/8, so 800÷8 = 100. / 12.5% = 1/8, इसलिए 800÷8 = 100।"
     },
     {
-      "q": "Which account is generally used by businesses for frequent transactions? | व्यवसायों में नियमित लेन-देन के लिए सामान्यतः कौन-सा खाता उपयोग होता है?",
+      "q": "Which bank deposit allows a customer to deposit a fixed amount regularly, usually every month, for a chosen period? | किस बैंक जमा योजना में ग्राहक चुनी गई अवधि तक सामान्यतः हर महीने निश्चित राशि जमा करता है?",
       "o": [
-        "Current account / चालू खाता",
-        "Fixed deposit / सावधि जमा",
-        "Recurring deposit / आवर्ती जमा",
-        "Pension account / पेंशन खाता"
+        "Current Account / चालू खाता",
+        "Fixed Deposit / सावधि जमा",
+        "Recurring Deposit / आवर्ती जमा",
+        "Savings Account / बचत खाता"
       ],
-      "a": 0,
-      "e": "A current account is designed for businesses that make frequent deposits and withdrawals; it generally does not earn interest. / चालू खाता उन व्यवसायों के लिए बनाया जाता है जिनमें बार-बार जमा और निकासी होती है; सामान्यतः इस पर ब्याज नहीं मिलता।"
+      "a": 2,
+      "e": "A recurring deposit allows regular fixed instalments, commonly monthly, for a specified tenure. / आवर्ती जमा में निर्धारित अवधि तक नियमित निश्चित किस्तें, सामान्यतः मासिक, जमा की जाती हैं।"
     },
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी चुनें।",
@@ -11500,15 +11500,15 @@
       "e": "Profit = ₹690−₹600 = ₹90. Profit percentage = (90÷600)×100 = 15%. / लाभ = ₹690−₹600 = ₹90। लाभ प्रतिशत = (90÷600)×100 = 15%।"
     },
     {
-      "q": "Find the simple interest on ₹5,000 at 6% for 2 years. | ₹5,000 पर 6% की दर से 2 वर्ष का साधारण ब्याज?",
+      "q": "Find the simple interest on ₹4,000 at 5% per year for 3 years. | ₹4,000 पर 5% वार्षिक दर से 3 वर्षों का साधारण ब्याज ज्ञात करें।",
       "o": [
+        "₹400",
         "₹500",
-        "₹550",
         "₹600",
-        "₹650"
+        "₹700"
       ],
       "a": 2,
-      "e": "Simple Interest = (5,000 × 6 × 2) ÷ 100 = ₹600. / साधारण ब्याज = (5,000 × 6 × 2) ÷ 100 = ₹600।"
+      "e": "Simple Interest = (Principal × Rate × Time) ÷ 100 = (4,000 × 5 × 3) ÷ 100 = ₹600. / साधारण ब्याज = (मूलधन × दर × समय) ÷ 100 = (4,000 × 5 × 3) ÷ 100 = ₹600।"
     },
     {
       "q": "A car travels 240 km in 4 hours. Its average speed is: | कार 4 घंटे में 240 किमी चलती है। औसत गति?",
@@ -11621,15 +11621,15 @@
       "e": "Copper, iron and silver are metals and conduct electricity; plastic is generally an electrical insulator, so Plastic is the odd one out. / ताँबा, लोहा और चाँदी धातुएँ हैं तथा बिजली चलाती हैं; प्लास्टिक सामान्यतः कुचालक है, इसलिए Plastic अलग है।"
     },
     {
-      "q": "Choose the synonym of 'Abundant'. | 'Abundant' का समानार्थी चुनें।",
+      "q": "Choose the synonym of 'Benevolent'. | 'Benevolent' का समानार्थी शब्द चुनें।",
       "o": [
-        "Scarce",
-        "Plentiful",
-        "Empty",
-        "Rare"
+        "Cruel / निर्दयी",
+        "Kind / दयालु",
+        "Selfish / स्वार्थी",
+        "Harsh / कठोर"
       ],
       "a": 1,
-      "e": "Abundant means existing in large quantities; plentiful has the same meaning. / Abundant का अर्थ बड़ी मात्रा में उपलब्ध होना है; Plentiful इसका समानार्थी है।"
+      "e": "Benevolent means well-meaning and kindly; 'kind' is its closest synonym. / Benevolent का अर्थ भलाई चाहने वाला और दयालु है; 'Kind' इसका निकट समानार्थी है।"
     },
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी चुनें।",
@@ -11643,15 +11643,15 @@
       "e": "The correct spelling is “Privilege” (P-R-I-V-I-L-E-G-E); the distractor spellings alter the vowel sequence or add an incorrect letter. Correct answer: Privilege. | सही वर्तनी “Privilege” (P-R-I-V-I-L-E-G-E) है। अन्य विकल्पों में अक्षरों का क्रम या स्वर गलत है। सही उत्तर: Privilege।"
     },
     {
-      "q": "Fill in the blank: She has been working here ___ 2020. | रिक्त स्थान भरें।",
+      "q": "Fill in the blank: She has been waiting ___ two hours. | रिक्त स्थान भरें: She has been waiting ___ two hours.",
       "o": [
-        "for",
         "since",
+        "for",
         "from",
         "by"
       ],
       "a": 1,
-      "e": "Use 'since' with a starting point in time: 2020 is the point when the work began. / समय के शुरुआती बिंदु के साथ 'since' आता है; यहाँ 2020 काम शुरू होने का समय है।"
+      "e": "Use 'for' with a duration such as two hours; use 'since' with a starting point. / दो घंटे जैसी अवधि के साथ 'for' और किसी निश्चित शुरुआत के समय के साथ 'since' प्रयोग होता है।"
     },
     {
       "q": "The passive form of 'They completed the work' is: | वाक्य का कर्मवाच्य रूप चुनें।",
@@ -11676,15 +11676,15 @@
       "e": "A botanist is a scientist who studies plants, including their structure, growth and classification. / वनस्पति वैज्ञानिक (Botanist) पौधों की संरचना, वृद्धि और वर्गीकरण का अध्ययन करता है।"
     },
     {
-      "q": "Which gas do plants absorb during photosynthesis? | प्रकाश संश्लेषण में पौधे कौन-सी गैस लेते हैं?",
+      "q": "Which gas is released by green plants during photosynthesis? | प्रकाश संश्लेषण के दौरान हरे पौधे कौन-सी गैस छोड़ते हैं?",
       "o": [
-        "Oxygen",
-        "Nitrogen",
-        "Carbon dioxide",
-        "Hydrogen"
+        "Nitrogen / नाइट्रोजन",
+        "Oxygen / ऑक्सीजन",
+        "Carbon dioxide / कार्बन डाइऑक्साइड",
+        "Hydrogen / हाइड्रोजन"
       ],
-      "a": 2,
-      "e": "Plants absorb carbon dioxide from the air through stomata. They use it with water and light energy to make sugars during photosynthesis, releasing oxygen. / पौधे रंध्रों के माध्यम से हवा से कार्बन डाइऑक्साइड लेते हैं। प्रकाश संश्लेषण में वे पानी और प्रकाश ऊर्जा के साथ इसका उपयोग करके शर्करा बनाते हैं और ऑक्सीजन छोड़ते हैं।"
+      "a": 1,
+      "e": "During photosynthesis, green plants release oxygen as a by-product when water is split using light energy. / प्रकाश संश्लेषण में प्रकाश ऊर्जा से पानी के विघटन के दौरान हरे पौधे उप-उत्पाद के रूप में ऑक्सीजन छोड़ते हैं।"
     },
     {
       "q": "Which is the basic structural unit of life? | जीवन की मूल संरचनात्मक इकाई क्या है?",
@@ -11753,15 +11753,15 @@
       "e": "The SI unit of power is the watt (W); one watt equals one joule of energy transferred per second. / शक्ति की SI इकाई वाट (W) है; एक वाट प्रति सेकंड एक जूल ऊर्जा के स्थानांतरण के बराबर है।"
     },
     {
-      "q": "Which instrument measures atmospheric pressure? | वायुमंडलीय दबाव मापने का यंत्र?",
+      "q": "Which instrument measures wind speed? | हवा की गति मापने का यंत्र कौन-सा है?",
       "o": [
-        "Thermometer",
-        "Barometer",
-        "Ammeter",
-        "Hygrometer"
+        "Barometer / बैरोमीटर",
+        "Anemometer / एनीमोमीटर",
+        "Hygrometer / हाइग्रोमीटर",
+        "Thermometer / थर्मामीटर"
       ],
       "a": 1,
-      "e": "A barometer measures atmospheric pressure; common types include mercury and aneroid barometers. Correct answer: Barometer. | बैरोमीटर वायुमंडलीय दबाव मापता है। इसके सामान्य प्रकार पारा और एनेरॉइड बैरोमीटर हैं। सही उत्तर: Barometer।"
+      "e": "An anemometer is used to measure wind speed. / एनीमोमीटर का उपयोग हवा की गति मापने के लिए किया जाता है।"
     },
     {
       "q": "Which metal is the best conductor of electricity among these? | इनमें सबसे अच्छा विद्युत चालक कौन-सी धातु है?",
@@ -11962,15 +11962,15 @@
       "e": "Three-eighths of 240 = 240 ÷ 8 × 3 = 30 × 3 = 90. / 240 का 3/8 = 240 ÷ 8 × 3 = 30 × 3 = 90।"
     },
     {
-      "q": "Which organisation publishes the Human Development Report? | मानव विकास रिपोर्ट कौन-सी संस्था प्रकाशित करती है?",
+      "q": "Which organisation publishes the World Economic Outlook report? | विश्व आर्थिक परिदृश्य (World Economic Outlook) रिपोर्ट कौन-सा संगठन प्रकाशित करता है?",
       "o": [
-        "UNDP",
-        "WHO",
-        "UNESCO",
-        "WTO"
+        "World Bank / विश्व बैंक",
+        "International Monetary Fund (IMF) / अंतरराष्ट्रीय मुद्रा कोष",
+        "World Trade Organization (WTO) / विश्व व्यापार संगठन",
+        "UNESCO / यूनेस्को"
       ],
-      "a": 0,
-      "e": "The United Nations Development Programme (UNDP) publishes the Human Development Report, including the Human Development Index. Correct answer: UNDP. | संयुक्त राष्ट्र विकास कार्यक्रम (UNDP) मानव विकास रिपोर्ट प्रकाशित करता है, जिसमें मानव विकास सूचकांक शामिल होता है। सही उत्तर: UNDP।"
+      "a": 1,
+      "e": "The International Monetary Fund publishes the World Economic Outlook, which analyses global economic developments and prospects. / अंतरराष्ट्रीय मुद्रा कोष World Economic Outlook प्रकाशित करता है, जिसमें वैश्विक आर्थिक स्थिति और संभावनाओं का विश्लेषण होता है।"
     },
     {
       "q": "The headquarters of WHO is located in: | WHO का मुख्यालय कहाँ है?",
