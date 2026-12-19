@@ -4733,15 +4733,15 @@
       "e": "Let the number be x. 0.40x = 96, so x = 96 ÷ 0.40 = 240. | संख्या को x मानें। 0.40x = 96, इसलिए x = 96 ÷ 0.40 = 240।"
     },
     {
-      "q": "Which vitamin is primarily produced in the skin in response to sunlight? | सूर्य के प्रकाश की प्रतिक्रिया में त्वचा में मुख्य रूप से कौन-सा विटामिन बनता है?",
+      "q": "What is the structural and functional unit of the kidney? | गुर्दे की संरचनात्मक और क्रियात्मक इकाई क्या है?",
       "o": [
-        "Vitamin A",
-        "Vitamin B12",
-        "Vitamin C",
-        "Vitamin D"
+        "Neuron / न्यूरॉन",
+        "Nephron / नेफ्रॉन",
+        "Alveolus / वायुकोष्ठ",
+        "Villus / आंत्रांकुर"
       ],
-      "a": 3,
-      "e": "Ultraviolet B rays help the skin synthesize vitamin D, which supports calcium absorption and bone health. | पराबैंगनी-B किरणें त्वचा में विटामिन D बनने में मदद करती हैं। यह कैल्शियम के अवशोषण और हड्डियों के स्वास्थ्य के लिए आवश्यक है।"
+      "a": 1,
+      "e": "The nephron is the structural and functional unit of the kidney. It filters blood and helps form urine. / नेफ्रॉन गुर्दे की संरचनात्मक और क्रियात्मक इकाई है। यह रक्त को छानने और मूत्र बनाने में मदद करता है।"
     },
     {
       "q": "The 73rd Constitutional Amendment is primarily related to: | 73वाँ संविधान संशोधन मुख्य रूप से किससे संबंधित है?",
