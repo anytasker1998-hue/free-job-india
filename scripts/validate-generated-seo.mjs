@@ -11,6 +11,12 @@ const decode = value => { try { return decodeURIComponent(value); } catch { retu
 const dirs = (await readdir(JOBS_DIR, { withFileTypes: true })).filter(x => x.isDirectory());
 check(dirs.length > 0, "No generated job-page directories found.");
 
+const manifest = JSON.parse(await readFile(path.join(ROOT, "approved-job-manifest.json"), "utf8"));
+const approvedIds = Array.isArray(manifest.approvedJobIds) ? manifest.approvedJobIds : [];
+const approvedIdSet = new Set(approvedIds);
+check(approvedIds.length > 0, "Approved-job manifest is empty or missing approvedJobIds.");
+check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains duplicate IDs.");
+
 const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
 check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
 const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
@@ -94,6 +100,11 @@ for (const entry of latest.jobs || []) {
   latestIds.add(entry.id);
   check(pageIds.has(entry.id), "latest-jobs.json references a missing page: " + entry.id + ".");
 }
+for (const id of approvedIds) {
+  check(pageIds.has(id), "Approved Firebase job is missing its generated page: " + id + ".");
+}
+const stalePageIds = [...pageIds].filter(id => !approvedIdSet.has(id));
+
 for (const url of sitemapUrls) {
   check(url.startsWith(SITE + "jobs/"), "Sitemap contains a URL outside the job-page path: " + url);
   const id = decode(url.slice((SITE + "jobs/").length).replace(/\/$/, ""));
@@ -101,6 +112,9 @@ for (const url of sitemapUrls) {
 }
 
 console.log("SEO output validation summary:");
+console.log("- Approved jobs in source manifest: " + approvedIds.length);
+console.log("- Approved jobs with generated pages: " + approvedIds.filter(id => pageIds.has(id)).length);
+console.log("- Stale generated folders (not in current approved data): " + stalePageIds.length);
 console.log("- Generated job pages: " + dirs.length);
 console.log("- Indexable pages in sitemap: " + indexableCount);
 console.log("- Expired pages without JobPosting schema: " + expiredCount);
