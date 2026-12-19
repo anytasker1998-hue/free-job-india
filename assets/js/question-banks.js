@@ -9589,7 +9589,7 @@
       "e": "After a 10% discount, the selling price is 90% of marked price. Marked price = ₹720 ÷ 0.9 = ₹800. / 10% छूट के बाद विक्रय मूल्य अंकित मूल्य का 90% है। अंकित मूल्य = ₹720 ÷ 0.9 = ₹800।"
     },
     {
-      "q": "Which committee recommends policy rates in India? | भारत में नीतिगत दरों की सिफारिश कौन-सी समिति करती है?",
+      "q": "Which committee decides the policy repo rate in India? | भारत में पॉलिसी रेपो दर का निर्णय कौन-सी समिति करती है?",
       "o": [
         "Finance Commission",
         "Monetary Policy Committee",
