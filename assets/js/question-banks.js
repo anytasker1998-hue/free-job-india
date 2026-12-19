@@ -1793,7 +1793,7 @@
       "e": "‘Brave’ का अर्थ साहसी होता है, इसलिए इसका समानार्थी ‘courageous’ है। / Courageous means showing courage."
     },
     {
-      "q": "Which organisation prepares national curriculum frameworks in India? | भारत में राष्ट्रीय पाठ्यचर्या रूपरेखा तैयार करने वाली संस्था कौन है?",
+      "q": "Which national institution leads the development of the National Curriculum Framework in India? | भारत में राष्ट्रीय पाठ्यचर्या रूपरेखा के विकास का नेतृत्व करने वाली राष्ट्रीय संस्था कौन-सी है?",
       "o": [
         "NCERT",
         "RBI",
