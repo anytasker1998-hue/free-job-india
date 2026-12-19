@@ -189,9 +189,9 @@ await Promise.all(sources.map(async source => {
       const item = { id: createHash("sha256").update(url.href).digest("hex").slice(0, 24), title: displayTitle, resourceListing: /\b(?:listing|official .* page)\b/i.test(displayTitle), category: found[0], source: source.name, sourceUrl: source.url, url: url.href, sourceFileDate: getSourceFileDate(url), checkedAt: new Date().toISOString() };
       if (!items.some(x => x.url === item.url) && !archivedItems.some(x => x.url === item.url)) {
         const sourceAge = item.sourceFileDate ? Date.now() - new Date(item.sourceFileDate).getTime() : null;
-        // Keep timestamped documents older than 365 days out of the current update feed.
+        // Keep timestamped documents older than 180 days out of the current update feed.
         // Untimestamped notices remain visible but the UI explicitly says their date is unverified.
-        if (sourceAge !== null && sourceAge > 365 * 24 * 60 * 60 * 1000) archivedItems.push(item);
+        if (sourceAge !== null && sourceAge > 180 * 24 * 60 * 60 * 1000) archivedItems.push(item);
         else { items.push(item); added++; }
       }
     }
