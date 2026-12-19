@@ -3906,16 +3906,15 @@
       "e": "Utkal Sammilani was founded in 1903 and became an important organisation in the movement to unite Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀ ୧୯୦୩ ମସିହାରେ ପ୍ରତିଷ୍ଠିତ ହୋଇଥିଲା ଏବଂ ଓଡ଼ିଆଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ଆନ୍ଦୋଳନରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଥିଲା।"
     },
     {
-      "q": "Which Article of the Indian Constitution directs the State to organise village panchayats? | भारतीय संविधान का कौन-सा अनुच्छेद राज्य को ग्राम पंचायतों के संगठन का निर्देश देता है?",
+      "q": "In which year was the National Education Policy (NEP) 2020 approved by the Union Cabinet? | राष्ट्रीय शिक्षा नीति (NEP) 2020 को केंद्रीय मंत्रिमंडल ने किस वर्ष मंजूरी दी?",
       "o": [
-        "Article 32 / अनुच्छेद 32",
-        "Article 40 / अनुच्छेद 40",
-        "Article 44 / अनुच्छेद 44",
-        "Article 51 / अनुच्छेद 51"
+        "2018",
+        "2019",
+        "2020",
+        "2021"
       ],
-      "a": 1,
-      "e": "Article 40, a Directive Principle of State Policy, directs the State to organise village panchayats and endow them with necessary powers and authority. / अनुच्छेद 40 राज्य के नीति-निर्देशक तत्वों में है और ग्राम पंचायतों के संगठन तथा उन्हें आवश्यक शक्तियाँ देने का निर्देश देता है।",
-      "practiceSection": "social"
+      "a": 2,
+      "e": "The Union Cabinet approved the National Education Policy 2020 on 29 July 2020. / केंद्रीय मंत्रिमंडल ने 29 जुलाई 2020 को राष्ट्रीय शिक्षा नीति 2020 को मंजूरी दी।"
     },
     {
       "q": "Which word is a synonym of ‘ଶୀଘ୍ର’? | ‘ଶୀଘ୍ର’ର ସମାର୍ଥକ ଶବ୍ଦ କେଉଁଟି?",
