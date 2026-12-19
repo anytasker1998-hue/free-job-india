@@ -1,0 +1,65 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.cwd();
+const excludedRoots = new Set(['india', 'jobs']);
+const pages = [];
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.isFile() && entry.name.toLowerCase() === 'index.html') {
+      const rel = path.relative(root, full).split(path.sep).join('/');
+      const parts = rel.split('/');
+      if (parts.length === 3 && !excludedRoots.has(parts[0])) pages.push({ rel, full });
+    }
+  }
+}
+
+function visibleMain(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  let text = main ? main[1] : html;
+  text = text
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(head|script|style|nav|header|footer|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;|&#34;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>');
+  return text.match(/[\p{L}\p{N}]+(?:[’'._-][\p{L}\p{N}]+)*/gu) || [];
+}
+
+walk(root);
+for (const page of pages) {
+  const html = fs.readFileSync(page.full, 'utf8');
+  page.wordCount = visibleMain(html).length;
+}
+pages.sort((a, b) => a.wordCount - b.wordCount);
+const low = pages.filter(p => p.wordCount < 180);
+const medium = pages.filter(p => p.wordCount >= 180 && p.wordCount < 250);
+const healthy = pages.filter(p => p.wordCount >= 250);
+const summary = [
+  '# Location page content-depth audit',
+  '',
+  '| Measure | Pages |',
+  '|---|---:|',
+  '| Total district pages scanned | ' + pages.length + ' |',
+  '| Under 180 visible words (review first) | ' + low.length + ' |',
+  '| 180–249 visible words (review) | ' + medium.length + ' |',
+  '| 250+ visible words | ' + healthy.length + ' |',
+  '',
+  '> This is a content-depth screening heuristic, not an AdSense approval test. Word count alone does not establish quality or originality.',
+  '',
+  '## Lowest-content pages (first 100)',
+  '',
+  '| Words | Page |',
+  '|---:|---|',
+  ...pages.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + p.rel + ' |')
+].join('\n');
+console.log(summary);
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');

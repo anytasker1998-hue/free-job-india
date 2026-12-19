@@ -7,6 +7,7 @@ on:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
       - "location-pages.js"
+      - "scripts/audit-location-content.mjs"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
@@ -34,6 +35,8 @@ jobs:
           node-version: "24"
       - name: Audit all HTML pages
         run: node scripts/audit-page-metadata.mjs
+      - name: Audit location-page content depth (read-only)
+        run: node scripts/audit-location-content.mjs
 
   mobile-lighthouse:
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
