@@ -14,6 +14,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
   schedule:
