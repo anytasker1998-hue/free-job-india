@@ -43,3 +43,21 @@ This log records a focused review of selected science facts against primary educ
 | `ctQuestions#10` | Roots absorb water and minerals from soil; root hairs increase absorption surface area. | Verified | [NCERT Class 7 Science — Transportation in Animals and Plants](https://www.ncert.nic.in/textbook/pdf/gesc107.pdf) |
 
 This batch reviews 10 question stems, answer keys and explanations. One item (#3) is flagged for wording refinement; no live question-bank content was changed in this review.
+
+
+## Review batch — 19 December 2026 (CT/D.El.Ed questions 11–20)
+
+| Question | Fact checked | Result | Reference / method |
+|---|---|---|---|
+| `ctQuestions#11` | Odia word `ସୂର୍ଯ୍ୟ` means Sun. | Verified against Odia dictionary entries. | [TransLiteral Odia dictionary — ସୂର୍ଯ୍ୟ](https://www.transliteral.org/dictionary/%E0%AC%B8%E0%AD%82%E0%AC%B0%E0%AD%8D%E0%AC%AF%E0%AD%8D%E0%AD%9F/word) |
+| `ctQuestions#12` | Odia `ଦିନ` means day and `ରାତି` means night; the pair is opposite. | Verified against SCERT Odisha word book and Odia dictionary. | [SCERT Odisha Word Book](https://scert.odisha.gov.in/wp-content/uploads/2025/08/Word-Book-SCERT_11zon.pdf); [Wiktionary — ରାତି](https://en.wiktionary.org/wiki/%E0%AC%B0%E0%AC%BE%E0%AC%A4%E0%AC%BF) |
+| `ctQuestions#13` | HCF of 12 and 18 is 6. | Verified by factorisation. | Common factors: 1, 2, 3, 6; greatest is 6. |
+| `ctQuestions#14` | The uprising commonly called the First War of Indian Independence is associated with 1857. | Verified with terminology caveat: historical naming is debated; the question correctly says “commonly associated”. | [IGNOU eGyanKosh — 1857: The First War of Independence](https://www.egyankosh.ac.in/bitstream/123456789/62576/2/Unit-10.pdf) |
+| `ctQuestions#15` | Green plants take in carbon dioxide during photosynthesis. | Verified | [NCERT Class 10 Science — Life Processes](https://www.ncert.nic.in/textbook/pdf/jesc105.pdf); [NCERT Biology — Photosynthesis in Higher Plants](https://ncert.nic.in/textbook/pdf/kebo111.pdf) |
+| `ctQuestions#16` | A teacher should identify a learner's misunderstanding and guide respectfully rather than shame the learner. | Pedagogically supported; wording is a best-practice judgement rather than a single statutory rule. | [NCERT NCF Foundational Stage — teacher facilitation and open-ended guidance](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page36.html) |
+| `ctQuestions#17` | Saturn is known for its prominent ring system. | Verified | [NASA — Saturn facts](https://science.nasa.gov/saturn/facts/) |
+| `ctQuestions#18` | If 5 notebooks cost ₹100, 8 at the same unit price cost ₹160. | Verified by calculation | ₹100 ÷ 5 = ₹20 each; ₹20 × 8 = ₹160. |
+| `ctQuestions#19` | Formative assessment provides feedback during instruction to improve learning and teaching. | Verified | [NCERT — Handbook for the Implementation of Vocational Education at the Middle Stage](https://www.ncert.nic.in/pdf/Handbook_for_the_Implementation_of_Vocational_Education-Middle-Stage.pdf) |
+| `ctQuestions#20` | The Equator divides Earth into the Northern and Southern Hemispheres. | Verified | [NASA — What Is Earth?](https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/) |
+
+This batch reviews 10 more question stems, answer keys and explanations. No answer-key errors were found in this batch; no live question-bank content was changed.
