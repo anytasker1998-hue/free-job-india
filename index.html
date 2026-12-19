@@ -383,7 +383,17 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
   });
   document.addEventListener('click', function(event) {
     const link = event.target && event.target.closest ? event.target.closest('a.action.apply') : null;
-    if (link) window.fjiTrackEvent('job_apply_click', {link_domain: (function(){try{return new URL(link.href).hostname;}catch(_){return 'unknown';}})()});
+    if (!link) return;
+    let applyUrl = '';
+    let linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    window.fjiTrackEvent('job_apply_click', {
+      job_id: link.dataset.jobId || '',
+      job_title: link.dataset.jobTitle || '',
+      link_url: applyUrl,
+      link_domain: linkDomain,
+      link_text: (link.textContent || '').trim().slice(0, 100)
+    });
   });
   (function deferAnalyticsScript(){
     const loadAnalytics = function(){
@@ -1648,7 +1658,7 @@ function showJobDetail(id,j){
  <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(last||'Check notification')}</strong></div>
  </div></section>
- ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
+ ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" data-job-id="${escapeHtml(id)}" data-job-title="${escapeHtml(title)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
  <section class="job-description-section"><h2>${lang==='hi'?'पूरी भर्ती जानकारी':'Detailed Recruitment Information'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div></section>
  ${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:''}
  <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ ${lang==='hi'?'नौकरी शेयर करें':'Share Job'}</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
