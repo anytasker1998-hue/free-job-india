@@ -12,7 +12,7 @@ const PUBLISH_URL = "https://indexing.googleapis.com/v3/urlNotifications:publish
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SCOPE = "https://www.googleapis.com/auth/indexing";
 const QUEUE_PATH = "scripts/data/indexing-retry-queue.json";
-const HISTORY_PATH = "scripts/data/indexing-notified.json";
+const HISTORY_PATH = "scripts/data/indexing-sent-history.json";
 
 function b64url(value) { return Buffer.from(value).toString("base64url"); }
 
@@ -86,7 +86,6 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
           console.error("RETRY HTTP " + pageResponse.status + " " + url);
         } else {
           queue = removeFromRetryQueue(queue, url);
-          history[url] = sitemapEntry?.lastmod || "";
           skipped++;
           console.log("SKIP HTTP " + pageResponse.status + " " + url);
         }
@@ -95,7 +94,6 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
       const verdict = inspectJobPage(await pageResponse.text(), url);
       if (verdict !== "eligible") {
         queue = removeFromRetryQueue(queue, url);
-        history[url] = sitemapEntry?.lastmod || "";
         skipped++;
         console.log("SKIP " + verdict + " " + url);
         continue;
@@ -130,7 +128,6 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
           console.error("RETRY API HTTP " + response.status + " " + url);
         } else {
           queue = removeFromRetryQueue(queue, url);
-          history[url] = sitemapEntry?.lastmod || "";
           skipped++;
           console.error("SKIP permanent API HTTP " + response.status + " " + url);
         }
