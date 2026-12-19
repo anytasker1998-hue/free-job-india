@@ -1461,15 +1461,15 @@
       "e": "IPC stands for Indian Penal Code, 1860. It was replaced by the Bharatiya Nyaya Sanhita (BNS), 2023, which came into force on 1 July 2024. / IPC का पूरा नाम Indian Penal Code, 1860 है। इसे Bharatiya Nyaya Sanhita (BNS), 2023 ने प्रतिस्थापित किया, जो 1 जुलाई 2024 से लागू हुई।"
     },
     {
-      "q": "The emergency response support system number in India is: | भारत की आपातकालीन सहायता प्रणाली का नंबर है:",
+      "q": "Which helpline number is used in India to report cyber financial fraud? | भारत में साइबर वित्तीय धोखाधड़ी की शिकायत के लिए कौन-सा हेल्पलाइन नंबर है?",
       "o": [
-        "100",
-        "108",
         "112",
+        "181",
+        "1930",
         "1098"
       ],
       "a": 2,
-      "e": "112 is India's pan-India emergency response number. / 112 भारत का अखिल भारतीय आपातकालीन नंबर है।"
+      "e": "The cybercrime helpline 1930 is used to report financial cyber fraud in India. Complaints can also be submitted through the National Cyber Crime Reporting Portal. / भारत में वित्तीय साइबर धोखाधड़ी की शिकायत के लिए 1930 साइबर अपराध हेल्पलाइन है। शिकायत राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल पर भी दर्ज की जा सकती है।"
     },
     {
       "q": "Which quality is most important during public duty? | सार्वजनिक कर्तव्य के दौरान कौन-सा गुण सबसे महत्वपूर्ण है?",
@@ -1582,15 +1582,15 @@
       "e": "Article 19(1)(a) guarantees freedom of speech and expression, subject to reasonable restrictions. / अनुच्छेद 19(1)(a) उचित प्रतिबंधों के अधीन अभिव्यक्ति की स्वतंत्रता देता है।"
     },
     {
-      "q": "Which emergency number is used for immediate police, fire or medical assistance across India? | भारत में पुलिस, अग्निशमन या चिकित्सा सहायता के लिए एकीकृत आपातकालीन नंबर?",
+      "q": "Which central organisation conducts research and supports modernisation of police forces in India? | भारत में पुलिस बलों के अनुसंधान और आधुनिकीकरण में कौन-सा केंद्रीय संगठन सहायता करता है?",
       "o": [
-        "112",
-        "139",
-        "182",
-        "1551"
+        "Central Bureau of Investigation (CBI) / केंद्रीय अन्वेषण ब्यूरो",
+        "Bureau of Police Research and Development (BPR&D) / पुलिस अनुसंधान एवं विकास ब्यूरो",
+        "National Investigation Agency (NIA) / राष्ट्रीय अन्वेषण अभिकरण",
+        "National Crime Records Bureau (NCRB) / राष्ट्रीय अपराध रिकॉर्ड ब्यूरो"
       ],
-      "a": 0,
-      "e": "112 is the integrated emergency response number. / 112 एकीकृत आपातकालीन सहायता नंबर है।"
+      "a": 1,
+      "e": "The Bureau of Police Research and Development (BPR&D), under the Ministry of Home Affairs, undertakes research and supports the modernisation and improvement of police forces. / गृह मंत्रालय के अधीन पुलिस अनुसंधान एवं विकास ब्यूरो (BPR&D) अनुसंधान करता है और पुलिस बलों के आधुनिकीकरण तथा सुधार में सहायता करता है।"
     },
     {
       "q": "Which organisation investigates serious corruption cases under the Prevention of Corruption Act at the central level? | केंद्रीय स्तर पर भ्रष्टाचार निवारण अधिनियम के गंभीर मामलों की जाँच कौन-सी संस्था करती है?",
