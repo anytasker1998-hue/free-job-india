@@ -3346,15 +3346,15 @@
       "practiceSection": "social"
     },
     {
-      "q": "Hirakud Dam is built across which river? | हीराकुंड बाँध किस नदी पर बनाया गया है?",
+      "q": "The famous Sun Temple at Konark is located in which Odisha district? | प्रसिद्ध कोणार्क सूर्य मंदिर ओडिशा के किस जिले में स्थित है?",
       "o": [
-        "Brahmani / ब्राह्मणी",
-        "Mahanadi / महानदी",
-        "Rushikulya / ऋषिकुल्या",
-        "Baitarani / बैतरणी"
+        "Puri / पुरी",
+        "Khordha / खुर्दा",
+        "Ganjam / गंजाम",
+        "Balasore / बालासोर"
       ],
-      "a": 1,
-      "e": "Hirakud Dam is constructed across the Mahanadi River in Odisha. / हीराकुंड बाँध ओडिशा में महानदी पर बनाया गया है।",
+      "a": 0,
+      "e": "The Konark Sun Temple is located in Puri district of Odisha. / कोणार्क सूर्य मंदिर ओडिशा के पुरी जिले में स्थित है।",
       "practiceSection": "social"
     },
     {
@@ -3816,15 +3816,15 @@
       "e": "‘ଗଗନ’ is a synonym of ‘ଆକାଶ’; both mean sky. / ‘गगन’ और ‘आकाश’ दोनों का अर्थ आसमान है।"
     },
     {
-      "q": "Find 15% of 200. | 200 का 15% ज्ञात करें।",
+      "q": "A shopkeeper buys an item for ₹500 and sells it for ₹575. What is the profit percentage? | एक दुकानदार ₹500 में वस्तु खरीदकर ₹575 में बेचता है। लाभ प्रतिशत कितना है?",
       "o": [
-        "20",
-        "25",
-        "30",
-        "35"
+        "10%",
+        "12%",
+        "15%",
+        "20%"
       ],
       "a": 2,
-      "e": "15% of 200 = (15 ÷ 100) × 200 = 30. / 200 का 15% = (15 ÷ 100) × 200 = 30।"
+      "e": "Profit = ₹575 − ₹500 = ₹75. Profit percentage = (75 ÷ 500) × 100 = 15%. / लाभ = ₹75। लाभ प्रतिशत = (75 ÷ 500) × 100 = 15%।"
     },
     {
       "q": "The HCF of 24 and 36 is: | 24 और 36 का महत्तम समापवर्तक है:",
@@ -5736,15 +5736,15 @@
       "e": "Selling price = marked price − discount = ₹500 − 10% of ₹500 = ₹500 − ₹50 = ₹450. | विक्रय मूल्य = अंकित मूल्य − छूट = ₹500 − ₹500 का 10% = ₹500 − ₹50 = ₹450।"
     },
     {
-      "q": "What is 20% of 350? | 350 का 20% कितना है?",
+      "q": "A train covers 180 km in 3 hours. What is its average speed? | एक ट्रेन 3 घंटे में 180 किमी चलती है। उसकी औसत गति क्या है?",
       "o": [
-        "50",
-        "60",
-        "70",
-        "80"
+        "45 km/h",
+        "50 km/h",
+        "60 km/h",
+        "75 km/h"
       ],
       "a": 2,
-      "e": "20% is one-fifth; 350 ÷ 5 = 70. / 20% एक-पाँचवाँ भाग है; 350 ÷ 5 = 70।"
+      "e": "Average speed = total distance ÷ total time = 180 ÷ 3 = 60 km/h. / औसत गति = कुल दूरी ÷ कुल समय = 180 ÷ 3 = 60 किमी/घंटा।"
     },
     {
       "q": "Find the simple interest on ₹1,000 at 5% per year for 2 years. | ₹1,000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?",
@@ -8817,15 +8817,15 @@
       "e": "Energy = power × time = 2 × 3 = 6 kWh. / ऊर्जा = 2 × 3 = 6 kWh।"
     },
     {
-      "q": "What is the SI unit of electrical resistance? | विद्युत प्रतिरोध की SI इकाई क्या है?",
+      "q": "Which component protects an electrical circuit by melting when excessive current flows? | अधिक धारा प्रवाहित होने पर पिघलकर विद्युत परिपथ की रक्षा कौन-सा घटक करता है?",
       "o": [
-        "Farad / फैरड",
-        "Henry / हेनरी",
-        "Ohm / ओम",
-        "Tesla / टेस्ला"
+        "Capacitor / संधारित्र",
+        "Fuse / फ्यूज",
+        "Transformer / ट्रांसफॉर्मर",
+        "Inductor / प्रेरक"
       ],
-      "a": 2,
-      "e": "Electrical resistance is measured in ohms (Ω). / विद्युत प्रतिरोध ओम (Ω) में मापा जाता है।"
+      "a": 1,
+      "e": "A fuse contains a low-melting-point element that melts when current exceeds its safe rating, opening the circuit. / फ्यूज का कम गलनांक वाला तार सुरक्षित सीमा से अधिक धारा पर पिघलकर परिपथ तोड़ देता है।"
     },
     {
       "q": "Which logic gate gives output 1 only when all inputs are 1? | कौन-सा लॉजिक गेट तभी आउटपुट 1 देता है जब सभी इनपुट 1 हों?",
