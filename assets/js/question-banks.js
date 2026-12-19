@@ -3915,6 +3915,7 @@
       ],
       "a": 1,
       "e": "Article 40, a Directive Principle of State Policy, directs the State to organise village panchayats and endow them with necessary powers and authority. / अनुच्छेद 40 राज्य के नीति-निर्देशक तत्वों में है और ग्राम पंचायतों के संगठन तथा उन्हें आवश्यक शक्तियाँ देने का निर्देश देता है।"
+      "practiceSection": "social"
     },
     {
       "q": "Which word is a synonym of ‘ଶୀଘ୍ର’? | ‘ଶୀଘ୍ର’ର ସମାର୍ଥକ ଶବ୍ଦ କେଉଁଟି?",
