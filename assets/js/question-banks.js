@@ -3027,15 +3027,15 @@
       "e": "‘Good’ is irregular: good, better, best. The comparative form is ‘better’. / ‘Good’ का अनियमित रूप good, better, best है; comparative रूप ‘better’ है।"
     },
     {
-      "q": "Choose the antonym of 'Expand'. | 'Expand' का विलोम चुनें।",
+      "q": "Choose the antonym of 'Ancient'. | 'Ancient' का विलोम चुनें।",
       "o": [
-        "Enlarge / फैलाना",
-        "Extend / बढ़ाना",
-        "Contract / सिकोड़ना",
-        "Increase / बढ़ाना"
+        "Historic / ऐतिहासिक",
+        "Old / पुराना",
+        "Modern / आधुनिक",
+        "Antique / प्राचीन"
       ],
       "a": 2,
-      "e": "Expand means to become larger; contract means to become smaller, so it is the antonym. / Expand का अर्थ बड़ा होना है; Contract का अर्थ छोटा होना है, इसलिए यह विलोम है।"
+      "e": "Ancient means very old or belonging to the distant past; modern means recent or contemporary. / Ancient का अर्थ बहुत पुराना है; Modern का अर्थ आधुनिक या वर्तमान समय का है।"
     },
     {
       "q": "Identify the adverb: ‘The child spoke softly.’ | वाक्य में क्रिया-विशेषण पहचानें: ‘The child spoke softly.’",
@@ -6277,15 +6277,15 @@
       "e": "Most clouds, rainfall and storms occur in the troposphere, the lowest layer of the atmosphere. / अधिकांश बादल, वर्षा और तूफान वायुमंडल की सबसे निचली परत क्षोभ मंडल में होते हैं।"
     },
     {
-      "q": "Complete the series: 1, 4, 9, 16, 25, __. | श्रेणी पूरी करें: 1, 4, 9, 16, 25, __।",
+      "q": "Complete the series: 1, 3, 6, 10, 15, __. | श्रेणी पूरी करें: 1, 3, 6, 10, 15, __।",
       "o": [
-        "30",
-        "32",
-        "36",
-        "49"
+        "18",
+        "20",
+        "21",
+        "24"
       ],
       "a": 2,
-      "e": "The terms are consecutive square numbers: 1², 2², 3², 4², 5². The next is 6² = 36. / पद क्रमागत वर्ग संख्याएँ हैं: 1², 2², 3², 4², 5²। अगला 6² = 36 होगा।"
+      "e": "The differences are 2, 3, 4 and 5; the next difference is 6. Therefore, 15 + 6 = 21. / अंतर 2, 3, 4 और 5 हैं; अगला अंतर 6 होगा। इसलिए 15 + 6 = 21।"
     },
     {
       "q": "Which continent has the largest land area? | क्षेत्रफल के आधार पर सबसे बड़ा महाद्वीप कौन-सा है?",
@@ -7581,15 +7581,15 @@
       "e": "Worker-days = number of workers × number of days = 12 × 10 = 120 worker-days. | मजदूर-दिन = मजदूरों की संख्या × दिनों की संख्या = 12 × 10 = 120 मजदूर-दिन।"
     },
     {
-      "q": "Which planet is famous for its prominent ring system? | किस ग्रह का प्रमुख वलय तंत्र प्रसिद्ध है?",
+      "q": "Which planet has the shortest orbital period around the Sun? | सूर्य के चारों ओर सबसे कम परिक्रमण अवधि किस ग्रह की है?",
       "o": [
-        "Mars / मंगल",
+        "Mercury / बुध",
         "Venus / शुक्र",
-        "Saturn / शनि",
-        "Mercury / बुध"
+        "Earth / पृथ्वी",
+        "Mars / मंगल"
       ],
-      "a": 2,
-      "e": "Saturn is famous for its extensive and bright ring system. / शनि अपने विस्तृत और चमकीले वलय तंत्र के लिए प्रसिद्ध है।"
+      "a": 0,
+      "e": "Mercury is closest to the Sun and completes one revolution in about 88 Earth days. / बुध सूर्य के सबसे निकट है और लगभग 88 पृथ्वी-दिनों में एक परिक्रमा पूरी करता है।"
     },
     {
       "q": "A train travels 90 km in 1.5 hours. Speed is: | ट्रेन 1.5 घंटे में 90 किमी चलती है। गति?",
@@ -7889,15 +7889,15 @@
       "e": "Kidneys filter blood, remove wastes and excess water, and produce urine; they also help balance salts and fluids. Correct answer: Kidney / गुर्दा. | गुर्दे रक्त छानकर अपशिष्ट और अतिरिक्त पानी हटाते हैं तथा मूत्र बनाते हैं। वे लवण और द्रव संतुलन भी रखते हैं। सही उत्तर: Kidney / गुर्दा।"
     },
     {
-      "q": "What is the SI unit of electric current? | विद्युत धारा की SI इकाई क्या है?",
+      "q": "What is the SI unit of electrical power? | विद्युत शक्ति की SI इकाई क्या है?",
       "o": [
-        "Volt / वोल्ट",
+        "Joule / जूल",
+        "Watt / वाट",
         "Ampere / एम्पियर",
-        "Ohm / ओम",
-        "Watt / वाट"
+        "Volt / वोल्ट"
       ],
       "a": 1,
-      "e": "The SI unit of electric current is the ampere (A). / विद्युत धारा की SI इकाई एम्पियर (A) है।"
+      "e": "Electrical power is measured in watts (W). One watt equals one joule per second. / विद्युत शक्ति वाट (W) में मापी जाती है। एक वाट प्रति सेकंड एक जूल के बराबर है।"
     },
     {
       "q": "What is the chemical symbol of iron? | लोहे का रासायनिक प्रतीक क्या है?",
@@ -8100,15 +8100,15 @@
       "e": "The SI unit of electrical resistance is the ohm, represented by the symbol Ω. | विद्युत प्रतिरोध की SI इकाई ओम है, जिसका संकेत Ω है।"
     },
     {
-      "q": "Which device converts alternating current (AC) into direct current (DC)? | कौन-सा उपकरण प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है?",
+      "q": "Which component stores electrical energy in an electric field? | कौन-सा घटक विद्युत क्षेत्र में विद्युत ऊर्जा संचित करता है?",
       "o": [
-        "Transformer / ट्रांसफॉर्मर",
-        "Rectifier / रेक्टिफायर",
-        "Inductor / प्रेरक",
-        "Fuse / फ्यूज"
+        "Resistor / प्रतिरोधक",
+        "Capacitor / संधारित्र",
+        "Diode / डायोड",
+        "Switch / स्विच"
       ],
       "a": 1,
-      "e": "A rectifier converts alternating current into direct current. / रेक्टिफायर प्रत्यावर्ती धारा को दिष्ट धारा में बदलता है।"
+      "e": "A capacitor stores energy in the electric field between its conducting plates. / संधारित्र अपनी चालक प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा संचित करता है।"
     },
     {
       "q": "What is the value of 12 × 15? | 12 × 15 का मान?",
@@ -11621,15 +11621,15 @@
       "e": "Copper, iron and silver are metals and conduct electricity; plastic is generally an electrical insulator, so Plastic is the odd one out. / ताँबा, लोहा और चाँदी धातुएँ हैं तथा बिजली चलाती हैं; प्लास्टिक सामान्यतः कुचालक है, इसलिए Plastic अलग है।"
     },
     {
-      "q": "Choose the synonym of 'Diligent'. | 'Diligent' का समानार्थी शब्द चुनें।",
+      "q": "Choose the synonym of 'Benevolent'. | 'Benevolent' का समानार्थी शब्द चुनें।",
       "o": [
-        "Lazy / आलसी",
-        "Hardworking / मेहनती",
-        "Careless / लापरवाह",
-        "Idle / निष्क्रिय"
+        "Cruel / निर्दयी",
+        "Kind / दयालु",
+        "Selfish / स्वार्थी",
+        "Harsh / कठोर"
       ],
       "a": 1,
-      "e": "Diligent means showing careful and persistent effort; hardworking is a close synonym. / Diligent का अर्थ सावधानी और लगातार मेहनत करना है; Hardworking इसका निकट समानार्थी है।"
+      "e": "Benevolent means well-meaning and kindly; 'kind' is its closest synonym. / Benevolent का अर्थ भलाई चाहने वाला और दयालु है; 'Kind' इसका निकट समानार्थी है।"
     },
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी चुनें।",
