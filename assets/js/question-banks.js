@@ -4229,13 +4229,13 @@
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Accomodation",
-        "Accommodation",
-        "Acommodation",
-        "Accommmodation"
+        "Entrepreneur",
+        "Enterpreneur",
+        "Entreprenuer",
+        "Entreprenur"
       ],
-      "a": 1,
-      "e": "The correct spelling is Accommodation, with double c and double m. / सही वर्तनी Accommodation है, जिसमें c और m दोनों दो-दो बार आते हैं।"
+      "a": 0,
+      "e": "The correct spelling is “Entrepreneur” (E-N-T-R-E-P-R-E-N-E-U-R). / सही वर्तनी “Entrepreneur” है।"
     },
     {
       "q": "Find the next number: 5, 11, 23, 47, __ | अगली संख्या ज्ञात करें।",
@@ -4964,15 +4964,15 @@
       "e": "Platelets gather at damaged blood vessels and help form a clot to reduce bleeding; red cells mainly transport oxygen. Correct answer: Platelets. | प्लेटलेट्स घायल रक्तवाहिका पर जमा होकर थक्का बनाते हैं और रक्तस्राव घटाते हैं। लाल रक्त कोशिकाएँ मुख्यतः ऑक्सीजन पहुँचाती हैं। सही उत्तर: Platelets।"
     },
     {
-      "q": "Choose the correctly spelt word. | सही वर्तनी चुनें।",
+      "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Privilege",
-        "Privilage",
-        "Priviledge",
-        "Previlage"
+        "Millennium",
+        "Millenium",
+        "Millinium",
+        "Milennium"
       ],
       "a": 0,
-      "e": "The correct spelling is “Privilege” (P-R-I-V-I-L-E-G-E); the distractor spellings alter the vowel sequence or add an incorrect letter. Correct answer: Privilege. | सही वर्तनी “Privilege” (P-R-I-V-I-L-E-G-E) है। अन्य विकल्पों में अक्षरों का क्रम या स्वर गलत है। सही उत्तर: Privilege।"
+      "e": "The correct spelling is “Millennium”, with double l and double n. / सही वर्तनी “Millennium” है, जिसमें l और n दोनों दो-दो बार आते हैं।"
     },
     {
       "q": "If the ratio is 4:7 and the smaller number is 28, the larger is: | अनुपात 4:7 है और छोटी संख्या 28 है। बड़ी संख्या क्या होगी?",
@@ -5496,13 +5496,13 @@
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Separate",
-        "Seperate",
-        "Seprate",
-        "Separete"
+        "Conscience",
+        "Concience",
+        "Consciense",
+        "Conscence"
       ],
       "a": 0,
-      "e": "Separate is the correct spelling. / Separate सही वर्तनी है।"
+      "e": "The correct spelling is “Conscience” (C-O-N-S-C-I-E-N-C-E). / सही वर्तनी “Conscience” है।"
     },
     {
       "q": "Which shortcut selects all text in most editors? | अधिकांश एडिटर में पूरा टेक्स्ट चुनने की शॉर्टकट कुंजी?",
@@ -5661,13 +5661,13 @@
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Accomodation",
-        "Accommodation",
-        "Acommodation",
-        "Accommadation"
+        "Questionnaire",
+        "Questionaire",
+        "Questionnare",
+        "Questionnairre"
       ],
-      "a": 1,
-      "e": "Accommodation is spelt with double c and double m. / Accommodation में double c और double m आता है।"
+      "a": 0,
+      "e": "The correct spelling is “Questionnaire”, with one n after “questio” and “-naire” at the end. / सही वर्तनी “Questionnaire” है।"
     },
     {
       "q": "A train covers 180 km in 3 hours. Find its average speed. | एक ट्रेन 3 घंटे में 180 किमी चलती है। औसत गति ज्ञात करें।",
@@ -11632,15 +11632,15 @@
       "e": "Benevolent means well-meaning and kindly; 'kind' is its closest synonym. / Benevolent का अर्थ भलाई चाहने वाला और दयालु है; 'Kind' इसका निकट समानार्थी है।"
     },
     {
-      "q": "Choose the correctly spelt word. | सही वर्तनी चुनें।",
+      "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Privilege",
-        "Privelege",
-        "Priviledge",
-        "Privillage"
+        "Occurrence",
+        "Occurence",
+        "Occurrance",
+        "Ocurrence"
       ],
       "a": 0,
-      "e": "The correct spelling is “Privilege” (P-R-I-V-I-L-E-G-E); the distractor spellings alter the vowel sequence or add an incorrect letter. Correct answer: Privilege. | सही वर्तनी “Privilege” (P-R-I-V-I-L-E-G-E) है। अन्य विकल्पों में अक्षरों का क्रम या स्वर गलत है। सही उत्तर: Privilege।"
+      "e": "The correct spelling is “Occurrence”, with double c and double r. / सही वर्तनी “Occurrence” है, जिसमें c और r दोनों दो-दो बार आते हैं।"
     },
     {
       "q": "Fill in the blank: She has been waiting ___ two hours. | रिक्त स्थान भरें: She has been waiting ___ two hours.",
