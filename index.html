@@ -1552,6 +1552,15 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
  </article>`;
 }
 const SITE_URL='https://anytasker1998-hue.github.io/free-job-india/';
+const SEO_TRIGGER_URL='https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/trigger-seo';
+async function triggerSeoRefresh(){
+ try{
+  if(!auth.currentUser)return false;
+  const token=await auth.currentUser.getIdToken();
+  const response=await fetch(SEO_TRIGGER_URL,{method:'POST',headers:{Authorization:'Bearer '+token}});
+  return response.ok;
+ }catch(error){console.warn('Instant SEO trigger unavailable; scheduled refresh remains active.',error);return false;}
+}
 function setSeo(title,description,url,robots='index,follow'){
  document.title=title;
  $('metaDescription').setAttribute('content',description);
@@ -1986,7 +1995,8 @@ function renderApprovedJobsAdmin(data){
    btn.disabled=true;
    try{
      await update(ref(db,'approvedJobs/'+id),{title:edited.title,org:edited.org,location:edited.location,qualification:edited.qualification,category:edited.category,lastDate:normalizedDate,details:edited.details,apply,applyUrl:apply,status:'approved'});
-    alert('Live Job update हो गई।');
+    const seoTriggered=await triggerSeoRefresh();
+    alert(seoTriggered?'Live Job update हो गई और SEO Generator trigger हो गया।':'Live Job update हो गई। SEO का scheduled refresh जारी रहेगा।');
    }catch(error){alert('Update error: '+error.message);}
    finally{btn.disabled=false;}
   };
@@ -1997,7 +2007,7 @@ function renderApprovedJobsAdmin(data){
    const id=btn.dataset.approvedDelete,j=normalizeJob(data[id]||{});
    if(!confirm('क्या आप यह Approved Live Job हमेशा के लिए Delete करना चाहते हैं?\n\n'+(j.title||id)))return;
    btn.disabled=true;
-   try{await remove(ref(db,'approvedJobs/'+id));alert('Live Job Delete हो गई।');}
+   try{await remove(ref(db,'approvedJobs/'+id));const seoTriggered=await triggerSeoRefresh();alert(seoTriggered?'Live Job delete हो गई और Sitemap refresh trigger हो गया।':'Live Job delete हो गई। Sitemap scheduled refresh में update होगा।');}
    catch(error){alert('Delete error: '+error.message);btn.disabled=false;}
   };
  });
@@ -2027,16 +2037,17 @@ function renderPending(data){
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=validIsoDate(j.lastDate),rawApply=String(j.applyUrl||j.apply||'').trim(),safeApply=getApplyUrl(j);
    if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(rawApply&&!safeApply)){alert('Approval रोक दिया गया: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो वह सही HTTP/HTTPS URL होना चाहिए।');return;}
-   if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap अगली automation run में अपडेट होंगे।'))return;
+   if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap तुरंत generate करने का trigger भेजा जाएगा।'))return;
    btn.disabled=true;
    try{
     await update(ref(db),{['approvedJobs/'+id]:{...j,apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
+    const seoTriggered=await triggerSeoRefresh();
     if(window.__pendingJobsCache&&typeof window.__pendingJobsCache==='object'){
      delete window.__pendingJobsCache[id];
      renderPending(window.__pendingJobsCache);
      $('pendingJobsStatus').textContent='Approval सफल: Job Live Jobs में प्रकाशित हो गई। बाकी Pending posts: '+Object.keys(window.__pendingJobsCache).length;
     }
-    alert('Job सफलतापूर्वक Live Jobs में प्रकाशित हो गई।');
+    alert(seoTriggered?'Job Live हो गई और SEO Generator तुरंत trigger हो गया।':'Job Live हो गई। Instant trigger अभी उपलब्ध नहीं है; scheduled SEO refresh अगली run में इसे उठाएगा।');
    }catch(e){alert('Approve error: '+e.message);btn.disabled=false;}
   };
  });
