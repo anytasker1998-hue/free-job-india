@@ -1282,7 +1282,7 @@
         "RRB"
       ],
       "a": 0,
-      "e": "The 2022 Odisha Police Constable (Civil) recruitment was conducted by the State Selection Board, Odisha Police. Recruitment arrangements can change by cycle; the 2026 combined uniformed-services recruitment is being handled by OUSSSC. / ओडिशा पुलिस कांस्टेबल (सिविल) भर्ती 2022 राज्य चयन बोर्ड, ओडिशा पुलिस ने आयोजित की थी। भर्ती कराने वाली संस्था अलग-अलग भर्ती चक्रों में बदल सकती है; 2026 की संयुक्त वर्दीधारी सेवा भर्ती OUSSSC करा रहा है।"
+      "e": "The official 2022 Constable (Civil) advertisement was issued by the State Selection Board, Odisha Police. Recruitment authorities may differ across recruitment cycles. / वर्ष 2022 की कांस्टेबल (सिविल) भर्ती का आधिकारिक विज्ञापन राज्य चयन बोर्ड, ओडिशा पुलिस ने जारी किया था। अलग-अलग भर्ती चक्रों में भर्ती कराने वाली संस्था बदल सकती है।"
     },
     {
       "q": "Find 25% of 360. | 360 का 25% ज्ञात करें।",
