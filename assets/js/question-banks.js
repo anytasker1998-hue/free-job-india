@@ -3939,15 +3939,15 @@
       "e": "A prefix is added before a base word. / ମୂଳ ଶବ୍ଦ ପୂର୍ବରୁ ଉପସର୍ଗ ଯୋଡ଼ାଯାଏ।"
     },
     {
-      "q": "What is the HCF of 12 and 18? | 12 और 18 का महत्तम समापवर्तक (HCF) कितना है?",
+      "q": "If A = {1, 2, 3} and B = {3, 4}, how many elements are in A ∪ B? | यदि A = {1, 2, 3} और B = {3, 4}, तो A ∪ B में कितने तत्व हैं?",
       "o": [
         "3",
-        "6",
-        "9",
-        "12"
+        "4",
+        "5",
+        "6"
       ],
       "a": 1,
-      "e": "The factors of 12 are 1, 2, 3, 4, 6 and 12; the factors of 18 are 1, 2, 3, 6, 9 and 18. The greatest common factor is 6. / 12 के गुणनखंड 1, 2, 3, 4, 6, 12 और 18 के गुणनखंड 1, 2, 3, 6, 9, 18 हैं। सबसे बड़ा समान गुणनखंड 6 है।"
+      "e": "The union contains every distinct element that belongs to A or B. A ∪ B = {1, 2, 3, 4}, so it has 4 elements. | संघ में A या B के सभी अलग-अलग तत्व आते हैं। A ∪ B = {1, 2, 3, 4}, इसलिए इसमें 4 तत्व हैं।"
     },
     {
       "q": "What is the square root of 169? | 169 ର ବର୍ଗମୂଳ କେତେ?",
