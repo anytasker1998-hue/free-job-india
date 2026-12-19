@@ -1,4 +1,5 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
+// Sync the latest main branch in the workflow before generation to avoid stale-output push conflicts.
 // If Firebase cannot be read, fail before changing the generated output.
 const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
