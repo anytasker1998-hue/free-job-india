@@ -33,7 +33,7 @@ This log records a focused review of selected science facts against primary educ
 |---|---|---|---|
 | `ctQuestions#1` | Simple past of “go” is “went”; “gone” is the past participle. | Verified | [Cambridge Dictionary — verbs: basic forms](https://dictionary.cambridge.org/grammar/british-grammar/verbs-forms) |
 | `ctQuestions#2` | “Courageous” is a synonym of “brave”. | Verified | [Cambridge Dictionary — courageous](https://dictionary.cambridge.org/dictionary/english/courageous) |
-| `ctQuestions#3` | NCERT is identified with the development of national curriculum frameworks. | Needs wording precision: phrase as “Which national institution leads/develops the NCF?” rather than implying it is the sole authority. | [NCERT — National Curriculum Framework for Foundational Stage](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page11.html) |
+| `ctQuestions#3` | NCERT leads the development of the National Curriculum Framework. | Verified after wording refinement to avoid implying NCERT is the sole authority. | [NCERT — National Curriculum Framework for Foundational Stage](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page11.html) |
 | `ctQuestions#4` | Active participation supports children's learning. | Verified | [NCERT NCF Foundational Stage — learning through activity and participation](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page38.html) |
 | `ctQuestions#5` | Number pattern doubles each term; next term is 48. | Verified by calculation | 3×2=6; 6×2=12; 12×2=24; 24×2=48. |
 | `ctQuestions#6` | RTE Act covers children aged 6–14 years. | Verified | [India Code — Right of Children to Free and Compulsory Education Act, 2009](https://www.indiacode.nic.in/indiacode/handle/123456789/2086?view_type=browse) |
@@ -42,7 +42,7 @@ This log records a focused review of selected science facts against primary educ
 | `ctQuestions#9` | Preamble describes India as a Sovereign, Socialist, Secular, Democratic Republic. | Verified | [Legislative Department — Constitution of India, Preamble](https://www.legislative.gov.in/static/uploads/2025/07/359f70a69695affb9d72f8393102bd2e.pdf) |
 | `ctQuestions#10` | Roots absorb water and minerals from soil; root hairs increase absorption surface area. | Verified | [NCERT Class 7 Science — Transportation in Animals and Plants](https://www.ncert.nic.in/textbook/pdf/gesc107.pdf) |
 
-This batch reviews 10 question stems, answer keys and explanations. One item (#3) is flagged for wording refinement; no live question-bank content was changed in this review.
+This batch reviews 10 question stems, answer keys and explanations. Item #3 was subsequently reworded in `assets/js/question-banks.js`; its answer key was unchanged.
 
 
 ## Review batch — 19 December 2026 (CT/D.El.Ed questions 11–20)
