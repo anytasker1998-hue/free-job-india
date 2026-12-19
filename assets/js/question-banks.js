@@ -7702,7 +7702,7 @@
       "e": "Bromine is a non-metal that is liquid at ordinary room temperature. / ब्रोमीन ऐसा अधातु है जो सामान्य कमरे के तापमान पर द्रव होता है।"
     },
     {
-      "q": "A 2 kg object has a mass of: | 2 किलोग्राम वस्तु का द्रव्यमान कितना है?",
+      "q": "Convert 2 kg to grams. | 2 किलोग्राम को ग्राम में बदलें।",
       "o": [
         "200 g",
         "1,000 g",
@@ -7768,15 +7768,15 @@
       "e": "Welding joins metal parts using heat, pressure or both, with or without filler material. Correct answer: Welding. | वेल्डिंग में ऊष्मा, दबाव या दोनों की सहायता से धातु के भाग जोड़े जाते हैं; फिलर धातु हो भी सकती है और नहीं भी। सही उत्तर: Welding।"
     },
     {
-      "q": "Which device protects an electric circuit from excess current? | अधिक धारा से विद्युत परिपथ की रक्षा कौन करता है?",
+      "q": "What is the function of fishplates in a railway track? | रेलवे ट्रैक में फिशप्लेट का क्या कार्य है?",
       "o": [
-        "Fuse",
-        "Switchboard",
-        "Bulb",
-        "Fan"
+        "Join the ends of two rails / दो रेलों के सिरों को जोड़ना",
+        "Supply electricity to the locomotive / लोकोमोटिव को बिजली देना",
+        "Measure track temperature / ट्रैक का तापमान मापना",
+        "Control railway signals / रेलवे सिग्नल नियंत्रित करना"
       ],
       "a": 0,
-      "e": "A fuse is connected in series and melts if current exceeds its rating, opening the circuit to protect wiring and equipment. Correct answer: Fuse. | फ्यूज श्रेणीक्रम में लगाया जाता है। निर्धारित सीमा से अधिक धारा आने पर यह पिघलकर परिपथ खोलता है और तारों/उपकरणों की रक्षा करता है। सही उत्तर: Fuse।"
+      "e": "Fishplates are fitted with fishbolts to join the ends of rails and form a rail joint. / फिशप्लेट और फिशबोल्ट रेलों के सिरों को जोड़कर रेल जोड़ बनाते हैं।"
     },
     {
       "q": "How many millimetres are in one centimetre? | एक सेंटीमीटर में कितने मिलीमीटर होते हैं?",
