@@ -9226,15 +9226,15 @@
       "e": "Hindi: A की एक दिन की कार्यक्षमता 1/12 और B की 1/18 है। साथ में कार्यक्षमता = 1/12 + 1/18 = 5/36। समय = 36/5 = 7.2 दिन। English: A's daily work is 1/12 and B's is 1/18. Combined rate = 1/12 + 1/18 = 5/36, so time = 36/5 = 7.2 days."
     },
     {
-      "q": "Select the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
+      "q": "Choose the correctly spelled word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Accomodation",
-        "Acommodation",
-        "Accommodation",
-        "Acomodation"
+        "Exageration",
+        "Exaggeration",
+        "Exaggeretion",
+        "Exagerration"
       ],
-      "a": 2,
-      "e": "Hindi: सही वर्तनी “Accommodation” है। इसमें “cc” और उसके बाद “mm” आता है; अन्य विकल्पों में अक्षर छूटे या गलत हैं। English: “Accommodation” is the correct spelling. It contains double c followed by double m; the other options miss or misplace letters."
+      "a": 1,
+      "e": "The correct spelling is “Exaggeration”, with double g and the ending “-ation”. / सही वर्तनी “Exaggeration” है, जिसमें g दो बार आता है और अंत में “-ation” होता है।"
     },
     {
       "q": "The repo rate is the rate at which: | रेपो दर वह दर है जिस पर:",
