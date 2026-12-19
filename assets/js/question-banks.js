@@ -11143,7 +11143,7 @@
         "Bus pass"
       ],
       "a": 0,
-      "e": "PAN is a tax identification document and commonly accepted identity proof. / PAN कर पहचान दस्तावेज़ है और आम तौर पर पहचान प्रमाण भी स्वीकार होता है।"
+      "e": "PAN is primarily a tax-identification document. It may be used for identity verification where permitted, but it is not proof of residential address and does not replace an officially valid document when one is required. / PAN मुख्यतः कर पहचान दस्तावेज़ है। जहाँ अनुमति हो वहाँ पहचान सत्यापन में उपयोग हो सकता है, लेकिन यह आवासीय पते का प्रमाण नहीं है और जहाँ आधिकारिक वैध दस्तावेज़ आवश्यक हो वहाँ उसका विकल्प नहीं है।"
     },
     {
       "q": "A person deposits ₹12,000 and earns 5% simple interest for 1 year. Total amount? | ₹12,000 पर 5% साधारण ब्याज से 1 वर्ष बाद कुल राशि?",
@@ -11278,7 +11278,7 @@
       "e": "Let the number be x. 0.20x=54, so x=54÷0.20=270. / संख्या x मानें। 0.20x=54, इसलिए x=54÷0.20=270।"
     },
     {
-      "q": "Which payment system supports real-time interbank transfers in India? | भारत में कौन-सी भुगतान प्रणाली तत्काल बैंक-से-बैंक हस्तांतरण करती है?",
+      "q": "Which payment system settles high-value bank transfers individually in real time? | कौन-सी भुगतान प्रणाली उच्च-मूल्य के बैंक हस्तांतरण का अलग-अलग वास्तविक समय में निपटान करती है?",
       "o": [
         "RTGS",
         "Demand draft only",
