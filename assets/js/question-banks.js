@@ -10119,15 +10119,15 @@
       "e": "Savings are the remaining 25%: 20,000 × 25/100 = ₹5,000. / बचत शेष 25% है: 20,000 × 25/100 = ₹5,000।"
     },
     {
-      "q": "Find the simple interest on ₹5,000 at 6% for 2 years. | ₹5,000 पर 6% से 2 वर्ष का साधारण ब्याज?",
+      "q": "What does NEFT stand for in Indian banking? | भारतीय बैंकिंग में NEFT का पूरा नाम क्या है?",
       "o": [
-        "₹500",
-        "₹600",
-        "₹700",
-        "₹800"
+        "National Electronic Funds Transfer",
+        "National Exchange Finance Transaction",
+        "New Electronic Fund Technology",
+        "National Easy Fund Transfer"
       ],
-      "a": 1,
-      "e": "Simple Interest = (5,000 × 6 × 2) ÷ 100 = ₹600. / साधारण ब्याज = (5,000 × 6 × 2) ÷ 100 = ₹600।"
+      "a": 0,
+      "e": "NEFT stands for National Electronic Funds Transfer, an RBI-operated electronic funds transfer system. / NEFT का पूरा नाम National Electronic Funds Transfer है; यह RBI द्वारा संचालित इलेक्ट्रॉनिक फंड ट्रांसफर प्रणाली है।"
     },
     {
       "q": "Complete the series: 1, 4, 9, 16, 25, __ | श्रृंखला पूरी करें।",
