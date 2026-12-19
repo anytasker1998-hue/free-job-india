@@ -3895,15 +3895,15 @@
       "practiceSection": "social"
     },
     {
-      "q": "The Utkal Sammilani, which worked for the unification of Odia-speaking areas, was founded in which year? | ଉତ୍କଳ ସମ୍ମିଳନୀ କେଉଁ ବର୍ଷ ପ୍ରତିଷ୍ଠା ହୋଇଥିଲା?",
+      "q": "On which date was the first inaugural meeting of Utkal Sammilani held at Cuttack? | ଉତ୍କଳ ସମ୍ମିଳନୀର ପ୍ରଥମ ଅଧିବେଶନ କଟକରେ କେଉଁ ତାରିଖରେ ହୋଇଥିଲା?",
       "o": [
-        "1885",
-        "1903",
-        "1919",
-        "1936"
+        "30 December 1903 / 30 ଡିସେମ୍ବର 1903",
+        "1 April 1936 / 1 ଏପ୍ରିଲ 1936",
+        "15 August 1947 / 15 ଅଗଷ୍ଟ 1947",
+        "26 January 1950 / 26 ଜାନୁଆରୀ 1950"
       ],
-      "a": 1,
-      "e": "Utkal Sammilani was founded in 1903 and became an important organisation in the movement to unite Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀ ୧୯୦୩ ମସିହାରେ ପ୍ରତିଷ୍ଠିତ ହୋଇଥିଲା ଏବଂ ଓଡ଼ିଆଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ଆନ୍ଦୋଳନରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଥିଲା।"
+      "a": 0,
+      "e": "The first inaugural meeting of Utkal Sammilani was held at Idga Padia in Cuttack on 30 December 1903. / ଉତ୍କଳ ସମ୍ମିଳନୀର ପ୍ରଥମ ଅଧିବେଶନ 30 ଡିସେମ୍ବର 1903 ରେ କଟକର ଇଦଗା ପଡ଼ିଆରେ ହୋଇଥିଲା।"
     },
     {
       "q": "In which year was NEP 2020 approved by the Union Cabinet? | NEP 2020 को केंद्रीय मंत्रिमंडल ने किस वर्ष मंजूरी दी?",
@@ -3914,7 +3914,7 @@
         "2021"
       ],
       "a": 2,
-      "e": "The Union Cabinet approved the National Education Policy 2020 on 29 July 2020. / केंद्रीय मंत्रिमंडल ने 29 जुलाई 2020 को राष्ट्रीय शिक्षा नीति 2020 को 29 जुलाई 2020 को मंजूरी दी।"
+      "e": "The Union Cabinet approved the National Education Policy 2020 on 29 July 2020. / केंद्रीय मंत्रिमंडल ने 29 जुलाई 2020 को राष्ट्रीय शिक्षा नीति 2020 को मंजूरी दी।"
     },
     {
       "q": "Which word is a synonym of ‘ଶୀଘ୍ର’? | ‘ଶୀଘ୍ର’ର ସମାର୍ଥକ ଶବ୍ଦ କେଉଁଟି?",
