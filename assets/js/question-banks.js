@@ -654,28 +654,15 @@
       "e": "GDP measures the market value of final goods and services produced within a country's borders during a period. / GDP किसी अवधि में देश की सीमाओं के भीतर उत्पादित अंतिम वस्तुओं और सेवाओं का बाजार मूल्य मापता है।"
     },
     {
-      "q": "Which organisation was founded in 1903 to organise the Odia-speaking areas movement? | ओड़िया-भाषी क्षेत्रों के आंदोलन को संगठित करने के लिए 1903 में किस संस्था की स्थापना हुई?",
+      "q": "Which organisation held its first inaugural meeting at Cuttack in December 1903 to promote the unification of Odia-speaking areas? | ଓଡ଼ିଆ-ଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ପାଇଁ ଡିସେମ୍ବର 1903 ରେ କଟକରେ ପ୍ରଥମ ଅଧିବେଶନ କେଉଁ ସଂଗଠନ କରିଥିଲା?",
       "o": [
-        "Utkal Sammilani / उत्कल सम्मिलनी",
-        "Brahmo Samaj / ब्रह्म समाज",
-        "Arya Samaj / आर्य समाज",
-        "Servants of India Society / सर्वेंट्स ऑफ इंडिया सोसाइटी"
+        "Utkal Sammilani / ଉତ୍କଳ ସମ୍ମିଳନୀ",
+        "Brahmo Samaj / ବ୍ରାହ୍ମ ସମାଜ",
+        "Arya Samaj / ଆର୍ଯ୍ୟ ସମାଜ",
+        "Servants of India Society / ସର୍ଭାଣ୍ଟସ୍ ଅଫ୍ ଇଣ୍ଡିଆ ସୋସାଇଟି"
       ],
       "a": 0,
-      "e": "Utkal Sammilani was founded in 1903 and played an important role in the movement for unification of Odia-speaking areas. / उत्कल सम्मिलनी की स्थापना 1903 में हुई और इसने ओड़िया-भाषी क्षेत्रों के एकीकरण आंदोलन में महत्वपूर्ण भूमिका निभाई।"
-    }
-  ],
-  "osscCglQuestions": [
-    {
-      "q": "A sum of ₹8,000 at 5% simple interest for 3 years earns: | ₹8,000 पर 5% साधारण ब्याज से 3 वर्षों का ब्याज?",
-      "o": [
-        "₹1,000",
-        "₹1,200",
-        "₹1,400",
-        "₹1,600"
-      ],
-      "a": 1,
-      "e": "Simple interest = P × R × T / 100 = 8,000 × 5 × 3 / 100 = ₹1,200. / साधारण ब्याज = 8,000 × 5 × 3 / 100 = ₹1,200।"
+      "e": "The first inaugural meeting of Utkal Sammilani was held at Cuttack on 30 December 1903 and advanced the unification of Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀର ପ୍ରଥମ ଅଧିବେଶନ 30 ଡିସେମ୍ବର 1903 ରେ କଟକରେ ହୋଇଥିଲା ଏବଂ ଏହା ଓଡ଼ିଆ-ଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣକୁ ଆଗେଇ ନେଇଥିଲା।"
     },
     {
       "q": "15 workers finish a job in 12 days. 20 workers take: | 15 मजदूर काम 12 दिन में करते हैं। 20 मजदूर कितने दिन लेंगे?",
