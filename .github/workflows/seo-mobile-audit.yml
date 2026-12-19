@@ -6,6 +6,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
@@ -38,6 +39,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Check location-page script syntax
+        run: node --check location-pages.js
       - name: Run Lighthouse on key website pages
         uses: treosh/lighthouse-ci-action@v12
         with:
