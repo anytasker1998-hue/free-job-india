@@ -1,5 +1,7 @@
 const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
 const DB_URL = "https://free-job-india-e8971-default-rtdb.firebaseio.com";
+const FIREBASE_WEB_API_KEY = "AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM";
+const ADMIN_UID = "uMG9e7MljNauuHN7Ue9OeuVJgPJ3";
 
 let cachedAccessToken = null;
 let cachedAccessTokenExpiry = 0;
@@ -8,7 +10,7 @@ function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin === SITE_ORIGIN ? SITE_ORIGIN : "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
@@ -227,6 +229,57 @@ export default {
       });
     }
     const url = new URL(request.url);
+
+    // Authenticated admin-only trigger: run the SEO generator immediately after
+    // an approved-job change. The GitHub token stays in a Worker secret, never in the browser.
+    if (request.method === "POST" && url.pathname === "/trigger-seo") {
+      if (origin !== SITE_ORIGIN) {
+        return json({ ok: false, error: "Origin not allowed" }, 403, origin);
+      }
+      if (!env.GITHUB_ACTIONS_TOKEN) {
+        return json({ ok: false, error: "GitHub Actions token secret is not configured" }, 503, origin);
+      }
+      const authorization = request.headers.get("Authorization") || "";
+      const idToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+      if (!idToken) return json({ ok: false, error: "Admin sign-in required" }, 401, origin);
+      try {
+        const identityResponse = await fetch(
+          "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken })
+          }
+        );
+        if (!identityResponse.ok) {
+          return json({ ok: false, error: "Admin session could not be verified" }, 401, origin);
+        }
+        const identity = await identityResponse.json();
+        if (!Array.isArray(identity.users) || identity.users[0]?.localId !== ADMIN_UID) {
+          return json({ ok: false, error: "Admin permission required" }, 403, origin);
+        }
+        const dispatchResponse = await fetch(
+          "https://api.github.com/repos/anytasker1998-hue/free-job-india/actions/workflows/generate-job-pages.yml/dispatches",
+          {
+            method: "POST",
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + env.GITHUB_ACTIONS_TOKEN,
+              "X-GitHub-Api-Version": "2022-11-28",
+              "Content-Type": "application/json",
+              "User-Agent": "Free-Job-India-SEO-Trigger"
+            },
+            body: JSON.stringify({ ref: "main" })
+          }
+        );
+        if (dispatchResponse.status !== 204) {
+          return json({ ok: false, error: "GitHub workflow trigger failed", status: dispatchResponse.status }, 502, origin);
+        }
+        return json({ ok: true, message: "SEO generation triggered" }, 202, origin);
+      } catch {
+        return json({ ok: false, error: "SEO trigger could not be completed" }, 502, origin);
+      }
+    }
 
     // Public SEO export: return only approved jobs, using the server-side
     // service account so GitHub Actions never needs Firebase credentials.
