@@ -28,6 +28,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Sync latest main before generating SEO output
+        run: git pull --rebase origin main
       - name: Generate Google-compatible PNG favicon from the existing logo
         run: |
           if [ ! -f assets/free-job-india-icon-192.png ]; then
