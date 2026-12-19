@@ -7,8 +7,8 @@ on:
       - 'scripts/generate-job-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
   schedule:
-    # Secondary GitHub-side fallback; Cloudflare Cron dispatches the workflow every five minutes.
-    - cron: "0 * * * *"
+    # Independent GitHub fallback every ten minutes if the Cloudflare dispatch is delayed or unavailable.
+    - cron: "*/10 * * * *"
 
 permissions:
   contents: write
