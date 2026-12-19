@@ -1526,6 +1526,8 @@ function localizedJobMeta(value,lang,kind){
 }
 function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
+ // Keep the already-rendered public job data ready so opening a job does not wait for another Firebase request.
+ if(!admin&&id){window.__fjiStaticJobsCache=window.__fjiStaticJobsCache||{};window.__fjiStaticJobsCache[id]=j;}
  const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
