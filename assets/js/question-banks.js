@@ -909,7 +909,7 @@
       "e": "Sum = average × count = 24 × 5 = 120. / योग = 24 × 5 = 120।"
     },
     {
-      "q": "Which schedule of the Constitution contains the list of official languages? | संविधान की किस अनुसूची में आधिकारिक भाषाओं की सूची है?",
+      "q": "Which Schedule of the Constitution lists the Scheduled Languages? | भारतीय संविधान की किस अनुसूची में अनुसूचित भाषाएँ सूचीबद्ध हैं?",
       "o": [
         "Fifth",
         "Seventh",
@@ -917,7 +917,7 @@
         "Tenth"
       ],
       "a": 2,
-      "e": "The Eighth Schedule lists the recognised languages. / आठवीं अनुसूची में मान्यता प्राप्त भाषाएँ हैं।"
+      "e": "The Eighth Schedule lists the Scheduled Languages recognised by the Constitution. / संविधान की आठवीं अनुसूची में अनुसूचित भाषाएँ सूचीबद्ध हैं।"
     },
     {
       "q": "A number is divided in the ratio 2:3 and the total is 75. The smaller part is: | 75 को 2:3 के अनुपात में बाँटने पर छोटा भाग?",
