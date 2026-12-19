@@ -7977,15 +7977,15 @@
       "e": "The SI unit of energy is the joule (J). One joule is the work done when a force of one newton moves an object one metre in its direction. / ऊर्जा की SI इकाई जूल (J) है। एक जूल वह कार्य है जब एक न्यूटन बल किसी वस्तु को अपनी दिशा में एक मीटर ले जाए।"
     },
     {
-      "q": "Which of the following is an electrical insulator? | निम्नलिखित में से कौन विद्युतरोधी है?",
+      "q": "What is the main purpose of a miniature circuit breaker (MCB) in a domestic circuit? | घरेलू परिपथ में मिनिएचर सर्किट ब्रेकर (MCB) का मुख्य उद्देश्य क्या है?",
       "o": [
-        "Copper / ताँबा",
-        "Aluminium / एल्युमिनियम",
-        "Rubber / रबर",
-        "Iron / लोहा"
+        "Measure voltage / वोल्टेज मापना",
+        "Automatically interrupt excessive current / अधिक धारा होने पर स्वतः परिपथ काटना",
+        "Store electrical charge / विद्युत आवेश संग्रहित करना",
+        "Increase supply frequency / सप्लाई की आवृत्ति बढ़ाना"
       ],
-      "a": 2,
-      "e": "Rubber is an electrical insulator because it strongly resists the flow of electric current. / रबर विद्युतरोधी है क्योंकि यह विद्युत धारा के प्रवाह का बहुत अधिक प्रतिरोध करता है।"
+      "a": 1,
+      "e": "An MCB automatically opens the circuit when an overcurrent condition such as overload or short circuit occurs. / ओवरलोड या शॉर्ट सर्किट जैसी अधिक धारा की स्थिति में MCB स्वतः परिपथ खोल देता है।"
     },
     {
       "q": "What is the value of 2⁵? | 2⁵ का मान कितना है?",
@@ -8485,15 +8485,15 @@
       "e": "Energy = power × time = 1 × 2 = 2 kWh. / ऊर्जा = शक्ति × समय = 2 kWh।"
     },
     {
-      "q": "Which material is commonly used as an electrical insulator? | विद्युत कुचालक के रूप में सामान्यतः कौन-सा पदार्थ उपयोग होता है?",
+      "q": "What does the abbreviation LED stand for? | LED का पूरा नाम क्या है?",
       "o": [
-        "Copper / ताँबा",
-        "Aluminium / एल्युमिनियम",
-        "Rubber / रबर",
-        "Iron / लोहा"
+        "Light Emitting Diode / प्रकाश उत्सर्जक डायोड",
+        "Low Energy Device / लो एनर्जी डिवाइस",
+        "Light Electrical Display / लाइट इलेक्ट्रिकल डिस्प्ले",
+        "Linear Emitting Device / लीनियर एमिटिंग डिवाइस"
       ],
-      "a": 2,
-      "e": "Rubber resists the flow of electric current. / रबर विद्युत धारा के प्रवाह का विरोध करता है।"
+      "a": 0,
+      "e": "LED stands for Light Emitting Diode, a semiconductor device that emits light when forward biased. / LED का पूरा नाम Light Emitting Diode है; यह फॉरवर्ड बायस होने पर प्रकाश उत्सर्जित करता है।"
     },
     {
       "q": "A generator converts mechanical energy into: | जनरेटर यांत्रिक ऊर्जा को किसमें बदलता है?",
@@ -8641,15 +8641,15 @@
       "e": "The SI unit of frequency is the hertz (Hz), equal to one cycle per second. | आवृत्ति की SI इकाई हर्ट्ज़ (Hz) है, जो प्रति सेकंड एक चक्र के बराबर है।"
     },
     {
-      "q": "Which of these is a semiconductor? | इनमें से अर्धचालक कौन है?",
+      "q": "What is the main function of a rectifier in a power supply? | पावर सप्लाई में रेक्टिफायर का मुख्य कार्य क्या है?",
       "o": [
-        "Copper",
-        "Silicon",
-        "Rubber",
-        "Wood"
+        "Convert AC into DC / AC को DC में बदलना",
+        "Convert DC into AC / DC को AC में बदलना",
+        "Increase frequency / आवृत्ति बढ़ाना",
+        "Store magnetic energy / चुंबकीय ऊर्जा संग्रहित करना"
       ],
-      "a": 1,
-      "e": "Silicon is a semiconductor: its electrical conductivity lies between that of a conductor and an insulator and can be controlled. | सिलिकॉन अर्धचालक है। इसकी विद्युत चालकता चालक और कुचालक के बीच होती है और इसे नियंत्रित किया जा सकता है।"
+      "a": 0,
+      "e": "A rectifier converts alternating current (AC) into direct current (DC). / रेक्टिफायर प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है।"
     },
     {
       "q": "What is 20% of 350? | 350 का 20% कितना है?",
@@ -8916,15 +8916,15 @@
       "e": "A transformer transfers AC energy by electromagnetic induction and changes voltage according to its coil turns ratio; it does not itself convert AC to DC. Correct answer: Change AC voltage level. | ट्रांसफॉर्मर विद्युतचुंबकीय प्रेरण से AC ऊर्जा स्थानांतरित करता है और कॉइल के turns ratio से वोल्टेज बदलता है। यह AC को DC में नहीं बदलता। सही उत्तर: Change AC voltage level।"
     },
     {
-      "q": "Which material is an electrical insulator? | विद्युत का कुचालक पदार्थ कौन-सा है?",
+      "q": "Which three terminals are found in a bipolar junction transistor (BJT)? | बाइपोलर जंक्शन ट्रांजिस्टर (BJT) में कौन-से तीन टर्मिनल होते हैं?",
       "o": [
-        "Copper",
-        "Aluminium",
-        "Rubber",
-        "Iron"
+        "Anode, cathode, gate / एनोड, कैथोड, गेट",
+        "Emitter, base, collector / एमिटर, बेस, कलेक्टर",
+        "Source, gate, drain / सोर्स, गेट, ड्रेन",
+        "Live, neutral, earth / लाइव, न्यूट्रल, अर्थ"
       ],
-      "a": 2,
-      "e": "Rubber has high electrical resistivity, so it resists current flow and is used as an insulating material. Correct answer: Rubber. | रबर की विद्युत प्रतिरोधकता अधिक होती है, इसलिए यह धारा के प्रवाह को रोकता है और इन्सुलेशन में उपयोग होता है। सही उत्तर: Rubber।"
+      "a": 1,
+      "e": "A BJT uses emitter, base and collector terminals. / BJT में एमिटर, बेस और कलेक्टर टर्मिनल होते हैं।"
     },
     {
       "q": "What is the SI unit of magnetic flux? | चुंबकीय फ्लक्स की SI इकाई क्या है?",
@@ -9037,15 +9037,15 @@
       "e": "A capacitor stores energy in the electric field between its plates. / संधारित्र अपनी प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा संग्रहित करता है।"
     },
     {
-      "q": "A semiconductor commonly used in electronic circuits is: | इलेक्ट्रॉनिक परिपथों में सामान्यतः उपयोग होने वाला अर्धचालक है:",
+      "q": "An electric motor converts electrical energy mainly into which form? | विद्युत मोटर मुख्यतः विद्युत ऊर्जा को किस रूप में बदलती है?",
       "o": [
-        "Silicon / सिलिकॉन",
-        "Wood / लकड़ी",
-        "Rubber / रबर",
-        "Paper / कागज"
+        "Chemical energy / रासायनिक ऊर्जा",
+        "Mechanical energy / यांत्रिक ऊर्जा",
+        "Nuclear energy / नाभिकीय ऊर्जा",
+        "Sound energy only / केवल ध्वनि ऊर्जा"
       ],
-      "a": 0,
-      "e": "Silicon is a widely used semiconductor material. / सिलिकॉन व्यापक रूप से उपयोग किया जाने वाला अर्धचालक है।"
+      "a": 1,
+      "e": "An electric motor converts electrical energy into mechanical motion. / विद्युत मोटर विद्युत ऊर्जा को यांत्रिक गति में बदलती है।"
     },
     {
       "q": "Which gate produces output 0 only when both inputs are 1? | कौन-सा गेट दोनों इनपुट 1 होने पर ही आउटपुट 0 देता है?",
@@ -9092,15 +9092,15 @@
       "e": "The SI unit of power is the watt (W); electrical power can be calculated as P = VI. / शक्ति की SI इकाई वाट (W) है; विद्युत शक्ति P = VI से निकाली जा सकती है।"
     },
     {
-      "q": "Which material is commonly used as a semiconductor? | अर्धचालक के रूप में सामान्यतः किस पदार्थ का उपयोग होता है?",
+      "q": "How many terminals does a typical bipolar junction transistor (BJT) have? | सामान्य बाइपोलर जंक्शन ट्रांजिस्टर (BJT) में कितने टर्मिनल होते हैं?",
       "o": [
-        "Copper",
-        "Silicon",
-        "Rubber",
-        "Glass"
+        "Two / दो",
+        "Three / तीन",
+        "Four / चार",
+        "Five / पाँच"
       ],
       "a": 1,
-      "e": "Silicon is a widely used semiconductor in electronic devices and integrated circuits. / सिलिकॉन इलेक्ट्रॉनिक उपकरणों और इंटीग्रेटेड सर्किट में व्यापक रूप से उपयोग होने वाला अर्धचालक है।"
+      "e": "A BJT has three terminals: emitter, base and collector. / BJT में तीन टर्मिनल होते हैं: एमिटर, बेस और कलेक्टर।"
     },
     {
       "q": "A standard semiconductor diode mainly allows current to flow: | सामान्य अर्धचालक डायोड मुख्यतः धारा को किस प्रकार बहने देता है?",
