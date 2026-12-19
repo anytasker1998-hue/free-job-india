@@ -5085,15 +5085,15 @@
       "e": "Article 368 sets out Parliament's power and procedure to amend the Constitution; certain amendments also require ratification by at least half the states. Correct answer: 368. | अनुच्छेद 368 संविधान संशोधन की संसद की शक्ति और प्रक्रिया बताता है। कुछ संशोधनों के लिए कम-से-कम आधे राज्यों की पुष्टि भी चाहिए। सही उत्तर: 368।"
     },
     {
-      "q": "Choose the correctly spelled word. | सही वर्तनी चुनें।",
+      "q": "Choose the correctly spelled word. | सही वर्तनी वाला शब्द चुनें।",
       "o": [
-        "Privilege",
-        "Privelege",
-        "Priviledge",
-        "Privilage"
+        "Embarassment",
+        "Embarrassment",
+        "Embarrasment",
+        "Embarrasement"
       ],
-      "a": 0,
-      "e": "The correct spelling is “Privilege” (P-R-I-V-I-L-E-G-E); the distractor spellings alter the vowel sequence or add an incorrect letter. Correct answer: Privilege. | सही वर्तनी “Privilege” (P-R-I-V-I-L-E-G-E) है। अन्य विकल्पों में अक्षरों का क्रम या स्वर गलत है। सही उत्तर: Privilege।"
+      "a": 1,
+      "e": "The correct spelling is “Embarrassment”, with double r and double s. / सही वर्तनी “Embarrassment” है, जिसमें r और s दोनों दो-दो बार आते हैं।"
     },
     {
       "q": "If x + 1/x = 5, find x² + 1/x². | यदि x + 1/x = 5, तो x² + 1/x² ज्ञात करें।",
