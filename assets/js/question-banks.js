@@ -6123,7 +6123,7 @@
       "e": "Mouse has an irregular plural: mice; it does not form the plural by adding “s”. Correct answer: Mice. | Mouse का अनियमित बहुवचन Mice है; इसमें केवल “s” नहीं जोड़ा जाता। सही उत्तर: Mice।"
     },
     {
-      "q": "How many minutes are there in 3 hours? | 3 घंटे में कितने मिनट होते हैं?",
+      "q": "How many seconds are there in 3 minutes? | 3 मिनट में कितने सेकंड होते हैं?",
       "o": [
         "120",
         "150",
@@ -6131,7 +6131,7 @@
         "210"
       ],
       "a": 2,
-      "e": "One hour has 60 minutes, so 3×60 = 180 minutes. / एक घंटे में 60 मिनट होते हैं, इसलिए 3×60 = 180 मिनट।"
+      "e": "One minute has 60 seconds, so 3 minutes = 3 × 60 = 180 seconds. / एक मिनट में 60 सेकंड होते हैं; इसलिए 3 मिनट = 3 × 60 = 180 सेकंड।"
     },
     {
       "q": "Which organ pumps blood in the human body? | मानव शरीर में रक्त कौन-सा अंग पंप करता है?",
@@ -7271,15 +7271,15 @@
       "e": "Five tickets cost 5 × ₹240 = ₹1,200. / पाँच टिकटों की कीमत = 5 × ₹240 = ₹1,200।"
     },
     {
-      "q": "Which is the broadest railway track gauge commonly used in India? | भारत में सामान्यतः प्रयुक्त सबसे चौड़ा रेल गेज कौन-सा है?",
+      "q": "A railway track with a nominal gauge of 762 mm or 610 mm is classified as: | 762 मिमी या 610 मिमी की नाममात्र चौड़ाई वाला रेलवे ट्रैक किस गेज में आता है?",
       "o": [
-        "Narrow gauge",
-        "Metre gauge",
-        "Broad gauge",
-        "Light gauge"
+        "Broad gauge / ब्रॉड गेज",
+        "Metre gauge / मीटर गेज",
+        "Narrow gauge / नैरो गेज",
+        "Standard gauge / स्टैंडर्ड गेज"
       ],
       "a": 2,
-      "e": "Indian broad gauge is 1,676 mm wide, measured between the inner faces of the rails; it is India's broadest commonly used gauge. Correct answer: Broad gauge. | भारतीय ब्रॉड गेज की चौड़ाई रेलों की भीतरी सतहों के बीच 1,676 मिमी होती है। यह भारत का सबसे चौड़ा सामान्य गेज है। सही उत्तर: Broad gauge।"
+      "e": "Indian Railways classifies 762 mm and 610 mm track widths as narrow gauge. / भारतीय रेल 762 मिमी और 610 मिमी ट्रैक चौड़ाई को नैरो गेज में वर्गीकृत करती है।"
     },
     {
       "q": "In RRB NTPC, what does 'NTPC' stand for? | RRB NTPC में 'NTPC' का पूरा नाम क्या है?",
@@ -7392,15 +7392,15 @@
       "e": "Total distance = 240+360 = 600 m. Speed = 600÷30 = 20 m/s = 72 km/h. / कुल दूरी = 240+360 = 600 मीटर। गति = 600÷30 = 20 मीटर/सेकंड = 72 किमी/घंटा।"
     },
     {
-      "q": "The headquarters of Railway Board is in: | रेलवे बोर्ड का मुख्यालय कहाँ है?",
+      "q": "What is the full form of UTS in Indian Railways ticketing? | भारतीय रेलवे टिकटिंग में UTS का पूरा नाम क्या है?",
       "o": [
-        "Mumbai / मुंबई",
-        "New Delhi / नई दिल्ली",
-        "Kolkata / कोलकाता",
-        "Chennai / चेन्नई"
+        "Unified Train Service",
+        "Unreserved Ticketing System",
+        "Universal Ticketing Service",
+        "Unilateral Travel Scheme"
       ],
       "a": 1,
-      "e": "The Railway Board is headquartered in New Delhi, where the Ministry of Railways is based. / रेलवे बोर्ड का मुख्यालय नई दिल्ली में है, जहाँ रेल मंत्रालय स्थित है।"
+      "e": "UTS stands for Unreserved Ticketing System, used for unreserved railway tickets. / UTS का पूरा नाम Unreserved Ticketing System है, जिसका उपयोग अनारक्षित रेल टिकटों के लिए होता है।"
     },
     {
       "q": "A person travels 150 km in 2.5 hours. What is the average speed? | 2.5 घंटे में 150 किमी चलने पर औसत गति क्या है?",
@@ -7425,15 +7425,15 @@
       "e": "Indian broad gauge has a width of 1,676 mm. / भारतीय ब्रॉड गेज की चौड़ाई 1,676 मिमी होती है।"
     },
     {
-      "q": "Which gauge is commonly used for most of India's railway network? | भारत के अधिकांश रेलवे नेटवर्क में सामान्यतः कौन-सा गेज उपयोग होता है?",
+      "q": "Which railway gauge has a nominal track width of 1,000 mm? | किस रेलवे गेज की नाममात्र ट्रैक चौड़ाई 1,000 मिमी होती है?",
       "o": [
         "Broad gauge / ब्रॉड गेज",
         "Metre gauge / मीटर गेज",
         "Narrow gauge / नैरो गेज",
         "Standard gauge / स्टैंडर्ड गेज"
       ],
-      "a": 0,
-      "e": "Broad gauge (1,676 mm) is the dominant gauge on Indian Railways. / भारतीय रेल में 1,676 मिमी ब्रॉड गेज प्रमुख है।"
+      "a": 1,
+      "e": "Metre gauge has a nominal track width of 1,000 mm. / मीटर गेज की नाममात्र ट्रैक चौड़ाई 1,000 मिमी होती है।"
     },
     {
       "q": "A 150 m train crosses a 250 m platform in 20 seconds. What is its speed? | 150 मीटर लंबी ट्रेन 250 मीटर के प्लेटफॉर्म को 20 सेकंड में पार करती है। गति क्या है?",
@@ -7458,15 +7458,15 @@
       "e": "The Station Master supervises station operations, including safe train movements and signalling arrangements. / स्टेशन मास्टर स्टेशन संचालन और सुरक्षित ट्रेन आवाजाही की देखरेख करता है।"
     },
     {
-      "q": "What does PNR stand for in railway reservations? | रेलवे आरक्षण में PNR का पूरा नाम क्या है?",
+      "q": "What does TTE stand for in Indian Railways? | भारतीय रेलवे में TTE का पूरा नाम क्या है?",
       "o": [
-        "Passenger Name Record",
-        "Passenger Number Receipt",
-        "Public Network Route",
-        "Personal Number Register"
+        "Train Ticket Examiner",
+        "Travelling Ticket Examiner",
+        "Ticket Travel Executive",
+        "Train Transfer Enquiry"
       ],
-      "a": 0,
-      "e": "PNR stands for Passenger Name Record. / PNR का पूरा नाम Passenger Name Record है।"
+      "a": 1,
+      "e": "TTE stands for Travelling Ticket Examiner, the ticket-checking staff member on trains. / TTE का पूरा नाम Travelling Ticket Examiner है, जो ट्रेनों में टिकट जाँचने वाला कर्मचारी होता है।"
     },
     {
       "q": "Which energy source powers an electric locomotive? | इलेक्ट्रिक लोकोमोटिव को कौन-सा ऊर्जा स्रोत शक्ति देता है?",
@@ -7480,15 +7480,15 @@
       "e": "An electric locomotive draws electrical power from the railway electrification system. / इलेक्ट्रिक लोकोमोटिव रेलवे विद्युतीकरण प्रणाली से बिजली लेता है।"
     },
     {
-      "q": "What is the full form of RPF? | RPF का पूरा नाम क्या है?",
+      "q": "What is the full form of CRIS under the Ministry of Railways? | रेल मंत्रालय के अंतर्गत CRIS का पूरा नाम क्या है?",
       "o": [
-        "Railway Protection Force / रेलवे सुरक्षा बल",
-        "Railway Police Force / रेलवे पुलिस बल",
-        "Rail Passenger Facility / रेल यात्री सुविधा",
-        "Regional Passenger Force / क्षेत्रीय यात्री बल"
+        "Central Railway Information Service",
+        "Centre for Railway Information Systems",
+        "Council for Rail Infrastructure and Safety",
+        "Central Reservation Information Section"
       ],
-      "a": 0,
-      "e": "RPF stands for Railway Protection Force, which is responsible for protecting railway property and passenger security within its mandate. | RPF का पूरा नाम Railway Protection Force (रेलवे सुरक्षा बल) है। इसके अधिकार क्षेत्र में रेलवे संपत्ति और यात्रियों की सुरक्षा शामिल है।"
+      "a": 1,
+      "e": "CRIS stands for Centre for Railway Information Systems, an organisation under the Ministry of Railways. / CRIS का पूरा नाम Centre for Railway Information Systems है; यह रेल मंत्रालय के अंतर्गत संगठन है।"
     },
     {
       "q": "What is the main purpose of a railway signal? | रेलवे सिग्नल का मुख्य उद्देश्य क्या है?",
@@ -7502,15 +7502,15 @@
       "e": "Railway signals give instructions to train drivers and help maintain safe spacing and movement of trains. | रेलवे सिग्नल ट्रेन चालकों को निर्देश देते हैं और ट्रेनों के बीच सुरक्षित दूरी तथा आवाजाही बनाए रखने में मदद करते हैं।"
     },
     {
-      "q": "What is the standard gauge width of Indian broad-gauge railway tracks? | भारतीय ब्रॉड-गेज रेलवे ट्रैक की मानक चौड़ाई कितनी है?",
+      "q": "What is the full form of RDSO, the research organisation of Indian Railways? | भारतीय रेलवे के अनुसंधान संगठन RDSO का पूरा नाम क्या है?",
       "o": [
-        "1,000 mm",
-        "1,435 mm",
-        "1,676 mm",
-        "1,800 mm"
+        "Railway Design and Safety Office",
+        "Research Designs and Standards Organisation",
+        "Rail Development and Systems Office",
+        "Research Department of Signal Operations"
       ],
-      "a": 2,
-      "e": "Indian broad gauge has a track width of 1,676 millimetres. / भारतीय ब्रॉड गेज की पटरियों के बीच मानक चौड़ाई 1,676 मिलीमीटर होती है।"
+      "a": 1,
+      "e": "RDSO stands for Research Designs and Standards Organisation, the research and development wing of Indian Railways. / RDSO का पूरा नाम Research Designs and Standards Organisation है; यह भारतीय रेलवे का अनुसंधान एवं विकास संगठन है।"
     }
   ],
   "railGroupDQuestions": [
@@ -7933,15 +7933,15 @@
       "e": "An electric lamp converts electrical energy into light, with some heat. / विद्युत लैम्प बिजली को प्रकाश और कुछ ऊष्मा में बदलता है।"
     },
     {
-      "q": "Which of these is a good conductor of electricity? | इनमें से कौन बिजली का अच्छा सुचालक है?",
+      "q": "Which metal is commonly used for the filament of a traditional incandescent electric bulb? | पारंपरिक तापदीप्त विद्युत बल्ब के फिलामेंट में सामान्यतः किस धातु का उपयोग होता है?",
       "o": [
-        "Rubber / रबर",
-        "Glass / काँच",
         "Copper / ताँबा",
-        "Plastic / प्लास्टिक"
+        "Aluminium / एल्युमिनियम",
+        "Tungsten / टंगस्टन",
+        "Iron / लोहा"
       ],
       "a": 2,
-      "e": "Copper has high electrical conductivity. / ताँबा बिजली का अच्छा सुचालक है।"
+      "e": "Tungsten is used for incandescent bulb filaments because it has a very high melting point and can glow at high temperatures. / टंगस्टन का गलनांक बहुत अधिक होता है, इसलिए यह उच्च तापमान पर चमकने वाले तापदीप्त बल्ब के फिलामेंट में उपयोग होता है।"
     },
     {
       "q": "Which simple machine is commonly used to raise a load with a rope? | रस्सी से भार उठाने के लिए कौन-सी सरल मशीन उपयोग होती है?",
@@ -8320,15 +8320,15 @@
       "e": "A battery stores energy in chemical form and converts it to electrical energy when connected to a circuit. Correct answer: Battery. | बैटरी ऊर्जा को रासायनिक रूप में संग्रहित करती है और परिपथ से जुड़ने पर विद्युत ऊर्जा देती है। सही उत्तर: Battery।"
     },
     {
-      "q": "The unit of electrical resistance is: | विद्युत प्रतिरोध की इकाई है:",
+      "q": "What is the SI unit of electric charge? | विद्युत आवेश की SI इकाई क्या है?",
       "o": [
-        "Volt",
-        "Ampere",
-        "Ohm",
-        "Watt"
+        "Ampere / एम्पियर",
+        "Coulomb / कूलॉम",
+        "Volt / वोल्ट",
+        "Ohm / ओम"
       ],
-      "a": 2,
-      "e": "The SI unit of resistance is ohm (Ω). For an ohmic conductor, R=V/I when physical conditions remain constant. Correct answer: Ohm. | प्रतिरोध की SI इकाई ओम (Ω) है। स्थिर परिस्थितियों में ओमिक चालक के लिए R=V/I होता है। सही उत्तर: Ohm।"
+      "a": 1,
+      "e": "The SI unit of electric charge is the coulomb (C). / विद्युत आवेश की SI इकाई कूलॉम (C) है।"
     },
     {
       "q": "Which engine part converts reciprocating motion into rotary motion? | इंजन में प्रत्यागामी गति को घूर्णन गति में कौन बदलता है?",
@@ -8419,15 +8419,15 @@
       "e": "Electrical conductance is measured in siemens (S), the reciprocal of the ohm. / विद्युत चालकता की इकाई सीमेंस (S) है, जो ओम का व्युत्क्रम है।"
     },
     {
-      "q": "Which law states V = IR? | V = IR किस नियम को दर्शाता है?",
+      "q": "Which law states that the induced current opposes the change in magnetic flux that produces it? | कौन-सा नियम बताता है कि प्रेरित धारा उस चुंबकीय फ्लक्स में परिवर्तन का विरोध करती है जिससे वह उत्पन्न होती है?",
       "o": [
         "Ohm's law / ओम का नियम",
-        "Newton's law / न्यूटन का नियम",
-        "Faraday's law / फैराडे का नियम",
-        "Hooke's law / हुक का नियम"
+        "Lenz's law / लेंज़ का नियम",
+        "Joule's law / जूल का नियम",
+        "Kirchhoff's current law / किरचॉफ का धारा नियम"
       ],
-      "a": 0,
-      "e": "Ohm's law states V=IR: voltage equals current multiplied by resistance, at constant physical conditions. Correct answer: Ohm's law / ओम का नियम. | ओम का नियम V=IR है: स्थिर भौतिक परिस्थितियों में वोल्टेज = धारा×प्रतिरोध। सही उत्तर: Ohm's law / ओम का नियम।"
+      "a": 1,
+      "e": "Lenz's law states that the direction of induced current is such that its magnetic effect opposes the change in magnetic flux producing it. / लेंज़ के नियम के अनुसार प्रेरित धारा की दिशा ऐसी होती है कि उसका चुंबकीय प्रभाव उसे उत्पन्न करने वाले फ्लक्स परिवर्तन का विरोध करता है।"
     },
     {
       "q": "A 2 kW appliance runs for 3 hours. Energy consumed is: | 2 kW का उपकरण 3 घंटे चले तो ऊर्जा खपत?",
@@ -8861,15 +8861,15 @@
       "e": "The SI unit of electric potential difference is the volt (V). / विद्युत विभवांतर की SI इकाई वोल्ट (V) है।"
     },
     {
-      "q": "Which device converts AC to DC? | AC को DC में कौन बदलता है?",
+      "q": "Which device converts direct current (DC) into alternating current (AC)? | कौन-सा उपकरण दिष्ट धारा (DC) को प्रत्यावर्ती धारा (AC) में बदलता है?",
       "o": [
-        "Rectifier",
-        "Inverter",
-        "Transformer",
-        "Alternator"
+        "Rectifier / रेक्टिफायर",
+        "Inverter / इन्वर्टर",
+        "Transformer / ट्रांसफॉर्मर",
+        "Fuse / फ्यूज़"
       ],
-      "a": 0,
-      "e": "A rectifier converts alternating current (AC) into direct current (DC), commonly using diodes. Correct answer: Rectifier. | रेक्टिफायर प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है; इसमें सामान्यतः डायोड उपयोग होते हैं। सही उत्तर: Rectifier।"
+      "a": 1,
+      "e": "An inverter converts DC electrical power into AC power. A rectifier performs the opposite conversion, from AC to DC. / इन्वर्टर DC विद्युत शक्ति को AC में बदलता है। रेक्टिफायर इसका उलटा, AC से DC रूपांतरण करता है।"
     },
     {
       "q": "A resistor is used to: | रेसिस्टर का उपयोग किसलिए होता है?",
@@ -9004,15 +9004,15 @@
       "e": "An RCCB detects an imbalance between outgoing and returning current and trips to reduce electric-shock risk. / RCCB आने-जाने वाली धारा में अंतर पहचानकर ट्रिप होता है और बिजली के झटके का जोखिम घटाता है।"
     },
     {
-      "q": "Which component protects a circuit from excessive current? | कौन-सा घटक परिपथ को अत्यधिक धारा से बचाता है?",
+      "q": "Which instrument is used to detect and measure small electric currents? | छोटी विद्युत धाराओं का पता लगाने और उन्हें मापने के लिए किस यंत्र का उपयोग होता है?",
       "o": [
-        "Fuse",
-        "Lamp holder",
-        "Capacitor",
-        "Switchboard"
+        "Voltmeter / वोल्टमीटर",
+        "Galvanometer / गैल्वेनोमीटर",
+        "Wattmeter / वाटमीटर",
+        "Energy meter / ऊर्जा मीटर"
       ],
-      "a": 0,
-      "e": "A fuse melts and opens the circuit when excessive current flows. / अत्यधिक धारा पर फ्यूज पिघलकर परिपथ तोड़ देता है।"
+      "a": 1,
+      "e": "A galvanometer is a sensitive instrument used to detect and measure small electric currents. / गैल्वेनोमीटर एक संवेदनशील यंत्र है, जिसका उपयोग छोटी विद्युत धाराओं का पता लगाने और मापने में होता है।"
     },
     {
       "q": "Which tool accurately measures the diameter of a thin wire? | पतले तार का व्यास सटीक रूप से मापने का उपकरण कौन-सा है?",
@@ -10273,15 +10273,15 @@
       "e": "A cheque is a negotiable instrument under Indian law. / भारतीय कानून के अंतर्गत चेक परक्राम्य लिखत है।"
     },
     {
-      "q": "What is 12.5% of 640? | 640 का 12.5% कितना है?",
+      "q": "What does MICR stand for in cheque processing? | चेक प्रसंस्करण में MICR का पूरा नाम क्या है?",
       "o": [
-        "60",
-        "70",
-        "80",
-        "90"
+        "Magnetic Ink Character Recognition",
+        "Money Identification Code Record",
+        "Magnetic Indian Currency Register",
+        "Manual Instrument Cheque Reading"
       ],
-      "a": 2,
-      "e": "12.5% is one-eighth; 640 ÷ 8 = 80. / 12.5% एक-आठवाँ है; 640 ÷ 8 = 80।"
+      "a": 0,
+      "e": "MICR stands for Magnetic Ink Character Recognition, a technology used to read characters printed with magnetic ink on cheques. / MICR का पूरा नाम Magnetic Ink Character Recognition है; यह चेक पर चुंबकीय स्याही से छपे अक्षरों को पढ़ने की तकनीक है।"
     },
     {
       "q": "Choose the correctly spelled word. | सही वर्तनी चुनें।",
@@ -10317,15 +10317,15 @@
       "e": "The Insurance Regulatory and Development Authority of India (IRDAI) regulates and supervises insurers in India. / भारतीय बीमा विनियामक और विकास प्राधिकरण (IRDAI) भारत में बीमा कंपनियों का नियमन और पर्यवेक्षण करता है।"
     },
     {
-      "q": "Find the next number: 1, 4, 9, 16, 25, __ | अगली संख्या ज्ञात करें।",
+      "q": "Find the next term: 2, 5, 10, 17, 26, __ | अगला पद ज्ञात करें: 2, 5, 10, 17, 26, __",
       "o": [
-        "30",
-        "32",
+        "35",
         "36",
-        "49"
+        "37",
+        "38"
       ],
       "a": 2,
-      "e": "These are consecutive squares; the next is 6² = 36. / ये क्रमागत वर्ग हैं; अगला 6² = 36 है।"
+      "e": "The terms follow n²+1: 1²+1=2, 2²+1=5, 3²+1=10, 4²+1=17, 5²+1=26. The next term is 6²+1=37. / पद n²+1 के अनुसार हैं; अगला पद 6²+1=37 होगा।"
     },
     {
       "q": "A bank pays 4% simple interest on ₹5,000 for 2 years. How much interest is earned? | बैंक ₹5,000 पर 2 वर्ष के लिए 4% साधारण ब्याज देता है। ब्याज कितना होगा?",
@@ -10682,15 +10682,15 @@
       "e": "Add the ratio parts, find the value of one part, then multiply by the required number of parts. Correct answer: 56. | अनुपात के भाग जोड़ें, एक भाग का मान निकालें और आवश्यक भागों से गुणा करें। सही उत्तर: 56।"
     },
     {
-      "q": "Find the missing term: 6, 13, 27, 55, __ | रिक्त पद ज्ञात करें।",
+      "q": "What does CRAR stand for in banking? | बैंकिंग में CRAR का पूरा नाम क्या है?",
       "o": [
-        "101",
-        "109",
-        "111",
-        "115"
+        "Credit Risk Assessment Ratio",
+        "Capital to Risk-Weighted Assets Ratio",
+        "Cash Reserve Allocation Rate",
+        "Capital Return and Reserve"
       ],
-      "a": 2,
-      "e": "The pattern is ×2+1: 6→13, 13→27 and 27→55. Therefore the next term is 55×2+1=111. Correct answer: 111. | क्रम ×2+1 है: 6→13, 13→27 और 27→55। अगला पद 55×2+1=111 है। सही उत्तर: 111।"
+      "a": 1,
+      "e": "CRAR stands for Capital to Risk-Weighted Assets Ratio. It measures a bank's regulatory capital in relation to its risk-weighted assets. / CRAR का पूरा नाम Capital to Risk-Weighted Assets Ratio है। यह बैंक की नियामक पूँजी की तुलना जोखिम-भारित परिसंपत्तियों से करता है।"
     },
     {
       "q": "A shopkeeper marks an item 25% above cost and gives 10% discount. Profit is: | वस्तु पर लागत से 25% अधिक अंकित कर 10% छूट दी। लाभ प्रतिशत?",
