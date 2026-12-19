@@ -5736,15 +5736,15 @@
       "e": "Selling price = marked price − discount = ₹500 − 10% of ₹500 = ₹500 − ₹50 = ₹450. | विक्रय मूल्य = अंकित मूल्य − छूट = ₹500 − ₹500 का 10% = ₹500 − ₹50 = ₹450।"
     },
     {
-      "q": "A train covers 180 km in 3 hours. What is its average speed? | एक ट्रेन 3 घंटे में 180 किमी चलती है। उसकी औसत गति क्या है?",
+      "q": "A car travels 150 km at a constant speed of 50 km/h. How long does the journey take? | एक कार 50 किमी/घंटा की स्थिर गति से 150 किमी चलती है। यात्रा में कितना समय लगेगा?",
       "o": [
-        "45 km/h",
-        "50 km/h",
-        "60 km/h",
-        "75 km/h"
+        "2 hours / 2 घंटे",
+        "2.5 hours / 2.5 घंटे",
+        "3 hours / 3 घंटे",
+        "4 hours / 4 घंटे"
       ],
       "a": 2,
-      "e": "Average speed = total distance ÷ total time = 180 ÷ 3 = 60 km/h. / औसत गति = कुल दूरी ÷ कुल समय = 180 ÷ 3 = 60 किमी/घंटा।"
+      "e": "Time = distance ÷ speed = 150 ÷ 50 = 3 hours. / समय = दूरी ÷ गति = 150 ÷ 50 = 3 घंटे।"
     },
     {
       "q": "Find the simple interest on ₹1,000 at 5% per year for 2 years. | ₹1,000 पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?",
