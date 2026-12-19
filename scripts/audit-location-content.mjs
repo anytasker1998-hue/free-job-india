@@ -19,11 +19,11 @@ function walk(dir) {
 }
 
 function visibleMain(html) {
-  const main = html.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i);
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   let text = main ? main[1] : html;
   text = text
-    .replace(/<!--[\\s\\S]*?-->/g, ' ')
-    .replace(/<(script|style|nav|header|footer|svg|noscript)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(head|script|style|nav|header|footer|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -31,7 +31,7 @@ function visibleMain(html) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, '<')
     .replace(/&gt;/gi, '>');
-  return text.match(/[\\p{L}\\p{N}]+(?:[’'._-][\\p{L}\\p{N}]+)*/gu) || [];
+  return text.match(/[\p{L}\p{N}]+(?:[’'._-][\p{L}\p{N}]+)*/gu) || [];
 }
 
 walk(root);
@@ -48,10 +48,10 @@ const summary = [
   '',
   '| Measure | Pages |',
   '|---|---:|',
-  `| Total district pages scanned | ${pages.length} |`,
-  `| Under 180 visible words (review first) | ${low.length} |`,
-  `| 180–249 visible words (review) | ${medium.length} |`,
-  `| 250+ visible words | ${healthy.length} |`,
+  '| Total district pages scanned | ' + pages.length + ' |',
+  '| Under 180 visible words (review first) | ' + low.length + ' |',
+  '| 180–249 visible words (review) | ' + medium.length + ' |',
+  '| 250+ visible words | ' + healthy.length + ' |',
   '',
   '> This is a content-depth screening heuristic, not an AdSense approval test. Word count alone does not establish quality or originality.',
   '',
@@ -59,7 +59,7 @@ const summary = [
   '',
   '| Words | Page |',
   '|---:|---|',
-  ...pages.slice(0, 100).map(p => `| ${p.wordCount} | ${p.rel} |`)
-].join('\\n');
+  ...pages.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + p.rel + ' |')
+].join('\n');
 console.log(summary);
-if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\\n');
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
