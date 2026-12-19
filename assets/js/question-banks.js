@@ -445,7 +445,7 @@
       "e": "The Odisha Legislative Assembly is located in Bhubaneswar. / ओडिशा विधानसभा भुवनेश्वर में स्थित है।"
     },
     {
-      "q": "According to Odisha's Water Resources Department, flood impacts in which river system were reduced considerably after Hirakud Dam was commissioned in 1958? | ଓଡ଼ିଶାର ଜଳସମ୍ପଦ ବିଭାଗ ଅନୁସାରେ 1958 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ କେଉଁ ନଦୀ ପ୍ରଣାଳୀରେ ବନ୍ୟାର ପ୍ରଭାବ ଯଥେଷ୍ଟ କମିଥିଲା?",
+      "q": "According to Odisha's Water Resources Department, flood impacts in which river system were reduced considerably after Hirakud Dam was commissioned in 1957? | ଓଡ଼ିଶାର ଜଳସମ୍ପଦ ବିଭାଗ ଅନୁସାରେ 1957 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ କେଉଁ ନଦୀ ପ୍ରଣାଳୀରେ ବନ୍ୟାର ପ୍ରଭାବ ଯଥେଷ୍ଟ କମିଥିଲା?",
       "o": [
         "Mahanadi system / ମହାନଦୀ ପ୍ରଣାଳୀ",
         "Brahmani system / ବ୍ରାହ୍ମଣୀ ପ୍ରଣାଳୀ",
@@ -453,7 +453,7 @@
         "Subarnarekha system / ସୁବର୍ଣ୍ଣରେଖା ପ୍ରଣାଳୀ"
       ],
       "a": 0,
-      "e": "Odisha's Water Resources Department records that after Hirakud Dam was commissioned in 1958, flood miseries in the Mahanadi system's delta were reduced considerably. / ଓଡ଼ିଶା ଜଳସମ୍ପଦ ବିଭାଗର ତଥ୍ୟ ଅନୁସାରେ 1958 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ ମହାନଦୀ ପ୍ରଣାଳୀର ଡେଲ୍ଟା ଅଞ୍ଚଳରେ ବନ୍ୟା ଜନିତ ଦୁର୍ଭୋଗ ଯଥେଷ୍ଟ କମିଥିଲା।"
+      "e": "Odisha's Water Resources Department records Hirakud Dam as commissioned in 1957 and describes its flood-protection role for the Mahanadi delta. / ଓଡ଼ିଶା ଜଳସମ୍ପଦ ବିଭାଗ ହୀରାକୁଦ ବନ୍ଧର କାର୍ଯ୍ୟାରମ୍ଭ 1957 ରେ ହୋଇଥିବା ଏବଂ ମହାନଦୀ ଡେଲ୍ଟାକୁ ବନ୍ୟାରୁ ସୁରକ୍ଷା ଦେବାରେ ଏହାର ଭୂମିକା ଥିବା ଦର୍ଶାଇଛି।"
     },
     {
       "q": "Which river enters Odisha after flowing through West Bengal? | पश्चिम बंगाल से होकर बहने के बाद कौन-सी नदी ओडिशा में प्रवेश करती है?",
@@ -654,15 +654,15 @@
       "e": "GDP measures the market value of final goods and services produced within a country's borders during a period. / GDP किसी अवधि में देश की सीमाओं के भीतर उत्पादित अंतिम वस्तुओं और सेवाओं का बाजार मूल्य मापता है।"
     },
     {
-      "q": "Which organisation was founded in 1903 to organise the Odia-speaking areas movement? | ओड़िया-भाषी क्षेत्रों के आंदोलन को संगठित करने के लिए 1903 में किस संस्था की स्थापना हुई?",
+      "q": "Which organisation held its first inaugural meeting at Cuttack in December 1903 to promote the unification of Odia-speaking areas? | ଓଡ଼ିଆ-ଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ପାଇଁ ଡିସେମ୍ବର 1903 ରେ କଟକରେ ପ୍ରଥମ ଅଧିବେଶନ କେଉଁ ସଂଗଠନ କରିଥିଲା?",
       "o": [
-        "Utkal Sammilani / उत्कल सम्मिलनी",
-        "Brahmo Samaj / ब्रह्म समाज",
-        "Arya Samaj / आर्य समाज",
-        "Servants of India Society / सर्वेंट्स ऑफ इंडिया सोसाइटी"
+        "Utkal Sammilani / ଉତ୍କଳ ସମ୍ମିଳନୀ",
+        "Brahmo Samaj / ବ୍ରାହ୍ମ ସମାଜ",
+        "Arya Samaj / ଆର୍ଯ୍ୟ ସମାଜ",
+        "Servants of India Society / ସର୍ଭାଣ୍ଟସ୍ ଅଫ୍ ଇଣ୍ଡିଆ ସୋସାଇଟି"
       ],
       "a": 0,
-      "e": "Utkal Sammilani was founded in 1903 and played an important role in the movement for unification of Odia-speaking areas. / उत्कल सम्मिलनी की स्थापना 1903 में हुई और इसने ओड़िया-भाषी क्षेत्रों के एकीकरण आंदोलन में महत्वपूर्ण भूमिका निभाई।"
+      "e": "The first inaugural meeting of Utkal Sammilani was held at Cuttack on 30 December 1903 and advanced the unification of Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀର ପ୍ରଥମ ଅଧିବେଶନ 30 ଡିସେମ୍ବର 1903 ରେ କଟକରେ ହୋଇଥିଲା ଏବଂ ଏହା ଓଡ଼ିଆ-ଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣକୁ ଆଗେଇ ନେଇଥିଲା।"
     }
   ],
   "osscCglQuestions": [
@@ -1439,15 +1439,15 @@
       "e": "Perimeter = 2 × (length + width) = 2 × (8 + 5) = 26 cm. / परिमाप = 2 × (लंबाई + चौड़ाई) = 2 × (8 + 5) = 26 सेमी।"
     },
     {
-      "q": "Which article of the Constitution guarantees protection of life and personal liberty? | संविधान का कौन-सा अनुच्छेद जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है?",
+      "q": "Which Article of the Indian Constitution protects a person against being prosecuted and punished for the same offence more than once? | भारतीय संविधान का कौन-सा अनुच्छेद एक ही अपराध के लिए दोबारा अभियोजन और दंड से सुरक्षा देता है?",
       "o": [
-        "Article 14",
-        "Article 19",
-        "Article 21",
-        "Article 32"
+        "Article 19(1)(a) / अनुच्छेद 19(1)(क)",
+        "Article 20(2) / अनुच्छेद 20(2)",
+        "Article 21 / अनुच्छेद 21",
+        "Article 22 / अनुच्छेद 22"
       ],
-      "a": 2,
-      "e": "Article 21 protects life and personal liberty. / अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है।"
+      "a": 1,
+      "e": "Article 20(2) provides protection against double jeopardy: a person cannot be prosecuted and punished for the same offence more than once. / अनुच्छेद 20(2) दोहरे दंड से सुरक्षा देता है: किसी व्यक्ति पर एक ही अपराध के लिए एक से अधिक बार अभियोजन और दंड नहीं लगाया जा सकता।"
     },
     {
       "q": "IPC (the former criminal code, replaced by BNS in 2024) stands for: | IPC (पूर्व आपराधिक संहिता, जिसे 2024 में BNS ने प्रतिस्थापित किया) का पूरा नाम क्या है?",
@@ -1505,15 +1505,15 @@
       "e": "A cognizable offence can be reported at a police station, where the officer in charge records the information as an FIR under the applicable criminal procedure. | संज्ञेय अपराध की सूचना पुलिस थाने में दी जाती है, जहाँ प्रभारी अधिकारी लागू आपराधिक प्रक्रिया के अनुसार FIR दर्ज करता है।"
     },
     {
-      "q": "The right to life and personal liberty is guaranteed by Article: | जीवन और व्यक्तिगत स्वतंत्रता का अधिकार किस अनुच्छेद में है?",
+      "q": "Which Article of the Indian Constitution abolishes untouchability? | भारतीय संविधान का कौन-सा अनुच्छेद अस्पृश्यता का उन्मूलन करता है?",
       "o": [
-        "14",
-        "19",
-        "21",
-        "25"
+        "Article 14 / अनुच्छेद 14",
+        "Article 15 / अनुच्छेद 15",
+        "Article 17 / अनुच्छेद 17",
+        "Article 19 / अनुच्छेद 19"
       ],
       "a": 2,
-      "e": "Article 21 of the Indian Constitution protects the right to life and personal liberty, except according to a procedure established by law. | भारतीय संविधान का अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता के अधिकार की रक्षा करता है; इससे वंचित करना कानून द्वारा स्थापित प्रक्रिया के अनुसार ही हो सकता है।"
+      "e": "Article 17 abolishes untouchability and forbids its practice in any form. / अनुच्छेद 17 अस्पृश्यता का उन्मूलन करता है और किसी भी रूप में इसके आचरण को निषिद्ध करता है।"
     },
     {
       "q": "Which is the largest brackish water lagoon in India? | भारत की सबसे बड़ी खारे-मीठे पानी की लैगून कौन-सी है?",
@@ -3906,15 +3906,15 @@
       "e": "Utkal Sammilani was founded in 1903 and became an important organisation in the movement to unite Odia-speaking areas. / ଉତ୍କଳ ସମ୍ମିଳନୀ ୧୯୦୩ ମସିହାରେ ପ୍ରତିଷ୍ଠିତ ହୋଇଥିଲା ଏବଂ ଓଡ଼ିଆଭାଷୀ ଅଞ୍ଚଳଗୁଡ଼ିକର ଏକତ୍ରୀକରଣ ଆନ୍ଦୋଳନରେ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଥିଲା।"
     },
     {
-      "q": "Which constitutional body conducts elections to the Lok Sabha and State Legislative Assemblies? | लोकसभा और राज्य विधानसभाओं के चुनाव कौन-सा संवैधानिक निकाय कराता है?",
+      "q": "In which year was NEP 2020 approved by the Union Cabinet? | NEP 2020 को केंद्रीय मंत्रिमंडल ने किस वर्ष मंजूरी दी?",
       "o": [
-        "Election Commission of India / भारत निर्वाचन आयोग",
-        "Union Public Service Commission / संघ लोक सेवा आयोग",
-        "Finance Commission / वित्त आयोग",
-        "NITI Aayog / नीति आयोग"
+        "2018",
+        "2019",
+        "2020",
+        "2021"
       ],
-      "a": 0,
-      "e": "Article 324 assigns election superintendence, direction and control to the Election Commission of India. / अनुच्छेद 324 चुनावों का अधीक्षण, निर्देशन और नियंत्रण निर्वाचन आयोग को देता है।"
+      "a": 2,
+      "e": "The Union Cabinet approved the National Education Policy 2020 on 29 July 2020. / केंद्रीय मंत्रिमंडल ने 29 जुलाई 2020 को राष्ट्रीय शिक्षा नीति 2020 को 29 जुलाई 2020 को मंजूरी दी।"
     },
     {
       "q": "Which word is a synonym of ‘ଶୀଘ୍ର’? | ‘ଶୀଘ୍ର’ର ସମାର୍ଥକ ଶବ୍ଦ କେଉଁଟି?",
@@ -4766,15 +4766,15 @@
       "e": "Cost per pen = ₹180 ÷ 12 = ₹15. Profit per pen = ₹3. Profit percentage = (3 ÷ 15) × 100 = 20%. | प्रति पेन लागत = ₹180 ÷ 12 = ₹15। प्रति पेन लाभ = ₹3। लाभ प्रतिशत = (3 ÷ 15) × 100 = 20%।"
     },
     {
-      "q": "Which of the following is the SI unit of electric current? | विद्युत धारा की SI इकाई क्या है?",
+      "q": "What is the SI base unit of luminous intensity? | ज्योति तीव्रता की SI मूल इकाई क्या है?",
       "o": [
-        "Volt",
-        "Ohm",
-        "Ampere",
-        "Watt"
+        "Lux / लक्स",
+        "Candela / कैंडेला",
+        "Lumen / ल्यूमेन",
+        "Watt / वाट"
       ],
-      "a": 2,
-      "e": "Electric current is measured in ampere (A), the SI base unit of electric current. | विद्युत धारा को एम्पीयर (A) में मापा जाता है। एम्पीयर विद्युत धारा की SI मूल इकाई है।"
+      "a": 1,
+      "e": "The candela (cd) is the SI base unit of luminous intensity. Lux measures illuminance and lumen measures luminous flux. / कैंडेला (cd) ज्योति तीव्रता की SI मूल इकाई है। लक्स प्रदीप्ति और ल्यूमेन ज्योति फ्लक्स मापता है।"
     },
     {
       "q": "A number multiplied by 9 gives 72. What is the number? | एक संख्या को 9 से गुणा करने पर 72 मिलता है। संख्या क्या है?",
