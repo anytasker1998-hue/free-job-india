@@ -3027,15 +3027,15 @@
       "e": "‘Good’ is irregular: good, better, best. The comparative form is ‘better’. / ‘Good’ का अनियमित रूप good, better, best है; comparative रूप ‘better’ है।"
     },
     {
-      "q": "Choose the antonym of 'Ancient'. | 'Ancient' का विलोम चुनें।",
+      "q": "Choose the antonym of 'Victory'. | 'Victory' का विलोम चुनें।",
       "o": [
-        "Historic / ऐतिहासिक",
-        "Old / पुराना",
-        "Modern / आधुनिक",
-        "Antique / प्राचीन"
+        "Success / सफलता",
+        "Triumph / विजय",
+        "Defeat / हार",
+        "Achievement / उपलब्धि"
       ],
       "a": 2,
-      "e": "Ancient means very old or belonging to the distant past; modern means recent or contemporary. / Ancient का अर्थ बहुत पुराना है; Modern का अर्थ आधुनिक या वर्तमान समय का है।"
+      "e": "Victory means success in a contest or battle; defeat means losing, so it is the antonym. / Victory का अर्थ जीत है; Defeat का अर्थ हार है, इसलिए यह विलोम है।"
     },
     {
       "q": "Identify the adverb: ‘The child spoke softly.’ | वाक्य में क्रिया-विशेषण पहचानें: ‘The child spoke softly.’",
@@ -7889,15 +7889,15 @@
       "e": "Kidneys filter blood, remove wastes and excess water, and produce urine; they also help balance salts and fluids. Correct answer: Kidney / गुर्दा. | गुर्दे रक्त छानकर अपशिष्ट और अतिरिक्त पानी हटाते हैं तथा मूत्र बनाते हैं। वे लवण और द्रव संतुलन भी रखते हैं। सही उत्तर: Kidney / गुर्दा।"
     },
     {
-      "q": "What is the SI unit of electrical power? | विद्युत शक्ति की SI इकाई क्या है?",
+      "q": "In which unit is electrical energy commonly measured for household billing? | घरेलू बिजली बिल में विद्युत ऊर्जा सामान्यतः किस इकाई में मापी जाती है?",
       "o": [
-        "Joule / जूल",
         "Watt / वाट",
+        "Kilowatt-hour / किलोवाट-घंटा",
         "Ampere / एम्पियर",
         "Volt / वोल्ट"
       ],
       "a": 1,
-      "e": "Electrical power is measured in watts (W). One watt equals one joule per second. / विद्युत शक्ति वाट (W) में मापी जाती है। एक वाट प्रति सेकंड एक जूल के बराबर है।"
+      "e": "Electrical energy supplied to homes is commonly billed in kilowatt-hours (kWh), often called units. / घरों में दी गई विद्युत ऊर्जा का बिल सामान्यतः किलोवाट-घंटा (kWh), जिसे यूनिट भी कहते हैं, में बनता है।"
     },
     {
       "q": "What is the chemical symbol of iron? | लोहे का रासायनिक प्रतीक क्या है?",
@@ -8100,15 +8100,15 @@
       "e": "The SI unit of electrical resistance is the ohm, represented by the symbol Ω. | विद्युत प्रतिरोध की SI इकाई ओम है, जिसका संकेत Ω है।"
     },
     {
-      "q": "Which component stores electrical energy in an electric field? | कौन-सा घटक विद्युत क्षेत्र में विद्युत ऊर्जा संचित करता है?",
+      "q": "Which element is widely used as a semiconductor in electronic devices? | इलेक्ट्रॉनिक उपकरणों में अर्धचालक के रूप में किस तत्व का व्यापक उपयोग होता है?",
       "o": [
-        "Resistor / प्रतिरोधक",
-        "Capacitor / संधारित्र",
-        "Diode / डायोड",
-        "Switch / स्विच"
+        "Copper / ताँबा",
+        "Silicon / सिलिकॉन",
+        "Aluminium / एल्युमिनियम",
+        "Silver / चाँदी"
       ],
       "a": 1,
-      "e": "A capacitor stores energy in the electric field between its conducting plates. / संधारित्र अपनी चालक प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा संचित करता है।"
+      "e": "Silicon is widely used as a semiconductor material in electronic components and integrated circuits. / सिलिकॉन का उपयोग इलेक्ट्रॉनिक घटकों और इंटीग्रेटेड सर्किट में अर्धचालक पदार्थ के रूप में व्यापक रूप से होता है।"
     },
     {
       "q": "What is the value of 12 × 15? | 12 × 15 का मान?",
