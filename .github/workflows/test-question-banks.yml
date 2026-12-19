@@ -17,6 +17,9 @@ on:
       - "scripts/test-ct-question-balance.mjs"
       - ".github/workflows/test-question-banks.yml"
   workflow_dispatch:
+  schedule:
+    # Run structural, duplicate, CT-balance and mock-engine checks daily (08:00 IST).
+    - cron: "30 2 * * *"
 
 permissions:
   contents: read
