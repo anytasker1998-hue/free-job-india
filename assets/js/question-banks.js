@@ -7227,15 +7227,15 @@
       "e": "India's first passenger train ran between Bombay (now Mumbai) and Thane in 1853. / भारत की पहली यात्री ट्रेन 1853 में बॉम्बे (अब मुंबई) और ठाणे के बीच चली थी।"
     },
     {
-      "q": "Which signal colour means stop? | किस सिग्नल रंग का अर्थ रुकना है?",
+      "q": "Which city introduced India's first passenger metro railway service? | भारत की पहली यात्री मेट्रो रेल सेवा किस शहर में शुरू हुई?",
       "o": [
-        "Green",
-        "Yellow",
-        "Red",
-        "Blue"
+        "Delhi / दिल्ली",
+        "Kolkata / कोलकाता",
+        "Mumbai / मुंबई",
+        "Chennai / चेन्नई"
       ],
-      "a": 2,
-      "e": "Red is the stop indication in standard traffic and railway signalling; follow the actual signal and operating rules. Correct answer: Red. | मानक यातायात और रेलवे सिग्नल में लाल रंग रुकने का संकेत है। वास्तविक सिग्नल और संचालन नियमों का पालन करें। सही उत्तर: Red।"
+      "a": 1,
+      "e": "Kolkata introduced India's first metro railway service; its first commercial service began in 1984. / भारत की पहली मेट्रो रेल सेवा कोलकाता में शुरू हुई; इसकी पहली वाणिज्यिक सेवा 1984 में शुरू हुई।"
     },
     {
       "q": "What is the full form of PNR? | PNR का पूरा नाम क्या है?",
@@ -7436,15 +7436,15 @@
       "e": "Broad gauge (1,676 mm) is the dominant gauge on Indian Railways. / भारतीय रेल में 1,676 मिमी ब्रॉड गेज प्रमुख है।"
     },
     {
-      "q": "A train travels 180 km in 3 hours. Its average speed is: | ट्रेन 3 घंटे में 180 किमी चलती है। औसत गति?",
+      "q": "A 150 m train crosses a 250 m platform in 20 seconds. What is its speed? | 150 मीटर लंबी ट्रेन 250 मीटर के प्लेटफॉर्म को 20 सेकंड में पार करती है। गति क्या है?",
       "o": [
-        "50 km/h",
-        "55 km/h",
-        "60 km/h",
-        "65 km/h"
+        "54 km/h / 54 किमी/घंटा",
+        "60 km/h / 60 किमी/घंटा",
+        "72 km/h / 72 किमी/घंटा",
+        "90 km/h / 90 किमी/घंटा"
       ],
       "a": 2,
-      "e": "EN: Average speed = distance ÷ time = 180 km ÷ 3 hours = 60 km/h. | HI: औसत गति = दूरी ÷ समय = 180 किमी ÷ 3 घंटे = 60 किमी/घंटा।"
+      "e": "Total distance = train length + platform length = 150 + 250 = 400 m. Speed = 400 ÷ 20 = 20 m/s = 20 × 3.6 = 72 km/h. / कुल दूरी = 150 + 250 = 400 मीटर। गति = 400 ÷ 20 = 20 मीटर/सेकंड = 72 किमी/घंटा।"
     },
     {
       "q": "Who is overall responsible for safe train movement and signalling arrangements at a railway station? | रेलवे स्टेशन पर सुरक्षित ट्रेन संचालन और सिग्नल व्यवस्था की समग्र जिम्मेदारी किसकी होती है?",
@@ -7801,15 +7801,15 @@
       "e": "A seesaw is a first-class lever: the fulcrum is between the effort and the load. Correct answer: Lever. | सी-सॉ प्रथम श्रेणी का उत्तोलक है, जिसमें आधार बिंदु प्रयास और भार के बीच होता है। सही उत्तर: Lever।"
     },
     {
-      "q": "What is the SI unit of power? | शक्ति की SI इकाई क्या है?",
+      "q": "What is the SI unit of pressure? | दाब की SI इकाई क्या है?",
       "o": [
-        "Joule",
-        "Newton",
-        "Watt",
-        "Volt"
+        "Newton / न्यूटन",
+        "Pascal / पास्कल",
+        "Joule / जूल",
+        "Watt / वाट"
       ],
-      "a": 2,
-      "e": "The SI unit of power is watt (W); one watt equals one joule per second. Correct answer: Watt. | शक्ति की SI इकाई वाट (W) है; एक वाट = प्रति सेकंड एक जूल। सही उत्तर: Watt।"
+      "a": 1,
+      "e": "The SI unit of pressure is the pascal (Pa), equal to one newton per square metre (N/m²). / दाब की SI इकाई पास्कल (Pa) है, जो एक न्यूटन प्रति वर्ग मीटर (N/m²) के बराबर है।"
     },
     {
       "q": "Which metal is attracted by a magnet? | चुंबक किस धातु को आकर्षित करता है?",
@@ -8474,15 +8474,15 @@
       "e": "Magnetic flux density is measured in teslas (T). / चुंबकीय फ्लक्स घनत्व की SI इकाई टेस्ला (T) है।"
     },
     {
-      "q": "A 1 kW appliance runs for 2 hours. Energy consumed is: | 1 kW का उपकरण 2 घंटे चलता है। कितनी ऊर्जा खर्च होगी?",
+      "q": "Why are transformer cores made of thin insulated laminations? | ट्रांसफॉर्मर का कोर पतली इन्सुलेटेड परतों से क्यों बनाया जाता है?",
       "o": [
-        "1 kWh",
-        "2 kWh",
-        "3 kWh",
-        "4 kWh"
+        "To increase eddy-current loss / एडी करंट हानि बढ़ाने के लिए",
+        "To reduce eddy-current loss / एडी करंट हानि घटाने के लिए",
+        "To increase winding resistance / वाइंडिंग प्रतिरोध बढ़ाने के लिए",
+        "To convert AC into DC / AC को DC में बदलने के लिए"
       ],
       "a": 1,
-      "e": "Energy = power × time = 1 × 2 = 2 kWh. / ऊर्जा = शक्ति × समय = 2 kWh।"
+      "e": "Thin insulated laminations increase the resistance to circulating eddy currents and reduce eddy-current losses in the transformer core. / पतली इन्सुलेटेड परतें एडी करंट के प्रवाह का प्रतिरोध बढ़ाती हैं और ट्रांसफॉर्मर कोर में एडी करंट हानि घटाती हैं।"
     },
     {
       "q": "What does the abbreviation LED stand for? | LED का पूरा नाम क्या है?",
@@ -9081,15 +9081,15 @@
       "e": "Electrical resistance is measured in ohms (Ω). / विद्युत प्रतिरोध ओम (Ω) में मापा जाता है।"
     },
     {
-      "q": "What is the SI unit of electrical power? | विद्युत शक्ति की SI इकाई क्या है?",
+      "q": "What is the SI unit of capacitance? | विद्युत धारिता की SI इकाई क्या है?",
       "o": [
-        "Joule",
-        "Watt",
-        "Coulomb",
-        "Henry"
+        "Ohm / ओम",
+        "Farad / फैरड",
+        "Henry / हेनरी",
+        "Tesla / टेस्ला"
       ],
       "a": 1,
-      "e": "The SI unit of power is the watt (W); electrical power can be calculated as P = VI. / शक्ति की SI इकाई वाट (W) है; विद्युत शक्ति P = VI से निकाली जा सकती है।"
+      "e": "The SI unit of capacitance is the farad (F). One farad equals one coulomb per volt. / विद्युत धारिता की SI इकाई फैरड (F) है। एक फैरड = एक कूलॉम प्रति वोल्ट।"
     },
     {
       "q": "How many terminals does a typical bipolar junction transistor (BJT) have? | सामान्य बाइपोलर जंक्शन ट्रांजिस्टर (BJT) में कितने टर्मिनल होते हैं?",
@@ -9103,15 +9103,15 @@
       "e": "A BJT has three terminals: emitter, base and collector. / BJT में तीन टर्मिनल होते हैं: एमिटर, बेस और कलेक्टर।"
     },
     {
-      "q": "A standard semiconductor diode mainly allows current to flow: | सामान्य अर्धचालक डायोड मुख्यतः धारा को किस प्रकार बहने देता है?",
+      "q": "Why are transformer cores laminated? | ट्रांसफॉर्मर के कोर को परतदार क्यों बनाया जाता है?",
       "o": [
-        "Equally in both directions",
-        "In one direction when forward biased",
-        "Only when unpowered",
-        "Only through its casing"
+        "To reduce eddy-current losses / एडी करंट हानि घटाने के लिए",
+        "To increase copper loss / कॉपर हानि बढ़ाने के लिए",
+        "To increase frequency / आवृत्ति बढ़ाने के लिए",
+        "To store electrical charge / विद्युत आवेश संग्रहित करने के लिए"
       ],
-      "a": 1,
-      "e": "A diode conducts readily when forward biased and blocks most current when reverse biased, within its ratings. / डायोड forward bias में धारा प्रवाहित करता है और reverse bias में अधिकांश धारा रोकता है।"
+      "a": 0,
+      "e": "Laminating the core into thin insulated sheets reduces circulating eddy currents and the heat they produce. / कोर को पतली इन्सुलेटेड शीटों में बाँटने से एडी करंट और उनसे उत्पन्न ऊष्मा कम होती है।"
     },
     {
       "q": "What does a capacitor store? | कैपेसिटर क्या संग्रहित करता है?",
