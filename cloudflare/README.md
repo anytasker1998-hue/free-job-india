@@ -9,6 +9,7 @@ Worker name: `steep-brook-6285free-job-india-spam-protection`
 Required Cloudflare Worker secrets:
 - `FIREBASE_SERVICE_ACCOUNT_JSON`: Firebase Admin SDK service-account JSON for project `free-job-india-e8971`.
 - `TURNSTILE_SECRET`: the secret for the existing Cloudflare Turnstile widget.
+- `GITHUB_ACTIONS_TOKEN`: a GitHub fine-grained personal access token restricted to this repository with **Actions: Read and write** permission. It is used only by the authenticated admin trigger to dispatch the SEO workflow; never put it in the website or GitHub source.
 
 Keep both values only in Cloudflare Worker Secrets. Never commit them to GitHub or send them in chat. Do not create a Workers KV binding; hashed duplicate-fingerprint records are stored in the private Firebase `submissionRateLimits` path.
 
@@ -21,6 +22,11 @@ Public approved-job read:
 
 Job submission:
 `POST https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/submit-job`
+
+Authenticated admin SEO refresh trigger:
+`POST https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/trigger-seo`
+
+The trigger verifies the Firebase ID token with Firebase Authentication and checks the configured admin UID before calling GitHub Actions. It returns HTTP 202 only when GitHub accepts the workflow dispatch. If the GitHub token secret is missing or invalid, the already-published job remains live and the five-minute scheduled generator remains the fallback.
 
 The browser sends JSON fields:
 - Required: `title`, `org`, `location`, `qualification`, `lastDate` (YYYY-MM-DD), `details`, `formOpenedAt`, `turnstileToken`.
