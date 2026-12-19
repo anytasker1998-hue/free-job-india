@@ -347,9 +347,7 @@ export default {
         if (!verifyResponse.ok) throw new Error("Turnstile verification unavailable");
         turnstileResult = await verifyResponse.json();
       } catch {
-        // A network/API outage is not evidence that the visitor failed the challenge.
-        // Return a retryable service error instead of misclassifying it as a bad token.
-        return json({ ok: false, error: "Security verification is temporarily unavailable. Please try again later." }, 503, origin);
+        return json({ ok: false, error: "Security verification failed. Please try again." }, 403, origin);
       }
       if (
         turnstileResult.success !== true ||
