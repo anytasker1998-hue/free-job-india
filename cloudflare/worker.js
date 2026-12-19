@@ -219,7 +219,38 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 // Atomically reject an identical job payload submitted again within two minutes.
 // Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
 
+async function dispatchSeoWorkflow(env) {
+  if (!env.GITHUB_ACTIONS_TOKEN) throw new Error("GitHub Actions token secret is missing");
+  const response = await fetch(
+    "https://api.github.com/repos/anytasker1998-hue/free-job-india/actions/workflows/generate-job-pages.yml/dispatches",
+    {
+      method: "POST",
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + env.GITHUB_ACTIONS_TOKEN,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+        "User-Agent": "Free-Job-India-SEO-Trigger"
+      },
+      body: JSON.stringify({ ref: "main" })
+    }
+  );
+  if (response.status !== 204) {
+    throw new Error("GitHub workflow dispatch returned HTTP " + response.status);
+  }
+}
+
 export default {
+  // Reliable server-side fallback: no browser or Firebase admin session is needed.
+  // Cloudflare Cron triggers this every five minutes and GitHub rebuilds from approvedJobs.
+  async scheduled(controller, env) {
+    try {
+      await dispatchSeoWorkflow(env);
+      console.log("Scheduled SEO workflow dispatched successfully.");
+    } catch (error) {
+      console.error("Scheduled SEO workflow dispatch failed:", error?.message || "unknown error");
+    }
+  },
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") {
@@ -258,23 +289,7 @@ export default {
         if (!Array.isArray(identity.users) || identity.users[0]?.localId !== ADMIN_UID) {
           return json({ ok: false, error: "Admin permission required" }, 403, origin);
         }
-        const dispatchResponse = await fetch(
-          "https://api.github.com/repos/anytasker1998-hue/free-job-india/actions/workflows/generate-job-pages.yml/dispatches",
-          {
-            method: "POST",
-            headers: {
-              "Accept": "application/vnd.github+json",
-              "Authorization": "Bearer " + env.GITHUB_ACTIONS_TOKEN,
-              "X-GitHub-Api-Version": "2022-11-28",
-              "Content-Type": "application/json",
-              "User-Agent": "Free-Job-India-SEO-Trigger"
-            },
-            body: JSON.stringify({ ref: "main" })
-          }
-        );
-        if (dispatchResponse.status !== 204) {
-          return json({ ok: false, error: "GitHub workflow trigger failed", status: dispatchResponse.status }, 502, origin);
-        }
+        await dispatchSeoWorkflow(env);
         return json({ ok: true, message: "SEO generation triggered" }, 202, origin);
       } catch {
         return json({ ok: false, error: "SEO trigger could not be completed" }, 502, origin);
