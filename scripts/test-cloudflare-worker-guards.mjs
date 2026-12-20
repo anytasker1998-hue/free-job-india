@@ -76,6 +76,8 @@ assert.match(frontend, /function findDuplicateJob\([\s\S]*?approvedDuplicate=fin
   "Admin approval must check both existing approved jobs and other pending jobs");
 console.log("PASS: cross-IP global duplicate checks and Admin approval duplicate checks are present");
 
+assert.match(source, /async function releaseGlobalJobKey\([\s\S]*?reservationId[\s\S]*?body: "null"/,
+  "Temporary duplicate locks must be conditionally released after each submission attempt");
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
