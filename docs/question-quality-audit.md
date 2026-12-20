@@ -95,3 +95,20 @@ All 10 question stems, answer keys and explanations were reviewed. No factual or
 | `ctQuestions#40` | A child-centred curriculum gives priority to learners’ needs, interests, experiences and individual pace. | Verified | [NCERT — National Curriculum Framework for Foundational Stage, Principles of Pedagogy](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page83.html); [NCERT — Child-centred curriculum and evaluation](https://ncert.nic.in/pdf/CWSN-FAQs.pdf#page=166) |
 
 All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 41–50)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#41` | In the revised Bloom taxonomy, Create is the highest cognitive process level. | Verified | [University of Connecticut — Revised Bloom’s Taxonomy](https://ecampus.uconn.edu/2024/07/15/writing-learning-objectives/); [University of Florida — Bloom’s Taxonomy](https://www.ufcn.ufl.edu/resources/course-development/the-learning-process/designing-the-learning-experience/blooms-taxonomy/) |
+| `ctQuestions#42` | An assessment portfolio collects samples of a learner’s work over time to show progress. | Verified | [NCERT — Continuous and Comprehensive Evaluation Guidelines](https://ncert.nic.in/pdf/announcement/CCE-Guidelines.pdf#page=44) |
+| `ctQuestions#43` | Open-ended problem solving, examining evidence and questioning assumptions support critical thinking. | Verified | [CBSE — 21st Century Skills Handbook](https://cbseacademic.nic.in/lifeskills/PDF/21st_Century_Skill_Handbook.pdf#page=47); [NCERT — Critical Thinking](https://n20.ncert.org.in/pdf/publication/journalsandperiodicals/indianeducationalreview/India_%20Educational%20_Review_Jul%202010.pdf#page=137) |
+| `ctQuestions#44` | Constructivist learning involves actively connecting new ideas with existing knowledge through experience and activities. | Verified | [NCERT — National Curriculum Framework 2005, Teaching for Construction of Knowledge](https://epathshala.nic.in/National_Curriculum_Frameworks/NCF-2005/nf2005-english.pdf#page=36) |
+| `ctQuestions#45` | Clear language, active listening and feedback support effective classroom communication. | Verified | [Monash University — Enhance Communication](https://www.monash.edu/learning-teaching/teachhq/Teaching-practices/communicating-with-students/how-to/enhance-communication); [MIT Teaching + Learning Lab — Effective Communication in the Classroom](https://tll.mit.edu/teaching-resources/how-to-teach/presentation-tips/) |
+| `ctQuestions#46` | “An honest person” is correct because the h in “honest” is silent and the word begins with a vowel sound. | Verified | [Purdue OWL — Articles: A versus An](https://owl.purdue.edu/owl/general_writing/grammar/articles_a_versus_an.html) |
+| `ctQuestions#47` | The simple past tense of “teach” is “taught”. | Verified | [Cambridge Dictionary — Taught](https://dictionary.cambridge.org/dictionary/english/taught) |
+| `ctQuestions#48` | “Modern” contrasts with “ancient”; ancient refers to a distant past, while modern refers to present or recent times. | Verified | [Cambridge Dictionary — Ancient](https://dictionary.cambridge.org/dictionary/english/ancient); [Cambridge Dictionary — Modern](https://dictionary.cambridge.org/dictionary/english/modern) |
+| `ctQuestions#49` | “Clever” functions as an adjective describing the noun “child”. | Verified | [Cambridge Learner’s Dictionary — Clever](https://dictionary.cambridge.org/us/dictionary/learner-english/clever) |
+| `ctQuestions#50` | A direct written question normally ends with a question mark. | Verified | [Cambridge Grammar — Questions](https://dictionary.cambridge.org/grammar/british-grammar/questions) |
+
+All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
