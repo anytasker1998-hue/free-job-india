@@ -61,3 +61,20 @@ This batch reviews 10 question stems, answer keys and explanations. Item #3 was 
 | `ctQuestions#20` | The Equator divides Earth into the Northern and Southern Hemispheres. | Verified | [NASA — What Is Earth?](https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/) |
 
 This batch reviews 10 more question stems, answer keys and explanations. No answer-key errors were found in this batch; no live question-bank content was changed.
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 21–30)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#21` | Howard Gardner proposed the theory of multiple intelligences. | Verified | [Harvard Project Zero — Frames of Mind: The Theory of Multiple Intelligences](https://pz.harvard.edu/resources/frames-of-mind-the-theory-of-multiple-intelligences) |
+| `ctQuestions#22` | Formative assessment is ongoing during teaching and learning and provides feedback to improve learning. | Verified | [NCERT — National Curriculum Framework for School Education, Types of Assessment](https://ncf.ncert.gov.in/sites/default/files/documents/d2a024b7-505c-4a4a-a545-6ba4732edf20.pdf#page=119) |
+| `ctQuestions#23` | Cooperative learning involves learners helping one another and working in groups toward shared learning goals. | Verified | [NCERT — Cooperative Learning strategy](https://www.ncert.nic.in/pdf/publication/otherpublications/COVER.pdf#page=54) |
+| `ctQuestions#24` | A phoneme is the smallest contrastive/distinctive sound unit in a language; a morpheme is a smallest meaningful unit. | Verified | [SIL Glossary of Linguistic Terms — Phoneme](https://glossary.sil.org/term/phoneme); [INFLIBNET — Phoneme, Syllable and Word Accent](https://ebooks.inflibnet.ac.in/engp13/chapter/phoneme-syllable-and-word-accent/) |
+| `ctQuestions#25` | Odisha became a separate province on 1 April 1936. | Verified | [Odisha Legislative Assembly — Brief History](https://assembly.odisha.gov.in/Home.aspx); [Government of Odisha — About Odisha](https://odisha.gov.in/en/odisha-profile/about-odisha) |
+| `ctQuestions#26` | Chilika is a brackish-water lagoon, not simply a freshwater lake. | Verified | [Chilika Development Authority — Visit Chilika](https://www.chilika.com/page.php?pid=visit-chilika); [Ganjam District Administration — Chilika brackish-water lagoon](https://ganjam.odisha.gov.in/en/tourism/tourist-places/chilika-rambha-brackish-water-lagoon) |
+| `ctQuestions#27` | The Kalinga War is commonly dated to 261 BCE. | Verified | [Government of Odisha — 261 BC](https://odisha.gov.in/en/odisha-profile/ancient/261-bc) |
+| `ctQuestions#28` | For ratio 3:5 and sum 64, the smaller number is 24. | Verified by calculation | Total parts = 3 + 5 = 8; one part = 64 ÷ 8 = 8; smaller number = 3 × 8 = 24. |
+| `ctQuestions#29` | The sequence 2, 6, 12, 20, 30 follows n(n+1); the next term is 42. | Verified by calculation | Terms are 1×2, 2×3, 3×4, 4×5, 5×6; next is 6×7 = 42. |
+| `ctQuestions#30` | Simple interest on ₹2,000 at 5% per year for 2 years is ₹200. | Verified by calculation | SI = P×R×T÷100 = 2,000×5×2÷100 = ₹200. |
+
+All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
