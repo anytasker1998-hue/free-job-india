@@ -145,6 +145,74 @@ function validDate(value) {
 // Enforce a maximum of 200 accepted submissions per IP per India calendar day,
 // while also blocking an identical job from the same IP for two minutes.
 // Only one-way IP and job hashes are stored.
+function normalizeDuplicateText(value) {
+  return String(value || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function duplicateJobKeys(job) {
+  const details = [job.details, job.detailsHi].filter(Boolean).join(" ");
+  const ad = details.match(/(?:advertisement\s*(?:number|no\.?)?|advt\.?\s*no\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
+  const total = details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
+  let host = "";
+  let application = "";
+  try {
+    const parsed = new URL(String(job.applyUrl || job.apply || "").trim());
+    if (["http:", "https:"].includes(parsed.protocol) && !parsed.username && !parsed.password) {
+      host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      application = (parsed.origin + parsed.pathname.replace(/\/+$/, "")).toLowerCase();
+    }
+  } catch {}
+  const keys = [];
+  if (ad && total && host) keys.push("ad|" + ad + "|" + host + "|" + total);
+  const title = normalizeDuplicateText(job.title);
+  const org = normalizeDuplicateText(job.org);
+  const location = normalizeDuplicateText(job.location);
+  if (title && org && location) keys.push("basic|" + [title, org, location, application || "-"].join("|"));
+  return [...new Set(keys)];
+}
+async function reserveGlobalJobKey(accessToken, key) {
+  const hash = await sha256(key);
+  const endpoint = DB_URL + "/submissionRateLimits/jobKeys/" + hash + ".json";
+  const now = Date.now();
+  const lockMs = 2 * 60 * 1000;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const read = await fetch(endpoint, {
+      headers: { "Authorization": "Bearer " + accessToken, "X-Firebase-ETag": "true" }
+    });
+    if (!read.ok) throw new Error("Could not read global duplicate lock");
+    const etag = read.headers.get("ETag") || "null_etag";
+    const previous = await read.json();
+    if (previous && Number(previous.reservedAt) > now - lockMs && Number(previous.reservedAt) <= now) return false;
+    const write = await fetch(endpoint, {
+      method: "PUT",
+      headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json", "If-Match": etag },
+      body: JSON.stringify({ reservedAt: now })
+    });
+    if (write.status === 412) continue;
+    if (!write.ok) throw new Error("Could not reserve global duplicate lock");
+    return true;
+  }
+  throw new Error("Global duplicate check was busy; retry");
+}
+async function findExistingJobDuplicate(accessToken, candidate) {
+  const [approvedResponse, pendingResponse] = await Promise.all([
+    fetch(DB_URL + "/approvedJobs.json", { headers: { "Authorization": "Bearer " + accessToken } }),
+    fetch(DB_URL + "/pendingJobs.json", { headers: { "Authorization": "Bearer " + accessToken } })
+  ]);
+  if (!approvedResponse.ok || !pendingResponse.ok) throw new Error("Could not verify existing Pending and Approved jobs");
+  const approved = await approvedResponse.json() || {};
+  const pending = await pendingResponse.json() || {};
+  const candidateKeys = new Set(duplicateJobKeys(candidate));
+  for (const [status, records] of [["approved", approved], ["pending", pending]]) {
+    for (const [id, job] of Object.entries(records)) {
+      if (!job || typeof job !== "object") continue;
+      if (duplicateJobKeys(job).some(key => candidateKeys.has(key))) {
+        return { id, status, title: String(job.title || "Existing job").slice(0, 120) };
+      }
+    }
+  }
+  return null;
+}
+
 async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
   const key = await sha256(ip);
   const fingerprintHash = await sha256(fingerprint);
@@ -429,15 +497,29 @@ export default {
 
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       const accessToken = await googleAccessToken(env);
-      // Include normalized job fields so distinct vacancies from one employer
-      // remain eligible for submission without a numeric posting cap.
-      const duplicateFingerprint = [
-        title.toLowerCase().replace(/\s+/g, " "),
-        org.toLowerCase().replace(/\s+/g, " "),
-        location.toLowerCase().replace(/\s+/g, " "),
-        applyUrl.toLowerCase(),
-        details.toLowerCase().replace(/\s+/g, " ")
-      ].join("|");
+      const candidate = { title, org, location, details, apply: applyUrl, applyUrl };
+      // Reserve stable identity keys before checking Firebase, preventing concurrent
+      // submissions from different IPs from racing past the same database snapshot.
+      const identityKeys = duplicateJobKeys(candidate);
+      if (!identityKeys.length) {
+        return json({ ok: false, error: "Please provide enough job details to verify that this is a new vacancy." }, 400, origin);
+      }
+      for (const identityKey of identityKeys) {
+        const reserved = await reserveGlobalJobKey(accessToken, identityKey);
+        if (!reserved) {
+          return json({ ok: false, error: "यह भर्ती पहले से पोस्ट की जा चुकी है या अभी जाँच में है। कृपया Pending और Live Jobs जाँचें।" }, 409, origin);
+        }
+      }
+      const existingDuplicate = await findExistingJobDuplicate(accessToken, candidate);
+      if (existingDuplicate) {
+        return json({
+          ok: false,
+          error: "यह भर्ती पहले से " + (existingDuplicate.status === "approved" ? "Live" : "Pending") + " है: " + existingDuplicate.title,
+          duplicateId: existingDuplicate.id
+        }, 409, origin);
+      }
+      // Preserve the existing per-IP rapid-repeat and daily-abuse protection.
+      const duplicateFingerprint = identityKeys.join("||");
       const submissionGuard = await rejectRecentDuplicate(env, accessToken, ip, duplicateFingerprint);
       if (submissionGuard === true) {
         return json({ ok: false, error: "This same job was just submitted. Please wait two minutes before trying again." }, 409, origin);
