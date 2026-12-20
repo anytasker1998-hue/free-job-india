@@ -66,6 +66,18 @@ assert.ok(resourcePracticeStart.includes("mockState.value=targetSector==='odisha
 console.log("PASS: Resource guide Practice action preserves the selected exam, sector and Odisha state");
 
 const frontend = frontendHtml.replace('<script src="assets/js/main.js"></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
+assert.match(source, /async function reserveGlobalJobKey\([\s\S]*?If-Match/,
+  "Global job identity must use Firebase ETag reservation to prevent cross-IP concurrent duplicates");
+assert.match(source, /async function findExistingJobDuplicate\([\s\S]*?approvedJobs\.json[\s\S]*?pendingJobs\.json/,
+  "Public submissions must be checked against both approved and pending records");
+assert.match(source, /duplicateJobKeys\(candidate\)/,
+  "Worker must compare stable recruitment identity keys rather than only same-IP recent payloads");
+assert.match(frontend, /function findDuplicateJob\([\s\S]*?approvedDuplicate=findDuplicateJob[\s\S]*?pendingDuplicate=findDuplicateJob/,
+  "Admin approval must check both existing approved jobs and other pending jobs");
+console.log("PASS: cross-IP global duplicate checks and Admin approval duplicate checks are present");
+
+assert.match(source, /async function releaseGlobalJobKey\([\s\S]*?reservationId[\s\S]*?body: "null"/,
+  "Temporary duplicate locks must be conditionally released after each submission attempt");
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");

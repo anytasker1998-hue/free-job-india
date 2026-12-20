@@ -10,7 +10,32 @@ const end = source.indexOf("\nexport default", start);
 assert.ok(start >= 0 && end > start, "hash and duplicate-guard helpers must exist");
 const helpers = source.slice(start, end);
 const DB_URL = "https://unit-test.firebaseio.com";
-const { rejectRecentDuplicate } = new Function("DB_URL", helpers + "\nreturn { rejectRecentDuplicate };")(DB_URL);
+const { rejectRecentDuplicate, duplicateJobKeys } = new Function("DB_URL", helpers + "\nreturn { rejectRecentDuplicate, duplicateJobKeys };")(DB_URL);
+
+const noticeA = {
+  title: "Junior Engineer Recruitment",
+  org: "Example Board",
+  location: "India",
+  details: "Advertisement No. EXB/JE/2026. Total vacancies: 25.",
+  applyUrl: "https://example.gov.in/apply"
+};
+const noticeAUpdated = {
+  ...noticeA,
+  title: "Junior Engineer Recruitment (Last Date Extended)",
+  details: "Advertisement No. EXB/JE/2026. Total vacancies: 25. Last date extended."
+};
+const noticeB = {
+  ...noticeA,
+  details: "Advertisement No. EXB/JE/2027. Total vacancies: 25."
+};
+assert.deepEqual(duplicateJobKeys(noticeAUpdated), duplicateJobKeys(noticeA),
+  "A last-date/title update with the same advertisement number must retain the same identity");
+assert.notDeepEqual(duplicateJobKeys(noticeB), duplicateJobKeys(noticeA),
+  "A different advertisement number must not be blocked just because title, employer and location match");
+const noAdA = { title: "Office Assistant", org: "Example Board", location: "India", applyUrl: "https://example.gov.in/careers" };
+const noAdB = { ...noAdA, details: "Updated notice" };
+assert.deepEqual(duplicateJobKeys(noAdA), duplicateJobKeys(noAdB),
+  "Without an advertisement number, an exact title/employer/location/application destination match must be treated as duplicate");
 
 const db = new Map();
 let etagNumber = 0;
