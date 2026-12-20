@@ -165,3 +165,21 @@ All 10 question stems, answer keys, options and explanations were reviewed. The 
 | `ctQuestions#80` | The nephron is the kidney’s functional unit; it filters blood and contributes to urine formation. | Verified | [NCBI Bookshelf — Urinary System Terminology: Arterioles and Nephrons](https://www.ncbi.nlm.nih.gov/books/NBK607447/); [NCBI Bookshelf — Histology, Nephron](https://www.ncbi.nlm.nih.gov/books/NBK554411/) |
 
 All 10 question stems, options, answer-key indices and explanations were reviewed. All answer keys match the correct options. The explanations are factually correct; no corrections were required. No live question-bank content was changed. The mathematics and science topics are represented in the Section II subject areas of the SCERT Odisha D.El.Ed entrance syllabus ([SCERT Odisha information brochure](https://scert.samsodisha.gov.in/PDF/Information%20Brochure%20D.El.Ed.%202023-25.pdf)).
+
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 81–90)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#81` | Gravity is the force by which Earth attracts objects; near Earth's surface, the weight force acts vertically downward, toward Earth's centre. | Verified | [NCERT Class 9 Science — Gravitation](https://www.ncert.nic.in/textbook/pdf/iesc109.pdf) |
+| `ctQuestions#82` | Solar energy is renewable; coal, petroleum and natural gas are non-renewable fossil fuels. | Verified | [U.S. Energy Information Administration — Sources of Energy](https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php); [Indian Economic Service — Renewable Energy](https://ies.gov.in/arthapedia/concept/renewable-energy) |
+| `ctQuestions#83` | White blood cells (leukocytes) are immune-system cells that help defend the body against infections. | Verified | [U.S. National Library of Medicine — Histology, White Blood Cell](https://www.ncbi.nlm.nih.gov/sites/books/NBK563148/); [MedlinePlus — White Blood Count](https://medlineplus.gov/lab-tests/white-blood-count-wbc/) |
+| `ctQuestions#84` | Similipal National Park is located in Mayurbhanj district, Odisha. | Verified | [Odisha Tourism — Iconic Destinations, Similipal National Park](https://odishatourism.gov.in/en/iconic-odisha) |
+| `ctQuestions#85` | Lingaraj Temple is in Bhubaneswar. | Verified | [NCERT — India: Unity in Cultural Diversity, Odisha section](https://www.ncert.nic.in/pdf/publication/otherpublications/Unity_cultural.pdf); [Odisha Tourism — Iconic Destinations](https://odishatourism.gov.in/en/iconic-odisha) |
+| `ctQuestions#86` | Deomali is Odisha's highest peak, in Koraput district. | Verified | [Incredible India — Odisha geography](https://www.incredibleindia.gov.in/en/odisha/bhubaneswar/odisha-the-land-of-god-do); [Odisha Tourism — Iconic Destinations](https://odishatourism.gov.in/en/iconic-odisha) |
+| `ctQuestions#87` | Ashoka (`Saraca asoca`) is Odisha's state flower. | Verified | [Wildlife Odisha 2025 — State Icons of Odisha](https://s3.ap-south-1.amazonaws.com/wildlife.odisha.gov.in/uploads/901bab61-9987-4131-b23e-2fdf2ee5c6db.pdf) |
+| `ctQuestions#88` | Sambar (`Rusa unicolor`) is Odisha's state animal. | Verified | [Wildlife Odisha 2025 — State Icons of Odisha](https://s3.ap-south-1.amazonaws.com/wildlife.odisha.gov.in/uploads/901bab61-9987-4131-b23e-2fdf2ee5c6db.pdf) |
+| `ctQuestions#89` | Indian roller (`Coracias benghalensis`), also called Neelkanth, is Odisha's state bird. | Verified | [Wildlife Odisha 2025 — State Icons of Odisha](https://s3.ap-south-1.amazonaws.com/wildlife.odisha.gov.in/uploads/901bab61-9987-4131-b23e-2fdf2ee5c6db.pdf); [NCERT — India: Unity in Cultural Diversity, Odisha fact sheet](https://www.ncert.nic.in/pdf/publication/otherpublications/Unity_cultural.pdf) |
+| `ctQuestions#90` | Udayagiri and Khandagiri caves are near Bhubaneswar. | Verified | [NCERT — India: Unity in Cultural Diversity, Odisha section](https://www.ncert.nic.in/pdf/publication/otherpublications/Unity_cultural.pdf); [Government of Odisha — Tourist Points](https://www.odisha.gov.in/en/explore-odisha/tourist-points) |
+
+All 10 question stems, options, answer-key indices and explanations were reviewed. All answer-key indices match the correct options; the explanations are factually sound. No question-bank content was changed.
