@@ -129,3 +129,21 @@ All 10 question stems, answer keys and explanations were reviewed. No factual or
 | `ctQuestions#60` | The Odia word `ଜଳ` means water. | Verified | [Commission for Scientific and Technical Terminology — Common Medical Terms, English–Odiya–Hindi glossary](https://www.cstt.education.gov.in/sites/default/files/common-medical-terms-phrases-english-odiya-hindi.pdf#page=167); [TransLiteral Odia dictionary — ଜଳ](https://www.transliteral.org/dictionary/%E0%AC%9C%E0%AC%B3/word) |
 
 All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
+
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 61–70)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#61` | Odisha’s Rath Yatra is the famous chariot festival associated with Lord Jagannath and the procession of the deities. | Verified | [Odisha Tourism — Puri destination and Ratha Jatra](https://odishatourism.gov.in/en/destinations/puri); [Incredible India — Rath Yatra, by Odisha Tourism](https://www.incredibleindia.gov.in/en/festivals-and-events/odisha/rath-yatra) |
+| `ctQuestions#62` | Three-fourths of 200 is 150: `(3 ÷ 4) × 200 = 150`. | Verified by calculation | Direct arithmetic check |
+| `ctQuestions#63` | If 15% of a number is 45, the number is 300: `45 ÷ 0.15 = 300`. | Verified by calculation | Direct arithmetic check |
+| `ctQuestions#64` | A square with side 9 cm has perimeter 36 cm: `4 × 9 = 36`. | Verified by calculation | Direct arithmetic check |
+| `ctQuestions#65` | A rectangle of length 12 cm and breadth 5 cm has area 60 cm²: `12 × 5 = 60`. | Verified by calculation | Direct arithmetic check |
+| `ctQuestions#66` | The arithmetic mean of 6, 8, 10 and 12 is 9: `(6 + 8 + 10 + 12) ÷ 4 = 9`. | Verified by calculation | Direct arithmetic check |
+| `ctQuestions#67` | The time from 9:35 a.m. to 12:10 p.m. is 2 hours 35 minutes. | Verified by calculation | Direct time-interval check |
+| `ctQuestions#68` | The highest common factor of 18 and 24 is 6. | Verified by calculation | Common factors: 1, 2, 3 and 6 |
+| `ctQuestions#69` | The least common multiple of 6 and 8 is 24. | Verified by calculation | Multiples: 6, 12, 18, 24; 8, 16, 24 |
+| `ctQuestions#70` | Buying at ₹400 and selling at ₹460 gives ₹60 profit, equal to 15% of the cost price. | Verified by calculation | `(60 ÷ 400) × 100 = 15%` |
+
+All 10 question stems, answer keys, options and explanations were reviewed. The answer-key indices match the stated correct options. No factual or calculation correction was required; no question-bank content was changed.
