@@ -1480,11 +1480,9 @@ function duplicateJobKeys(j){
  const total=details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
  let host='',application='';
  try{const u=new URL(String(j.applyUrl||j.apply||'').trim());if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password){host=u.hostname.toLowerCase().replace(/^www\./,'');application=(u.origin+u.pathname.replace(/\/+$/,'')).toLowerCase();}}catch(_){}
- const keys=[];
- if(ad&&total&&host)keys.push('ad|'+ad+'|'+host+'|'+total);
+ if(ad&&total&&host)return ['ad|'+ad+'|'+host+'|'+total];
  const title=norm(j.title),org=norm(j.org),location=norm(j.location);
- if(title&&org&&location)keys.push('basic|'+[title,org,location,application||'-'].join('|'));
- return [...new Set(keys)];
+ return title&&org&&location?['basic|'+[title,org,location,application||'-'].join('|')]:[];
 }
 function findDuplicateJob(candidate,records,excludeId){
  const keys=new Set(duplicateJobKeys(candidate));
