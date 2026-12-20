@@ -154,7 +154,7 @@ All 10 question stems, answer keys, options and explanations were reviewed. The 
 | Question | Fact checked | Result | Primary reference / method |
 |---|---|---|---|
 | `ctQuestions#71` | `0.625 = 625/1000 = 5/8` in simplest form. | Verified by calculation | Divide numerator and denominator by 125. |
-| `ctQuestions#72` | (2^3 \times 2^2 = 2^{3+2} = 2^5 = 32). | Verified by calculation | Product law of exponents for equal bases. |
+| `ctQuestions#72` | `2^3 × 2^2 = 2^5 = 32`. | Verified by calculation | Product law of exponents for equal bases. |
 | `ctQuestions#73` | An angle measuring exactly 90° is a right angle (समकोण). | Verified | Standard geometry definition. |
 | `ctQuestions#74` | Solving `x + 7 = 19` gives `x = 12`. | Verified by calculation | Subtract 7 from both sides. |
 | `ctQuestions#75` | Pure water boils at 100°C at standard atmospheric pressure (1 atm). | Verified; the pressure condition is essential because boiling point varies with pressure. | [NCERT Physics — boiling point of water at 1 atm](https://www.ncert.nic.in/textbook/pdf/khph203.pdf); [NCERT Laboratory Manual — distilled water boiling point at 1.013 × 10⁵ Pa](https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm114.pdf) |
