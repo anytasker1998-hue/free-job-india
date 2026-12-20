@@ -303,3 +303,42 @@ All 10 question stems, options, answer-key indices and explanations were reviewe
 - Odia punctuation: [Microsoft Odia Style Guide — Odia full-stop mark (।)](https://download.microsoft.com/download/a/e/f/aef09212-6102-484c-8f7d-39fffcaacc97/ori-ind-styleguide.pdf).
 
 Arithmetic and reasoning items were verified by direct calculation; English grammar and vocabulary and Odia grammar/vocabulary items were checked against their sentence context and standard usage. This is an answer-key and explanation audit only; it is not a full syllabus-coverage or duplicate-question audit.
+
+
+## Final CT/D.El.Ed bank review batch — 20 December 2026 (questions 191–217; 27 questions)
+
+**Scope and method:** Reviewed all stems, options, stored answer-key indices and explanations for the final 27 records in the current `ctQuestions` array. Recalculated set union/intersection, square root, compound interest, triangle angle sum and circle circumference; checked Odia vocabulary/grammar, history, civics, geography, science and pedagogy facts.
+
+| Question | Correct option | Audit result |
+|---:|---|---|
+| 191 | ତୁରନ୍ତ | Answer key matches the correct option; explanation checked. |
+| 192 | Prefix / ଉପସର୍ଗ | Answer key matches the correct option; explanation checked. |
+| 193 | 4 | Answer key matches the correct option; explanation checked. |
+| 194 | 13 | Answer key matches the correct option; explanation checked. |
+| 195 | ₹1,210 | Answer key matches the correct option; explanation checked. |
+| 196 | {3} | Answer key matches the correct option; explanation checked. |
+| 197 | 180° | Answer key matches the correct option; explanation checked. |
+| 198 | 44 cm | Answer key matches the correct option; explanation checked. |
+| 199 | Bronze Age / କଂସା ଯୁଗ | Answer key matches the correct option; explanation checked. |
+| 200 | Vedas / ବେଦ | Answer key matches the correct option; explanation checked. |
+| 201 | Civil Disobedience Movement / सविनय अवज्ञा आंदोलन | Answer key matches the correct option; explanation checked. |
+| 202 | Gram Panchayat / ଗ୍ରାମ ପଞ୍ଚାୟତ | Answer key matches the correct option; explanation checked. |
+| 203 | Crust / ଭୂପୃଷ୍ଠ | Answer key matches the correct option; explanation checked. |
+| 204 | Prime Meridian / ମୂଳ ମଧ୍ୟାହ୍ନ ରେଖା | Answer key matches the correct option; explanation checked. |
+| 205 | Nitrogen / ଯବକ୍ଷାରଜାନ | Answer key matches the correct option; explanation checked. |
+| 206 | Contour ploughing / ସମୋଚ୍ଚ ରେଖା ଅନୁସାରେ ଚାଷ | Answer key matches the correct option; explanation checked. |
+| 207 | Vaporisation / ବାଷ୍ପୀଭବନ | Answer key matches the correct option; explanation checked. |
+| 208 | Rusting of iron / ଲୁହାରେ କଳଙ୍କି | Answer key matches the correct option; explanation checked. |
+| 209 | Nucleus / କୋଷକେନ୍ଦ୍ର | Answer key matches the correct option; explanation checked. |
+| 210 | Lactobacillus bacteria / ଲାକ୍ଟୋବାସିଲସ୍ | Answer key matches the correct option; explanation checked. |
+| 211 | Use a diagnostic task / ନିଦାନାତ୍ମକ କାର୍ଯ୍ୟ | Answer key matches the correct option; explanation checked. |
+| 212 | A short classroom quiz during a unit / इकाई के दौरान छोटी कक्षा-क्विज | Answer key matches the correct option; explanation checked. |
+| 213 | Educate diverse learners together with support / सहायता के साथ विविध शिक्षार्थियों को साथ पढ़ाना | Answer key matches the correct option; explanation checked. |
+| 214 | Ear / कान | Answer key matches the correct option; explanation checked. |
+| 215 | Construct understanding through experience / अनुभव से समझ का निर्माण करते हैं | Answer key matches the correct option; explanation checked. |
+| 216 | Observable learner outcome / शिक्षार्थी का प्रेक्षणीय परिणाम | Answer key matches the correct option; explanation checked. |
+| 217 | To improve a specific classroom practice through systematic inquiry / व्यवस्थित जाँच द्वारा कक्षा की किसी विशेष शिक्षण-प्रक्रिया में सुधार करना | Answer key matches the correct option; explanation checked. |
+
+**Outcome:** 27/27 answer-key indices match the correct answers. All 27 explanations are consistent with the keyed answers. No correction was required. No question-bank source code or live website content was changed.
+
+**References used for fact checks:** [NCERT Mathematics and Science textbooks](https://ncert.nic.in/textbook.php); [NCERT History textbooks](https://ncert.nic.in/textbook.php); [Ministry of Panchayati Raj — Panchayati Raj Institutions](https://panchayat.gov.in/); [CAST — Universal Design for Learning](https://www.cast.org/what-we-do/universal-design-for-learning/). Mathematical answers were independently recalculated. Odia word meanings and grammar were checked in sentence context and standard usage.
