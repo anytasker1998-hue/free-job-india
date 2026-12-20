@@ -161,13 +161,13 @@ function duplicateJobKeys(job) {
       application = (parsed.origin + parsed.pathname.replace(/\/+$/, "")).toLowerCase();
     }
   } catch {}
-  const keys = [];
-  if (ad && total && host) keys.push("ad|" + ad + "|" + host + "|" + total);
+  if (ad && total && host) return ["ad|" + ad + "|" + host + "|" + total];
   const title = normalizeDuplicateText(job.title);
   const org = normalizeDuplicateText(job.org);
   const location = normalizeDuplicateText(job.location);
-  if (title && org && location) keys.push("basic|" + [title, org, location, application || "-"].join("|"));
-  return [...new Set(keys)];
+  return title && org && location
+    ? ["basic|" + [title, org, location, application || "-"].join("|")]
+    : [];
 }
 async function reserveGlobalJobKey(accessToken, key) {
   const hash = await sha256(key);
