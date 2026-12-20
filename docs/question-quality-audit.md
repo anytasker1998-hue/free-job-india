@@ -183,3 +183,123 @@ All 10 question stems, options, answer-key indices and explanations were reviewe
 | `ctQuestions#90` | Udayagiri and Khandagiri caves are near Bhubaneswar. | Verified | [NCERT — India: Unity in Cultural Diversity, Odisha section](https://www.ncert.nic.in/pdf/publication/otherpublications/Unity_cultural.pdf); [Government of Odisha — Tourist Points](https://www.odisha.gov.in/en/explore-odisha/tourist-points) |
 
 All 10 question stems, options, answer-key indices and explanations were reviewed. All answer-key indices match the correct options; the explanations are factually sound. No question-bank content was changed.
+
+
+## Consolidated review batch — 20 December 2026 (CT/D.El.Ed questions 91–190; 100 questions)
+
+**Scope and method:** Reviewed each of the 100 question stems, all four options, the stored answer-key index, and the bilingual explanation. Independently recalculated arithmetic, percentage, ratio, speed, geometry, HCF/LCM and number-series items; checked the factual, science, civics, pedagogy, English and Odia language items against standard references and official sources where available. Verified that every stored answer index points to the correct option.
+
+| Question | Correct option | Audit result |
+|---:|---|---|
+| 91 | Cuttack / कटक | Answer key matches the correct option; explanation checked. |
+| 92 | Mahanadi / महानदी | Answer key matches the correct option; explanation checked. |
+| 93 | Narasimhadeva I / नरसिंहदेव प्रथम | Answer key matches the correct option; explanation checked. |
+| 94 | British rule / ब्रिटिश शासन | Answer key matches the correct option; explanation checked. |
+| 95 | Madhusudan Das / मधुसूदन दास | Answer key matches the correct option; explanation checked. |
+| 96 | Iron ore / लौह अयस्क | Answer key matches the correct option; explanation checked. |
+| 97 | Rourkela / राउरकेला | Answer key matches the correct option; explanation checked. |
+| 98 | Bhubaneswar / भुवनेश्वर | Answer key matches the correct option; explanation checked. |
+| 99 | 1 April / 1 अप्रैल | Answer key matches the correct option; explanation checked. |
+| 100 | Ganjam / गंजाम | Answer key matches the correct option; explanation checked. |
+| 101 | Ghumura / घुमुरा | Answer key matches the correct option; explanation checked. |
+| 102 | Puri / पुरी | Answer key matches the correct option; explanation checked. |
+| 103 | 7–11 years / 7–11 वर्ष | Answer key matches the correct option; explanation checked. |
+| 104 | Unwritten values and behaviours learned through school culture / विद्यालयी संस्कृति से सीखे जाने वाले अलिखित मूल्य और व्यवहार | Answer key matches the correct option; explanation checked. |
+| 105 | A teacher’s systematic inquiry to improve practice / शिक्षण सुधारने के लिए शिक्षक की व्यवस्थित जाँच | Answer key matches the correct option; explanation checked. |
+| 106 | Provide flexible ways to access, engage with and show learning / सीखने, भाग लेने और ज्ञान दिखाने के लचीले तरीके देना | Answer key matches the correct option; explanation checked. |
+| 107 | Studying to earn a prize / पुरस्कार पाने के लिए पढ़ना | Answer key matches the correct option; explanation checked. |
+| 108 | Inquiry-based learning / अन्वेषण आधारित अधिगम | Answer key matches the correct option; explanation checked. |
+| 109 | Sensorimotor / संवेदी-गामक | Answer key matches the correct option; explanation checked. |
+| 110 | Learners giving feedback on one another’s work / विद्यार्थियों द्वारा एक-दूसरे के कार्य पर प्रतिक्रिया देना | Answer key matches the correct option; explanation checked. |
+| 111 | Thinking about and monitoring one’s own thinking / अपनी सोच के बारे में सोचना और उसकी निगरानी करना | Answer key matches the correct option; explanation checked. |
+| 112 | Use varied tasks and flexible support / विविध गतिविधियाँ और लचीला सहयोग देना | Answer key matches the correct option; explanation checked. |
+| 113 | Students learning with and from one another / विद्यार्थियों का एक-दूसरे के साथ और एक-दूसरे से सीखना | Answer key matches the correct option; explanation checked. |
+| 114 | Better | Answer key matches the correct option; explanation checked. |
+| 115 | Defeat / हार | Answer key matches the correct option; explanation checked. |
+| 116 | softly / धीरे से | Answer key matches the correct option; explanation checked. |
+| 117 | He said that he was tired. | Answer key matches the correct option; explanation checked. |
+| 118 | at | Answer key matches the correct option; explanation checked. |
+| 119 | Concise / संक्षिप्त | Answer key matches the correct option; explanation checked. |
+| 120 | 48 | Answer key matches the correct option; explanation checked. |
+| 121 | EPH | Answer key matches the correct option; explanation checked. |
+| 122 | C | Answer key matches the correct option; explanation checked. |
+| 123 | 48 | Answer key matches the correct option; explanation checked. |
+| 124 | Saturday / शनिवार | Answer key matches the correct option; explanation checked. |
+| 125 | Eat / खाना | Answer key matches the correct option; explanation checked. |
+| 126 | 54 | Answer key matches the correct option; explanation checked. |
+| 127 | 25 | Answer key matches the correct option; explanation checked. |
+| 128 | 9 | Answer key matches the correct option; explanation checked. |
+| 129 | 144 cm² | Answer key matches the correct option; explanation checked. |
+| 130 | 36 | Answer key matches the correct option; explanation checked. |
+| 131 | 50 km/h | Answer key matches the correct option; explanation checked. |
+| 132 | Water / जल | Answer key matches the correct option; explanation checked. |
+| 133 | Cell / कोशिका | Answer key matches the correct option; explanation checked. |
+| 134 | Vitamin B1 (Thiamine) / विटामिन B1 (थायमिन) | Answer key matches the correct option; explanation checked. |
+| 135 | Condensation / संघनन | Answer key matches the correct option; explanation checked. |
+| 136 | Heart / हृदय | Answer key matches the correct option; explanation checked. |
+| 137 | Stratosphere / समतापमंडल | Answer key matches the correct option; explanation checked. |
+| 138 | 26 January 1950 | Answer key matches the correct option; explanation checked. |
+| 139 | Dr Rajendra Prasad | Answer key matches the correct option; explanation checked. |
+| 140 | 34 cm / 34 सेमी | Answer key matches the correct option; explanation checked. |
+| 141 | Quit India Movement / भारत छोड़ो आंदोलन | Answer key matches the correct option; explanation checked. |
+| 142 | Election Commission of India / भारत निर्वाचन आयोग | Answer key matches the correct option; explanation checked. |
+| 143 | Chilika Lake / चिलिका झील | Answer key matches the correct option; explanation checked. |
+| 144 | ଛୋଟ | Answer key matches the correct option; explanation checked. |
+| 145 | ପାଣି | Answer key matches the correct option; explanation checked. |
+| 146 | ବିଶେଷଣ | Answer key matches the correct option; explanation checked. |
+| 147 | କୁ | Answer key matches the correct option; explanation checked. |
+| 148 | ଦିବସ | Answer key matches the correct option; explanation checked. |
+| 149 | ଖେଳୁଛନ୍ତି | Answer key matches the correct option; explanation checked. |
+| 150 | ପ୍ରଥମ ପୁରୁଷ | Answer key matches the correct option; explanation checked. |
+| 151 | ଦ୍ୱିତୀୟ ପୁରୁଷ | Answer key matches the correct option; explanation checked. |
+| 152 | ସର୍ବନାମ | Answer key matches the correct option; explanation checked. |
+| 153 | ପଢ଼ୁଛି | Answer key matches the correct option; explanation checked. |
+| 154 | ଲାଲ | Answer key matches the correct option; explanation checked. |
+| 155 | ସୀତା | Answer key matches the correct option; explanation checked. |
+| 156 | ଛାତ୍ରମାନେ | Answer key matches the correct option; explanation checked. |
+| 157 | ଘର | Answer key matches the correct option; explanation checked. |
+| 158 | ମିଥ୍ୟା | Answer key matches the correct option; explanation checked. |
+| 159 | ଧୀର | Answer key matches the correct option; explanation checked. |
+| 160 | ଓ | Answer key matches the correct option; explanation checked. |
+| 161 | କିନ୍ତୁ | Answer key matches the correct option; explanation checked. |
+| 162 | ସ୍ଥାନ | Answer key matches the correct option; explanation checked. |
+| 163 | ଉତ୍ସ ବା ଆରମ୍ଭ ସ୍ଥାନ | Answer key matches the correct option; explanation checked. |
+| 164 | ଉଦ୍ଦେଶ୍ୟ ବା ପ୍ରାପ୍ତକର୍ତ୍ତା | Answer key matches the correct option; explanation checked. |
+| 165 | ବର୍ତ୍ତମାନ କାଳ | Answer key matches the correct option; explanation checked. |
+| 166 | ଅତୀତ କାଳ | Answer key matches the correct option; explanation checked. |
+| 167 | ଭବିଷ୍ୟତ କାଳ | Answer key matches the correct option; explanation checked. |
+| 168 | । | Answer key matches the correct option; explanation checked. |
+| 169 | ପ୍ରଶ୍ନବାଚକ ସର୍ବନାମ | Answer key matches the correct option; explanation checked. |
+| 170 | ପ୍ରଥମ ପୁରୁଷ, ବହୁବଚନ | Answer key matches the correct option; explanation checked. |
+| 171 | Unwilling / अनिच्छुक | Answer key matches the correct option; explanation checked. |
+| 172 | She has lived here for five years. / वह पाँच वर्षों से यहाँ रह रही है। | Answer key matches the correct option; explanation checked. |
+| 173 | The project was completed by the students. | Answer key matches the correct option; explanation checked. |
+| 174 | Think about and monitor their own thinking / अपनी सोच पर विचार करना और उसकी निगरानी करना | Answer key matches the correct option; explanation checked. |
+| 175 | Quantity remains the same despite a change in appearance / रूप बदलने पर भी मात्रा समान रहना | Answer key matches the correct option; explanation checked. |
+| 176 | Evaluate learning at the end of a unit or teaching period / इकाई या शिक्षण अवधि के अंत में अधिगम का मूल्यांकन | Answer key matches the correct option; explanation checked. |
+| 177 | 2 | Answer key matches the correct option; explanation checked. |
+| 178 | All roses are flowers. | Answer key matches the correct option; explanation checked. |
+| 179 | କୁରୂପ / कुरूप | Answer key matches the correct option; explanation checked. |
+| 180 | ବିଶେଷ୍ୟ / संज्ञा | Answer key matches the correct option; explanation checked. |
+| 181 | ଗଗନ / गगन | Answer key matches the correct option; explanation checked. |
+| 182 | 15% | Answer key matches the correct option; explanation checked. |
+| 183 | 12 | Answer key matches the correct option; explanation checked. |
+| 184 | 15% | Answer key matches the correct option; explanation checked. |
+| 185 | Stomata / रंध्र | Answer key matches the correct option; explanation checked. |
+| 186 | Phloem / फ्लोएम | Answer key matches the correct option; explanation checked. |
+| 187 | 72 | Answer key matches the correct option; explanation checked. |
+| 188 | Part III / भाग III | Answer key matches the correct option; explanation checked. |
+| 189 | 30 December 1903 / 30 ଡିସେମ୍ବର 1903 | Answer key matches the correct option; explanation checked. |
+| 190 | 2020 | Answer key matches the correct option; explanation checked. |
+
+**Outcome:** 100/100 answer-key indices match the correct answers. All 100 explanations are consistent with the keyed answers. No factual or calculation error requiring a correction was identified in this batch. No question-bank source code or live website content was changed.
+
+**Reference set used for factual cross-checks**
+
+- Odisha history, culture and places: [Cuttack District — Balijatra background](https://cuttack.odisha.gov.in/sites/default/files/2023-06/2019102261.pdf); [Odisha Tourism — Iconic Odisha (Konark Sun Temple and Narasimhadeva I)](https://odishatourism.gov.in/en/iconic-odisha); [Odisha Tourism — Utkal Dibasa](https://odishatourism.gov.in/en/events/); [Odisha Budget — Utkal Sammilani, first conference, 30 December 1903](https://budget.odisha.gov.in/uploadDocuments/Odisha_Budget_E-Book.pdf); [Odisha Tourism — Chilika Lake](https://odishatourism.gov.in/en/places/chilika-lake); [Chilika Development Authority — largest brackish-water lagoon](https://www.chilika.com/page.php?pid=chilika-at-glance).
+- Education and child development: [NCBI Bookshelf — Piaget's stages, object permanence and conservation](https://www.ncbi.nlm.nih.gov/books/NBK448206/); [Government of India — National Curriculum Framework, school culture](https://www.education.gov.in/sites/upload_files/mhrd/files/infocus_slider/NCF-School-Education-Pre-Draft.pdf); [CAST — Universal Design for Learning](https://www.cast.org/what-we-do/universal-design-for-learning/).
+- Science: [NCERT — Cell: The Unit of Life](https://ncert.gov.in/textbook/pdf/kebo108.pdf); [NCERT Class 7 — Life Processes in Plants (photosynthesis, oxygen release and stomata)](https://philoid.com/ncert/chapter/gecu110); [NCERT Class 10 — Life Processes (heart and circulation)](https://philoid.com/ncert/chapter/jesc105).
+- Civics and national policy: [Election Commission of India — Constitutional Body and election responsibilities](https://www.eci.gov.in/about-eci); [NCERT — Framing of the Constitution of India](https://ncert.nic.in/pdf/module/Constitution_Daypdf/Final_Module_CD.pdf); [Press Information Bureau — Union Cabinet approval of NEP 2020, 29 July 2020](https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=1642061&lang=2&reg=48).
+- Odia punctuation: [Microsoft Odia Style Guide — Odia full-stop mark (।)](https://download.microsoft.com/download/a/e/f/aef09212-6102-484c-8f7d-39fffcaacc97/ori-ind-styleguide.pdf).
+
+Arithmetic and reasoning items were verified by direct calculation; English grammar and vocabulary and Odia grammar/vocabulary items were checked against their sentence context and standard usage. This is an answer-key and explanation audit only; it is not a full syllabus-coverage or duplicate-question audit.
