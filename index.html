@@ -1473,6 +1473,27 @@ function inferCategory(j){
  ];
  const found=rules.find(r=>r[1].test(t));return found?found[0]:'';
 }
+function duplicateJobKeys(j){
+ const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const details=[j.details,j.detailsHi].filter(Boolean).join(' ');
+ const ad=details.match(/(?:advertisement\s*(?:number|no\.?)?|advt\.?\s*no\.?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9/_-]{2,})/i)?.[1]?.toUpperCase();
+ const total=details.match(/total\s+(?:vacancies|posts)\s*[:(]?\s*(\d{1,5})/i)?.[1];
+ let host='',application='';
+ try{const u=new URL(String(j.applyUrl||j.apply||'').trim());if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password){host=u.hostname.toLowerCase().replace(/^www\./,'');application=(u.origin+u.pathname.replace(/\/+$/,'')).toLowerCase();}}catch(_){}
+ const keys=[];
+ if(ad&&total&&host)keys.push('ad|'+ad+'|'+host+'|'+total);
+ const title=norm(j.title),org=norm(j.org),location=norm(j.location);
+ if(title&&org&&location)keys.push('basic|'+[title,org,location,application||'-'].join('|'));
+ return [...new Set(keys)];
+}
+function findDuplicateJob(candidate,records,excludeId){
+ const keys=new Set(duplicateJobKeys(candidate));
+ for(const [id,job] of Object.entries(records||{})){
+  if(id===excludeId||!job||typeof job!=='object')continue;
+  if(duplicateJobKeys(job).some(key=>keys.has(key)))return {id,job};
+ }
+ return null;
+}
 function normalizeJob(j){
  const x={...(j||{})},u=getApplyUrl(x);
  if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}
@@ -2037,6 +2058,13 @@ function renderPending(data){
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
    const validDate=validIsoDate(j.lastDate),rawApply=String(j.applyUrl||j.apply||'').trim(),safeApply=getApplyUrl(j);
    if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(rawApply&&!safeApply)){alert('Approval रोक दिया गया: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो वह सही HTTP/HTTPS URL होना चाहिए।');return;}
+   try{
+    const approvedSnapshot=await get(ref(db,'approvedJobs'));
+    const approvedDuplicate=findDuplicateJob(j,approvedSnapshot.val()||{},id);
+    if(approvedDuplicate){alert('Approval रोक दिया गया: यही भर्ती पहले से Live Jobs में मौजूद है। Existing Job ID: '+approvedDuplicate.id+'। पुरानी Job को Edit करें; दूसरी Job प्रकाशित नहीं हुई।');return;}
+    const pendingDuplicate=findDuplicateJob(j,data,id);
+    if(pendingDuplicate){alert('Approval रोक दिया गया: यही भर्ती दूसरी Pending post में भी मौजूद है। Existing Pending ID: '+pendingDuplicate.id+'। पहले duplicate की जाँच करें।');return;}
+   }catch(checkError){alert('Approval रोक दिया गया: Duplicate जाँच पूरी नहीं हो सकी। कृपया दोबारा प्रयास करें।');return;}
    if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap तुरंत generate करने का trigger भेजा जाएगा।'))return;
    btn.disabled=true;
    try{
