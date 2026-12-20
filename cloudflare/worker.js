@@ -181,17 +181,33 @@ async function reserveGlobalJobKey(accessToken, key) {
     if (!read.ok) throw new Error("Could not read global duplicate lock");
     const etag = read.headers.get("ETag") || "null_etag";
     const previous = await read.json();
-    if (previous && Number(previous.reservedAt) > now - lockMs && Number(previous.reservedAt) <= now) return false;
+    if (previous && Number(previous.reservedAt) > now - lockMs && Number(previous.reservedAt) <= now) return null;
+    const reservationId = crypto.randomUUID();
     const write = await fetch(endpoint, {
       method: "PUT",
       headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json", "If-Match": etag },
-      body: JSON.stringify({ reservedAt: now })
+      body: JSON.stringify({ reservedAt: now, reservationId })
     });
     if (write.status === 412) continue;
     if (!write.ok) throw new Error("Could not reserve global duplicate lock");
-    return true;
+    return { endpoint, reservationId };
   }
   throw new Error("Global duplicate check was busy; retry");
+}
+async function releaseGlobalJobKey(accessToken, reservation) {
+  if (!reservation) return;
+  const read = await fetch(reservation.endpoint, {
+    headers: { "Authorization": "Bearer " + accessToken, "X-Firebase-ETag": "true" }
+  });
+  if (!read.ok) return;
+  const etag = read.headers.get("ETag") || "null_etag";
+  const current = await read.json();
+  if (!current || current.reservationId !== reservation.reservationId) return;
+  await fetch(reservation.endpoint, {
+    method: "PUT",
+    headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json", "If-Match": etag },
+    body: "null"
+  });
 }
 async function findExistingJobDuplicate(accessToken, candidate) {
   const [approvedResponse, pendingResponse] = await Promise.all([
@@ -406,6 +422,8 @@ export default {
       return json({ ok: false, error: "Submission is too large" }, 413, origin);
     }
 
+    const globalReservations = [];
+    let reservationAccessToken = "";
     try {
       const body = await readJsonLimited(request, 30000);
       if (body.tooLarge) {
@@ -497,6 +515,7 @@ export default {
 
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       const accessToken = await googleAccessToken(env);
+      reservationAccessToken = accessToken;
       const candidate = { title, org, location, details, apply: applyUrl, applyUrl };
       // Reserve stable identity keys before checking Firebase, preventing concurrent
       // submissions from different IPs from racing past the same database snapshot.
@@ -505,10 +524,11 @@ export default {
         return json({ ok: false, error: "Please provide enough job details to verify that this is a new vacancy." }, 400, origin);
       }
       for (const identityKey of identityKeys) {
-        const reserved = await reserveGlobalJobKey(accessToken, identityKey);
-        if (!reserved) {
+        const reservation = await reserveGlobalJobKey(accessToken, identityKey);
+        if (!reservation) {
           return json({ ok: false, error: "यह भर्ती पहले से पोस्ट की जा चुकी है या अभी जाँच में है। कृपया Pending और Live Jobs जाँचें।" }, 409, origin);
         }
+        globalReservations.push(reservation);
       }
       const existingDuplicate = await findExistingJobDuplicate(accessToken, candidate);
       if (existingDuplicate) {
@@ -570,6 +590,12 @@ export default {
       }, 201, origin);
     } catch (error) {
       return json({ ok: false, error: "Submission could not be processed." }, 400, origin);
+    } finally {
+      if (reservationAccessToken && globalReservations.length) {
+        await Promise.allSettled(globalReservations.map(reservation =>
+          releaseGlobalJobKey(reservationAccessToken, reservation)
+        ));
+      }
     }
   }
 };
