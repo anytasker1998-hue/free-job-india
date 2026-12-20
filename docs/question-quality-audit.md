@@ -112,3 +112,20 @@ All 10 question stems, answer keys and explanations were reviewed. No factual or
 | `ctQuestions#50` | A direct written question normally ends with a question mark. | Verified | [Cambridge Grammar — Questions](https://dictionary.cambridge.org/grammar/british-grammar/questions) |
 
 All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 51–60)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#51` | The irregular plural of “mouse” is “mice”. | Verified | [Cambridge Dictionary — Mouse](https://dictionary.cambridge.org/dictionary/english/mouse); [Cambridge Grammar — Nouns: form](https://dictionary.cambridge.org/grammar/british-grammar/nouns-forming-the-plural) |
+| `ctQuestions#52` | “On” is the correct preposition for an object resting on a surface such as a table. | Verified | [Cambridge Grammar — On, onto](https://dictionary.cambridge.org/grammar/british-grammar/on) |
+| `ctQuestions#53` | A clause is a grammatical unit containing a subject and a verb, and can form part of a sentence. | Verified | [Cambridge Grammar — Clauses and sentences](https://dictionary.cambridge.org/grammar/british-grammar/clauses-and-sentences); [Cambridge Dictionary — Clause](https://dictionary.cambridge.org/dictionary/english/clause) |
+| `ctQuestions#54` | “Rapid” means fast or quick; “quick” is a valid synonym. | Verified | [Cambridge Dictionary — Rapid](https://dictionary.cambridge.org/dictionary/english/rapid) |
+| `ctQuestions#55` | “And” is a coordinating conjunction that joins words, phrases or clauses. | Verified | [Cambridge Grammar — Conjunctions](https://dictionary.cambridge.org/grammar/british-grammar/conjunctions) |
+| `ctQuestions#56` | The passive form of “The teacher praised Ravi” is “Ravi was praised by the teacher.” | Verified | [Cambridge Grammar — Passive voice](https://dictionary.cambridge.org/us/grammar/british-grammar/passive-voice) |
+| `ctQuestions#57` | Sarala Das is recognised as Adikabi of Odia literature and wrote major Odia epics. | Verified | [Odisha Virtual Academy — Adikabi Sarala Das](https://ova.gov.in/en/Author?aid=1fgr6WkCqjI%3D) |
+| `ctQuestions#58` | The Odia script developed from the Brahmi script tradition. | Verified | [Central Institute of Indian Languages — Odia Raw Text Corpus documentation](https://oap.ciil.org/resources/downloads/OdiaRawTextDocumentation.pdf#page=19) |
+| `ctQuestions#59` | `Chha Mana Atha Guntha` was written by Fakir Mohan Senapati. | Verified | [University of California Press — Six Acres and a Third](https://www.ucpress.edu/books/six-acres-and-a-third/paper); [University of California Press front matter](https://www.degruyterbrill.com/document/doi/10.1525/9780520935853-fm/html) |
+| `ctQuestions#60` | The Odia word `ଜଳ` means water. | Verified | [Commission for Scientific and Technical Terminology — Common Medical Terms, English–Odiya–Hindi glossary](https://www.cstt.education.gov.in/sites/default/files/common-medical-terms-phrases-english-odiya-hindi.pdf#page=167); [TransLiteral Odia dictionary — ଜଳ](https://www.transliteral.org/dictionary/%E0%AC%9C%E0%AC%B3/word) |
+
+All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
