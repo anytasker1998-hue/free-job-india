@@ -147,3 +147,21 @@ All 10 question stems, answer keys and explanations were reviewed. No factual or
 | `ctQuestions#70` | Buying at ₹400 and selling at ₹460 gives ₹60 profit, equal to 15% of the cost price. | Verified by calculation | `(60 ÷ 400) × 100 = 15%` |
 
 All 10 question stems, answer keys, options and explanations were reviewed. The answer-key indices match the stated correct options. No factual or calculation correction was required; no question-bank content was changed.
+
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 71–80)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#71` | (0.625 = 625/1000 = 5/8) in simplest form. | Verified by calculation | Divide numerator and denominator by 125. |
+| `ctQuestions#72` | (2^3 \times 2^2 = 2^{3+2} = 2^5 = 32). | Verified by calculation | Product law of exponents for equal bases. |
+| `ctQuestions#73` | An angle measuring exactly 90° is a right angle (समकोण). | Verified | Standard geometry definition. |
+| `ctQuestions#74` | Solving (x+7=19) gives (x=12). | Verified by calculation | Subtract 7 from both sides. |
+| `ctQuestions#75` | Pure water boils at 100°C at standard atmospheric pressure (1 atm). | Verified; the pressure condition is essential because boiling point varies with pressure. | [NCERT Physics — boiling point of water at 1 atm](https://www.ncert.nic.in/textbook/pdf/khph203.pdf); [NCERT Laboratory Manual — distilled water boiling point at 1.013 × 10⁵ Pa](https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm114.pdf) |
+| `ctQuestions#76` | Chlorophyll is the green pigment that captures/absorbs light energy for photosynthesis. | Verified | [NCERT Class 7 Science — Nutrition in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf); [NCERT Class 7 Science — Life Processes in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf) |
+| `ctQuestions#77` | Stomata are leaf pores that enable gas exchange; they also allow water vapour loss (transpiration). | Verified | [NCERT Class 7 Science — Life Processes in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf) |
+| `ctQuestions#78` | The human heart has four chambers: two atria and two ventricles. | Verified | [NCBI Bookshelf — Cardiovascular & Renal Systems, Chambers and Circulation Through the Heart](https://www.ncbi.nlm.nih.gov/sites/books/NBK594995/) |
+| `ctQuestions#79` | Human skin can synthesise vitamin D under sunlight exposure through UVB radiation. | Verified; “can be synthesised” is appropriately qualified and does not imply that sunlight is the only source. | [NCBI Bookshelf — Vitamin D: Production, Metabolism, and Mechanism of Action](https://www.ncbi.nlm.nih.gov/sites/books/NBK278935/) |
+| `ctQuestions#80` | The nephron is the kidney’s functional unit; it filters blood and contributes to urine formation. | Verified | [NCBI Bookshelf — Urinary System Terminology: Arterioles and Nephrons](https://www.ncbi.nlm.nih.gov/books/NBK607447/); [NCBI Bookshelf — Histology, Nephron](https://www.ncbi.nlm.nih.gov/books/NBK554411/) |
+
+All 10 question stems, options, answer-key indices and explanations were reviewed. All answer keys match the correct options. The explanations are factually correct; no corrections were required. No live question-bank content was changed. The mathematics and science topics are represented in the Section II subject areas of the SCERT Odisha D.El.Ed entrance syllabus ([SCERT Odisha information brochure](https://scert.samsodisha.gov.in/PDF/Information%20Brochure%20D.El.Ed.%202023-25.pdf)).
