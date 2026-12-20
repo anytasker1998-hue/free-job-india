@@ -61,3 +61,37 @@ This batch reviews 10 question stems, answer keys and explanations. Item #3 was 
 | `ctQuestions#20` | The Equator divides Earth into the Northern and Southern Hemispheres. | Verified | [NASA — What Is Earth?](https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-earth/) |
 
 This batch reviews 10 more question stems, answer keys and explanations. No answer-key errors were found in this batch; no live question-bank content was changed.
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 21–30)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#21` | Howard Gardner proposed the theory of multiple intelligences. | Verified | [Harvard Project Zero — Frames of Mind: The Theory of Multiple Intelligences](https://pz.harvard.edu/resources/frames-of-mind-the-theory-of-multiple-intelligences) |
+| `ctQuestions#22` | Formative assessment is ongoing during teaching and learning and provides feedback to improve learning. | Verified | [NCERT — National Curriculum Framework for School Education, Types of Assessment](https://ncf.ncert.gov.in/sites/default/files/documents/d2a024b7-505c-4a4a-a545-6ba4732edf20.pdf#page=119) |
+| `ctQuestions#23` | Cooperative learning involves learners helping one another and working in groups toward shared learning goals. | Verified | [NCERT — Cooperative Learning strategy](https://www.ncert.nic.in/pdf/publication/otherpublications/COVER.pdf#page=54) |
+| `ctQuestions#24` | A phoneme is the smallest contrastive/distinctive sound unit in a language; a morpheme is a smallest meaningful unit. | Verified | [SIL Glossary of Linguistic Terms — Phoneme](https://glossary.sil.org/term/phoneme); [INFLIBNET — Phoneme, Syllable and Word Accent](https://ebooks.inflibnet.ac.in/engp13/chapter/phoneme-syllable-and-word-accent/) |
+| `ctQuestions#25` | Odisha became a separate province on 1 April 1936. | Verified | [Odisha Legislative Assembly — Brief History](https://assembly.odisha.gov.in/Home.aspx); [Government of Odisha — About Odisha](https://odisha.gov.in/en/odisha-profile/about-odisha) |
+| `ctQuestions#26` | Chilika is a brackish-water lagoon, not simply a freshwater lake. | Verified | [Chilika Development Authority — Visit Chilika](https://www.chilika.com/page.php?pid=visit-chilika); [Ganjam District Administration — Chilika brackish-water lagoon](https://ganjam.odisha.gov.in/en/tourism/tourist-places/chilika-rambha-brackish-water-lagoon) |
+| `ctQuestions#27` | The Kalinga War is commonly dated to 261 BCE. | Verified | [Government of Odisha — 261 BC](https://odisha.gov.in/en/odisha-profile/ancient/261-bc) |
+| `ctQuestions#28` | For ratio 3:5 and sum 64, the smaller number is 24. | Verified by calculation | Total parts = 3 + 5 = 8; one part = 64 ÷ 8 = 8; smaller number = 3 × 8 = 24. |
+| `ctQuestions#29` | The sequence 2, 6, 12, 20, 30 follows n(n+1); the next term is 42. | Verified by calculation | Terms are 1×2, 2×3, 3×4, 4×5, 5×6; next is 6×7 = 42. |
+| `ctQuestions#30` | Simple interest on ₹2,000 at 5% per year for 2 years is ₹200. | Verified by calculation | SI = P×R×T÷100 = 2,000×5×2÷100 = ₹200. |
+
+All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
+
+## Review batch — 20 December 2026 (CT/D.El.Ed questions 31–40)
+
+| Question | Fact checked | Result | Primary reference / method |
+|---|---|---|---|
+| `ctQuestions#31` | Lawrence Kohlberg is associated with the stage theory of moral development. | Verified | [Cambridge University Press — Kohlberg, Lawrence](https://www.cambridge.org/core/books/abs/cambridge-rawls-lexicon/kohlberg-lawrence/8A744DBCCCF8E163D022DC61651FEB26); [OpenStax — Theory of Moral Development](https://openstax.org/books/fundamentals-nursing/pages/38-2-specific-developmental-theories) |
+| `ctQuestions#32` | Vygotsky’s Zone of Proximal Development is the gap between independent performance and performance with adult guidance or more capable peers. | Verified | [New York State Education Department — Zone of Proximal Development](https://www.nysed.gov/bilingual-ed/topic-brief-4-zone-proximal-development-affirmative-perspective-teaching-ells-and-mls) |
+| `ctQuestions#33` | Erik Erikson proposed the eight-stage theory of psychosocial development. | Verified | [American Psychological Association Dictionary — Erikson’s eight stages](https://dictionary.apa.org/eriksons-eight-stages-of-psychosocial-development); [Harvard Department of Psychology — Erik Erikson](https://psychology.fas.harvard.edu/people/erik-erikson) |
+| `ctQuestions#34` | John Dewey is associated with experiential learning and learning through active engagement. | Verified; the question says “associated with” and does not present “learning by doing” as a verbatim quotation. | [Wake Forest University — John Dewey and Experiential Learning](https://cat.wfu.edu/resources/experiential-learning/john-dewey-the-origins-of-experiential-learning/) |
+| `ctQuestions#35` | Curiosity can be an example of intrinsic motivation, where a learner engages for interest rather than an external reward. | Verified | [National Academies — How People Learn II, Intrinsic Motivation](https://nap.nationalacademies.org/read/24783/chapter/8); [Oxford Handbook of Human Motivation — Curiosity and Motivation](https://academic.oup.com/edited-volume/28143/chapter-abstract/212909828) |
+| `ctQuestions#36` | Diagnostic assessment identifies learner strengths, weaknesses and learning difficulties so teaching can be planned appropriately. | Verified | [European Agency for Special Needs and Inclusive Education — Diagnostic Assessment](https://www.european-agency.org/resources/glossary/diagnostic-assessment); [OECD — Diagnostic assessment to evaluate student needs](https://www.oecd.org/en/publications/equity-and-inclusion-in-education_e9072e21-en/full-report/component-8.html) |
+| `ctQuestions#37` | Scaffolding provides temporary, adaptable support that is gradually reduced as learner independence grows. | Verified | [Cambridge University Press — Scaffolding](https://www.cambridge.org/core/books/abs/cambridge-handbook-of-the-learning-sciences/scaffolding/5AE10BE45F8CA2D5D69B0B0D42C69D59) |
+| `ctQuestions#38` | Inclusive education adapts teaching and learning to diverse learner needs and removes barriers to participation. | Verified | [UNESCO — Inclusive practices in education](https://www.unesco.org/en/query-list/i/inclusive-practices-education) |
+| `ctQuestions#39` | Dyslexia is characterised by difficulties in word reading and/or spelling; reading and decoding are central affected skills. | Verified; the explanation also mentions word recognition and decoding. | [International Dyslexia Association — 2025 Definition of Dyslexia](https://dyslexiaida.org/definition-of-dyslexia/) |
+| `ctQuestions#40` | A child-centred curriculum gives priority to learners’ needs, interests, experiences and individual pace. | Verified | [NCERT — National Curriculum Framework for Foundational Stage, Principles of Pedagogy](https://www.ncert.nic.in/flipbook/NCF/National_Curriculum_Framework_for_Foundational_Stage_2022/files/basic-html/page83.html); [NCERT — Child-centred curriculum and evaluation](https://ncert.nic.in/pdf/CWSN-FAQs.pdf#page=166) |
+
+All 10 question stems, answer keys and explanations were reviewed. No factual or answer-key correction was required in this batch; no question-bank content was changed.
