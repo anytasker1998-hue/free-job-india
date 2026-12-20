@@ -153,12 +153,12 @@ All 10 question stems, answer keys, options and explanations were reviewed. The 
 
 | Question | Fact checked | Result | Primary reference / method |
 |---|---|---|---|
-| `ctQuestions#71` | (0.625 = 625/1000 = 5/8) in simplest form. | Verified by calculation | Divide numerator and denominator by 125. |
+| `ctQuestions#71` | `0.625 = 625/1000 = 5/8` in simplest form. | Verified by calculation | Divide numerator and denominator by 125. |
 | `ctQuestions#72` | (2^3 \times 2^2 = 2^{3+2} = 2^5 = 32). | Verified by calculation | Product law of exponents for equal bases. |
 | `ctQuestions#73` | An angle measuring exactly 90° is a right angle (समकोण). | Verified | Standard geometry definition. |
-| `ctQuestions#74` | Solving (x+7=19) gives (x=12). | Verified by calculation | Subtract 7 from both sides. |
+| `ctQuestions#74` | Solving `x + 7 = 19` gives `x = 12`. | Verified by calculation | Subtract 7 from both sides. |
 | `ctQuestions#75` | Pure water boils at 100°C at standard atmospheric pressure (1 atm). | Verified; the pressure condition is essential because boiling point varies with pressure. | [NCERT Physics — boiling point of water at 1 atm](https://www.ncert.nic.in/textbook/pdf/khph203.pdf); [NCERT Laboratory Manual — distilled water boiling point at 1.013 × 10⁵ Pa](https://ncert.nic.in/pdf/publication/sciencelaboratorymanuals/classXI/physics/kelm114.pdf) |
-| `ctQuestions#76` | Chlorophyll is the green pigment that captures/absorbs light energy for photosynthesis. | Verified | [NCERT Class 7 Science — Nutrition in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf); [NCERT Class 7 Science — Life Processes in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf) |
+| `ctQuestions#76` | Chlorophyll is the green pigment that captures/absorbs light energy for photosynthesis. | Verified | [NCERT Class 7 Science — Life Processes in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf) |
 | `ctQuestions#77` | Stomata are leaf pores that enable gas exchange; they also allow water vapour loss (transpiration). | Verified | [NCERT Class 7 Science — Life Processes in Plants](https://ncert.nic.in/textbook/pdf/gecu110.pdf) |
 | `ctQuestions#78` | The human heart has four chambers: two atria and two ventricles. | Verified | [NCBI Bookshelf — Cardiovascular & Renal Systems, Chambers and Circulation Through the Heart](https://www.ncbi.nlm.nih.gov/sites/books/NBK594995/) |
 | `ctQuestions#79` | Human skin can synthesise vitamin D under sunlight exposure through UVB radiation. | Verified; “can be synthesised” is appropriately qualified and does not imply that sunlight is the only source. | [NCBI Bookshelf — Vitamin D: Production, Metabolism, and Mechanism of Action](https://www.ncbi.nlm.nih.gov/sites/books/NBK278935/) |
