@@ -98,3 +98,10 @@ export function isDailyQuotaExceeded(status, body) {
     : String(body?.error?.message ?? body?.error?.status ?? body?.message ?? "");
   return status === 429 && /quota exceeded|publish requests per day|resource_exhausted/i.test(message);
 }
+
+// Remember permanent ineligibility for the current sitemap revision so expired or
+// non-JobPosting pages do not occupy every run's new-URL batch. A changed lastmod
+// makes the URL eligible for another inspection automatically.
+export function recordProcessedUrl(history, url, lastmod = "") {
+  return { ...normalizeSentHistory(history), [url]: String(lastmod || "").slice(0, 40) };
+}
