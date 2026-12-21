@@ -506,6 +506,30 @@ const sitemap = [
   '</urlset>', ''
 ].join("\n");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
+
+const directoryJobs = entries
+  .filter(([id, job]) => !duplicateOfById.has(id) && clean(job.title))
+  .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
+const directoryItems = directoryJobs.map(([id, job]) => {
+  const title = esc(clean(job.title));
+  const org = esc(clean(job.org));
+  const location = esc(clean(job.location));
+  const date = esc(lastDate(job, id));
+  const href = SITE + "jobs/" + encodeURIComponent(id) + "/";
+  return `<li><a href="${esc(href)}">${title}</a><p>${org}${location ? " · " + location : ""}${date ? " · Last date: " + date : ""}</p></li>`;
+}).join("\\n");
+const jobsDirectoryHtml = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Government & Private Job Listings | Free Job India</title>
+<meta name="description" content="Browse all current and archived government and private job notifications on Free Job India. Open each recruitment page for eligibility, dates and official application details.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="${SITE}jobs/">
+<style>body{font:16px/1.6 Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#172033}h1{color:#17365d}li{padding:12px 0;border-bottom:1px solid #ddd}li a{font-weight:700;color:#174b87}li p{margin:3px 0;color:#555;font-size:14px}</style></head>
+<body><p><a href="${SITE}">← Free Job India Home</a></p><h1>All Government & Private Job Listings</h1>
+<p>Browse ${directoryJobs.length} recruitment pages. Open a job title for full notification details, eligibility, important dates and official apply information.</p>
+<ul>${directoryItems}</ul></body></html>`;
+await mkdir("jobs", { recursive: true });
+await writeFile(path.join("jobs", "index.html"), jobsDirectoryHtml, "utf8");
+
 const latestJobs = [...entries]
   .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0))
   .slice(0, 21)
