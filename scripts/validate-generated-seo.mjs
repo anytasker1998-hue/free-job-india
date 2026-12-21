@@ -39,6 +39,10 @@ for (const dir of dirs) {
 
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] || "";
     const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
+    const metaDescription = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
+    check(metaDescription.length > 0, id + ": meta description is missing.");
+    check(metaDescription.length <= 160, id + ": meta description exceeds 160 characters.");
+    check(!/[…]/.test(metaDescription), id + ": meta description contains a clipped-word ellipsis.");
     const isNoindex = /noindex/i.test(robots);
     const isExpired = /class="status closed"/i.test(html);
     const expectedUrl = SITE + "jobs/" + encodeURIComponent(id) + "/";
