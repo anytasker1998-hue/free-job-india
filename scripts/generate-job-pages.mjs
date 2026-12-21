@@ -212,16 +212,18 @@ function pageFor(id, job, duplicateOf = "") {
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(job.qualification || job.qualificationHi);
+  // Keep snippets readable: truncate only at whole-word boundaries and never
+  // leave a trailing ellipsis or a half word in the search description.
   const shorten = (value, limit) => {
     const text = clean(value);
     if (text.length <= limit) return text;
-    const clipped = text.slice(0, limit - 1).replace(/\s+\S*$/, "").trimEnd();
-    return (clipped || text.slice(0, limit - 1).trimEnd()) + "…";
+    const clipped = text.slice(0, limit + 1).replace(/\\s+\\S*$/, "").trimEnd();
+    return clipped || text.slice(0, limit).trimEnd();
   };
   const descParts = [
-    (expired ? "Archived: " : "Apply: ") + shorten(title, 65),
-    org ? "Org: " + shorten(org, 30) : "",
-    location ? "Location: " + shorten(location, 18) : "",
+    (expired ? "Archived: " : "Apply: ") + shorten(title, 60),
+    org ? "Org: " + shorten(org, 22) : "",
+    location ? "Location: " + shorten(location, 15) : "",
     last ? "Last date: " + last : ""
   ].filter(Boolean);
   let desc = "";
