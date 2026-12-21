@@ -1770,7 +1770,7 @@ function renderArchive(data){
 function renderClosingSoon(items){
  const today=indiaToday();const [y,m,d]=today.split('-').map(Number);const todayUtc=Date.UTC(y,m-1,d);
  const soon=items.filter(([id,j])=>{const last=getJobLastDate(j);if(!last||isJobExpired(j))return false;const [ly,lm,ld]=last.split('-').map(Number);const days=(Date.UTC(ly,lm-1,ld)-todayUtc)/86400000;return days>=0&&days<=7;});
- $('closingSoonJobs').innerHTML=soon.length?soon.map(([id,j])=>jobCard(j,id,false,false)).join(''):'अगले 7 दिनों में आवेदन की अंतिम तारीख वाली कोई नौकरी नहीं है।';
+ $('closingSoonJobs').innerHTML=soon.length?soon.map(([id,j])=>jobCard(j,id,false,true)).join(''):'अगले 7 दिनों में आवेदन की अंतिम तारीख वाली कोई नौकरी नहीं है।';
 }
 function renderLive(data){
  liveMode='full';
@@ -1896,7 +1896,7 @@ const q=String($('homeSearch')?.value||'').trim().toLowerCase();
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
  const start=(liveJobsPage-1)*JOBS_PER_PAGE,pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
- $('liveJobs').innerHTML=filtered.length?pageItems.map(([id,j])=>jobCard(j,id,false,false)).join(''):(isHindiSelected()?'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।':'No matching jobs are available. Please check back soon.');
+ $('liveJobs').innerHTML=filtered.length?pageItems.map(([id,j])=>jobCard(j,id,false,true)).join(''):(isHindiSelected()?'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।':'No matching jobs are available. Please check back soon.');
  $('liveJobsPagination').innerHTML=filtered.length>JOBS_PER_PAGE?'<button type="button" id="prevJobsPage" '+(liveJobsPage===1?'disabled':'')+'>Previous</button><span style="font-size:13px">Page '+liveJobsPage+' of '+totalPages+' · '+filtered.length+' Jobs</span><button type="button" id="nextJobsPage" '+(liveJobsPage===totalPages?'disabled':'')+'>Next</button>':'';
  $('prevJobsPage')?.addEventListener('click',()=>{liveJobsPage--;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',()=>{liveJobsPage++;renderLive(data);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
@@ -1905,7 +1905,7 @@ const q=String($('homeSearch')?.value||'').trim().toLowerCase();
 function renderPagedJobs(items){
  liveMode='paged';livePageItems=items||[];
  const visible=livePageItems.map(([id,j])=>[id,normalizeJob(j)]).filter(([id,j])=>!isJobExpired(j));
- $('liveJobs').innerHTML=visible.length?visible.map(([id,j])=>jobCard(j,id,false,false)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ $('liveJobs').innerHTML=visible.length?visible.map(([id,j])=>jobCard(j,id,false,true)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
  $('liveJobsPagination').innerHTML=(livePageNumber>1?'<button type="button" id="prevJobsPage">Previous</button>':'')+'<span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span>'+(hasOlderJobsPage?'<button type="button" id="nextJobsPage">Next</button>':'');
  $('prevJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('newer');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('older');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
