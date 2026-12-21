@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   extractJobUrls, extractJobEntries, selectUrlsToNotify, hasJobPostingSchema, inspectJobPage, normalizeQueue,
-  updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded
+  updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl
 } from "../indexing-retry-queue.mjs";
 
 const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -69,4 +69,12 @@ test("detects daily Google Indexing API quota exhaustion", () => {
   assert.equal(isDailyQuotaExceeded(429, { error: { status: "RESOURCE_EXHAUSTED" } }), true);
   assert.equal(isDailyQuotaExceeded(429, { error: { message: "Invalid request" } }), false);
   assert.equal(isDailyQuotaExceeded(503, { error: { message: "Quota exceeded" } }), false);
+});
+
+test("records permanently skipped URLs until their sitemap lastmod changes", () => {
+  const url = prefix + "jobs/expired/";
+  const entries = [{ url, lastmod: "2026-12-21" }, { url: prefix + "jobs/active/", lastmod: "2026-12-21" }];
+  const history = recordProcessedUrl({}, url, "2026-12-21");
+  assert.deepEqual(selectUrlsToNotify(entries, history, [], true), [prefix + "jobs/active/"]);
+  assert.deepEqual(selectUrlsToNotify([{ url, lastmod: "2026-12-22" }], history, [], true), [url]);
 });
