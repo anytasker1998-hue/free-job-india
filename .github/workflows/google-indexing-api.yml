@@ -1,6 +1,12 @@
 name: Notify Google Indexing API (JobPosting only)
 
 on:
+  push:
+    paths:
+      - "scripts/indexing-retry-queue.mjs"
+      - "scripts/tests/indexing-retry-queue.test.mjs"
+      - "scripts/notify-google-indexing-api.mjs"
+      - ".github/workflows/google-indexing-api.yml"
   pull_request:
     paths:
       - "scripts/indexing-retry-queue.mjs"
@@ -37,7 +43,7 @@ jobs:
 
   notify:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    if: github.event_name != 'pull_request' && github.event_name != 'push' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
