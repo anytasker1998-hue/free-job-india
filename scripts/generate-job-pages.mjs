@@ -517,7 +517,7 @@ const directoryItems = directoryJobs.map(([id, job]) => {
   const date = esc(lastDate(job, id));
   const href = SITE + "jobs/" + encodeURIComponent(id) + "/";
   return `<li><a href="${esc(href)}">${title}</a><p>${org}${location ? " · " + location : ""}${date ? " · Last date: " + date : ""}</p></li>`;
-}).join("\\n");
+}).join("\n");
 const jobsDirectoryHtml = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Government & Private Job Listings | Free Job India</title>
