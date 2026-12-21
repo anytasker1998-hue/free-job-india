@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
   extractJobEntries, selectUrlsToNotify, inspectJobPage, normalizeQueue, normalizeSentHistory, updateRetryQueue,
-  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, MAX_DAILY_NOTIFICATIONS
+  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, MAX_DAILY_NOTIFICATIONS
 } from "./indexing-retry-queue.mjs";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -86,6 +86,7 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
           console.error("RETRY HTTP " + pageResponse.status + " " + url);
         } else {
           queue = removeFromRetryQueue(queue, url);
+          history[url] = sitemapEntry?.lastmod || "";
           skipped++;
           console.log("SKIP HTTP " + pageResponse.status + " " + url);
         }
@@ -94,6 +95,7 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
       const verdict = inspectJobPage(await pageResponse.text(), url);
       if (verdict !== "eligible") {
         queue = removeFromRetryQueue(queue, url);
+        Object.assign(history, recordProcessedUrl(history, url, sitemapEntry?.lastmod || ""));
         skipped++;
         console.log("SKIP " + verdict + " " + url);
         continue;
