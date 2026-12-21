@@ -221,9 +221,9 @@ function pageFor(id, job, duplicateOf = "") {
     return clipped || text.slice(0, limit).trimEnd();
   };
   const descParts = [
-    (expired ? "Archived: " : "Apply: ") + shorten(title, 60),
-    org ? "Org: " + shorten(org, 22) : "",
-    location ? "Location: " + shorten(location, 15) : "",
+    (expired ? "Archived: " : "Apply: ") + shorten(title, 50),
+    org ? "Org: " + shorten(org, 20) : "",
+    location ? "Location: " + shorten(location, 22) : "",
     last ? "Last date: " + last : ""
   ].filter(Boolean);
   let desc = "";
