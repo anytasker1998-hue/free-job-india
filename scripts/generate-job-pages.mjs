@@ -430,6 +430,7 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
  language(lang);
+ window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();
 </script></body></html>`;
   return { url, html, expired, schemaAllowed, title };
