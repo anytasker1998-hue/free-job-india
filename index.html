@@ -414,6 +414,13 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
   })();
 </script>
   <link rel="preload" as="script" href="assets/js/main.js">
+<style id="fji-lighthouse-mobile-layout-reserve">
+/* Reserve the mobile qualification navigation height before later page styles run. */
+@media(max-width:600px){#fji-qualification-nav{min-height:267px}}
+@media(max-width:360px){#fji-qualification-nav{min-height:360px}}
+/* Give the homepage guide links comfortable, separated touch targets. */
+.guide-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+</style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
@@ -421,8 +428,8 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
   <div class="flag-strip" aria-hidden="true"></div>
   <div class="brand">
     <div class="top-controls" role="group" aria-label="Display and language controls">
-      <button id="themeToggle" type="button" aria-label="Toggle dark and light theme">☾ Dark Mode</button>
-      <button id="eyeProtectionToggle" type="button" aria-label="Toggle eye protection mode" aria-pressed="false">👁 Eye Care</button>
+      <button id="themeToggle" type="button" aria-label="Dark Mode: switch to dark theme">☾ Dark Mode</button>
+      <button id="eyeProtectionToggle" type="button" aria-label="Eye Care: turn on eye protection" aria-pressed="false">👁 Eye Care</button>
       <button id="langEn" type="button" onclick="setLanguage('en')">English</button>
       <button id="langHi" class="active" type="button" onclick="setLanguage('hi')">हिंदी</button>
     </div>
