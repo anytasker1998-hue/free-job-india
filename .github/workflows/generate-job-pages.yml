@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/generate-job-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
+      - 'assets/free-job-india-logo.svg'
+      - 'assets/free-job-india-social-card.svg'
   schedule:
     # Independent GitHub fallback every ten minutes if the Cloudflare dispatch is delayed or unavailable.
     - cron: "*/10 * * * *"
@@ -30,12 +32,10 @@ jobs:
           node-version: "24"
       - name: Sync latest main before generating SEO output
         run: git pull --rebase origin main
-      - name: Generate Google-compatible PNG favicon from the existing logo
+      - name: Regenerate current brand icons and social preview images
         run: |
-          if [ ! -f assets/free-job-india-icon-192.png ]; then
-            python -m pip install cairosvg
-            python -c "import cairosvg; cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192)"
-          fi
+          python -c "import cairosvg" || python -m pip install cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192); cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-512.png', output_width=512, output_height=512); cairosvg.svg2png(url='assets/free-job-india-social-card.svg', write_to='assets/free-job-india-social-card.png', output_width=1200, output_height=630)"
       - name: Normalize redundant district page title tags
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
@@ -47,7 +47,7 @@ jobs:
           if [[ -n "$(git status --porcelain)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add jobs jobs-sitemap.xml latest-jobs.json approved-job-manifest.json assets/free-job-india-icon-192.png
+            git add jobs jobs-sitemap.xml latest-jobs.json approved-job-manifest.json assets/free-job-india-icon-192.png assets/free-job-india-icon-512.png assets/free-job-india-social-card.png
             git add -u
             git commit -m "Generate SEO job pages and sitemap"
             git pull --rebase origin main
