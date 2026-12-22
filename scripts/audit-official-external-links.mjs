@@ -49,7 +49,13 @@ async function request(url, method, userAgent) {
 
 async function probe(url, userAgent) {
   let response = await request(url, "HEAD", userAgent);
-  if ([405, 501].includes(response.status)) response = await request(url, "GET", userAgent);
+  // Some government/NIC hosts reject HEAD while serving the same page to browsers.
+  // Confirm 403/404/410/405/501 responses with a lightweight GET before classifying.
+  if ([403, 404, 405, 410, 501].includes(response.status)) {
+    try { await response.body?.cancel(); } catch {}
+    response = await request(url, "GET", userAgent);
+    try { await response.body?.cancel(); } catch {}
+  }
   return response;
 }
 
