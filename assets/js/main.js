@@ -35,7 +35,7 @@
    body.classList.toggle('theme-dark',dark);
    document.documentElement.classList.toggle('theme-dark',dark);
    themeBtn.textContent=dark?'☀ Light Mode':'☾ Dark Mode';
-   themeBtn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+   themeBtn.setAttribute('aria-label',dark?'Light Mode: switch to light theme':'Dark Mode: switch to dark theme');
    themeBtn.setAttribute('aria-pressed',String(dark));
    themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';
    const themeMeta=document.querySelector('meta[name="theme-color"]');
@@ -55,6 +55,7 @@
    document.documentElement.classList.toggle('eye-protection',enabled);
    eyeBtn.setAttribute('aria-pressed',String(enabled));
    eyeBtn.textContent=enabled?'👁 Eye Care On':'👁 Eye Care';
+   eyeBtn.setAttribute('aria-label',enabled?'Eye Care On: turn off eye protection':'Eye Care: turn on eye protection');
    try{localStorage.setItem('fji-eye-protection',enabled?'on':'off')}catch(e){}
   }
   let eyeEnabled=false;try{eyeEnabled=localStorage.getItem('fji-eye-protection')==='on'}catch(e){}
