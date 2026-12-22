@@ -1,5 +1,5 @@
 name: SEO Metadata and Mobile Lighthouse Audit
-# Re-run after the district-resource improvements to refresh content-depth findings.
+# Re-run after district-content and internal-link improvements.
 
 on:
   workflow_dispatch:
@@ -7,6 +7,8 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "scripts/audit-location-content.mjs"
+      - "scripts/audit-district-quality.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
@@ -16,6 +18,7 @@ on:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
       - "scripts/audit-location-content.mjs"
+      - "scripts/audit-district-quality.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
@@ -38,6 +41,8 @@ jobs:
         run: node scripts/audit-page-metadata.mjs
       - name: Audit location-page content depth (read-only)
         run: node scripts/audit-location-content.mjs
+      - name: Audit district duplicate content and internal links (read-only)
+        run: node scripts/audit-district-quality.mjs
 
   mobile-lighthouse:
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
