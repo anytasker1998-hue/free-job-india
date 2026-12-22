@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'scripts/generate-job-pages.mjs'
+      - 'scripts/enrich-mp-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
@@ -36,6 +37,8 @@ jobs:
         run: |
           python -c "import cairosvg" || python -m pip install cairosvg
           python -c "import cairosvg; cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192); cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-512.png', output_width=512, output_height=512); cairosvg.svg2png(url='assets/free-job-india-social-card.svg', write_to='assets/free-job-india-social-card.png', output_width=1200, output_height=630)"
+      - name: Add official district and employment resources to MP district pages
+        run: node scripts/enrich-mp-district-pages.mjs
       - name: Normalize redundant district page title tags
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
