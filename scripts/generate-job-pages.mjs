@@ -530,13 +530,15 @@ const jobsDirectoryHtml = `<!doctype html>
 await mkdir("jobs", { recursive: true });
 await writeFile(path.join("jobs", "index.html"), jobsDirectoryHtml, "utf8");
 
-const latestJobs = [...entries]
-  .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0))
+// The homepage snapshot must link only to canonical pages. Duplicate records
+// remain in Firebase and their own noindex pages, but must not surface as
+// fresh homepage links that point searchers to a duplicate URL.
+const latestJobs = directoryJobs
   .slice(0, 21)
   .map(([id, job]) => ({ id, job }));
 await writeFile("latest-jobs.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
-  hasOlderJobsPage: entries.length > 20,
+  hasOlderJobsPage: directoryJobs.length > 21,
   jobs: latestJobs
 }) + "\n", "utf8");
 await writeFile("approved-job-manifest.json", JSON.stringify({ generatedAt: new Date().toISOString(), approvedJobIds: entries.map(([id]) => id).sort() }, null, 2) + "\n", "utf8");
