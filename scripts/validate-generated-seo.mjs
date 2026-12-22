@@ -58,16 +58,24 @@ for (const dir of dirs) {
     check(canonical === expectedUrl || (isNoindex && canonical.startsWith(SITE + "jobs/")), id + ": canonical URL does not match its job page.");
     check(robots.length > 0, id + ": robots meta tag is missing.");
 
-    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+    const parsedBlocks = [];
+    for (const block of blocks) {
+      try { parsedBlocks.push(JSON.parse(block[1])); }
+      catch { errors.push(id + ": JSON-LD is not valid JSON."); }
+    }
+    const jobPostingBlocks = parsedBlocks.filter(data => data && data["@type"] === "JobPosting");
     if (isExpired) {
       expiredCount++;
-      check(blocks.length === 0, id + ": expired job must not publish JobPosting JSON-LD.");
+      check(jobPostingBlocks.length === 0, id + ": expired job must not publish JobPosting JSON-LD.");
     }
     if (isNoindex) {
-      check(blocks.length === 0, id + ": noindex duplicate must not publish JobPosting JSON-LD.");
+      check(jobPostingBlocks.length === 0, id + ": noindex duplicate must not publish JobPosting JSON-LD.");
     } else if (!isExpired) {
-      check(blocks.length === 1, id + ": active indexable job must publish exactly one JobPosting JSON-LD block.");
+      check(jobPostingBlocks.length === 1, id + ": active indexable job must publish exactly one JobPosting JSON-LD block.");
     }
+    check(parsedBlocks.every(data => data && ["JobPosting", "Organization"].includes(data["@type"])),
+      id + ": unexpected JSON-LD type on job detail page.");
     if (!isNoindex) {
       indexableCount++;
       check(sitemapSet.has(expectedUrl), id + ": indexable canonical page is missing from jobs-sitemap.xml.");
