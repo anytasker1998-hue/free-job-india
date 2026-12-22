@@ -62,9 +62,11 @@ for (const page of pages) {
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || html;
   const bodyText = visibleText(main);
   const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => visibleText(m[1])).filter(Boolean);
+  const robots = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']([^"']*)["'])[^>]*>/i)?.[1] || "";
+  const isNoindex = /noindex/i.test(robots);
   const ids = new Set([...html.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi)].map(m => m[1]));
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attrs(m[0])).filter(a => a.href);
-  records.push({ ...page, html, bodyText, shingles: shingles(bodyText), h1, ids, links });
+  records.push({ ...page, html, bodyText, shingles: shingles(bodyText), h1, ids, links, isNoindex });
 }
 const recordByPath = new Map(records.map(r => [r.rel, r]));
 for (const record of records) {
