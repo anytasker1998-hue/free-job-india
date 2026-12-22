@@ -6,6 +6,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "scripts/audit-location-content.mjs"
       - "location-pages.js"
       - "scripts/audit-location-content.mjs"
       - ".lighthouserc.json"
