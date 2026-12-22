@@ -32,7 +32,7 @@ const sitemapSet = new Set(sitemapUrls);
 const sitemapIndexText = await readFile(path.join(ROOT, "sitemap.xml"), "utf8");
 check(sitemapIndexText.includes('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'),
   "sitemap.xml has no valid sitemapindex root.");
-const sitemapIndexUrls = [...sitemapIndexText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x => x[1].trim());
+const sitemapIndexUrls = [...sitemapIndexText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
 const sitemapIndexSet = new Set(sitemapIndexUrls);
 check(sitemapIndexUrls.length > 0, "sitemap.xml contains no child sitemap URLs.");
 check(sitemapIndexSet.size === sitemapIndexUrls.length, "sitemap.xml contains duplicate child sitemap URLs.");
@@ -50,7 +50,7 @@ for (const childUrl of sitemapIndexUrls) {
     const childText = await readFile(path.join(ROOT, relativePath), "utf8");
     check(childText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'),
       relativePath + " has no valid urlset root.");
-    const childUrls = [...childText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x => x[1].trim());
+    const childUrls = [...childText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
     check(childUrls.length > 0, relativePath + " contains no page URLs.");
     check(new Set(childUrls).size === childUrls.length, relativePath + " contains duplicate page URLs.");
     for (const pageUrl of childUrls) {
