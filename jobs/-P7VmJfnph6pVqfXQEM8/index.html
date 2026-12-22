@@ -128,7 +128,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>Level-4, Level-5 &amp; Level-9 (ORSP, 2017) – Post ke hisab se</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>2026-12-28</strong></div>
 </div></section>
-<div class="applybar"><a class="apply" href="https://ossc.gov.in/" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
+<div class="applybar"><a class="apply job-apply-link" href="https://ossc.gov.in/" data-job-id="-P7VmJfnph6pVqfXQEM8" data-job-title="OSSC CHSL Specialist Recruitment 2026 – Technical Assistant, Weaving Supervisor &amp; More (132 Posts)" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p><strong>Advt No.:</strong> ILE-21/2026-4273/OSSC</p><p><strong>Total Posts:</strong> 132 (Caretaker - 2, Weaving Supervisor - 15, Primary Investigator - 3, Technical Assistant - 32, Tax &amp; Fees Collector [SC/ST] -</p><p>80)</p><h3 class="detail-heading">Qualification</h3><p>10+2 / HSC / Diploma / Relevant trade &amp; Odia proficiency (Post-wise alag)</p><h3 class="detail-heading">Age Limit</h3><p>18–42 years (Post-wise alag; cutoff 01-01-2026)</p><p><strong>Application Dates:</strong> 25 November 2026 se 28 December 2026 tak</p></div></section>
 
 <div class="job-footer"><p class="muted">Job ID: -P7VmJfnph6pVqfXQEM8</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
@@ -165,6 +165,19 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
+ document.addEventListener('click',event=>{
+  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
+  if(!link)return;
+  let applyUrl='',linkDomain='unknown';
+  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
+  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
+   job_id:link.dataset.jobId||'',
+   job_title:link.dataset.jobTitle||'',
+   link_url:applyUrl,
+   link_domain:linkDomain,
+   link_text:(link.textContent||'').trim().slice(0,100)
+  });
+ });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();

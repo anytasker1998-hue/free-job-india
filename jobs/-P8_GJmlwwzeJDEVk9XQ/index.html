@@ -128,7 +128,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>Rs. 2,10,000/- per month + Rs. 11,250/- Special Allowance &amp; Usual Allowances</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>2026-12-31</strong></div>
 </div></section>
-<div class="applybar"><a class="apply" href="https://www.outr.ac.in/" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
+<div class="applybar"><a class="apply job-apply-link" href="https://www.outr.ac.in/" data-job-id="-P8_GJmlwwzeJDEVk9XQ" data-job-title="OUTR Vice-Chancellor Recruitment 2026" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>OUTR Bhubaneswar Vice-Chancellor Recruitment 2026 – Complete Notification &amp; Application Guide</p><p><strong>FreeJobIndia Update:</strong> Odisha University of Technology and Research (OUTR), Bhubaneswar, through the Skill Development &amp; Technical Education (SD&amp;TE) Department, Government of Odisha, has invited applications from eminent academicians for the prestigious post of Vice-Chancellor. Eligible candidates can submit their applications via both E-mail and Speed Post on or before 31 December 2026.</p><p>Key Highlights of OUTR Recruitment 2026</p><p><strong>Recruiting Body:</strong> Skill Development &amp; Technical Education Department, Govt. of Odisha</p><p><strong>University Name:</strong> Odisha University of Technology and Research (OUTR), Bhubaneswar</p><p><strong>Advertisement Reference:</strong> SDTE-HTE-HTE-II-0092-2022/6706/SDTE (Dated: 01.12.2026)</p><p><strong>Position:</strong> Vice-Chancellor</p><p><strong>Total Openings:</strong> 01 Post</p><p><strong>Job Location:</strong> Bhubaneswar, Odisha</p><p><strong>Application Mode:</strong> Dual Mode (E-mail PDF + Hard Copy via Speed Post)</p><p><strong>Closing Date:</strong> 31 December 2026</p><p>Who Can Apply? (Eligibilit...words) and your strategic vision for OUTR (within 500 words).</p><p class="detail-step">3. Send via E-mail: Email the scanned/converted PDF copy of the complete form to etet.od@od.gov.in with the exact subject line: &quot;Application for the Post of Vice-Chancellor, OUTR, Bhubaneswar&quot;.</p><p class="detail-step">4. Dispatch Hard Copy: Send the signed hard copy along with self-attested supporting documents and the Pendency/Non-Pendency Declaration strictly through Speed Post to:</p><p>The Additional Secretary to Government,</p><p>Skill Development &amp; Technical Education Department,</p><p>Kharavel Bhavan, Bhubaneswar – 751001, Odisha.</p><p>Essential Checklist for Applicants</p><p class="detail-bullet">• Both the e-mail and the Speed Post packet must reach the department on or before 31 December 2026.</p><p class="detail-bullet">• Ordinary post, registered post, or courier will not be accepted—use Speed Post only.</p><p class="detail-bullet">• Under the research scholars section, list only those candidates who have already been awarded their degrees.</p><p class="detail-bullet">• For regular Odisha Government and University job notifications, stay connected with FreeJobIndia.</p></div></section>
 
 <div class="job-footer"><p class="muted">Job ID: -P8_GJmlwwzeJDEVk9XQ</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
@@ -165,6 +165,19 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
+ document.addEventListener('click',event=>{
+  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
+  if(!link)return;
+  let applyUrl='',linkDomain='unknown';
+  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
+  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
+   job_id:link.dataset.jobId||'',
+   job_title:link.dataset.jobTitle||'',
+   link_url:applyUrl,
+   link_domain:linkDomain,
+   link_text:(link.textContent||'').trim().slice(0,100)
+  });
+ });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();

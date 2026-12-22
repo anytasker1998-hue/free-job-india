@@ -128,7 +128,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>Level-10 of 7th CPC + NPA (as per Government of India / ICAR rules)</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>2027-01-18</strong></div>
 </div></section>
-<div class="applybar"><a class="apply" href="https://icar-crri.in/" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
+<div class="applybar"><a class="apply job-apply-link" href="https://icar-crri.in/" data-job-id="-P9DGQ42QA3cVTNntFjK" data-job-title="ICAR-CRRI Recruitment 2026-27 – Apply for 01 Senior Medical Officer Post (Deputation)" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>OVERVIEW &amp; VACANCY DETAILS</p><p>ICAR-Central Rice Research Institute (ICAR-CRRI), Bidyadharpur, Cuttack (Odisha) has issued a fresh circular (F. No. 10-05/2012/Adm-II/86 dated 17-11-2026; earlier Advt. No. F. No. 10-05/2012/Adm-II/48) re-opening applications for 01 vacant post of Senior Medical Officer (UR) on Deputation/Transfer basis. Eligible officers can submit applications by post and/or email on or before 18 January 2027.</p><p><strong>Recruiting Organisation:</strong> ICAR-Central Rice Research Institute (ICAR-CRRI), Cuttack, Odisha</p><p><strong>Circular / Advt. No.:</strong> F. No. 10-05/2012/Adm-II/86 (dated 17-11-2026); earlier F. No. 10-05/2012/Adm-II/48</p><p><strong>Post Name:</strong> Senior Medical Officer (UR – 01 Post)</p><p><strong>Appointment Type:</strong> Deputation / Transfer (initially 3 years, as per ICAR / GOI rules)</p><h3 class="detail-heading">Pay Scale</h3><p>Level-10 of 7th CPC + Non-Practising Allowance (NPA)</p><p><strong>Job Location:</strong> Bidyadharpur, Cuttack, Odisha – 753006</p><h3 class="detail-heading">Application Fee</h3><p>NIL / Not specified</p><p><strong>Application Mode:</strong> By Post and/or Email (forwarded through proper channel)</p><p><strong>Official Website:</strong> https://icar-crri.in/</p><h3 class="detail-heading">IMPORTANT DATES</h3><p><strong>Initial Notification Date:</strong> 04-08-2026</p><p><strong>Fresh Circular Date:</strong> 17-11-2026</p><p><strong>Last Date for Receipt of Application:</strong> 18-01-2027</p><h3 class="detail-heading">ELIGIBILITY CRITERIA</h3><p><strong>Essential Qualification:</strong> MBBS degree from an MCI/NMC-recognized institution.</p><p><strong>Desirable:</strong> Recognised Master&#39;s degree in medical science.</p><p><strong>Service Eligibility:</strong> Officers holding analogous posts on a regular basis under Central/State Govt./UTs/Autonomous Bodies/PSUs with probation completed satisfactorily, and available for immediate relief upon selection.</p><p>DOCUMENTS &amp; FORWARDING REQUIREMENTS</p><p class="detail-bullet">• Filled Application Proforma (enclosed with the circular)</p><p class="detail-bullet">• Up-to-date APAR/CR dossiers for the last 5 years</p><p class="detail-bullet">• Vigilance / No Disciplinary Case certificate from Head of Department/Office</p><p class="detail-bullet">• Self-attested copies of educational/experience certificates, ID proof, and recent passport-size photographs</p><h3 class="detail-heading">HOW TO APPLY</h3><p class="detail-step">1. Download the notification &amp; proforma from https://icar-crri.in/ and get the application forwarded by your employer/HOD.</p><p class="detail-step">2. Send the complete application by post to ICAR-Central Rice Research Institute, Bidyadharpur, Cuttack, Odisha – 753006, and/or by email to saonrri@gmail.com or directorcrricuttack@gmail.com (mention post name in subject line) on or before 18-01-2027.</p></div></section>
 
 <div class="job-footer"><p class="muted">Job ID: -P9DGQ42QA3cVTNntFjK</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
@@ -165,6 +165,19 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
+ document.addEventListener('click',event=>{
+  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
+  if(!link)return;
+  let applyUrl='',linkDomain='unknown';
+  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
+  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
+   job_id:link.dataset.jobId||'',
+   job_title:link.dataset.jobTitle||'',
+   link_url:applyUrl,
+   link_domain:linkDomain,
+   link_text:(link.textContent||'').trim().slice(0,100)
+  });
+ });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();

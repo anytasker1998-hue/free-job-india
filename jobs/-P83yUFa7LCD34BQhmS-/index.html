@@ -128,7 +128,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>Pay Level-7 (₹44,900 – ₹1,42,400 as per 7th CPC)</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>2026-12-22</strong></div>
 </div></section>
-<div class="applybar"><a class="apply" href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
+<div class="applybar"><a class="apply job-apply-link" href="https://ssc.gov.in/" data-job-id="-P83yUFa7LCD34BQhmS-" data-job-title="SSC Grade &#39;C&#39; Stenographers (LDCE) Recruitment 2026 – 320 Posts" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><h3 class="detail-heading">Recruitment Overview</h3><p>Staff Selection Commission (SSC) has invited online applications for the Grade &#39;C&#39; Stenographers Limited Departmental Competitive Examination (LDCE), 2026 (Notice No. 4/12/2026-CONF-5) to fill 320 tentative vacancies across six central government services and cadres. As per the official corrigendum dated 04 December 2026, the last date for online submission has been extended to 22 December 2026.</p><p><strong>Organization:</strong> Staff Selection Commission (SSC)</p><p><strong>Examination Name:</strong> Grade &#39;C&#39; Stenographers LDCE, 2026</p><p><strong>Notice Number:</strong> 4/12/2026-CONF-5</p><p><strong>Post Name:</strong> Stenographer Grade &#39;C&#39;</p><p><strong>Total Vacancies:</strong> 320 (Tentative)</p><p><strong>Application Mode:</strong> Online + Hard Copy Forwarding via Department</p><p><strong>Exam Location:</strong> Delhi-NCR Only</p><p><strong>Official Portal:</strong> https://ssc.gov.in</p><h3 class="detail-heading">Important Dates</h3><p><strong>Notification Release Date:</strong> 17 November 2026</p><p><strong>Online Application Start Date:</strong> 17 November 2026</p><p><strong>Extended Last Date for Online Apply:</strong> 22 December 2026 (up to 11:00 ...ion Time: 40 minutes for English; 55 minutes for Hindi (on Mangal font).</p><p class="detail-step">3. Part-C: Evaluation of Service Records / APARs (100 Marks):</p><p class="detail-bullet">• Assessment of Annual Performance Appraisal Reports of shortlisted candidates.</p><h3 class="detail-heading">How to Apply</h3><p class="detail-step">1. Visit the official SSC portal at ssc.gov.in and complete One-Time Registration (OTR) if not already registered on the new portal.</p><p class="detail-step">2. Log in and select Grade &#39;C&#39; Stenographers Limited Departmental Competitive Examination, 2026.</p><p class="detail-step">3. Fill in personal and service particulars, capture a live photograph, and upload scanned signature (JPEG, 10–20 KB) along with attested Service Book first page and service particulars.</p><p class="detail-step">4. Submit the form online before 22 December 2026 (11:00 PM) and download the printout.</p><p class="detail-step">5. Forward the printed application form with attested documents through your Head of Department / Cadre Controlling Authority to SSC (Northern Region), Block No. 12, CGO Complex, Lodhi Road, New Delhi – 110003 before 05 January 2027.</p></div></section>
 
 <div class="job-footer"><p class="muted">Job ID: -P83yUFa7LCD34BQhmS-</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
@@ -165,6 +165,19 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
+ document.addEventListener('click',event=>{
+  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
+  if(!link)return;
+  let applyUrl='',linkDomain='unknown';
+  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
+  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
+   job_id:link.dataset.jobId||'',
+   job_title:link.dataset.jobTitle||'',
+   link_url:applyUrl,
+   link_domain:linkDomain,
+   link_text:(link.textContent||'').trim().slice(0,100)
+  });
+ });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();
