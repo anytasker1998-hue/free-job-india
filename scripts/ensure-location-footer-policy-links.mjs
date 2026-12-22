@@ -32,7 +32,8 @@ function walk(dir) {
     if (!footerMatch) { skipped++; console.log("No footer found: " + relative); continue; }
     const rootRelative = path.relative(path.dirname(file), root).split(path.sep).join("/") || ".";
     const prefix = rootRelative === "." ? "" : rootRelative + "/";
-    const existingHrefs = [...html.matchAll(/href=["']([^"']+)["']/gi)].map(match => match[1]);
+    const footerHtml = html.slice(footerMatch.index);
+    const existingHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(match => match[1]);
     const missing = links.filter(([target]) => !existingHrefs.some(href => href.endsWith(target)));
     if (!missing.length) { skipped++; continue; }
     const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
