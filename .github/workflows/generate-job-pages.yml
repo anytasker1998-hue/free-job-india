@@ -24,6 +24,7 @@ on:
       - 'scripts/enrich-jk-ladakh-district-pages.mjs'
       - 'scripts/enrich-telangana-district-pages.mjs'
       - 'scripts/enrich-uttar-pradesh-district-pages.mjs'
+      - 'scripts/enrich-maharashtra-district-pages.mjs'
       - 'scripts/enrich-west-bengal-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
@@ -92,6 +93,8 @@ jobs:
         run: node scripts/enrich-telangana-district-pages.mjs
       - name: Add official Uttar Pradesh district and employment resources
         run: node scripts/enrich-uttar-pradesh-district-pages.mjs
+      - name: Add official Maharashtra district and employment resources
+        run: node scripts/enrich-maharashtra-district-pages.mjs
       - name: Normalize local employment headings on enriched district pages
         run: node scripts/normalize-district-resource-headings.mjs
       - name: Add verified West Bengal district and employment resources
