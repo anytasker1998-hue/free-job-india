@@ -1,4 +1,5 @@
 name: SEO Metadata and Mobile Lighthouse Audit
+# Re-run after the district-resource improvements to refresh content-depth findings.
 
 on:
   workflow_dispatch:
