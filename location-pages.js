@@ -148,6 +148,13 @@ function installDistrictResources(){
  jobs.parentNode.insertBefore(section,jobs);
 }
 
+// Ensure state and district pages share the same persistent display controls.
+if(!document.querySelector('script[src*="assets/js/site-preferences.js"]')){
+ const preferencesScript=document.createElement('script');
+ preferencesScript.src=ROOT+'assets/js/site-preferences.js';
+ preferencesScript.defer=true;
+ document.head.appendChild(preferencesScript);
+}
 installBrand();
 installDistrictResources();
 async function loadApprovedJobsFallback(){
