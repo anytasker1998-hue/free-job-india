@@ -26,7 +26,7 @@ const states = {
   meghalaya: {
     label: 'Meghalaya',
     directory: 'https://www.megipr.gov.in/website-directory.html',
-    employment: 'https://dectmeg.nic.in/dectnew/candreg/',
+    employment: 'https://services.dectmeg.nic.in/',
     employmentLabel: 'Meghalaya Directorate of Employment and Craftsmen Training',
     districts: {
       'east-garo-hills': ['East Garo Hills', 'eastgarohills.gov.in'],
