@@ -23,6 +23,7 @@ const markers = [
   'fji-nagaland-district-resources',
   'fji-jammu-and-kashmir-district-resources',
   'fji-ladakh-district-resources',
+  'fji-telangana-district-resources',
   'fji-west-bengal-district-resources'
 ];
 let updated = 0;
