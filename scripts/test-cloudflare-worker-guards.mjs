@@ -13,6 +13,7 @@ console.log("PASS: main frontend JavaScript parses successfully after on-demand 
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
 const frontendBanks = readFileSync(resolve(root, "assets/js/question-banks.js"), "utf8");
+const displayPreferences = readFileSync(resolve(root, "assets/js/site-preferences.js"), "utf8");
 const teamSectionStart = frontendHtml.indexOf('<section class="team-section"');
 const teamSectionEnd = frontendHtml.indexOf("</section>", teamSectionStart);
 const teamSection = frontendHtml.slice(teamSectionStart, teamSectionEnd);
@@ -823,10 +824,20 @@ assert.match(frontend, /id="langHi"[^>]*onclick="setLanguage\('hi'\)"/,
   "Hindi language control must call the language switcher");
 assert.match(frontend, /function setLanguage\(lang\)[\s\S]*?document\.documentElement\.lang=lang/,
   "Language switcher must update the document language");
-assert.match(frontend, /const body=document\.body, themeBtn=document\.getElementById\('themeToggle'\)[\s\S]*?themeBtn\.addEventListener\('click'/,
-  "Theme control must attach a real click handler");
-assert.match(frontend, /body\.classList\.toggle\('theme-dark',dark\)[\s\S]*?localStorage\.setItem\('fji-theme',mode\)/,
-  "Theme changes must update page styling and persist the choice");
+assert.ok(frontendHtml.includes('<script src="assets/js/site-preferences.js"></script>'),
+  "Homepage must load the shared display-preferences controller");
+assert.match(displayPreferences, /window\\.fjiSetDisplayMode=applyMode/,
+  "Shared display controller must expose its mode setter");
+assert.match(displayPreferences, /root\\.classList\\.toggle\\('theme-dark',mode==='dark'\\)/,
+  "Shared display controller must apply dark mode");
+assert.match(displayPreferences, /root\\.classList\\.toggle\\('eye-protection',mode==='eye'\\)/,
+  "Shared display controller must apply eye-protection mode");
+assert.match(displayPreferences, /theme\\.addEventListener\\('click'/,
+  "Shared display controller must bind the dark/light toggle");
+assert.match(displayPreferences, /eye\\.addEventListener\\('click'/,
+  "Shared display controller must bind the eye-protection toggle");
+assert.match(displayPreferences, /localStorage\\.setItem\\(KEY,mode\\)/,
+  "Shared display controller must persist the selected mode");
 assert.match(frontend, /id="postForm"/,
   "Public job submission form must exist");
 assert.match(frontend, /id="fjiTurnstile"/,
