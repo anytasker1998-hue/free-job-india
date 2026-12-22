@@ -7,9 +7,9 @@ A GitHub Pages job-information website backed by Firebase Authentication and Rea
 - `index.html` — website UI, job listings, public job submission form, admin login/approval, archive, resources and SEO metadata.
 - `cloudflare/worker.js` — server-side submission gateway, Turnstile verification, validation, rate limiting and Firebase writes.
 - `cloudflare/README.md` — Worker secrets, endpoint contract and security verification checklist.
-- `robots.txt`, `sitemap.xml` and the state/job sitemap files — crawler guidance and sitemap index/children.
+- `robots.txt`, `sitemap.xml` and the state/job sitemap files — crawler guidance and the sitemap index/child sitemaps.
 - `scripts/generate-job-pages.mjs` — generates crawlable `/jobs/JOB_ID/` pages from public `approvedJobs`.
-- `.github/workflows/generate-job-pages.yml` — scheduled every 15 minutes, and also runs on relevant script/workflow pushes or manual dispatch.
+- `.github/workflows/generate-job-pages.yml` — scheduled every 10 minutes, and also runs on relevant script/workflow pushes or manual dispatch.
 
 ## Firebase data flow and permissions
 
@@ -32,11 +32,11 @@ A GitHub Pages job-information website backed by Firebase Authentication and Rea
 ## SEO pages and sitemaps
 
 - The root `sitemap.xml` is a sitemap index referencing state/territory, India, job and main-page sitemap files.
-- `robots.txt` references the sitemap index and the plain-text sitemap list.
+- `robots.txt` allows public crawling and references the root sitemap index (`sitemap.xml`); it does not list child sitemaps individually.
 - The SEO workflow fetches approved jobs through the Worker `/approved-jobs` endpoint, generates static job detail pages, and refreshes `jobs-sitemap.xml`. It does not rewrite the root sitemap index or the state/main-page sitemap files.
 - Expired job pages remain available as archive pages, but the generator omits their Apply button and JobPosting structured data. Duplicate job pages are marked noindex and excluded from the job sitemap.
 - JobPosting JSON-LD is emitted only when the required job facts and dates are valid. Search indexing and rich-result display are controlled by Google and are not guaranteed.
-- The workflow schedule is configured for every 15 minutes, but GitHub Actions scheduled runs can be delayed. Check the Actions run history rather than assuming every interval ran.
+- The workflow schedule is configured for every 10 minutes, but GitHub Actions scheduled runs can be delayed. Check the Actions run history rather than assuming every interval ran.
 
 ## Other website behavior
 
