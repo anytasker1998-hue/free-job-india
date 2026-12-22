@@ -10,6 +10,7 @@ on:
       - 'scripts/enrich-odisha-district-pages.mjs'
       - 'scripts/enrich-bihar-district-pages.mjs'
       - 'scripts/enrich-jharkhand-district-pages.mjs'
+      - 'scripts/enrich-chhattisgarh-district-pages.mjs'
       - 'scripts/enrich-west-bengal-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
@@ -52,6 +53,8 @@ jobs:
         run: node scripts/enrich-bihar-district-pages.mjs
       - name: Add verified Jharkhand district and employment resources
         run: node scripts/enrich-jharkhand-district-pages.mjs
+      - name: Add verified Chhattisgarh district and employment resources
+        run: node scripts/enrich-chhattisgarh-district-pages.mjs
       - name: Add verified West Bengal district and employment resources
         run: node scripts/enrich-west-bengal-district-pages.mjs
       - name: Normalize redundant district page title tags
