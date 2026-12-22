@@ -45,6 +45,15 @@ for (const page of pages) {
   // Local employment headings are counted only where the page also contains district-specific official and state employment links.
   page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment|context)|district profile|tourism|livelihoods|employment sectors|employment opportunities|agriculture|manufacturing|services|trade|fisheries|horticulture|mining|transport|public services|regional context|district overview)/i.test(html);
   page.hasJobsSection = /<h[23]\b[^>]*>[^<]*(?:latest|approved|government|private).{0,60}(?:jobs?|vacancies|recruitment)/i.test(html);
+  const guide = html.match(/<section\b(?=[^>]*\bid=["']fji-district-application-guide["'])[^>]*>[\s\S]*?<\/section>/i)?.[0] || "";
+  page.hasApplicationGuide = Boolean(guide);
+  page.hasEligibilitySummary = /<h[23]\b[^>]*>\s*Eligibility summary\s*<\/h[23]>/i.test(guide);
+  page.hasImportantDates = /<h[23]\b[^>]*>\s*Important dates\s*<\/h[23]>/i.test(guide) && /To be updated/i.test(guide);
+  page.hasHowToApply = /<h[23]\b[^>]*>\s*How to apply\s*<\/h[23]>/i.test(guide);
+  page.faqCount = (guide.match(/<h3\b[^>]*>/gi) || []).length;
+  page.hasFaq = /Frequently asked questions/i.test(guide) && page.faqCount >= 3 && page.faqCount <= 5;
+  page.guideIntro = guide.match(/<h2\b[^>]*>[\s\S]*?<\/h2>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]
+    ?.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().toLowerCase() || "";
 }
 const pagesToAudit = pages.filter(page => !page.isNoindex);
 const excludedNoindex = pages.length - pagesToAudit.length;
@@ -54,6 +63,11 @@ const medium = pagesToAudit.filter(p => p.wordCount >= 180 && p.wordCount < 250)
 const healthy = pagesToAudit.filter(p => p.wordCount >= 250);
 const noOfficialSource = pagesToAudit.filter(p => !p.hasOfficialSource);
 const noLocalContext = pagesToAudit.filter(p => !p.hasLocalContext);
+const guideMissing = pagesToAudit.filter(p => p.wordCount >= 180 && p.wordCount < 250 && !p.hasApplicationGuide);
+const guideIncomplete = pagesToAudit.filter(p => p.hasApplicationGuide && (!p.hasEligibilitySummary || !p.hasImportantDates || !p.hasHowToApply || !p.hasFaq));
+const introGroups = new Map();
+for (const p of pagesToAudit) if (p.guideIntro) introGroups.set(p.guideIntro, [...(introGroups.get(p.guideIntro) || []), p.rel]);
+const repeatedGuideIntros = [...introGroups.entries()].filter(([, files]) => files.length > 1);
 const lowAndNoSource = pagesToAudit.filter(p => p.wordCount < 180 && !p.hasOfficialSource);
 const lowAndNoContext = pagesToAudit.filter(p => p.wordCount < 180 && !p.hasLocalContext);
 const summary = [
@@ -68,6 +82,9 @@ const summary = [
   '| 250+ visible words | ' + healthy.length + ' |',
   '| Pages without a detected official government source link | ' + noOfficialSource.length + ' |',
   '| Pages without a detected local-context section | ' + noLocalContext.length + ' |',
+  '| Medium pages missing application guide | ' + guideMissing.length + ' |',
+  '| Application guides missing required sections or 3–5 FAQs | ' + guideIncomplete.length + ' |',
+  '| Exact repeated application-guide intros | ' + repeatedGuideIntros.length + ' groups |',
   '| Under 180 words and no official source link | ' + lowAndNoSource.length + ' |',
   '| Under 180 words and no local-context section | ' + lowAndNoContext.length + ' |',
   '',
@@ -86,6 +103,12 @@ const summary = [
   '| Words | Official source | Local context | Jobs section | Page |',
   '|---:|---|---|---|---|',
   ...pagesToAudit.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + (p.hasOfficialSource ? 'Detected' : 'Missing') + ' | ' + (p.hasLocalContext ? 'Detected' : 'Missing') + ' | ' + (p.hasJobsSection ? 'Detected' : 'Missing') + ' | ' + p.rel + ' |')
+,
+  '',
+  '## Application guide coverage',
+  ...(guideMissing.length ? guideMissing.map(p => '- Missing guide: ' + p.rel) : ['- No medium-content pages are missing an application guide']),
+  ...(guideIncomplete.length ? guideIncomplete.map(p => '- Incomplete guide: ' + p.rel) : ['- All detected guides include eligibility, dates, how-to-apply and 3–5 FAQs']),
+  ...(repeatedGuideIntros.length ? repeatedGuideIntros.map(([intro, files]) => '- Repeated intro: ' + files.join(', ')) : ['- No exact repeated guide introductions detected'])
 ].join('\n');
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
