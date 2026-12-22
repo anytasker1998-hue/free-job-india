@@ -38,7 +38,7 @@ walk(root);
 for (const page of pages) {
   const html = fs.readFileSync(page.full, 'utf8');
   page.wordCount = visibleMain(html).length;
-  const robotsMeta = html.match(/<meta\\b(?=[^>]*\\bname=["']robots["'])(?=[^>]*\\bcontent=["']([^"']*)["'])[^>]*>/i);
+  const robotsMeta = html.match(/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["']([^"']*)["'])[^>]*>/i);
   page.isNoindex = /noindex/i.test(robotsMeta?.[1] || "");
   page.hasOfficialSource = new RegExp("https?://(?:www\\.)?(?:gov\\.in|nic\\.in|[a-z0-9-]+\\.gov\\.in|[a-z0-9-]+\\.nic\\.in)", "i").test(html);
   page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment)|district profile)/i.test(html);
