@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'scripts/generate-job-pages.mjs'
+      - 'scripts/validate-generated-seo.mjs'
       - 'scripts/enrich-mp-district-pages.mjs'
       - 'scripts/enrich-himalayan-district-pages.mjs'
       - 'scripts/enrich-odisha-district-pages.mjs'
