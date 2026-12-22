@@ -6675,7 +6675,7 @@
       "e": "Param Vir Chakra is India's highest wartime gallantry award, for exceptional bravery or self-sacrifice in the presence of the enemy. Correct answer: Param Vir Chakra. | परम वीर चक्र भारत का सर्वोच्च युद्धकालीन वीरता पुरस्कार है, जो शत्रु के सामने असाधारण बहादुरी या बलिदान के लिए दिया जाता है। सही उत्तर: Param Vir Chakra।"
     },
     {
-      "q": "Which river is generally identified as the longest river flowing within India? | भारत की सीमाओं के भीतर बहने वाली सबसे लंबी नदी सामान्यतः किसे माना जाता है?",
+      "q": "Which river is generally cited as India's longest by total course length? | कुल प्रवाह-लंबाई के आधार पर भारत की सबसे लंबी नदी सामान्यतः किसे माना जाता है?",
       "o": [
         "Godavari / गोदावरी",
         "Ganga / गंगा",
@@ -6683,7 +6683,7 @@
         "Krishna / कृष्णा"
       ],
       "a": 1,
-      "e": "The Ganga is generally identified as the longest river flowing within India. / गंगा को सामान्यतः भारत की सीमाओं के भीतर बहने वाली सबसे लंबी नदी माना जाता है।"
+      "e": "The Ganga is commonly cited as India's longest river by total course length (about 2,525 km); it continues into Bangladesh, so the question refers to its full course length, not a river wholly contained within India. / कुल प्रवाह-लंबाई (लगभग 2,525 किमी) के आधार पर गंगा को सामान्यतः भारत की सबसे लंबी नदी कहा जाता है; यह आगे बांग्लादेश में भी बहती है, इसलिए प्रश्न पूरी नदी की लंबाई के बारे में है, केवल भारत के भीतर बहने वाले हिस्से के बारे में नहीं।"
     },
     {
       "q": "Which is the SI unit of work and energy? | कार्य और ऊर्जा की SI इकाई क्या है?",
