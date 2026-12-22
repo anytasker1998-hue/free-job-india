@@ -52,4 +52,25 @@ for (const [slug, [district, domain]] of Object.entries(districts)) {
   fs.writeFileSync(file, html);
   updated++;
 }
+
+let crossLinksUpdated = 0;
+for (const [slug] of Object.entries(districts)) {
+  const file = path.join(root, 'nagaland', slug, 'index.html');
+  if (!fs.existsSync(file)) continue;
+  let html = fs.readFileSync(file, 'utf8');
+  const pattern = /<h2>Other Nagaland Districts<\\/h2>\\s*<ul>[\\s\\S]*?<\\/ul>/i;
+  if (!pattern.test(html)) continue;
+  const links = Object.entries(districts)
+    .filter(([otherSlug]) => otherSlug !== slug)
+    .map(([otherSlug, [otherDistrict]]) => '<li><a href="../' + otherSlug + '/">' + otherDistrict + ' District Jobs in Nagaland</a></li>')
+    .join('\\n');
+  const replacement = '<h2>Other Nagaland Districts</h2><ul>\\n' + links + '\\n</ul>';
+  const next = html.replace(pattern, replacement);
+  if (next !== html) {
+    fs.writeFileSync(file, next);
+    crossLinksUpdated++;
+  }
+}
+console.log('Nagaland cross-district links: ' + crossLinksUpdated + ' pages corrected.');
+
 console.log('Nagaland district enrichment: ' + updated + ' pages updated; ' + skipped + ' skipped.');
