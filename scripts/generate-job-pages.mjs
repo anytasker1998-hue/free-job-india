@@ -321,13 +321,13 @@ function pageFor(id, job, duplicateOf = "") {
 <meta property="og:title" content="${esc(title)} | Free Job India">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${SITE}assets/free-job-india-icon-192.png">
-<meta property="og:image:width" content="192">
-<meta property="og:image:height" content="192">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE}assets/free-job-india-social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)} | Free Job India">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}assets/free-job-india-icon-192.png">
+<meta name="twitter:image" content="${SITE}assets/free-job-india-social-card.png">
 ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, "\\u003c") + "</script>" : ""}
 <style>
 :root{font-family:Arial,sans-serif;color:#172033;background:#f5f7fa}
