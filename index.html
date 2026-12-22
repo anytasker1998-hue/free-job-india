@@ -2702,14 +2702,14 @@ document.addEventListener('fji-language-change',()=>{
    answer.textContent=en?'Please type a question to search.':'खोजने के लिए अपना सवाल लिखें।';
    answer.style.display='block';return;
   }
-  const words=query.split(/[\\s,!?।]+/).filter(Boolean);
+  const words=query.split(/[\s,!?।]+/).filter(Boolean);
   const ranked=data.map(function(item){
    const text=(item[0]+' '+item[1]).toLocaleLowerCase();
    const score=words.reduce((n,word)=>n+(text.includes(word)?1:0),0);
    return {item,score};
   }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   if(ranked.length){
-   answer.textContent=ranked.slice(0,3).map(x=>x.item[0]+'\\n'+x.item[1]).join('\\n\\n');
+   answer.textContent=ranked.slice(0,3).map(x=>x.item[0]+'\n'+x.item[1]).join('\n\n');
   }else{
    answer.textContent=en?'Sorry, no matching FAQ was found. Please contact us by Email or WhatsApp below.':'माफ़ कीजिए, इस सवाल का जवाब FAQ में नहीं मिला। नीचे Email या WhatsApp से संपर्क करें।';
   }
@@ -2721,7 +2721,7 @@ document.addEventListener('fji-language-change',()=>{
   const en=document.documentElement.lang==='en';
   if(!body){answer.textContent=en?'Please write your message first.':'कृपया पहले अपना संदेश लिखें।';answer.style.display='block';return;}
   const subject=encodeURIComponent('Free Job India Support Request');
-  const mailBody=encodeURIComponent(body+'\\n\\nSent from Free Job India Support.');
+  const mailBody=encodeURIComponent(body+'\n\nSent from Free Job India Support.');
   window.location.href='mailto:anytasker1998@gmail.com?subject='+subject+'&body='+mailBody;
  });
  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchFaq();}});
