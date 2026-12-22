@@ -94,7 +94,7 @@ for (const record of records) {
 }
 const districtRecords = records.filter(record => record.isDistrict);
 const indexableRecords = districtRecords.filter(record => !record.isNoindex);
-const analyticsMissing = records.filter(record => !record.hasAnalyticsLoader);
+const analyticsMissing = records.filter(record => !record.isNoindex && !record.hasAnalyticsLoader);
 const footerMissing = records.filter(record => record.missingPolicy.length > 0);
 const documentFrequency = new Map();
 for (const record of indexableRecords) {
