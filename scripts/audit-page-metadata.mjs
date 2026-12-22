@@ -31,6 +31,8 @@ let indexable = 0;
 let noindex = 0;
 const analyticsMissing = [];
 const footerPolicyMissing = [];
+const protectedResourcePages = new Set(["career-guides.html", "free-mock-tests.html"]);
+const protectedResourceExemptions = [];
 
 await walk(ROOT);
 for (const file of htmlFiles) {
@@ -57,7 +59,9 @@ for (const file of htmlFiles) {
     const h1Text = h1Matches[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim() || "";
     if (h1Matches.length !== 1 || !h1Text) errors.push(`${file}: expected exactly one visible non-empty <h1>.`);
   }
-  if (!isNoindex) {
+  const isProtectedResource = protectedResourcePages.has(file);
+  if (!isNoindex && isProtectedResource) protectedResourceExemptions.push(file);
+  if (!isNoindex && !isProtectedResource) {
     const hasAnalyticsLoader = html.includes("G-9BD370Z2PW") || html.includes("location-pages.js") || html.includes("district-jobs.js");
     if (!hasAnalyticsLoader) analyticsMissing.push(file);
     const footerHtml = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
@@ -92,9 +96,11 @@ console.log(`- HTML files inspected: ${htmlFiles.length}`);
 console.log(`- Indexable pages: ${indexable}`);
 console.log(`- Noindex pages: ${noindex}`);
 console.log(`- Warnings: ${warnings.length}`);
-console.log(`- Indexable pages without a detected GA4 loader: ${analyticsMissing.length}`);
+console.log(`- Indexable pages without a detected GA4 loader (excluding protected resources): ${analyticsMissing.length}`);
 for (const file of analyticsMissing) console.log("GA4 MISSING: " + file);
-console.log(`- Indexable pages missing About/Contact/Privacy/Terms footer links: ${footerPolicyMissing.length}`);
+console.log(`- Indexable pages missing About/Contact/Privacy/Terms footer links (excluding protected resources): ${footerPolicyMissing.length}`);
+console.log(`- Protected resource pages intentionally not modified: ${protectedResourceExemptions.length}`);
+for (const file of protectedResourceExemptions) console.log("PROTECTED RESOURCE EXEMPTION: " + file);
 for (const file of footerPolicyMissing) console.log("FOOTER LINKS MISSING: " + file);
 for (const warning of warnings) console.log("WARNING: " + warning);
 if (errors.length) {
