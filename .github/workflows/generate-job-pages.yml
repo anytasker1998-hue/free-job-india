@@ -8,6 +8,8 @@ on:
       - 'scripts/enrich-mp-district-pages.mjs'
       - 'scripts/enrich-himalayan-district-pages.mjs'
       - 'scripts/enrich-odisha-district-pages.mjs'
+      - 'scripts/enrich-andhra-pradesh-district-pages.mjs'
+      - 'scripts/enrich-chhota-udepur-district-page.mjs'
       - 'scripts/enrich-south-india-and-uts-district-pages.mjs'
       - 'scripts/enrich-bihar-district-pages.mjs'
       - 'scripts/enrich-jharkhand-district-pages.mjs'
@@ -104,6 +106,10 @@ jobs:
         run: node scripts/enrich-tamil-nadu-district-pages.mjs
       - name: Normalize local employment headings on enriched district pages
         run: node scripts/normalize-district-resource-headings.mjs
+      - name: Add official Andhra Pradesh district and employment resources
+        run: node scripts/enrich-andhra-pradesh-district-pages.mjs
+      - name: Add official Chhota Udepur district resources
+        run: node scripts/enrich-chhota-udepur-district-page.mjs
       - name: Add verified West Bengal district and employment resources
         run: node scripts/enrich-west-bengal-district-pages.mjs
       - name: Add official Karnataka district and employment resources
