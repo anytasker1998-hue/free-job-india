@@ -3,8 +3,8 @@ import path from 'node:path';
 
 const root = process.cwd();
 const markers = [
-  'fji-madhya-pradesh-district-resources',
-  'fji-himalayan-district-resources',
+  'districtOfficialResources',
+  'fji-official-district-resources',
   'fji-odisha-district-resources',
   'fji-bihar-district-resources',
   'fji-jharkhand-district-resources',
