@@ -38,11 +38,18 @@ walk(root);
 for (const page of pages) {
   const html = fs.readFileSync(page.full, 'utf8');
   page.wordCount = visibleMain(html).length;
+  page.hasOfficialSource = /https?:\\/\\/(?:www\\.)?(?:gov\\.in|nic\\.in|[a-z0-9-]+\\.gov\\.in|[a-z0-9-]+\\.nic\\.in)/i.test(html);
+  page.hasLocalContext = /<(?:h2|h3)\\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment)|district profile)/i.test(html);
+  page.hasJobsSection = /<h[23]\\b[^>]*>[^<]*(?:latest|approved|government|private).{0,45}jobs/i.test(html);
 }
 pages.sort((a, b) => a.wordCount - b.wordCount);
 const low = pages.filter(p => p.wordCount < 180);
 const medium = pages.filter(p => p.wordCount >= 180 && p.wordCount < 250);
 const healthy = pages.filter(p => p.wordCount >= 250);
+const noOfficialSource = pages.filter(p => !p.hasOfficialSource);
+const noLocalContext = pages.filter(p => !p.hasLocalContext);
+const lowAndNoSource = pages.filter(p => p.wordCount < 180 && !p.hasOfficialSource);
+const lowAndNoContext = pages.filter(p => p.wordCount < 180 && !p.hasLocalContext);
 const summary = [
   '# Location page content-depth audit',
   '',
@@ -52,14 +59,18 @@ const summary = [
   '| Under 180 visible words (review first) | ' + low.length + ' |',
   '| 180–249 visible words (review) | ' + medium.length + ' |',
   '| 250+ visible words | ' + healthy.length + ' |',
+  '| Pages without a detected official government source link | ' + noOfficialSource.length + ' |',
+  '| Pages without a detected local-context section | ' + noLocalContext.length + ' |',
+  '| Under 180 words and no official source link | ' + lowAndNoSource.length + ' |',
+  '| Under 180 words and no local-context section | ' + lowAndNoContext.length + ' |',
   '',
   '> This is a content-depth screening heuristic, not an AdSense approval test. Word count alone does not establish quality or originality.',
   '',
   '## Lowest-content pages (first 100)',
   '',
-  '| Words | Page |',
-  '|---:|---|',
-  ...pages.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + p.rel + ' |')
+  '| Words | Official source | Local context | Jobs section | Page |',
+  '|---:|---|---|---|---|',
+  ...pages.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + (p.hasOfficialSource ? 'Detected' : 'Missing') + ' | ' + (p.hasLocalContext ? 'Detected' : 'Missing') + ' | ' + (p.hasJobsSection ? 'Detected' : 'Missing') + ' | ' + p.rel + ' |')
 ].join('\n');
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
