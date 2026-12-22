@@ -41,8 +41,17 @@ for (const [slug, [district, portalSlug]] of Object.entries(districts)) {
   const file = path.join(root, 'odisha', slug, 'index.html');
   if (!fs.existsSync(file)) { skipped++; console.log('Missing Odisha page: ' + slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  if (/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*noindex)/i.test(html) ||
-      /id=["']fji-odisha-district-resources["']/.test(html)) { skipped++; continue; }
+  if (/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*noindex)/i.test(html)) { skipped++; continue; }
+  const existingSection = html.match(/<section\b[^>]*id=["']fji-odisha-district-resources["'][^>]*>[\s\S]*?<\/section>/i);
+  if (existingSection) {
+    const corrected = existingSection[0].replace(/href=["']https:\/\/[^/"']+\.odisha\.gov\.in\//i, 'href="https://' + portalSlug + '.odisha.gov.in/');
+    if (corrected !== existingSection[0]) {
+      html = html.replace(existingSection[0], corrected);
+      fs.writeFileSync(file, html);
+      updated++;
+    } else skipped++;
+    continue;
+  }
 
   const section = `<section class="card" id="fji-odisha-district-resources">
 <h2>${district} District Government and Employment Resources</h2>
