@@ -29,6 +29,8 @@ const titles = new Map();
 const descriptions = new Map();
 let indexable = 0;
 let noindex = 0;
+const analyticsMissing = [];
+const footerPolicyMissing = [];
 
 await walk(ROOT);
 for (const file of htmlFiles) {
@@ -48,6 +50,15 @@ for (const file of htmlFiles) {
   const description = descTags[0]?.content?.trim() || "";
   const isNoindex = /noindex/i.test(robots);
   if (isNoindex) noindex++; else indexable++;
+  if (!isNoindex) {
+    const hasAnalyticsLoader = html.includes("G-9BD370Z2PW") || html.includes("location-pages.js") || html.includes("district-jobs.js");
+    if (!hasAnalyticsLoader) analyticsMissing.push(file);
+    const footerHtml = html.match(/<footer\\b[^>]*>[\\s\\S]*?<\\/footer>/i)?.[0] || "";
+    const footerHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(m => m[1]);
+    const requiredFooterLinks = ["about.html","contact.html","privacy-policy.html","terms.html"];
+    const missing = requiredFooterLinks.filter(target => !footerHrefs.some(href => href.endsWith(target)));
+    if (missing.length) footerPolicyMissing.push(file + ": " + missing.join(", "));
+  }
 
   if (titleMatches.length !== 1 || !title) errors.push(`${file}: expected exactly one non-empty <title>.`);
   if (descTags.length !== 1 || !description) errors.push(`${file}: expected exactly one non-empty meta description.`);
@@ -74,6 +85,10 @@ console.log(`- HTML files inspected: ${htmlFiles.length}`);
 console.log(`- Indexable pages: ${indexable}`);
 console.log(`- Noindex pages: ${noindex}`);
 console.log(`- Warnings: ${warnings.length}`);
+console.log(`- Indexable pages without a detected GA4 loader: ${analyticsMissing.length}`);
+for (const file of analyticsMissing) console.log("GA4 MISSING: " + file);
+console.log(`- Indexable pages missing About/Contact/Privacy/Terms footer links: ${footerPolicyMissing.length}`);
+for (const file of footerPolicyMissing) console.log("FOOTER LINKS MISSING: " + file);
 for (const warning of warnings) console.log("WARNING: " + warning);
 if (errors.length) {
   console.error(`Metadata audit failed with ${errors.length} error(s):`);
