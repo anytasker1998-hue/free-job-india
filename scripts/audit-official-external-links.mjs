@@ -39,9 +39,9 @@ let cursor = 0, reachable = 0;
 async function check(url) {
   let response;
   try {
-    response = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(10000) });
+    response = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(7000) });
     if ([405, 501].includes(response.status)) {
-      response = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(10000) });
+      response = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(7000) });
     }
     if (response.status === 404 || response.status === 410) {
       broken.push({ url, status: response.status, finalUrl: response.url });
@@ -61,7 +61,7 @@ async function worker() {
     await check(list[index]);
   }
 }
-await Promise.all(Array.from({ length: 4 }, () => worker()));
+await Promise.all(Array.from({ length: 8 }, () => worker()));
 console.log("# Official government external-link audit");
 console.log("- District pages scanned: " + pageCount);
 console.log("- Unique HTTPS .gov.in/.nic.in URLs: " + list.length);
