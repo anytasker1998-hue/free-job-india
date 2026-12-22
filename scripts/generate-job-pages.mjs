@@ -298,7 +298,7 @@ function pageFor(id, job, duplicateOf = "") {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | ${esc(org)} | Free Job India</title>
+<title>${esc(shorten(title, 68))} | Free Job India</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${duplicateOf ? "noindex,follow" : "index,follow,max-image-preview:large"}">
 <!-- Google Analytics 4: basic measurement only; advertising signals disabled. -->
