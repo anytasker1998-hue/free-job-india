@@ -123,7 +123,7 @@ function installDistrictResources(){
  const host=portals[districtSlug];if(!host)return;
  const main=document.querySelector('main');if(!main)return;
  const jobs=document.getElementById('districtApprovedJobs');if(!jobs)return;
- const place=districtName.split(' ').map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(' ');
+ const place=districtSlug.split('-').map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(' ');
  const section=document.createElement('section');section.className='card';section.id='fji-mp-district-resources';
  section.innerHTML='<h2>'+esc(place)+' District Profile and Local Employment Information</h2>'+
  '<p>For district-level administration, public notices and department information, consult the official '+esc(place)+' district website. Check its current notices and department pages for local recruitment announcements. A vacancy should be treated as official only when the recruiting department publishes a notification with the post, eligibility, dates and application method.</p>'+
