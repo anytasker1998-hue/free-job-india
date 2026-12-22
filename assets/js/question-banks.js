@@ -9114,15 +9114,15 @@
       "e": "Laminating the core into thin insulated sheets reduces circulating eddy currents and the heat they produce. / कोर को पतली इन्सुलेटेड शीटों में बाँटने से एडी करंट और उनसे उत्पन्न ऊष्मा कम होती है।"
     },
     {
-      "q": "What does a capacitor store? | कैपेसिटर क्या संग्रहित करता है?",
+      "q": "What is the function of a diode in a basic electronic circuit? | एक साधारण इलेक्ट्रॉनिक परिपथ में डायोड का कार्य क्या है?",
       "o": [
-        "Electric charge and energy in an electric field",
-        "Mechanical pressure only",
-        "Magnetic poles permanently",
-        "Sound waves"
+        "Allow current to flow mainly in one direction / धारा को मुख्यतः एक दिशा में प्रवाहित होने देना",
+        "Store energy in a magnetic field / चुंबकीय क्षेत्र में ऊर्जा संग्रहित करना",
+        "Measure voltage / वोल्टेज मापना",
+        "Increase resistance continuously / प्रतिरोध को लगातार बढ़ाना"
       ],
       "a": 0,
-      "e": "A capacitor stores electric charge and energy in the electric field between its plates. / कैपेसिटर अपनी प्लेटों के बीच विद्युत क्षेत्र में आवेश और ऊर्जा संग्रहित करता है।"
+      "e": "A semiconductor diode allows current to flow readily in one direction and strongly opposes current in the reverse direction. / अर्धचालक डायोड धारा को एक दिशा में आसानी से प्रवाहित होने देता है और विपरीत दिशा में उसका कड़ा विरोध करता है।"
     },
     {
       "q": "Which instrument measures electrical energy consumed in a household? | घर में उपयोग हुई विद्युत ऊर्जा मापने वाला यंत्र कौन-सा है?",
@@ -9147,15 +9147,15 @@
       "e": "For series resistors, equivalent resistance is the sum: Rtotal = R1 + R2 + ... / श्रेणी क्रम में कुल प्रतिरोध सभी प्रतिरोधों का योग होता है।"
     },
     {
-      "q": "What is the main purpose of earthing an electrical appliance? | विद्युत उपकरण की अर्थिंग का मुख्य उद्देश्य क्या है?",
+      "q": "What is the main purpose of insulation around an electrical conductor? | विद्युत चालक के चारों ओर इंसुलेशन का मुख्य उद्देश्य क्या है?",
       "o": [
-        "Increase its colour",
-        "Provide a low-resistance path for fault current",
-        "Increase electricity consumption",
-        "Store extra voltage"
+        "Prevent accidental contact with live parts and reduce leakage risk / जीवित भागों से आकस्मिक संपर्क और लीकेज का जोखिम रोकना",
+        "Increase the conductor's current rating without limit / चालक की धारा क्षमता असीमित बढ़ाना",
+        "Store electrical energy / विद्युत ऊर्जा संग्रहित करना",
+        "Measure resistance / प्रतिरोध मापना"
       ],
-      "a": 1,
-      "e": "Protective earthing provides a low-resistance path for fault current, helping protective devices disconnect the supply and reducing shock risk. / सुरक्षा अर्थिंग fault current के लिए कम प्रतिरोध वाला रास्ता देती है, जिससे सुरक्षा उपकरण supply काट सकें और झटके का खतरा घटे।"
+      "a": 0,
+      "e": "Insulation separates the conductor from people and other conductive parts, helping prevent electric shock, short circuits and unintended current paths. / इंसुलेशन चालक को लोगों और अन्य चालक भागों से अलग रखता है, जिससे बिजली के झटके, शॉर्ट सर्किट और अनचाहे धारा मार्ग का जोखिम घटता है।"
     },
     {
       "q": "Which instrument can measure voltage, current and resistance? | कौन-सा उपकरण वोल्टेज, धारा और प्रतिरोध माप सकता है?",
