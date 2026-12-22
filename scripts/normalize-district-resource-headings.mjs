@@ -21,6 +21,8 @@ const markers = [
   'fji-mizoram-district-resources',
   'fji-arunachal-district-resources',
   'fji-nagaland-district-resources',
+  'fji-jammu-and-kashmir-district-resources',
+  'fji-ladakh-district-resources',
   'fji-west-bengal-district-resources'
 ];
 let updated = 0;
