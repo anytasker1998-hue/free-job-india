@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check live website and sitemap endpoints
+      - name: Check live website and legal pages
         shell: bash
         run: |
           set -euo pipefail
@@ -35,11 +35,36 @@ jobs:
           check_200 "/odisha/"
           check_200 "/odisha/khordha/"
           check_200 "/jobs/-P9DgBYZTMdhNiwi5Ktt/"
+          check_200 "/jobs/"
+          check_200 "/about.html"
+          check_200 "/contact.html"
+          check_200 "/privacy-policy.html"
+          check_200 "/terms.html"
+          check_200 "/disclaimer.html"
+          check_200 "/cookies.html"
           check_200 "/robots.txt"
           check_200 "/sitemap.xml"
           check_200 "/jobs-sitemap.xml"
           check_200 "/main-pages-sitemap.xml"
           check_200 "/404.html"
+
+      - name: Validate live sitemap XML and canonical host
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import urllib.request, xml.etree.ElementTree as ET
+          base = "https://anytasker1998-hue.github.io/free-job-india/"
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          for name in ("sitemap.xml", "jobs-sitemap.xml", "main-pages-sitemap.xml"):
+              data = urllib.request.urlopen(base + name, timeout=20).read()
+              root = ET.fromstring(data)
+              locs = [x.text or "" for x in root.findall(".//sm:loc", ns)]
+              assert locs, f"{name}: no loc entries"
+              assert len(locs) == len(set(locs)), f"{name}: duplicate loc entries"
+              assert all(url.startswith(base) for url in locs), f"{name}: URL outside canonical base"
+              print(f"PASS {name}: {len(locs)} unique URLs; all under current base")
+          PY
 
       - name: Confirm unknown URL returns HTTP 404
         shell: bash
