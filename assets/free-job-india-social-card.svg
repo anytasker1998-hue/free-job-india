@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Free Job India</title>
+<desc id="desc">Free Job India — Latest Government and Private Jobs, Admit Cards, Results and Employment Updates.</desc>
+<rect width="1200" height="630" fill="#ffffff"/>
+<rect width="1200" height="18" fill="#ff9933"/>
+<rect y="18" width="1200" height="6" fill="#ffffff"/>
+<rect y="24" width="1200" height="18" fill="#138808"/>
+<circle cx="300" cy="322" r="205" fill="#ffffff" stroke="#17365d" stroke-width="18"/>
+<text x="300" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="220" font-weight="900" letter-spacing="-12" fill="#17365d">SR</text>
+<path d="M175 445H425" stroke="#ff9933" stroke-width="14" stroke-linecap="round"/>
+<path d="M175 472H425" stroke="#138808" stroke-width="14" stroke-linecap="round"/>
+<text x="570" y="270" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="900" fill="#17365d">FREE JOB INDIA</text>
+<rect x="570" y="300" width="500" height="5" rx="2.5" fill="#ff9933"/>
+<text x="570" y="370" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#26364a">Latest Government &amp; Private Jobs</text>
+<text x="570" y="425" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#475467">Admit Cards • Results • Employment Updates</text>
+<text x="570" y="505" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#138808">Free job information for everyone</text>
+</svg>
