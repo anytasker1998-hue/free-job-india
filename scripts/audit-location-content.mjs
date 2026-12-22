@@ -39,8 +39,8 @@ for (const page of pages) {
   const html = fs.readFileSync(page.full, 'utf8');
   page.wordCount = visibleMain(html).length;
   page.hasOfficialSource = new RegExp("https?://(?:www\\.)?(?:gov\\.in|nic\\.in|[a-z0-9-]+\\.gov\\.in|[a-z0-9-]+\\.nic\\.in)", "i").test(html);
-  page.hasLocalContext = /<(?:h2|h3)\\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment)|district profile)/i.test(html);
-  page.hasJobsSection = /<h[23]\\b[^>]*>[^<]*(?:latest|approved|government|private).{0,45}jobs/i.test(html);
+  page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment)|district profile)/i.test(html);
+  page.hasJobsSection = /<h[23]\b[^>]*>[^<]*(?:latest|approved|government|private).{0,45}jobs/i.test(html);
 }
 pages.sort((a, b) => a.wordCount - b.wordCount);
 const low = pages.filter(p => p.wordCount < 180);
