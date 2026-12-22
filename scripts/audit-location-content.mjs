@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Refreshed audit run after nationwide official district-resource enrichment (22 Dec 2026).
 const root = process.cwd();
 const excludedRoots = new Set(['india', 'jobs']);
 const pages = [];
