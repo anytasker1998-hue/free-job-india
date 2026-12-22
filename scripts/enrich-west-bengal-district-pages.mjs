@@ -40,15 +40,15 @@ for (const [slug, [district, officialUrl]] of Object.entries(districts)) {
   const section = [
     '<section class="card" id="fji-west-bengal-district-resources">',
     '<h2>' + district + ' District Government and Employment Resources</h2>',
-    '<p>For current administration information, public notices, department contacts and district-level announcements in ' + district + ', consult the official district administration website listed by the Government of West Bengal. Check the recruiting department\\'s original advertisement before relying on any vacancy summary. Verify the post name, eligibility, age limit, fee, selection process, application dates and official application link.</p>',
+    '<p>For current administration information, public notices, department contacts and district-level announcements in ' + district + ', consult the official district administration website listed by the Government of West Bengal. Check the recruiting department\'s original advertisement before relying on any vacancy summary. Verify the post name, eligibility, age limit, fee, selection process, application dates and official application link.</p>',
     '<p><a href="' + officialUrl + '" target="_blank" rel="noopener">Official ' + district + ' District Website</a> · <a href="https://wb.gov.in/government-district-and-localgovt.aspx" target="_blank" rel="noopener">Government of West Bengal District Directory</a></p>',
     '<h3>West Bengal employment and career services</h3>',
-    '<p>Job seekers can review the Government of West Bengal\\'s <a href="https://employmentbankwb.gov.in/" target="_blank" rel="noopener">Employment Bank</a> and the <a href="https://tetsd.wb.gov.in/rojgar_sewa/" target="_blank" rel="noopener">Rojgar Seva portal</a> for employment services, job-seeker registration and job-fair information. Read the relevant portal\\'s current eligibility and registration rules before applying. The Government of India\\'s <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a> is an additional career resource.</p>',
+    '<p>Job seekers can review the Government of West Bengal\'s <a href="https://employmentbankwb.gov.in/" target="_blank" rel="noopener">Employment Bank</a> and the <a href="https://tetsd.wb.gov.in/rojgar_sewa/" target="_blank" rel="noopener">Rojgar Seva portal</a> for employment services, job-seeker registration and job-fair information. Read the relevant portal\'s current eligibility and registration rules before applying. The Government of India\'s <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a> is an additional career resource.</p>',
     '<h3>How to verify a district vacancy</h3>',
     '<ul><li>Confirm the notice on the recruiting department or district administration website.</li><li>Read the complete advertisement, including qualification, age limit, fees, reservation, selection stages and deadlines.</li><li>Apply only through the official application link named in the notification.</li></ul>',
     '<p>Free Job India is an independent information portal. It does not conduct recruitment or guarantee selection.</p>',
     '</section>'
-  ].join('\\n') + '\\n';
+  ].join('\n') + '\n';
   const intro = html.match(/<section\b[^>]*class=["']card["'][^>]*>[\s\S]*?<h1\b[\s\S]*?<\/section>/i);
   if (!intro) { skipped++; console.log('Intro section not found: ' + slug); continue; }
   const at = intro.index + intro[0].length;
