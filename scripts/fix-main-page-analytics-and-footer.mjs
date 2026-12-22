@@ -37,10 +37,15 @@ for (const relative of targets) {
   }
   const rootRelative = path.relative(path.dirname(file), root).split(path.sep).join("/") || ".";
   const prefix = rootRelative === "." ? "" : rootRelative + "/";
+  const normalizedFooter = html.replace(/(<nav\\b[^>]*class=["'][^"']*\\bfji-policy-footer[^"']*["'][^>]*>)([\\s\\S]*?)(<\\/nav>)/gi, (_match, open, inner, close) => {
+    const accessibleLinks = inner.replace(/<a\\b([^>]*)>/gi, (_a, attrs) => '<a style="color:#0752a4"' + attrs.replace(/\\sstyle=["'][^"']*["']/i, "") + '>');
+    return open + accessibleLinks + close;
+  });
+  if (normalizedFooter !== html) { html = normalizedFooter; changed = true; }
   const footerMatch = /<\/footer>/i.exec(html);
   if (!footerMatch) {
     const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
-      links.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+      links.map(([target,label]) => '<a style="color:#0752a4" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
       '</nav>';
     const footer = '<footer><p>Free Job India · Job Listings</p>' + nav + '</footer>';
     html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, footer + '</body>') : html + footer;
@@ -53,7 +58,7 @@ for (const relative of targets) {
     const missing = links.filter(([target]) => !footerHrefs.some(href => href.endsWith(target)));
     if (missing.length) {
       const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
-        missing.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+        missing.map(([target,label]) => '<a style="color:#0752a4" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
         '</nav>';
       html = html.slice(0, footerMatch.index) + nav + html.slice(footerMatch.index);
       footersUpdated++;
