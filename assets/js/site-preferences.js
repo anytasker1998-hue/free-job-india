@@ -32,12 +32,25 @@
   }
   function updateButtons(mode){
     const bar=document.getElementById('fji-page-preferences');
-    if(!bar) return;
-    bar.querySelectorAll('button[data-mode]').forEach(button=>{
+    if(bar)bar.querySelectorAll('button[data-mode]').forEach(button=>{
       const active=button.dataset.mode===mode;
       button.setAttribute('aria-pressed',String(active));
       button.classList.toggle('active',active);
     });
+    const theme=document.getElementById('themeToggle')||document.getElementById('jobThemeToggle');
+    const eye=document.getElementById('eyeProtectionToggle')||document.getElementById('jobEyeToggle');
+    if(theme){theme.setAttribute('aria-pressed',String(mode==='dark'));theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';}
+    if(eye){eye.setAttribute('aria-pressed',String(mode==='eye'));eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';}
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=mode==='dark'?'#101318':mode==='eye'?'#f5f0df':'#17365d';
+  }
+  window.fjiSetDisplayMode=applyMode;
+  function bindExistingControls(){
+    const theme=document.getElementById('themeToggle')||document.getElementById('jobThemeToggle');
+    const eye=document.getElementById('eyeProtectionToggle')||document.getElementById('jobEyeToggle');
+    if(theme&&!theme.dataset.fjiModeBound){theme.dataset.fjiModeBound='true';theme.addEventListener('click',()=>applyMode(root.dataset.fjiMode==='dark'?'light':'dark',true));}
+    if(eye&&!eye.dataset.fjiModeBound){eye.dataset.fjiModeBound='true';eye.addEventListener('click',()=>applyMode(root.dataset.fjiMode==='eye'?'light':'eye',true));}
+    return !!(theme||eye);
   }
   // Load the shared visual rules on pages that use this preference controller.
   if(!document.querySelector('link[data-fji-preferences-css]')){
@@ -49,17 +62,13 @@
   }
   applyMode(readMode(),false);
   function mount(){
-    if(document.getElementById('fji-page-preferences')) return;
+    if(bindExistingControls()){updateButtons(readMode());return;}
+    if(document.getElementById('fji-page-preferences'))return;
     const bar=document.createElement('div');
-    bar.id='fji-page-preferences';
-    bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','Display settings');
+    bar.id='fji-page-preferences';bar.setAttribute('role','group');bar.setAttribute('aria-label','Display settings');
     bar.innerHTML='<button type="button" data-mode="light" aria-pressed="false">☀ Light</button><button type="button" data-mode="dark" aria-pressed="false">☾ Dark</button><button type="button" data-mode="eye" aria-pressed="false">👁 Eye Care</button>';
     document.body.appendChild(bar);
-    bar.addEventListener('click',event=>{
-      const button=event.target.closest('button[data-mode]');
-      if(button) applyMode(button.dataset.mode,true);
-    });
+    bar.addEventListener('click',event=>{const button=event.target.closest('button[data-mode]');if(button)applyMode(button.dataset.mode,true);});
     updateButtons(readMode());
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true});
