@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Refreshed audit run after Karnataka and Hansi district enrichment (22 Dec 2026).
+// Refreshed audit run after Andhra Pradesh and Chhota Udepur district enrichment (22 Dec 2026).
 const root = process.cwd();
 const excludedRoots = new Set(['india', 'jobs']);
 const pages = [];
