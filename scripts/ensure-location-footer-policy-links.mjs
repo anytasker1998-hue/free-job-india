@@ -28,26 +28,37 @@ function walk(dir) {
     if (!stateRoots.has(parts[0]) || (parts.length !== 2 && parts.length !== 3)) continue;
     scanned++;
     let html = fs.readFileSync(file, "utf8");
-    const footerMatch = /<\/footer>/i.exec(html);
     const rootRelative = path.relative(path.dirname(file), root).split(path.sep).join("/") || ".";
     const prefix = rootRelative === "." ? "" : rootRelative + "/";
-    const footerHtml = footerMatch ? html.slice(footerMatch.index) : "";
-    const existingHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(match => match[1]);
-    const missing = links.filter(([target]) => !existingHrefs.some(href => href.endsWith(target)));
-    if (!missing.length) { skipped++; continue; }
-    const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
-      missing.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
-      '</nav>';
-    if (footerMatch) {
-      html = html.slice(0, footerMatch.index) + nav + html.slice(footerMatch.index);
-    } else {
+    const navPattern = /<nav\b(?=[^>]*\bclass=["'][^"']*\bfji-policy-footer\b[^"']*["'])[^>]*>[\s\S]*?<\/nav>/gi;
+    const cleanedHtml = html.replace(navPattern, "");
+    const footerMatch = /<\/footer>/i.exec(cleanedHtml);
+    if (!footerMatch) {
+      const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
+        links.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+        '</nav>';
       const footer = '<footer><p>Free Job India · State and District Employment Updates</p>' + nav + '</footer>';
-      if (/<\/body>/i.test(html)) html = html.replace(/<\/body>/i, footer + '</body>');
-      else html += footer;
+      html = /<\/body>/i.test(cleanedHtml) ? cleanedHtml.replace(/<\/body>/i, footer + '</body>') : cleanedHtml + footer;
       console.log("Created missing footer: " + relative);
+    } else {
+      const footerStart = cleanedHtml.lastIndexOf("<footer", footerMatch.index);
+      const footerHtml = footerStart >= 0 ? cleanedHtml.slice(footerStart, footerMatch.index) : "";
+      const existingHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(match => match[1]);
+      const missing = links.filter(([target]) => !existingHrefs.some(href => href.endsWith(target)));
+      if (!missing.length && cleanedHtml === html) { skipped++; continue; }
+      const nav = missing.length
+        ? '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
+          missing.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+          '</nav>'
+        : "";
+      html = cleanedHtml.slice(0, footerMatch.index) + nav + cleanedHtml.slice(footerMatch.index);
     }
-    fs.writeFileSync(file, html);
-    updated++;
+    if (html !== fs.readFileSync(file, "utf8")) {
+      fs.writeFileSync(file, html);
+      updated++;
+    } else {
+      skipped++;
+    }
   }
 }
 walk(root);
