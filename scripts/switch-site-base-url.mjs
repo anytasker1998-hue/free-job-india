@@ -30,10 +30,10 @@ function walk(dir) {
     const before = content;
     const baseMatches = content.split(OLD_BASE).length - 1;
     const bareMatches = content.split(OLD_BASE_NO_SLASH).length - 1;
-    const rootRelativeMatches = content.split('="/free-job-india/').length - 1;
+    const rootRelativeMatches = (content.match(/(["\'])\/free-job-india\//g) || []).length;
     content = content.split(OLD_BASE).join(newBase);
     content = content.split(OLD_BASE_NO_SLASH).join(newBase.slice(0, -1));
-    content = content.split('="/free-job-india/').join('="/');
+    content = content.replace(/(["\'])\/free-job-india\//g, "$1/");
     content = content.replace('const BASE_PATH = "/free-job-india/";', 'const BASE_PATH = "/";');
     replacements += baseMatches + bareMatches + rootRelativeMatches;
     if (content !== before) {
@@ -53,7 +53,7 @@ function verify(dir) {
     }
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     const content = fs.readFileSync(path.join(dir, entry.name), "utf8");
-    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || content.includes('="/free-job-india/') || content.includes('const BASE_PATH = "/free-job-india/";')) remaining++;
+    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || /(["\'])\/free-job-india\//.test(content) || content.includes('const BASE_PATH = "/free-job-india/";')) remaining++;
   }
 }
 verify(root);
