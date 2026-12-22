@@ -26,6 +26,44 @@ const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
 check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
 const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
 const sitemapSet = new Set(sitemapUrls);
+
+// Validate the sitemap index and every referenced child sitemap. This catches
+// missing state sitemap files and malformed child XML before deployment.
+const sitemapIndexText = await readFile(path.join(ROOT, "sitemap.xml"), "utf8");
+check(sitemapIndexText.includes('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'),
+  "sitemap.xml has no valid sitemapindex root.");
+const sitemapIndexUrls = [...sitemapIndexText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x => x[1].trim());
+const sitemapIndexSet = new Set(sitemapIndexUrls);
+check(sitemapIndexUrls.length > 0, "sitemap.xml contains no child sitemap URLs.");
+check(sitemapIndexSet.size === sitemapIndexUrls.length, "sitemap.xml contains duplicate child sitemap URLs.");
+const siteUrl = new URL(SITE);
+let childSitemapCount = 0;
+let childSitemapUrlCount = 0;
+for (const childUrl of sitemapIndexUrls) {
+  try {
+    const parsed = new URL(childUrl);
+    check(parsed.origin === siteUrl.origin && parsed.pathname.startsWith(siteUrl.pathname) && !parsed.search && !parsed.hash,
+      "Sitemap index contains a URL outside the configured site: " + childUrl);
+    const relativePath = decodeURIComponent(parsed.pathname.slice(siteUrl.pathname.length));
+    check(relativePath.length > 0 && !relativePath.split("/").includes(".."),
+      "Sitemap index contains an unsafe child path: " + childUrl);
+    const childText = await readFile(path.join(ROOT, relativePath), "utf8");
+    check(childText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'),
+      relativePath + " has no valid urlset root.");
+    const childUrls = [...childText.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(x => x[1].trim());
+    check(childUrls.length > 0, relativePath + " contains no page URLs.");
+    check(new Set(childUrls).size === childUrls.length, relativePath + " contains duplicate page URLs.");
+    for (const pageUrl of childUrls) {
+      check(pageUrl.startsWith(SITE), relativePath + " contains a URL outside the configured site: " + pageUrl);
+    }
+    childSitemapCount++;
+    childSitemapUrlCount += childUrls.length;
+  } catch (error) {
+    errors.push("Unable to validate sitemap index child " + childUrl + " (" + error.message + ").");
+  }
+}
+check(sitemapIndexSet.has(SITE + "jobs-sitemap.xml"), "sitemap.xml does not reference jobs-sitemap.xml.");
+check(sitemapIndexSet.has(SITE + "main-pages-sitemap.xml"), "sitemap.xml does not reference main-pages-sitemap.xml.");
 check(sitemapUrls.length > 0, "jobs-sitemap.xml contains no URLs.");
 check(sitemapSet.size === sitemapUrls.length, "jobs-sitemap.xml contains duplicate URLs.");
 
@@ -137,6 +175,8 @@ console.log("- Indexable pages in sitemap: " + indexableCount);
 console.log("- Expired pages without JobPosting schema: " + expiredCount);
 console.log("- Validated JobPosting JSON-LD blocks: " + schemaCount);
 console.log("- Sitemap URLs: " + sitemapUrls.length);
+console.log("- Sitemap index child files validated: " + childSitemapCount);
+console.log("- Total URLs across child sitemaps: " + childSitemapUrlCount);
 console.log("- Latest-job entries: " + (latest.jobs || []).length);
 
 if (errors.length) {
