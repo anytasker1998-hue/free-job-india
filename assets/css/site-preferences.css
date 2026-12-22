@@ -66,3 +66,13 @@ html.fji-dark-mode footer,
 html.theme-dark footer{background:#151a22!important;color:#cbd5e1!important}
 html.fji-dark-mode .cta,
 html.theme-dark .cta{background:#294b72!important;color:#fff!important;border-color:#526b8a!important}
+
+/* Three exclusive display modes shared by pages using site-preferences.js. */
+#fji-page-preferences{position:fixed;right:10px;top:10px;z-index:2147482000;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#fji-page-preferences button{min-height:40px;border:1px solid #cbd5e1;border-radius:7px;background:#17365d;color:#fff;padding:7px 10px;font:700 12px/1.2 Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+#fji-page-preferences button.active{outline:3px solid #ff9933;outline-offset:2px}
+html.fji-eye-care,html.fji-eye-care body{background:#f5f0df!important;color:#302b20!important;color-scheme:light}
+html.fji-eye-care main,html.fji-eye-care section,html.fji-eye-care article,html.fji-eye-care .card,html.fji-eye-care .panel,html.fji-eye-care .wrap,html.fji-eye-care .content,html.fji-eye-care .directory,html.fji-eye-care .guide-card{background-color:#fff9e9!important;color:#302b20!important;border-color:#d9cfb5!important}
+html.fji-eye-care a{color:#174b78!important}
+html.fji-eye-care:after{content:"";position:fixed;inset:0;z-index:2147481000;pointer-events:none;background:rgba(255,190,90,.08)}
+@media(max-width:600px){#fji-page-preferences{right:6px;top:6px;gap:4px}#fji-page-preferences button{padding:7px 8px;font-size:11px;min-height:40px}}
