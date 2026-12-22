@@ -8806,26 +8806,26 @@
       "e": "A megger measures high insulation resistance. / मेगर उच्च इन्सुलेशन प्रतिरोध मापता है।"
     },
     {
-      "q": "A 2 kW heater runs for 3 hours. Energy used? | 2 kW का हीटर 3 घंटे चले तो कितनी ऊर्जा खर्च होगी?",
+      "q": "What is the main function of a rectifier in an electrical power supply? | विद्युत पावर सप्लाई में रेक्टिफायर का मुख्य कार्य क्या है?",
       "o": [
-        "2 kWh",
-        "3 kWh",
-        "5 kWh",
-        "6 kWh"
+        "Convert AC into DC / AC को DC में बदलना",
+        "Convert DC into AC / DC को AC में बदलना",
+        "Increase frequency / आवृत्ति बढ़ाना",
+        "Store electrical charge / विद्युत आवेश संग्रहित करना"
       ],
-      "a": 3,
-      "e": "Energy = power × time = 2 × 3 = 6 kWh. / ऊर्जा = 2 × 3 = 6 kWh।"
+      "a": 0,
+      "e": "A rectifier converts alternating current (AC) into direct current (DC), usually using diodes. / रेक्टिफायर डायोड की सहायता से प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है।"
     },
     {
-      "q": "Which device automatically disconnects a circuit during overload or short circuit and can be reset? | ओवरलोड या शॉर्ट सर्किट में कौन-सा उपकरण परिपथ को स्वतः काटता है और रीसेट किया जा सकता है?",
+      "q": "What is the main purpose of earthing in an electrical installation? | विद्युत इंस्टॉलेशन में अर्थिंग का मुख्य उद्देश्य क्या है?",
       "o": [
-        "Fuse / फ्यूज",
-        "Miniature Circuit Breaker (MCB) / मिनिएचर सर्किट ब्रेकर",
-        "Capacitor / संधारित्र",
-        "Voltmeter / वोल्टमीटर"
+        "Provide a safe path for fault current to earth / फॉल्ट करंट को धरती तक सुरक्षित मार्ग देना",
+        "Increase normal supply voltage / सामान्य सप्लाई वोल्टेज बढ़ाना",
+        "Store electrical energy / विद्युत ऊर्जा संग्रहित करना",
+        "Measure current / धारा मापना"
       ],
-      "a": 1,
-      "e": "An MCB trips automatically during an overcurrent fault and can be reset after the fault is cleared; a fuse must be replaced after it melts. / अधिक धारा की खराबी पर MCB स्वतः ट्रिप करता है और खराबी दूर होने पर रीसेट किया जा सकता है; पिघले हुए फ्यूज को बदलना पड़ता है।"
+      "a": 0,
+      "e": "Protective earthing provides a reliable low-impedance path for earth-fault current so protective devices can disconnect the supply and reduce electric-shock risk. / सुरक्षा अर्थिंग अर्थ-फॉल्ट धारा के लिए विश्वसनीय कम-प्रतिबाधा मार्ग देती है, जिससे सुरक्षा उपकरण सप्लाई काट सकें और बिजली के झटके का जोखिम घटे।"
     },
     {
       "q": "Which logic gate gives output 1 only when all inputs are 1? | कौन-सा लॉजिक गेट तभी आउटपुट 1 देता है जब सभी इनपुट 1 हों?",
