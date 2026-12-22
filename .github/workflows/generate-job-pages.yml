@@ -8,6 +8,7 @@ on:
       - 'scripts/enrich-mp-district-pages.mjs'
       - 'scripts/enrich-himalayan-district-pages.mjs'
       - 'scripts/enrich-odisha-district-pages.mjs'
+      - 'scripts/enrich-west-bengal-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
@@ -45,6 +46,8 @@ jobs:
         run: node scripts/enrich-himalayan-district-pages.mjs
       - name: Add verified Odisha district and employment resources
         run: node scripts/enrich-odisha-district-pages.mjs
+      - name: Add verified West Bengal district and employment resources
+        run: node scripts/enrich-west-bengal-district-pages.mjs
       - name: Normalize redundant district page title tags
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
