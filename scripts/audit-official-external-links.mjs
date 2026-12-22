@@ -36,24 +36,58 @@ walk(ROOT);
 
 const list = [...urls];
 let cursor = 0, reachable = 0;
+const BROWSER_UA = "Mozilla/5.0 (Linux; Android 15; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+
+async function request(url, method, userAgent) {
+  return fetch(url, {
+    method,
+    redirect: "follow",
+    headers: { "user-agent": userAgent, accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
+    signal: AbortSignal.timeout(10000)
+  });
+}
+
+async function probe(url, userAgent) {
+  let response = await request(url, "HEAD", userAgent);
+  if ([405, 501].includes(response.status)) response = await request(url, "GET", userAgent);
+  return response;
+}
+
 async function check(url) {
-  let response;
   try {
-    response = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(7000) });
-    if ([405, 501].includes(response.status)) {
-      response = await fetch(url, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(7000) });
+    let response;
+    try {
+      response = await probe(url, "undici");
+    } catch {
+      // Retry transient network failures once with a normal mobile browser user-agent.
+      response = await probe(url, BROWSER_UA);
     }
-    if (response.status === 404 || response.status === 410) {
-      broken.push({ url, status: response.status, finalUrl: response.url });
+
+    if ([403, 408, 425, 429, 500, 502, 503, 504].includes(response.status)) {
+      response = await probe(url, BROWSER_UA);
+    }
+
+    if ([404, 410].includes(response.status)) {
+      // A single 404/410 is not enough to remove or condemn an official link.
+      const retry = await probe(url, BROWSER_UA);
+      if ([404, 410].includes(retry.status)) {
+        broken.push({ url, status: retry.status, finalUrl: retry.url });
+      } else if (retry.status >= 200 && retry.status < 400) {
+        reachable++;
+      } else {
+        unknown.push({ url, status: retry.status, finalUrl: retry.url });
+      }
     } else if (response.status >= 200 && response.status < 400) {
       reachable++;
     } else {
       unknown.push({ url, status: response.status, finalUrl: response.url });
     }
   } catch (error) {
+    // Network/DNS errors remain manual-review items; never label a link broken from one timeout.
     unknown.push({ url, status: "network/timeout", error: error.message });
   }
 }
+
 async function worker() {
   while (true) {
     const index = cursor++;
@@ -61,12 +95,12 @@ async function worker() {
     await check(list[index]);
   }
 }
-await Promise.all(Array.from({ length: 8 }, () => worker()));
+await Promise.all(Array.from({ length: 6 }, () => worker()));
 console.log("# Official government external-link audit");
 console.log("- District pages scanned: " + pageCount);
 console.log("- Unique HTTPS .gov.in/.nic.in URLs: " + list.length);
 console.log("- Reachable (2xx/3xx): " + reachable);
-console.log("- Confirmed missing (404/410): " + broken.length);
+console.log("- Confirmed missing (repeated 404/410): " + broken.length);
 console.log("- Blocked / rate-limited / server or network errors: " + unknown.length);
 for (const item of broken) console.log("BROKEN " + item.status + " " + item.url + " -> " + item.finalUrl);
 for (const item of unknown) console.log("MANUAL REVIEW " + item.status + " " + item.url);
