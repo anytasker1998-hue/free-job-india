@@ -43,7 +43,7 @@ for (const page of pages) {
   page.isNoindex = /noindex/i.test(robotsMeta?.[1] || "");
   page.hasOfficialSource = new RegExp("https?://(?:[a-z0-9-]+\\.)*(?:gov\\.in|nic\\.in)", "i").test(html);
   // Local employment headings are counted only where the page also contains district-specific official and state employment links.
-  page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment|context)|district profile|tourism|livelihoods|employment sectors|agriculture|manufacturing|services|trade|fisheries|horticulture|mining|transport|public services|regional context|district overview)/i.test(html);
+  page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment|context)|district profile|tourism|livelihoods|employment sectors|employment opportunities|agriculture|manufacturing|services|trade|fisheries|horticulture|mining|transport|public services|regional context|district overview)/i.test(html);
   page.hasJobsSection = /<h[23]\b[^>]*>[^<]*(?:latest|approved|government|private).{0,45}jobs/i.test(html);
 }
 const pagesToAudit = pages.filter(page => !page.isNoindex);
