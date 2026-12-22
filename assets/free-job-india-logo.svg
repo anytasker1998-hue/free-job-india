@@ -1,31 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Free Job India logo</title><desc id="desc">Gold circular seal with Indian tricolour, laurel branches and SR initials.</desc>
-<defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6bd"/><stop offset=".22" stop-color="#d89b20"/><stop offset=".48" stop-color="#fff0a0"/><stop offset=".72" stop-color="#a86610"/><stop offset="1" stop-color="#ffe8a0"/></linearGradient>
- <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173d82"/><stop offset="1" stop-color="#061b49"/></linearGradient>
- <linearGradient id="saffron" x2="1" y2="1"><stop stop-color="#ffb044"/><stop offset="1" stop-color="#e94b00"/></linearGradient>
- <linearGradient id="green" x2="1" y2="1"><stop stop-color="#22d45a"/><stop offset="1" stop-color="#006b2b"/></linearGradient>
- <clipPath id="flag"><circle cx="256" cy="250" r="174"/></clipPath>
- <path id="ring" d="M 60,256 A 196,196 0 1,1 452,256 A 196,196 0 1,1 60,256"/>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<g filter="url(#shadow)">
- <circle cx="256" cy="256" r="246" fill="#38200b"/><circle cx="256" cy="250" r="239" fill="url(#gold)" stroke="#fff4c5" stroke-width="6"/>
- <circle cx="256" cy="250" r="216" fill="url(#navy)" stroke="#70450e" stroke-width="8"/>
- <circle cx="256" cy="250" r="190" fill="#f9f3e6" stroke="url(#gold)" stroke-width="8"/>
- <g clip-path="url(#flag)">
-  <path d="M70 72H442V192H70Z" fill="url(#saffron)"/><path d="M70 192H442V312H70Z" fill="#fff"/><path d="M70 312H442V432H70Z" fill="url(#green)"/>
-  <path d="M45 130Q145 90 245 130T445 130M45 250Q145 210 245 250T445 250M45 370Q145 330 245 370T445 370" fill="none" stroke="#fff" stroke-width="25" opacity=".17"/>
-  <circle cx="256" cy="250" r="47" fill="none" stroke="#17365d" stroke-width="7"/><circle cx="256" cy="250" r="8" fill="#17365d"/>
-  <g stroke="#17365d" stroke-width="3.5"><path d="M256 203V297M209 250H303M223 217L289 283M289 217L223 283M238 205L274 295M205 232L307 268M274 205L238 295M307 232L205 268"/></g>
- </g>
- <g fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"><path d="M125 337Q91 260 132 185Q151 148 185 131"/><path d="M387 337Q421 260 380 185Q361 148 327 131"/></g>
- <g fill="#ffd76b" stroke="#9c6415" stroke-width="3">
-  <path d="M126 317q-38-8-43-42 35 5 43 42M112 274q-36-15-32-48 33 12 32 48M112 230q-27-24-13-53 28 20 13 53M135 190q-19-31 4-55 20 27-4 55M386 317q38-8 43-42-35 5-43 42M400 274q36-15 32-48-33 12-32 48M400 230q27-24 13-53-28 20-13 53M377 190q19-31-4-55-20 27 4 55"/>
-  <path d="M256 352l13 26 29 4-21 20 5 29-26-14-26 14 5-29-21-20 29-4z"/>
- </g>
- <circle cx="256" cy="250" r="91" fill="url(#navy)" stroke="url(#gold)" stroke-width="13"/><circle cx="256" cy="250" r="76" fill="none" stroke="#fff1a8" stroke-width="3"/>
- <text x="256" y="276" text-anchor="middle" font-family="Arial,sans-serif" font-size="73" font-weight="900" fill="#ffe58a" stroke="#8b5814" stroke-width="2" paint-order="stroke">SR</text>
- <text fill="#fff8df" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="4"><textPath href="#ring" startOffset="50%" text-anchor="middle" textLength="1080" lengthAdjust="spacingAndGlyphs">FREE JOB INDIA • FREE JOB INDIA •</textPath></text>
- <circle cx="256" cy="250" r="232" fill="none" stroke="#fff4c8" stroke-width="3"/>
-</g></svg>
+<title id="title">Free Job India SR logo</title>
+<desc id="desc">A clean, flat navy SR monogram with simple Indian tricolour accents.</desc>
+<circle cx="256" cy="256" r="238" fill="#ffffff" stroke="#17365d" stroke-width="18"/>
+<text x="256" y="302" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="218" font-weight="900" letter-spacing="-12" fill="#17365d">SR</text>
+<path d="M142 365H370" stroke="#ff9933" stroke-width="16" stroke-linecap="round"/>
+<path d="M142 393H370" stroke="#138808" stroke-width="16" stroke-linecap="round"/>
+</svg>
