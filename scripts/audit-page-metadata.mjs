@@ -39,9 +39,6 @@ for (const file of htmlFiles) {
 
   const html = await readFile(path.join(ROOT, file), "utf8");
   const titleMatches = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/gi)];
-  const h1Matches = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
-  const h1Text = h1Matches[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim() || "";
-  if (h1Matches.length !== 1 || !h1Text) errors.push(`${file}: expected exactly one non-empty <h1>.`);
   const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(x => attributes(x[0]));
   const descTags = metaTags.filter(x => x.name?.toLowerCase() === "description");
   const robots = metaTags.find(x => x.name?.toLowerCase() === "robots")?.content || "";
@@ -53,6 +50,13 @@ for (const file of htmlFiles) {
   const description = descTags[0]?.content?.trim() || "";
   const isNoindex = /noindex/i.test(robots);
   if (isNoindex) noindex++; else indexable++;
+  if (!isNoindex) {
+    const visibleHtml = html.replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, " ");
+    const h1Matches = [...visibleHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)];
+    const h1Text = h1Matches[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim() || "";
+    if (h1Matches.length !== 1 || !h1Text) errors.push(`${file}: expected exactly one visible non-empty <h1>.`);
+  }
   if (!isNoindex) {
     const hasAnalyticsLoader = html.includes("G-9BD370Z2PW") || html.includes("location-pages.js") || html.includes("district-jobs.js");
     if (!hasAnalyticsLoader) analyticsMissing.push(file);
