@@ -8883,15 +8883,15 @@
       "e": "A resistor provides resistance to limit or control current in a circuit; for an ohmic resistor, V=IR. Correct answer: Limit current. | रेसिस्टर परिपथ में प्रतिरोध देकर धारा सीमित या नियंत्रित करता है। ओमिक रेसिस्टर के लिए V=IR होता है। सही उत्तर: Limit current।"
     },
     {
-      "q": "Which colour is used for protective earth wiring in modern Indian installations? | आधुनिक भारतीय वायरिंग में protective earth के लिए कौन-सा रंग है?",
+      "q": "Under harmonized wiring identification, which colour combination identifies the protective earth conductor? | मानकीकृत वायरिंग पहचान में protective earth conductor किस रंग संयोजन से पहचाना जाता है?",
       "o": [
-        "Green or green-yellow",
-        "Blue",
-        "Black",
-        "Red"
+        "Green-and-yellow / हरा-पीला",
+        "Blue / नीला",
+        "Black / काला",
+        "Red / लाल"
       ],
       "a": 0,
-      "e": "Modern installations commonly identify the protective earth conductor with green-and-yellow insulation; follow the applicable local electrical standard. Correct answer: Green or green-yellow. | आधुनिक वायरिंग में protective earth तार सामान्यतः हरे-पीले रंग से पहचाना जाता है। लागू स्थानीय विद्युत मानक का पालन करें। सही उत्तर: Green or green-yellow।"
+      "e": "The protective earth conductor is identified by green-and-yellow insulation under harmonized wiring identification. Follow the applicable Indian installation standard. / मानकीकृत वायरिंग पहचान में protective earth conductor हरे-पीले इंसुलेशन से पहचाना जाता है। लागू भारतीय इंस्टॉलेशन मानक का पालन करें।"
     },
     {
       "q": "Which tool is used to measure diameter accurately? | व्यास को सटीक मापने के लिए कौन-सा औज़ार है?",
@@ -8960,26 +8960,26 @@
       "e": "A wattmeter measures electrical power in a circuit, usually in watts. / वाटमीटर विद्युत परिपथ में शक्ति को सामान्यतः वाट में मापता है।"
     },
     {
-      "q": "Which conductor connects the exposed metal body of an appliance to earth for safety? | सुरक्षा के लिए उपकरण के खुले धातु भाग को अर्थ से कौन-सा तार जोड़ता है?",
+      "q": "In a single-phase AC circuit, what is the normal function of the neutral conductor? | सिंगल-फेज AC परिपथ में न्यूट्रल चालक का सामान्य कार्य क्या है?",
       "o": [
-        "Live wire / लाइव तार",
-        "Neutral wire / न्यूट्रल तार",
-        "Protective earth wire / अर्थ तार",
-        "Phase winding / फेज वाइंडिंग"
+        "Carry the return current to complete the circuit / परिपथ पूरा करने के लिए वापसी धारा ले जाना",
+        "Provide protective earth only / केवल सुरक्षा अर्थ देना",
+        "Increase supply voltage / सप्लाई वोल्टेज बढ़ाना",
+        "Measure power / शक्ति मापना"
       ],
-      "a": 2,
-      "e": "The protective earth conductor connects exposed conductive parts to earth, providing a low-resistance path for fault current so protective devices can disconnect the supply. / सुरक्षात्मक अर्थ तार उपकरण के खुले धातु भागों को धरती से जोड़ता है और खराबी की धारा के लिए कम प्रतिरोध वाला मार्ग देता है, ताकि सुरक्षा उपकरण सप्लाई काट सकें।"
+      "a": 0,
+      "e": "The neutral conductor provides the return path for current to the source and completes the circuit under normal operation. / न्यूट्रल चालक सामान्य संचालन में धारा को स्रोत तक वापस ले जाने का मार्ग देता है और परिपथ पूरा करता है।"
     },
     {
-      "q": "Which device converts alternating current (AC) into direct current (DC)? | कौन-सा उपकरण प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है?",
+      "q": "What is the main function of an electromagnetic relay? | विद्युतचुंबकीय रिले का मुख्य कार्य क्या है?",
       "o": [
-        "Inverter / इन्वर्टर",
-        "Rectifier / रेक्टिफायर",
-        "Transformer / ट्रांसफॉर्मर",
-        "Generator / जनरेटर"
+        "Act as an electrically operated switch / विद्युत से संचालित स्विच की तरह कार्य करना",
+        "Store charge in an electric field / विद्युत क्षेत्र में आवेश संग्रहित करना",
+        "Convert AC to DC / AC को DC में बदलना",
+        "Measure insulation resistance / इन्सुलेशन प्रतिरोध मापना"
       ],
-      "a": 1,
-      "e": "A rectifier converts alternating current (AC) into direct current (DC). / रेक्टिफायर प्रत्यावर्ती धारा (AC) को दिष्ट धारा (DC) में बदलता है।"
+      "a": 0,
+      "e": "An electromagnetic relay uses a coil and magnetic force to open or close contacts, allowing a low-power control signal to switch another circuit. / विद्युतचुंबकीय रिले कॉइल और चुंबकीय बल से संपर्कों को खोलता या बंद करता है, जिससे कम शक्ति वाला नियंत्रण संकेत दूसरे परिपथ को स्विच कर सकता है।"
     },
     {
       "q": "What does LED stand for? | LED का पूरा नाम क्या है?",
@@ -9026,26 +9026,26 @@
       "e": "A micrometer screw gauge measures very small dimensions precisely. / माइक्रोमीटर स्क्रू गेज बहुत छोटे माप सटीकता से मापता है।"
     },
     {
-      "q": "Which component stores electrical energy in an electric field? | कौन-सा घटक विद्युत क्षेत्र में ऊर्जा संग्रहित करता है?",
+      "q": "Which component stores energy mainly in a magnetic field? | कौन-सा घटक मुख्यतः चुंबकीय क्षेत्र में ऊर्जा संग्रहित करता है?",
       "o": [
+        "Inductor / प्रेरक",
         "Capacitor / संधारित्र",
         "Fuse / फ्यूज",
-        "Switch / स्विच",
-        "Diode / डायोड"
+        "Resistor / प्रतिरोधक"
       ],
       "a": 0,
-      "e": "A capacitor stores energy in the electric field between its plates. / संधारित्र अपनी प्लेटों के बीच विद्युत क्षेत्र में ऊर्जा संग्रहित करता है।"
+      "e": "An inductor stores energy in its magnetic field when current flows through its coil. / कॉइल में धारा प्रवाहित होने पर इंडक्टर अपने चुंबकीय क्षेत्र में ऊर्जा संग्रहित करता है।"
     },
     {
-      "q": "An electric motor converts electrical energy mainly into which form? | विद्युत मोटर मुख्यतः विद्युत ऊर्जा को किस रूप में बदलती है?",
+      "q": "Which part of an electric motor is the rotating component attached to the shaft? | विद्युत मोटर में शाफ्ट से जुड़ा घूमने वाला भाग कौन-सा है?",
       "o": [
-        "Chemical energy / रासायनिक ऊर्जा",
-        "Mechanical energy / यांत्रिक ऊर्जा",
-        "Nuclear energy / नाभिकीय ऊर्जा",
-        "Sound energy only / केवल ध्वनि ऊर्जा"
+        "Rotor / रोटर",
+        "Stator / स्टेटर",
+        "Frame / फ्रेम",
+        "Terminal box / टर्मिनल बॉक्स"
       ],
-      "a": 1,
-      "e": "An electric motor converts electrical energy into mechanical motion. / विद्युत मोटर विद्युत ऊर्जा को यांत्रिक गति में बदलती है।"
+      "a": 0,
+      "e": "The rotor is the rotating part of an electric motor and is fixed to the shaft; the stator is stationary. / रोटर विद्युत मोटर का घूमने वाला भाग है और शाफ्ट से जुड़ा होता है; स्टेटर स्थिर रहता है।"
     },
     {
       "q": "Which gate produces output 0 only when both inputs are 1? | कौन-सा गेट दोनों इनपुट 1 होने पर ही आउटपुट 0 देता है?",
