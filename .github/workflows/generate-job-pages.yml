@@ -34,6 +34,7 @@ on:
       - 'scripts/fix-district-job-section-headings.mjs'
       - 'scripts/ensure-location-footer-policy-links.mjs'
       - 'scripts/fix-main-page-analytics-and-footer.mjs'
+      - 'scripts/enrich-medium-district-guides.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
@@ -117,6 +118,8 @@ jobs:
         run: node scripts/enrich-west-bengal-district-pages.mjs
       - name: Add official Karnataka district and employment resources
         run: node scripts/enrich-karnataka-district-pages.mjs
+      - name: Enrich medium-content district pages with application guides and FAQs
+        run: node scripts/enrich-medium-district-guides.mjs
       - name: Ensure district approved-job sections have clear headings
         run: node scripts/fix-district-job-section-headings.mjs
       - name: Ensure state and district footers link to policy pages
