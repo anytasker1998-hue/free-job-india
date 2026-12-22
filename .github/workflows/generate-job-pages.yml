@@ -128,6 +128,8 @@ jobs:
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
         run: node scripts/generate-job-pages.mjs
+      - name: Validate main-page repair script syntax
+        run: node --check scripts/fix-main-page-analytics-and-footer.mjs
       - name: Repair analytics and policy footers on non-resource main pages
         run: node scripts/fix-main-page-analytics-and-footer.mjs
       - name: Validate generated SEO output before publishing
