@@ -22,6 +22,13 @@ const approvedIdSet = new Set(approvedIds);
 check(approvedIds.length > 0, "Approved-job manifest is empty or missing approvedJobIds.");
 check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains duplicate IDs.");
 
+const homepageText = await readFile(path.join(ROOT, "index.html"), "utf8");
+check(homepageText.includes('data-job-id="${escapeHtml(id)}"'),
+  "Homepage job-card Apply links must include the job ID for GA4 tracking.");
+check(homepageText.includes('data-job-title="${escapeHtml(j.title||\'\')}"'),
+  "Homepage job-card Apply links must include the job title for GA4 tracking.");
+check(homepageText.includes("job_apply_click"), "Homepage job apply-click GA4 tracking is missing.");
+
 const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
 check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
 const sitemapUrls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
@@ -79,6 +86,15 @@ for (const dir of dirs) {
   try {
     await stat(file);
     const html = await readFile(file, "utf8");
+    const applyLinks = [...html.matchAll(/<a class="apply job-apply-link"([^>]*)>/gi)];
+    if (applyLinks.length) {
+      check(applyLinks.every(match => match[1].includes(`data-job-id="${id}"`)),
+        id + ": generated Apply link must carry its job ID for GA4 tracking.");
+      check(applyLinks.every(match => /data-job-title="[^"]+"/.test(match[1])),
+        id + ": generated Apply link must carry its job title for GA4 tracking.");
+      check(html.includes("job_apply_click"),
+        id + ": generated job page is missing the apply-click GA4 event listener.");
+    }
     pageIds.add(id);
 
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] || "";
