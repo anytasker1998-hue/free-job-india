@@ -8298,15 +8298,15 @@
       "e": "In a series circuit, the same current flows through every component because there is only one path for the charge to flow. | श्रेणी परिपथ में सभी घटकों से समान धारा गुजरती है, क्योंकि विद्युत आवेश के प्रवाह के लिए केवल एक मार्ग होता है।"
     },
     {
-      "q": "What does ALP stand for in Indian Railways? | भारतीय रेलवे में ALP का अर्थ है:",
+      "q": "In an electric locomotive, which component converts electrical energy into mechanical energy to rotate the wheels? | इलेक्ट्रिक लोकोमोटिव में पहियों को घुमाने के लिए विद्युत ऊर्जा को यांत्रिक ऊर्जा में कौन-सा घटक बदलता है?",
       "o": [
-        "Assistant Loco Pilot",
-        "Additional Line Personnel",
-        "Assistant Logistics Planner",
-        "Automatic Loco Process"
+        "Traction motor / ट्रैक्शन मोटर",
+        "Transformer / ट्रांसफॉर्मर",
+        "Battery / बैटरी",
+        "Pantograph / पैंटोग्राफ"
       ],
       "a": 0,
-      "e": "ALP means Assistant Loco Pilot, who assists the Loco Pilot in safe locomotive and train operations. Correct answer: Assistant Loco Pilot. | ALP का अर्थ Assistant Loco Pilot है, जो इंजन और ट्रेन के सुरक्षित संचालन में लोको पायलट की सहायता करता है। सही उत्तर: Assistant Loco Pilot।"
+      "e": "The traction motor converts electrical energy into mechanical torque that drives the locomotive wheels. The pantograph collects power from the overhead wire, while a transformer changes voltage. / ट्रैक्शन मोटर विद्युत ऊर्जा को यांत्रिक टॉर्क में बदलकर लोकोमोटिव के पहियों को चलाती है। पैंटोग्राफ ओवरहेड तार से बिजली लेता है, जबकि ट्रांसफॉर्मर वोल्टेज बदलता है।"
     },
     {
       "q": "Which component stores electrical energy chemically? | कौन-सा घटक रासायनिक रूप से विद्युत ऊर्जा संग्रहित करता है?",
