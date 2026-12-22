@@ -28,6 +28,7 @@ on:
       - 'scripts/enrich-maharashtra-district-pages.mjs'
       - 'scripts/enrich-tamil-nadu-district-pages.mjs'
       - 'scripts/enrich-west-bengal-district-pages.mjs'
+      - 'scripts/enrich-karnataka-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
@@ -105,6 +106,8 @@ jobs:
         run: node scripts/normalize-district-resource-headings.mjs
       - name: Add verified West Bengal district and employment resources
         run: node scripts/enrich-west-bengal-district-pages.mjs
+      - name: Add official Karnataka district and employment resources
+        run: node scripts/enrich-karnataka-district-pages.mjs
       - name: Normalize redundant district page title tags
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
