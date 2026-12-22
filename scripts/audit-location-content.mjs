@@ -50,8 +50,9 @@ for (const page of pages) {
   page.hasEligibilitySummary = /<h[23]\b[^>]*>\s*Eligibility summary\s*<\/h[23]>/i.test(guide);
   page.hasImportantDates = /<h[23]\b[^>]*>\s*Important dates\s*<\/h[23]>/i.test(guide) && /To be updated/i.test(guide);
   page.hasHowToApply = /<h[23]\b[^>]*>\s*How to apply\s*<\/h[23]>/i.test(guide);
-  page.faqCount = (guide.match(/<h3\b[^>]*>/gi) || []).length;
-  page.hasFaq = /Frequently asked questions/i.test(guide) && page.faqCount >= 3 && page.faqCount <= 5;
+  const faqSection = guide.split(/Frequently asked questions/i)[1] || "";
+  page.faqCount = (faqSection.match(/<h3\b[^>]*>/gi) || []).length;
+  page.hasFaq = page.faqCount >= 3 && page.faqCount <= 5;
   page.guideIntro = guide.match(/<h2\b[^>]*>[\s\S]*?<\/h2>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]
     ?.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim().toLowerCase() || "";
 }
