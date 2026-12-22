@@ -8,6 +8,7 @@ on:
       - 'scripts/enrich-mp-district-pages.mjs'
       - 'scripts/enrich-himalayan-district-pages.mjs'
       - 'scripts/enrich-odisha-district-pages.mjs'
+      - 'scripts/enrich-south-india-and-uts-district-pages.mjs'
       - 'scripts/enrich-bihar-district-pages.mjs'
       - 'scripts/enrich-jharkhand-district-pages.mjs'
       - 'scripts/enrich-chhattisgarh-district-pages.mjs'
@@ -63,6 +64,8 @@ jobs:
         run: node scripts/enrich-himalayan-district-pages.mjs
       - name: Add verified Odisha district and employment resources
         run: node scripts/enrich-odisha-district-pages.mjs
+      - name: Add official Tamil Nadu, Kerala, Delhi and Andaman district resources
+        run: node scripts/enrich-south-india-and-uts-district-pages.mjs
       - name: Add official Bihar district and employment resources
         run: node scripts/enrich-bihar-district-pages.mjs
       - name: Add verified Jharkhand district and employment resources
