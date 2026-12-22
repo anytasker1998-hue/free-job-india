@@ -116,7 +116,26 @@ function ensureLocationPagePreferences(){
  }
 }
 ensureLocationPagePreferences();
+
+function installDistrictResources(){
+ if(stateSlug!=='madhya-pradesh'||!districtSlug||document.getElementById('fji-mp-district-resources'))return;
+ const portals={"agar-malwa":"agarmalwa.nic.in","alirajpur":"alirajpur.nic.in","anuppur":"anuppur.nic.in","ashoknagar":"ashoknagar.nic.in","balaghat":"balaghat.nic.in","barwani":"barwani.nic.in","betul":"betul.nic.in","bhind":"bhind.nic.in","bhopal":"bhopal.nic.in","burhanpur":"burhanpur.nic.in","chhatarpur":"chhatarpur.nic.in","chhindwara":"chhindwara.nic.in","damoh":"damoh.nic.in","datia":"datia.nic.in","dewas":"dewas.nic.in","dhar":"dhar.nic.in","dindori":"dindori.nic.in","guna":"guna.nic.in","gwalior":"gwalior.nic.in","harda":"harda.nic.in","indore":"indore.nic.in","jabalpur":"jabalpur.nic.in","jhabua":"jhabua.nic.in","katni":"katni.nic.in","khandwa":"khandwa.nic.in","khargone":"khargone.nic.in","maihar":"maihar.nic.in","mandla":"mandla.nic.in","mandsaur":"mandsaur.nic.in","mauganj":"mauganj.nic.in","morena":"morena.nic.in","narmadapuram":"narmadapuram.nic.in","narsinghpur":"narsinghpur.nic.in","neemuch":"neemuch.nic.in","niwari":"niwari.nic.in","panna":"panna.nic.in","pandhurna":"pandhurna.nic.in","raisen":"raisen.nic.in","rajgarh":"rajgarh.nic.in","ratlam":"ratlam.nic.in","rewa":"rewa.nic.in","sagar":"sagar.nic.in","satna":"satna.nic.in","sehore":"sehore.nic.in","seoni":"seoni.nic.in","shahdol":"shahdol.nic.in","shajapur":"shajapur.nic.in","sheopur":"sheopur.nic.in","shivpuri":"shivpuri.nic.in","sidhi":"sidhi.nic.in","singrauli":"singrauli.nic.in","tikamgarh":"tikamgarh.nic.in","ujjain":"ujjain.nic.in","umaria":"umaria.nic.in","vidisha":"vidisha.nic.in"};
+ const host=portals[districtSlug];if(!host)return;
+ const main=document.querySelector('main');if(!main)return;
+ const jobs=document.getElementById('districtApprovedJobs');if(!jobs)return;
+ const place=districtName.replace(/\\b\\w/g,c=>c.toUpperCase());
+ const section=document.createElement('section');section.className='card';section.id='fji-mp-district-resources';
+ section.innerHTML='<h2>'+esc(place)+' District Profile and Local Employment Information</h2>'+
+ '<p>For district-level administration, public notices and department information, consult the official '+esc(place)+' district website. Check its current notices and department pages for local recruitment announcements. A vacancy should be treated as official only when the recruiting department publishes a notification with the post, eligibility, dates and application method.</p>'+
+ '<p><a href="https://'+host+'/" target="_blank" rel="noopener">Official '+esc(place)+' District Administration Portal</a> · <a href="https://mpdistricts.nic.in/" target="_blank" rel="noopener">Madhya Pradesh Government District Directory</a></p>'+
+ '<h3>Employment and career services</h3><p>The Government of Madhya Pradesh’s <a href="https://www.merayuva.mp.gov.in/" target="_blank" rel="noopener">Mera Yuva Madhya Pradesh portal</a> provides employment, skill-development and career-guidance information. The Government of India’s <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a> is another job-search resource. These services do not replace the official recruitment notice.</p>'+
+ '<h3>Before applying</h3><ul><li>Confirm the notice on the district administration or recruiting department website.</li><li>Check qualification, age limit, fees, selection process and application dates.</li><li>Apply only through the official application link stated in the notification.</li></ul>'+
+ '<p>Free Job India is an independent information portal; it does not conduct recruitment or guarantee selection.</p>';
+ jobs.parentNode.insertBefore(section,jobs);
+}
+
 installBrand();
+installDistrictResources();
 async function loadApprovedJobsFallback(){
  try{
   const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'},cache:'no-store'});
