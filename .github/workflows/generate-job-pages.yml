@@ -17,6 +17,7 @@ on:
       - 'scripts/enrich-haryana-district-pages.mjs'
       - 'scripts/enrich-goa-tripura-district-pages.mjs'
       - 'scripts/enrich-himachal-meghalaya-district-pages.mjs'
+      - 'scripts/enrich-manipur-mizoram-district-pages.mjs'
       - 'scripts/enrich-west-bengal-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
@@ -73,6 +74,8 @@ jobs:
         run: node scripts/enrich-goa-tripura-district-pages.mjs
       - name: Add official Himachal Pradesh and Meghalaya district employment resources
         run: node scripts/enrich-himachal-meghalaya-district-pages.mjs
+      - name: Add official Manipur and Mizoram district employment resources
+        run: node scripts/enrich-manipur-mizoram-district-pages.mjs
       - name: Add verified West Bengal district and employment resources
         run: node scripts/enrich-west-bengal-district-pages.mjs
       - name: Normalize redundant district page title tags
