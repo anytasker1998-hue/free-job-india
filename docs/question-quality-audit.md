@@ -456,7 +456,7 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 | [041](question-audit/2026-12-22-batch-041.md) | `railGroupDQuestions#41–#50` | 10 |
 | [042](question-audit/2026-12-22-batch-042.md) | `railAlpQuestions#1–#10` | 10 |
 | [043](question-audit/2026-12-22-batch-043.md) | `railAlpQuestions#11–#20` | 10 |
-| [044](question-audit/2026-12-22-batch-044.md) | `railAlpQuestions#21–#30` | 10 (1 duplicate flagged) |
+| [044](question-audit/2026-12-22-batch-044.md) | `railAlpQuestions#21–#30` | 10 (duplicate corrected) |
 | [045](question-audit/2026-12-22-batch-045.md) | `railAlpQuestions#31–#40` | 10 |
 | [046](question-audit/2026-12-22-batch-046.md) | `railAlpQuestions#41–#50` | 10 (1 duplicate flagged) |
 | [047](question-audit/2026-12-22-batch-047.md) | `railTechnicianQuestions#1–#10` | 10 |
@@ -468,6 +468,7 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 
 - [IBPS Clerk duplicate replacement](https://github.com/anytasker1998-hue/free-job-india/pull/259): replaced a repeated savings-account item with an IMPS question; structural and question-bank audits passed.
 - [Hirakud wording clarification](https://github.com/anytasker1998-hue/free-job-india/pull/265): removed an ambiguous historical “began operating in 1956” date from OPSC question #31; the verified Mahanadi answer remains unchanged.
+- [Rail ALP duplicate replacement](https://github.com/anytasker1998-hue/free-job-india/pull/332): replaced duplicate ALP-expansion item #22 with a source-verified traction-motor question; Question Bank Audit and Structural/Duplicate Audit passed.
 
 ### Current scope and remaining limitations
 
