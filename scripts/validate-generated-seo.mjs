@@ -58,7 +58,7 @@ for (const dir of dirs) {
     check(canonical === expectedUrl || (isNoindex && canonical.startsWith(SITE + "jobs/")), id + ": canonical URL does not match its job page.");
     check(robots.length > 0, id + ": robots meta tag is missing.");
 
-    const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
     const parsedBlocks = [];
     for (const block of blocks) {
       try { parsedBlocks.push(JSON.parse(block[1])); }
