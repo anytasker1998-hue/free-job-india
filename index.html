@@ -159,7 +159,8 @@ footer p{font-size:14px;line-height:1.7;margin:6px 0}footer a{color:#fff;text-de
 
 /* FreeJobAlert-inspired homepage sections */
 .home-hero{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 2px 9px #00000008}
-.home-hero h2{margin:0 0 6px}.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.home-search input{margin:0}.home-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.home-section-title h2{margin:0}.home-section-title span{font-size:12px;color:var(--muted)}
+.home-hero h1{margin:0 0 6px;font-size:clamp(22px,3vw,30px);line-height:1.25;color:var(--primary)}
+.guide-links{margin:8px 0 0;padding-left:22px}.guide-links li{margin:8px 0}.guide-links a{font-weight:650}.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.home-search input{margin:0}.home-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.home-section-title h2{margin:0}.home-section-title span{font-size:12px;color:var(--muted)}
 #closingSoonJobs .job{border-top-color:#d92d20}.job-deadline{font-size:12px;font-weight:700;color:#b42318;margin-top:8px}.job-meta{font-size:12px;color:var(--muted)}
 .theme-dark .home-hero{background:#1b2028;border-color:#343b46}
 @media(max-width:600px){.home-search{grid-template-columns:1fr}.home-search button{width:100%}}
@@ -544,7 +545,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
   <div id="mainContent">
   <section id="homePage">
     <div class="home-hero">
-      <h2>Free Job India: Latest Government Jobs, Results & Admit Cards</h2>
+      <h1>Free Job India: Latest Government Jobs, Results & Admit Cards</h1>
       <p class="small">भारत की नवीनतम सरकारी और प्राइवेट नौकरी, एडमिट कार्ड और रिजल्ट अपडेट्स एक जगह।</p>
       <form id="homeSearchForm" class="home-search" role="search">
         <input id="homeSearch" type="search" placeholder="Search job, organisation, qualification or location..." aria-label="Search jobs">
@@ -558,6 +559,16 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
       <p><a href="https://anytasker1998-hue.github.io/free-job-india/odisha/">Odisha Jobs 2026 – All 30 Districts</a></p>
       <p><a href="https://anytasker1998-hue.github.io/free-job-india/bihar/">Bihar Jobs 2026 – All 38 Districts</a></p>
       <p class="small">भारत के सभी 28 राज्य और 8 केंद्रशासित प्रदेश सूचीबद्ध हैं। सभी राज्यों और केंद्रशासित प्रदेशों के राज्य तथा जिला पेज उपलब्ध हैं। अपने क्षेत्र की Approved Jobs देखने के लिए All States & Districts Directory खोलें।</p>
+    </section>
+    <section class="panel" aria-labelledby="examGuidesHeading">
+      <div class="home-section-title"><h2 id="examGuidesHeading">Free Job &amp; Exam Preparation Guides</h2><span>नौकरी और परीक्षा गाइड</span></div>
+      <p class="small">सरकारी नौकरी, मॉक टेस्ट, एडमिट कार्ड और रिजल्ट की जानकारी एक जगह पढ़ें। हर भर्ती की अंतिम जानकारी आधिकारिक नोटिफिकेशन से सत्यापित करें।</p>
+      <ul class="guide-links">
+        <li><a href="https://anytasker1998-hue.github.io/free-job-india/government-jobs-india.html">Latest Government Jobs in India – सरकारी नौकरी गाइड</a></li>
+        <li><a href="https://anytasker1998-hue.github.io/free-job-india/free-mock-tests.html">Free Mock Tests &amp; Exam Preparation – निःशुल्क मॉक टेस्ट</a></li>
+        <li><a href="https://anytasker1998-hue.github.io/free-job-india/admit-card-results.html">Admit Cards, Results &amp; Answer Keys – एडमिट कार्ड और रिजल्ट</a></li>
+        <li><a href="https://anytasker1998-hue.github.io/free-job-india/jobs/">All Government &amp; Private Job Listings – सभी नौकरियाँ</a></li>
+      </ul>
     </section>
     <div class="panel">
       <div class="home-section-title"><h2>Closing Soon</h2><span>अंतिम तारीख नजदीक</span></div>
@@ -1328,7 +1339,7 @@ function showPage(name,preserveScroll=false){
   if(name==='post')window.fjiTurnstileLoaded?.();
   if(!preserveScroll)window.scrollTo({top:0,behavior:'instant'});
 }
-navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
+navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1338,14 +1349,14 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
   showPage('home');
   if(section==='Jobs by Category'){$('fji-category-nav')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  if(section==='Latest Jobs'){history.pushState({},'',SITE_URL);activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(section==='Latest Jobs'){history.pushState({},'',SITE_URL);activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(section==='Last Date Reminder'){$('closingSoonJobs').textContent='Closing Soon लोड हो रहा है...';loadAllApprovedJobs().then(data=>renderClosingSoon(sortedJobs(data).filter(([id,j])=>!isJobExpired(j)))).catch(err=>$('closingSoonJobs').textContent='Load error: '+err.message);$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(section)){renderExamUpdates(section);return;}
-  $('homePage').querySelector('h2').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
+  $('homePage').querySelector('h1').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
 }));
 async function renderExamUpdates(section){
  const category=section,hi=isHindiSelected();
- $('homePage').querySelector('h2').textContent=section+(hi?' — आधिकारिक अपडेट':' — Official Updates');
+ $('homePage').querySelector('h1').textContent=section+(hi?' — आधिकारिक अपडेट':' — Official Updates');
  $('liveJobs').innerHTML='<p class="small">'+(hi?'सरकारी वेबसाइटों से अपडेट लोड हो रहे हैं...':'Loading updates from government websites...')+'</p>';
  $('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
  try{
@@ -1388,7 +1399,7 @@ document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('cli
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);params.delete('fjiDistrict');history.pushState({},'',SITE_URL+'?'+params.toString());
   showPage('home',true);$('homeSearch').value='';
-  $('homePage').querySelector('h2').textContent='Latest Jobs — '+(STATE_NAMES[activeStateCode]||activeStateCode);
+  $('homePage').querySelector('h1').textContent='Latest Jobs — '+(STATE_NAMES[activeStateCode]||activeStateCode);
   applyFullJobFilters();
 }));
 let latestJobsCacheAt=0,latestJobsRefreshPromise=null;
@@ -1405,7 +1416,7 @@ function applyIncomingJobFilters(){
   liveJobsPage=1;
   $('homeSearch').value='';
   const label=activeStateCode?(STATE_NAMES[activeStateCode]||activeStateCode):'';
-  $('homePage').querySelector('h2').textContent=[requestedCategory,requestedQualification,requestedDistrict.replace(/-/g,' '),label].filter(Boolean).join(' — ')+' Jobs';
+  $('homePage').querySelector('h1').textContent=[requestedCategory,requestedQualification,requestedDistrict.replace(/-/g,' '),label].filter(Boolean).join(' — ')+' Jobs';
   applyFullJobFilters();
  }
  if(requestedSection){
@@ -1421,7 +1432,7 @@ function applyIncomingJobFilters(){
  if(!requestedState&&!requestedCategory&&!requestedQualification&&!requestedDistrict&&!requestedSection){
   activeStateCode='';liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
-  $('homePage').querySelector('h2').textContent='Latest Government & Private Jobs';
+  $('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';
   $('homeSearch').value='';
   resetToLatestJobs();
  }
