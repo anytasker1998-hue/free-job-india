@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Check domain migration script syntax
+        run: node --check scripts/switch-site-base-url.mjs
       - name: Audit all HTML pages
         run: node scripts/audit-page-metadata.mjs
       - name: Audit location-page content depth (read-only)
