@@ -4953,7 +4953,7 @@
       "e": "Chandragupta Maurya founded the Maurya Empire around 322 BCE with the guidance of Chanakya; Ashoka was a later emperor. Correct answer: Chandragupta Maurya. | चंद्रगुप्त मौर्य ने लगभग 322 ईसा पूर्व चाणक्य के मार्गदर्शन में मौर्य साम्राज्य स्थापित किया। अशोक बाद के सम्राट थे। सही उत्तर: Chandragupta Maurya।"
     },
     {
-      "q": "Which blood cells help in clotting? | रक्त का थक्का जमाने में कौन-सी कोशिकाएँ मदद करती हैं?",
+      "q": "Which blood component helps in clotting? | रक्त का थक्का जमाने में कौन-सा रक्त घटक मदद करता है?",
       "o": [
         "RBC",
         "WBC",
@@ -4961,7 +4961,7 @@
         "Plasma"
       ],
       "a": 2,
-      "e": "Platelets gather at damaged blood vessels and help form a clot to reduce bleeding; red cells mainly transport oxygen. Correct answer: Platelets. | प्लेटलेट्स घायल रक्तवाहिका पर जमा होकर थक्का बनाते हैं और रक्तस्राव घटाते हैं। लाल रक्त कोशिकाएँ मुख्यतः ऑक्सीजन पहुँचाती हैं। सही उत्तर: Platelets।"
+      "e": "Platelets are small cell fragments that gather at an injury site and help form a blood clot. They are not complete cells. / प्लेटलेट्स छोटी कोशिका-खंडिकाएँ हैं जो चोट के स्थान पर इकट्ठा होकर रक्त का थक्का बनाने में मदद करती हैं। ये पूर्ण कोशिकाएँ नहीं हैं।"
     },
     {
       "q": "Choose the correctly spelt word. | सही वर्तनी वाला शब्द चुनें।",
