@@ -135,7 +135,7 @@ for (const [slug, district] of districts) {
   const file = path.join(root, 'karnataka', slug, 'index.html');
   if (!fs.existsSync(file)) { skipped++; console.log('Missing Karnataka page: ' + slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  if (/<meta\\b(?=[^>]*\\bname=["']robots["'])(?=[^>]*\\bcontent=["'][^"']*noindex)/i.test(html) ||
+  if (/<meta\b(?=[^>]*\bname=["']robots["'])(?=[^>]*\bcontent=["'][^"']*noindex)/i.test(html) ||
       /id=["']fji-karnataka-district-resources["']/.test(html)) { skipped++; continue; }
 
   const section = `<section class="card" id="fji-karnataka-district-resources">
@@ -149,7 +149,7 @@ for (const [slug, district] of districts) {
 <p>Free Job India is an independent job-information portal. It does not conduct recruitment, collect application fees or guarantee selection.</p>
 </section>
 `;
-  const intro = html.match(/<section\\b[^>]*class=["']card["'][^>]*>[\\s\\S]*?<h1\\b[\\s\\S]*?<\\/section>/i);
+  const intro = html.match(/<section\b[^>]*class=["']card["'][^>]*>[\s\S]*?<h1\b[\s\S]*?<\/section>/i);
   if (!intro) { skipped++; console.log('Intro section not found: ' + slug); continue; }
   const at = intro.index + intro[0].length;
   html = html.slice(0, at) + section + html.slice(at);
