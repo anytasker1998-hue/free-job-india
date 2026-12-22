@@ -2714,7 +2714,7 @@
         "Niyamgiri / नियमगिरि"
       ],
       "a": 0,
-      "e": "Deomali in Koraput district is Odisha’s highest peak, at about 1,672 metres. / कोरापुट जिले में स्थित देवमाली लगभग 1,672 मीटर ऊँची ओडिशा की सबसे ऊँची चोटी है।"
+      "e": "Deomali in Koraput district is Odisha’s highest peak. / କୋରାପୁଟ ଜିଲ୍ଲାର ଦେଓମାଳି ଓଡ଼ିଶାର ସର୍ବୋଚ୍ଚ ଶୃଙ୍ଗ।"
     },
     {
       "q": "Which flower is the officially designated state flower of Odisha? | ओडिशा का आधिकारिक राजकीय पुष्प कौन-सा है?",
