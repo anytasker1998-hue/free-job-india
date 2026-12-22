@@ -421,6 +421,225 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 /* Give the homepage guide links comfortable, separated touch targets. */
 .guide-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
 </style>
+
+<!-- Critical homepage styles moved into the head to avoid post-paint layout shifts. -->
+<style>
+.fji-section-brand{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 0 13px;padding:7px 11px 7px 7px;border:1px solid #d8e6ed;border-radius:12px;background:#f5fbfd}
+.fji-section-mark{width:38px;height:38px;flex:0 0 38px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #17365d;border-radius:50%;background:linear-gradient(to bottom,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66% 100%);color:#17365d;font-size:12px;font-weight:900}
+.fji-section-brand strong{font-size:clamp(16px,2vw,20px);font-weight:800;letter-spacing:.3px;color:#25899b}
+.theme-dark .fji-section-brand{background:#202d35;border-color:#465b65}.theme-dark .fji-section-brand strong{color:#63c4d3}
+</style>
+<style>
+#fjiSupportWidget{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:Arial,sans-serif}
+#fjiSupportToggle{border:0;border-radius:999px;padding:13px 17px;background:#17365d;color:#fff;font-weight:700;box-shadow:0 5px 22px #0003;cursor:pointer}
+#fjiSupportPanel{display:none;position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 28px));max-height:min(520px,calc(100vh - 105px));overflow:auto;background:#fff;color:#172033;border:1px solid #dce3eb;border-radius:14px;box-shadow:0 10px 35px #0003}
+#fjiSupportPanel.open{display:block}
+.fji-support-head{background:#17365d;color:#fff;padding:14px 16px;border-radius:13px 13px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fji-mini-mark{width:32px;height:32px;flex:0 0 32px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #f1c77e;border-radius:50%;font-size:10px;font-weight:1000;letter-spacing:.2px;color:#17365d;background:linear-gradient(180deg,#ffad58 0 33%,#fff 33% 66%,#80c98e 66% 100%);box-shadow:0 2px 7px #0002}
+.fji-footer-brandline{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:8px 10px;width:max-content;max-width:100%;border:1px solid #f0d8bb;border-radius:12px;background:linear-gradient(110deg,#fff0df,#fff 48%,#edf9ef);box-shadow:0 4px 12px #00000012}
+.fji-footer-brandline strong{font-size:clamp(17px,2vw,22px);font-weight:800;letter-spacing:.3px;background:none;color:#35A6B8;-webkit-text-fill-color:#35A6B8;-webkit-text-stroke:0;text-shadow:none}
+.fji-support-head .fji-mini-mark{border-color:#ffe0a8}
+.theme-dark .fji-footer-brandline{background:linear-gradient(110deg,#3b3028,#25332a);border-color:#796447}
+.theme-dark .fji-footer-brandline strong{-webkit-text-stroke:0;text-shadow:none}
+
+.fji-support-head strong{font-size:15px}
+#fjiSupportClose{background:transparent;color:#fff;border:0;font-size:22px;cursor:pointer}
+.fji-support-body{padding:14px}
+#fjiSupportWelcome{font-size:13px;line-height:1.5;margin:0 0 12px}
+.fji-support-questions{display:grid;gap:7px}
+.fji-support-questions button{width:100%;text-align:left;border:1px solid #dce3eb;border-radius:9px;background:#f8fafc;color:#17365d;padding:10px;font-size:13px;cursor:pointer}
+#fjiSupportAnswer{display:none;margin-top:12px;padding:11px;border-left:3px solid #138808;background:#f0fdf4;border-radius:7px;font-size:13px;line-height:1.55;white-space:pre-line}
+.fji-support-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fji-support-contact a{display:inline-block;padding:9px 11px;border-radius:8px;background:#eaf1f8;color:#17365d;text-decoration:none;font-size:12px;font-weight:700}
+#fjiSupportNote{font-size:11px;color:#667085;margin:11px 0 0;line-height:1.4}
+.theme-dark #fjiSupportPanel{background:#172033;color:#f8fafc;border-color:#475467}
+.theme-dark .fji-support-questions button{background:#202d42;color:#f8fafc;border-color:#475467}
+.theme-dark #fjiSupportAnswer{background:#123322;color:#e5ffed}
+.theme-dark .fji-support-contact a{background:#263b56;color:#fff}
+@media(max-width:600px){#fjiSupportWidget{right:10px;bottom:10px}#fjiSupportToggle{padding:12px 14px;font-size:13px}}
+
+/* Keep language controls tappable above the brand logo on mobile and desktop. */
+.language,.top-controls{z-index:20}
+.brand-logo-area{pointer-events:none}
+@media(max-width:600px){.brand{padding:52px 9px 12px}}
+
+/* Mobile-first main navigation: compact two-column tap targets */
+@media(max-width:600px){
+ nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
+ nav.mainnav button{min-height:44px;padding:9px 6px;font-size:12px;line-height:1.2;text-align:center}
+ .fji-category-nav a,.fji-qualification-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+ .brand{padding:10px 9px}
+ .brand h1{font-size:22px}
+ main{padding:0 9px;margin:12px auto}
+ .panel{padding:13px;margin:10px 0}
+ .row{grid-template-columns:1fr}
+}
+/* Keep the homepage brand mark compact and its category links visually centered. */
+.brand-logo-area{max-width:none}
+.fji-premium-mark{gap:2px}
+.fji-logo-wordmark{padding:0 4px}
+.fji-category-nav{width:100%;justify-content:center;text-align:center;margin-inline:auto}
+@media(max-width:600px){.fji-premium-mark{gap:1px}.fji-logo-icon{width:66px;height:66px}.fji-logo-wordmark{font-size:17px;padding:0 3px}}
+</style>
+<style>
+/* Compact cards; complete recruitment information opens on its own detail page. */
+.job-compact{padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.job-compact h3{font-size:15px;line-height:1.35;margin:0 0 2px}
+.job-compact .org{font-size:12px;line-height:1.35}
+.job-compact-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;line-height:1.4;color:var(--muted)}
+.job-compact-meta span{overflow-wrap:anywhere}
+.job-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px}
+.job-card-actions .action{font-size:11px;padding:7px 10px;margin:0}
+.job-card-actions .job-more-link{background:#eaf1f8;color:#17365d;border:1px solid #cbd8e6}
+.job-card-actions .apply{background:var(--green);color:#fff}
+.job-compact .job-more{margin-top:6px}
+@media(max-width:600px){.jobs{grid-template-columns:1fr;gap:8px}.job-compact{padding:10px}.job-compact h3{font-size:14px}.job-card-actions .action{min-height:34px}}
+.theme-dark .job-card-actions .job-more-link{background:#263b56;color:#fff;border-color:#465a73}
+</style>
+<style id="fji-language-control-fix">
+/* Keep the language selector in its own clear tap area on phones. */
+.brand .language{position:absolute!important;top:8px!important;right:10px!important;z-index:999999!important;display:flex!important;pointer-events:auto!important}
+.brand .language button{position:relative!important;z-index:1000000!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:36px!important}
+.brand .top-controls{z-index:999998!important}
+.brand .brand-logo-area{pointer-events:none!important}
+@media(max-width:600px){.brand{padding:56px 9px 12px!important}nav.mainnav button{min-height:44px}.resource-sidebar button{min-height:42px}}
+</style>
+<style id="fji-language-final-fix">
+.language{position:fixed!important;top:8px!important;right:8px!important;z-index:2147483000!important;display:flex!important;gap:6px!important;pointer-events:auto!important}
+.language button{position:relative!important;z-index:2147483001!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;min-width:66px!important;padding:9px 12px!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+.brand .brand-logo-area{pointer-events:none!important}
+</style>
+<style id="fji-theme-contrast-fix">
+/* Consistent light/dark colors for the whole site, including dynamically added sections. */
+body.theme-dark{background:#101318!important;color:#edf0f4!important;color-scheme:dark}
+body:not(.theme-dark){color-scheme:light}
+.theme-dark .home-hero,.theme-dark .guide-article,.theme-dark .job-more,
+.theme-dark .quiz-question,.theme-dark .exam-instructions,.theme-dark .exam-main,
+.theme-dark .exam-side,.theme-dark .team-card,.theme-dark .info-page,
+.theme-dark .applicant-guides,.theme-dark #archiveList details{
+ background:#1b2028;color:#edf0f4;border-color:#46505e
+}
+.theme-dark .job-more summary,.theme-dark .guide-article summary,
+.theme-dark .guide-article h3,.theme-dark .formatted-details .detail-heading,
+.theme-dark .team-section h2,.theme-dark .team-card h3,
+.theme-dark .team-card p,.theme-dark .resource-intro{color:#edf0f4}
+.theme-dark input,.theme-dark textarea,.theme-dark select{
+ background:#252c36!important;color:#f3f5f7!important;border-color:#596579!important
+}
+.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#b0bac8}
+.theme-dark .exam-palette button{background:#343b46;color:#fff}
+.theme-dark .exam-palette button.answered{background:#16834a}
+.theme-dark .exam-palette button.review{background:#8a6b12;color:#fff}
+.theme-dark .exam-meta div,.theme-dark .exam-summary div{background:#252c36;color:#edf0f4}
+.theme-dark .job .details,.theme-dark .job-more .details,.theme-dark .formatted-details p{color:#e3e8ef}
+#themeToggle{touch-action:manipulation;cursor:pointer;pointer-events:auto;position:relative;z-index:2147483002}
+</style>
+<style id="fji-home-brand-wordmark-visibility">
+/* Keep the brand icon and FREE JOB INDIA wordmark together on every viewport. */
+#fjiBrandLogoArea{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:76px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  padding:4px 10px!important;
+  overflow:visible!important;
+}
+#fjiBrandLogoArea .fji-premium-mark{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+}
+#fjiBrandLogoArea .fji-logo-icon{
+  display:block!important;
+  width:72px!important;
+  height:72px!important;
+  max-width:72px!important;
+  flex:0 0 72px!important;
+  object-fit:contain!important;
+}
+#fjiBrandLogoArea .fji-logo-wordmark{
+  display:inline-block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:0 1 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:4px 0!important;
+  color:#17365d!important;
+  -webkit-text-fill-color:#17365d!important;
+  font-size:clamp(18px,3.2vw,30px)!important;
+  font-weight:800!important;
+  line-height:1.1!important;
+  letter-spacing:.2px!important;
+  white-space:nowrap!important;
+  text-align:left!important;
+}
+body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+@media(max-width:600px){
+  #fjiBrandLogoArea{min-height:64px!important;padding:3px 8px!important}
+  #fjiBrandLogoArea .fji-premium-mark{gap:6px!important}
+  #fjiBrandLogoArea .fji-logo-icon{
+    width:56px!important;height:56px!important;max-width:56px!important;flex-basis:56px!important
+  }
+  #fjiBrandLogoArea .fji-logo-wordmark{
+    font-size:17px!important;letter-spacing:0!important
+  }
+}
+</style>
+<style id="fji-android-final-fit">
+@media(max-width:600px){
+ html,body{width:100%;max-width:100%;overflow-x:clip}
+ .brand{padding:10px 9px 12px!important}
+ .brand .top-controls{position:static!important;left:auto!important;right:auto!important;top:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,max-content))!important;justify-content:center!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:0 auto 8px!important}
+ .brand .top-controls button{min-height:38px!important;max-width:100%!important;padding:7px 9px!important;font-size:11px!important;white-space:nowrap!important}
+ #fjiBrandLogoArea{min-height:60px!important;padding:2px 6px!important}
+ #fjiBrandLogoArea .fji-premium-mark{gap:3px!important;max-width:100%!important}
+ #fjiBrandLogoArea .fji-logo-icon{width:50px!important;height:50px!important;max-width:50px!important;flex-basis:50px!important}
+ #fjiBrandLogoArea .fji-logo-wordmark{font-size:clamp(15px,4.5vw,18px)!important;letter-spacing:0!important;padding:3px 0!important}
+ .brand p{font-size:11px!important;line-height:1.4!important;max-width:100%!important;margin:5px auto 0!important;overflow-wrap:anywhere}
+ nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:6px!important}
+ nav.mainnav button{min-width:0!important;min-height:44px!important;padding:8px 5px!important;font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere}
+ .fji-category-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+ .fji-category-nav a{display:flex!important;min-width:0!important;min-height:42px!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:7px 5px!important;font-size:11px!important;line-height:1.25!important;overflow-wrap:anywhere}
+ .fji-qualification-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
+ .fji-qualification-nav strong{grid-column:1/-1!important;text-align:left!important;padding:3px 2px!important}
+ .fji-qualification-nav a{display:flex!important;min-width:0!important;min-height:40px!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:6px 3px!important;font-size:11px!important;line-height:1.2!important;overflow-wrap:anywhere}
+ main,.info-pages{width:100%!important;max-width:100%!important;margin:12px auto!important;padding:0 10px!important}
+ .panel,.home-hero{min-width:0!important;padding:12px!important;margin:10px 0!important}
+ .jobs{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .job{min-width:0!important;padding:11px!important}
+ .job h3{font-size:15px!important;overflow-wrap:anywhere}
+ .site-layout{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #mainContent,.resource-sidebar{min-width:0!important;width:100%!important}
+ .resource-sidebar{position:static!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:10px!important}
+ .resource-sidebar button{min-width:0!important;min-height:44px!important;margin:0!important;padding:8px 7px!important;font-size:12px!important;overflow-wrap:anywhere}
+ .sidebar-heading,.sidebar-note{grid-column:1/-1!important}
+ .row,.form-grid,.post-layout{grid-template-columns:minmax(0,1fr)!important}
+ input,textarea,select{max-width:100%!important;min-width:0!important;font-size:16px!important}
+ button,.action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .daily-banner{grid-template-columns:minmax(0,1fr)!important;padding:0 10px!important}
+ .footer-inner{grid-template-columns:minmax(0,1fr)!important;padding:20px 14px!important;gap:16px!important}
+}
+@media(max-width:360px){
+ .brand .top-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:290px!important}
+ .brand .top-controls button{width:100%!important;padding:7px 4px!important;font-size:10px!important}
+ #fjiBrandLogoArea .fji-logo-icon{width:46px!important;height:46px!important;max-width:46px!important;flex-basis:46px!important}
+ #fjiBrandLogoArea .fji-logo-wordmark{font-size:15px!important}
+ .fji-qualification-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
@@ -2393,64 +2612,8 @@ document.addEventListener('fji-language-change',()=>{
 });
 </script>
 
-<style>
-.fji-section-brand{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 0 13px;padding:7px 11px 7px 7px;border:1px solid #d8e6ed;border-radius:12px;background:#f5fbfd}
-.fji-section-mark{width:38px;height:38px;flex:0 0 38px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #17365d;border-radius:50%;background:linear-gradient(to bottom,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66% 100%);color:#17365d;font-size:12px;font-weight:900}
-.fji-section-brand strong{font-size:clamp(16px,2vw,20px);font-weight:800;letter-spacing:.3px;color:#25899b}
-.theme-dark .fji-section-brand{background:#202d35;border-color:#465b65}.theme-dark .fji-section-brand strong{color:#63c4d3}
-</style>
-<style>
-#fjiSupportWidget{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:Arial,sans-serif}
-#fjiSupportToggle{border:0;border-radius:999px;padding:13px 17px;background:#17365d;color:#fff;font-weight:700;box-shadow:0 5px 22px #0003;cursor:pointer}
-#fjiSupportPanel{display:none;position:absolute;right:0;bottom:60px;width:min(350px,calc(100vw - 28px));max-height:min(520px,calc(100vh - 105px));overflow:auto;background:#fff;color:#172033;border:1px solid #dce3eb;border-radius:14px;box-shadow:0 10px 35px #0003}
-#fjiSupportPanel.open{display:block}
-.fji-support-head{background:#17365d;color:#fff;padding:14px 16px;border-radius:13px 13px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.fji-mini-mark{width:32px;height:32px;flex:0 0 32px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #f1c77e;border-radius:50%;font-size:10px;font-weight:1000;letter-spacing:.2px;color:#17365d;background:linear-gradient(180deg,#ffad58 0 33%,#fff 33% 66%,#80c98e 66% 100%);box-shadow:0 2px 7px #0002}
-.fji-footer-brandline{display:flex;align-items:center;gap:9px;margin:0 0 10px;padding:8px 10px;width:max-content;max-width:100%;border:1px solid #f0d8bb;border-radius:12px;background:linear-gradient(110deg,#fff0df,#fff 48%,#edf9ef);box-shadow:0 4px 12px #00000012}
-.fji-footer-brandline strong{font-size:clamp(17px,2vw,22px);font-weight:800;letter-spacing:.3px;background:none;color:#35A6B8;-webkit-text-fill-color:#35A6B8;-webkit-text-stroke:0;text-shadow:none}
-.fji-support-head .fji-mini-mark{border-color:#ffe0a8}
-.theme-dark .fji-footer-brandline{background:linear-gradient(110deg,#3b3028,#25332a);border-color:#796447}
-.theme-dark .fji-footer-brandline strong{-webkit-text-stroke:0;text-shadow:none}
 
-.fji-support-head strong{font-size:15px}
-#fjiSupportClose{background:transparent;color:#fff;border:0;font-size:22px;cursor:pointer}
-.fji-support-body{padding:14px}
-#fjiSupportWelcome{font-size:13px;line-height:1.5;margin:0 0 12px}
-.fji-support-questions{display:grid;gap:7px}
-.fji-support-questions button{width:100%;text-align:left;border:1px solid #dce3eb;border-radius:9px;background:#f8fafc;color:#17365d;padding:10px;font-size:13px;cursor:pointer}
-#fjiSupportAnswer{display:none;margin-top:12px;padding:11px;border-left:3px solid #138808;background:#f0fdf4;border-radius:7px;font-size:13px;line-height:1.55;white-space:pre-line}
-.fji-support-contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.fji-support-contact a{display:inline-block;padding:9px 11px;border-radius:8px;background:#eaf1f8;color:#17365d;text-decoration:none;font-size:12px;font-weight:700}
-#fjiSupportNote{font-size:11px;color:#667085;margin:11px 0 0;line-height:1.4}
-.theme-dark #fjiSupportPanel{background:#172033;color:#f8fafc;border-color:#475467}
-.theme-dark .fji-support-questions button{background:#202d42;color:#f8fafc;border-color:#475467}
-.theme-dark #fjiSupportAnswer{background:#123322;color:#e5ffed}
-.theme-dark .fji-support-contact a{background:#263b56;color:#fff}
-@media(max-width:600px){#fjiSupportWidget{right:10px;bottom:10px}#fjiSupportToggle{padding:12px 14px;font-size:13px}}
 
-/* Keep language controls tappable above the brand logo on mobile and desktop. */
-.language,.top-controls{z-index:20}
-.brand-logo-area{pointer-events:none}
-@media(max-width:600px){.brand{padding:52px 9px 12px}}
-
-/* Mobile-first main navigation: compact two-column tap targets */
-@media(max-width:600px){
- nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
- nav.mainnav button{min-height:44px;padding:9px 6px;font-size:12px;line-height:1.2;text-align:center}
- .fji-category-nav a,.fji-qualification-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
- .brand{padding:10px 9px}
- .brand h1{font-size:22px}
- main{padding:0 9px;margin:12px auto}
- .panel{padding:13px;margin:10px 0}
- .row{grid-template-columns:1fr}
-}
-/* Keep the homepage brand mark compact and its category links visually centered. */
-.brand-logo-area{max-width:none}
-.fji-premium-mark{gap:2px}
-.fji-logo-wordmark{padding:0 4px}
-.fji-category-nav{width:100%;justify-content:center;text-align:center;margin-inline:auto}
-@media(max-width:600px){.fji-premium-mark{gap:1px}.fji-logo-icon{width:66px;height:66px}.fji-logo-wordmark{font-size:17px;padding:0 3px}}
-</style>
 <div id="fjiSupportWidget">
  <section id="fjiSupportPanel" role="dialog" aria-label="Free Job India customer support" aria-modal="false">
   <div class="fji-support-head"><img class="fji-mini-mark" src="assets/free-job-india-logo.svg" width="38" height="38" alt=""><strong id="fjiSupportTitle">FREE JOB INDIA सहायता</strong><button id="fjiSupportClose" type="button" aria-label="Close support">×</button></div>
@@ -2573,30 +2736,9 @@ document.addEventListener('fji-language-change',()=>{
 
 
 
-<style>
-/* Compact cards; complete recruitment information opens on its own detail page. */
-.job-compact{padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.job-compact h3{font-size:15px;line-height:1.35;margin:0 0 2px}
-.job-compact .org{font-size:12px;line-height:1.35}
-.job-compact-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;line-height:1.4;color:var(--muted)}
-.job-compact-meta span{overflow-wrap:anywhere}
-.job-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px}
-.job-card-actions .action{font-size:11px;padding:7px 10px;margin:0}
-.job-card-actions .job-more-link{background:#eaf1f8;color:#17365d;border:1px solid #cbd8e6}
-.job-card-actions .apply{background:var(--green);color:#fff}
-.job-compact .job-more{margin-top:6px}
-@media(max-width:600px){.jobs{grid-template-columns:1fr;gap:8px}.job-compact{padding:10px}.job-compact h3{font-size:14px}.job-card-actions .action{min-height:34px}}
-.theme-dark .job-card-actions .job-more-link{background:#263b56;color:#fff;border-color:#465a73}
-</style>
 
-<style id="fji-language-control-fix">
-/* Keep the language selector in its own clear tap area on phones. */
-.brand .language{position:absolute!important;top:8px!important;right:10px!important;z-index:999999!important;display:flex!important;pointer-events:auto!important}
-.brand .language button{position:relative!important;z-index:1000000!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:36px!important}
-.brand .top-controls{z-index:999998!important}
-.brand .brand-logo-area{pointer-events:none!important}
-@media(max-width:600px){.brand{padding:56px 9px 12px!important}nav.mainnav button{min-height:44px}.resource-sidebar button{min-height:42px}}
-</style>
+
+
 <script>
 /* Capture fallback: language buttons remain functional even if another script changes handlers. */
 document.addEventListener('click',function(event){
@@ -2607,11 +2749,7 @@ document.addEventListener('click',function(event){
 </script>
 
 
-<style id="fji-language-final-fix">
-.language{position:fixed!important;top:8px!important;right:8px!important;z-index:2147483000!important;display:flex!important;gap:6px!important;pointer-events:auto!important}
-.language button{position:relative!important;z-index:2147483001!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;min-width:66px!important;padding:9px 12px!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
-.brand .brand-logo-area{pointer-events:none!important}
-</style>
+
 <script>
 window.fjiChooseLanguage=function(lang){
  if(typeof window.setLanguage==='function'){window.setLanguage(lang);return;}
@@ -2649,140 +2787,12 @@ window.fjiResetTurnstile = function () {
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fjiTurnstileLoaded&render=explicit" async defer></script>
 
-<style id="fji-theme-contrast-fix">
-/* Consistent light/dark colors for the whole site, including dynamically added sections. */
-body.theme-dark{background:#101318!important;color:#edf0f4!important;color-scheme:dark}
-body:not(.theme-dark){color-scheme:light}
-.theme-dark .home-hero,.theme-dark .guide-article,.theme-dark .job-more,
-.theme-dark .quiz-question,.theme-dark .exam-instructions,.theme-dark .exam-main,
-.theme-dark .exam-side,.theme-dark .team-card,.theme-dark .info-page,
-.theme-dark .applicant-guides,.theme-dark #archiveList details{
- background:#1b2028;color:#edf0f4;border-color:#46505e
-}
-.theme-dark .job-more summary,.theme-dark .guide-article summary,
-.theme-dark .guide-article h3,.theme-dark .formatted-details .detail-heading,
-.theme-dark .team-section h2,.theme-dark .team-card h3,
-.theme-dark .team-card p,.theme-dark .resource-intro{color:#edf0f4}
-.theme-dark input,.theme-dark textarea,.theme-dark select{
- background:#252c36!important;color:#f3f5f7!important;border-color:#596579!important
-}
-.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#b0bac8}
-.theme-dark .exam-palette button{background:#343b46;color:#fff}
-.theme-dark .exam-palette button.answered{background:#16834a}
-.theme-dark .exam-palette button.review{background:#8a6b12;color:#fff}
-.theme-dark .exam-meta div,.theme-dark .exam-summary div{background:#252c36;color:#edf0f4}
-.theme-dark .job .details,.theme-dark .job-more .details,.theme-dark .formatted-details p{color:#e3e8ef}
-#themeToggle{touch-action:manipulation;cursor:pointer;pointer-events:auto;position:relative;z-index:2147483002}
-</style>
-
-<style id="fji-home-brand-wordmark-visibility">
-/* Keep the brand icon and FREE JOB INDIA wordmark together on every viewport. */
-#fjiBrandLogoArea{
-  display:flex!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-height:76px!important;
-  justify-content:center!important;
-  align-items:center!important;
-  padding:4px 10px!important;
-  overflow:visible!important;
-}
-#fjiBrandLogoArea .fji-premium-mark{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:8px!important;
-  width:max-content!important;
-  max-width:100%!important;
-  margin:0 auto!important;
-}
-#fjiBrandLogoArea .fji-logo-icon{
-  display:block!important;
-  width:72px!important;
-  height:72px!important;
-  max-width:72px!important;
-  flex:0 0 72px!important;
-  object-fit:contain!important;
-}
-#fjiBrandLogoArea .fji-logo-wordmark{
-  display:inline-block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  flex:0 1 auto!important;
-  width:auto!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:4px 0!important;
-  color:#17365d!important;
-  -webkit-text-fill-color:#17365d!important;
-  font-size:clamp(18px,3.2vw,30px)!important;
-  font-weight:800!important;
-  line-height:1.1!important;
-  letter-spacing:.2px!important;
-  white-space:nowrap!important;
-  text-align:left!important;
-}
-body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-@media(max-width:600px){
-  #fjiBrandLogoArea{min-height:64px!important;padding:3px 8px!important}
-  #fjiBrandLogoArea .fji-premium-mark{gap:6px!important}
-  #fjiBrandLogoArea .fji-logo-icon{
-    width:56px!important;height:56px!important;max-width:56px!important;flex-basis:56px!important
-  }
-  #fjiBrandLogoArea .fji-logo-wordmark{
-    font-size:17px!important;letter-spacing:0!important
-  }
-}
-</style>
 
 
-<style id="fji-android-final-fit">
-@media(max-width:600px){
- html,body{width:100%;max-width:100%;overflow-x:clip}
- .brand{padding:10px 9px 12px!important}
- .brand .top-controls{position:static!important;left:auto!important;right:auto!important;top:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,max-content))!important;justify-content:center!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:0 auto 8px!important}
- .brand .top-controls button{min-height:38px!important;max-width:100%!important;padding:7px 9px!important;font-size:11px!important;white-space:nowrap!important}
- #fjiBrandLogoArea{min-height:60px!important;padding:2px 6px!important}
- #fjiBrandLogoArea .fji-premium-mark{gap:3px!important;max-width:100%!important}
- #fjiBrandLogoArea .fji-logo-icon{width:50px!important;height:50px!important;max-width:50px!important;flex-basis:50px!important}
- #fjiBrandLogoArea .fji-logo-wordmark{font-size:clamp(15px,4.5vw,18px)!important;letter-spacing:0!important;padding:3px 0!important}
- .brand p{font-size:11px!important;line-height:1.4!important;max-width:100%!important;margin:5px auto 0!important;overflow-wrap:anywhere}
- nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:6px!important}
- nav.mainnav button{min-width:0!important;min-height:44px!important;padding:8px 5px!important;font-size:12px!important;line-height:1.25!important;overflow-wrap:anywhere}
- .fji-category-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
- .fji-category-nav a{display:flex!important;min-width:0!important;min-height:42px!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:7px 5px!important;font-size:11px!important;line-height:1.25!important;overflow-wrap:anywhere}
- .fji-qualification-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:8px!important}
- .fji-qualification-nav strong{grid-column:1/-1!important;text-align:left!important;padding:3px 2px!important}
- .fji-qualification-nav a{display:flex!important;min-width:0!important;min-height:40px!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:6px 3px!important;font-size:11px!important;line-height:1.2!important;overflow-wrap:anywhere}
- main,.info-pages{width:100%!important;max-width:100%!important;margin:12px auto!important;padding:0 10px!important}
- .panel,.home-hero{min-width:0!important;padding:12px!important;margin:10px 0!important}
- .jobs{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
- .job{min-width:0!important;padding:11px!important}
- .job h3{font-size:15px!important;overflow-wrap:anywhere}
- .site-layout{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
- #mainContent,.resource-sidebar{min-width:0!important;width:100%!important}
- .resource-sidebar{position:static!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:10px!important}
- .resource-sidebar button{min-width:0!important;min-height:44px!important;margin:0!important;padding:8px 7px!important;font-size:12px!important;overflow-wrap:anywhere}
- .sidebar-heading,.sidebar-note{grid-column:1/-1!important}
- .row,.form-grid,.post-layout{grid-template-columns:minmax(0,1fr)!important}
- input,textarea,select{max-width:100%!important;min-width:0!important;font-size:16px!important}
- button,.action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
- .daily-banner{grid-template-columns:minmax(0,1fr)!important;padding:0 10px!important}
- .footer-inner{grid-template-columns:minmax(0,1fr)!important;padding:20px 14px!important;gap:16px!important}
-}
-@media(max-width:360px){
- .brand .top-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:290px!important}
- .brand .top-controls button{width:100%!important;padding:7px 4px!important;font-size:10px!important}
- #fjiBrandLogoArea .fji-logo-icon{width:46px!important;height:46px!important;max-width:46px!important;flex-basis:46px!important}
- #fjiBrandLogoArea .fji-logo-wordmark{font-size:15px!important}
- .fji-qualification-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-</style>
+
+
+
+
 
 </body>
 </html>
