@@ -445,7 +445,7 @@
       "e": "The Odisha Legislative Assembly is located in Bhubaneswar. / ओडिशा विधानसभा भुवनेश्वर में स्थित है।"
     },
     {
-      "q": "After Hirakud Dam began operating in 1956, flood-control benefits were mainly provided to which river system? | 1956 ରେ ହୀରାକୁଦ ବନ୍ଧ କାର୍ଯ୍ୟକ୍ଷମ ହେବା ପରେ ମୁଖ୍ୟତଃ କେଉଁ ନଦୀ ପ୍ରଣାଳୀକୁ ବନ୍ୟା ନିୟନ୍ତ୍ରଣର ଲାଭ ମିଳିଥିଲା?",
+      "q": "Hirakud Dam's flood-control role primarily benefits which river system? | ହୀରାକୁଦ ବନ୍ଧର ବନ୍ୟା ନିୟନ୍ତ୍ରଣ ଭୂମିକା ମୁଖ୍ୟତଃ କେଉଁ ନଦୀ ପ୍ରଣାଳୀକୁ ଲାଭ ଦିଏ?",
       "o": [
         "Mahanadi system / ମହାନଦୀ ପ୍ରଣାଳୀ",
         "Brahmani system / ବ୍ରାହ୍ମଣୀ ପ୍ରଣାଳୀ",
@@ -453,7 +453,7 @@
         "Subarnarekha system / ସୁବର୍ଣ୍ଣରେଖା ପ୍ରଣାଳୀ"
       ],
       "a": 0,
-      "e": "Hirakud Dam was completed and switched to operation in 1956; its flood-control role is on the Mahanadi system and delta. / ହୀରାକୁଦ ବନ୍ଧ 1956 ରେ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇ କାର୍ଯ୍ୟ ଆରମ୍ଭ କରିଥିଲା; ଏହାର ବନ୍ୟା ନିୟନ୍ତ୍ରଣ ଭୂମିକା ମହାନଦୀ ପ୍ରଣାଳୀ ଓ ଡେଲ୍ଟା ସହ ଜଡିତ।"
+      "e": "Hirakud Dam is built across the Mahanadi and is operated for flood moderation in the Mahanadi system and delta. / ହୀରାକୁଦ ବନ୍ଧ ମହାନଦୀ ଉପରେ ନିର୍ମିତ ଏବଂ ମହାନଦୀ ପ୍ରଣାଳୀ ଓ ଡେଲ୍ଟାରେ ବନ୍ୟା ନିୟନ୍ତ୍ରଣ ପାଇଁ ପରିଚାଳିତ।"
     },
     {
       "q": "Which river enters Odisha after flowing through West Bengal? | पश्चिम बंगाल से होकर बहने के बाद कौन-सी नदी ओडिशा में प्रवेश करती है?",
