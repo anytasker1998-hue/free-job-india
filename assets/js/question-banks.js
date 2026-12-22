@@ -6101,7 +6101,7 @@
       "e": "17×6=(10×6)+(7×6)=60+42=102. Correct answer: 102. | 17×6=(10×6)+(7×6)=60+42=102। सही उत्तर: 102।"
     },
     {
-      "q": "Which is the national flower of India? | भारत का राष्ट्रीय फूल कौन-सा है?",
+      "q": "In common school-level GK references, which flower is traditionally listed as India's national flower, although no formal government notification exists? | सामान्य स्कूली सामान्य ज्ञान संदर्भों में, औपचारिक सरकारी अधिसूचना न होने के बावजूद, भारत के राष्ट्रीय फूल के रूप में पारंपरिक रूप से किस फूल का उल्लेख किया जाता है?",
       "o": [
         "Rose",
         "Lotus",
