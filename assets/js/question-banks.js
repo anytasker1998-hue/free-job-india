@@ -6109,7 +6109,7 @@
         "Jasmine"
       ],
       "a": 1,
-      "e": "The lotus (Nelumbo nucifera) is recognised as India's national flower. Correct answer: Lotus. | कमल (Nelumbo nucifera) भारत का राष्ट्रीय फूल है। सही उत्तर: Lotus।"
+      "e": "Lotus is commonly listed as India's national flower in educational references; however, the Ministry of Home Affairs stated in a 2019 Rajya Sabha reply that no formal government notification had been issued for a national flower. Correct answer in standard exam convention: Lotus. | शैक्षिक संदर्भों में कमल को भारत का राष्ट्रीय फूल बताया जाता है; हालांकि गृह मंत्रालय ने 2019 में राज्यसभा को दिए उत्तर में कहा था कि राष्ट्रीय फूल के लिए कोई औपचारिक सरकारी अधिसूचना जारी नहीं हुई थी। सामान्य परीक्षा-परंपरा के अनुसार उत्तर: Lotus।"
     },
     {
       "q": "Choose the plural of 'Mouse'. | 'Mouse' का बहुवचन चुनें।",
