@@ -9,6 +9,7 @@ on:
       - "scripts/audit-page-metadata.mjs"
       - "scripts/audit-location-content.mjs"
       - "scripts/audit-district-quality.mjs"
+      - "scripts/fix-main-page-analytics-and-footer.mjs"
       - "scripts/ensure-location-footer-policy-links.mjs"
       - "scripts/fix-district-job-section-headings.mjs"
       - "scripts/switch-site-base-url.mjs"
@@ -42,6 +43,8 @@ jobs:
           node-version: "24"
       - name: Check domain migration script syntax
         run: node --check scripts/switch-site-base-url.mjs
+      - name: Check main-page analytics repair script syntax
+        run: node --check scripts/fix-main-page-analytics-and-footer.mjs
       - name: Audit all HTML pages
         run: node scripts/audit-page-metadata.mjs
       - name: Audit location-page content depth (read-only)
