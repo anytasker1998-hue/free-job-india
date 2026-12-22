@@ -18,6 +18,10 @@
   });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P8sL-nrw0fd_E3ZoNrj/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"https://anytasker1998-hue.github.io/free-job-india/#organization","name":"Free Job India","url":"https://anytasker1998-hue.github.io/free-job-india/","logo":{"@type":"ImageObject","url":"https://anytasker1998-hue.github.io/free-job-india/assets/free-job-india-icon-192.png"},"founder":{"@type":"Person","name":"Rinu Behera"},"description":"Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."}
+</script>
+<script src="https://anytasker1998-hue.github.io/free-job-india/assets/js/site-preferences.js" defer></script>
 <link rel="icon" type="image/png" sizes="192x192" href="https://anytasker1998-hue.github.io/free-job-india/assets/free-job-india-icon-192.png">
 <link rel="icon" type="image/svg+xml" href="https://anytasker1998-hue.github.io/free-job-india/assets/free-job-india-logo.svg">
 <meta property="og:type" content="article">
@@ -141,12 +145,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <script>
 (function(){
  const root=document.documentElement,theme=document.getElementById('jobThemeToggle'),eye=document.getElementById('jobEyeToggle');
- function setTheme(dark){root.classList.toggle('theme-dark',dark);if(theme)theme.textContent=dark?'☀ Light Mode':'☾ Dark Mode';try{localStorage.setItem('fji-theme',dark?'dark':'light')}catch(e){}}
- function setEye(on){root.classList.toggle('eye-protection',on);if(eye){eye.textContent=on?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(on))}try{localStorage.setItem('fji-eye-protection',on?'on':'off')}catch(e){}}
- let dark=false,on=false,lang='en';try{dark=localStorage.getItem('fji-theme')==='dark';on=localStorage.getItem('fji-eye-protection')==='on';lang=localStorage.getItem('fji-language')||'en'}catch(e){}
- setTheme(dark);setEye(on);
- if(theme)theme.addEventListener('click',()=>setTheme(!root.classList.contains('theme-dark')));
- if(eye)eye.addEventListener('click',()=>setEye(!root.classList.contains('eye-protection')));
+ const langKey='fji-language';
+ let lang='en';try{lang=localStorage.getItem(langKey)||'en'}catch(e){}
+ const displayMode=()=>{try{return localStorage.getItem('fji-display-mode')||(localStorage.getItem('fji-eye-protection')==='on'?'eye':localStorage.getItem('fji-theme')==='dark'?'dark':'light')}catch(e){return 'light'}};
+ const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
+ syncMode();
+ if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
+ if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
+ window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});
  const categories={en:['All India Govt Jobs','State Govt Jobs','Bank Jobs','Teaching Jobs','Engineering Jobs','Railway Jobs','Police/Defence Jobs','Career Guides / करियर गाइड'],hi:['अखिल भारतीय सरकारी नौकरियाँ','राज्य सरकारी नौकरियाँ','बैंक नौकरियाँ','शिक्षण नौकरियाँ','इंजीनियरिंग नौकरियाँ','रेलवे नौकरियाँ','पुलिस/रक्षा नौकरियाँ','करियर गाइड']};
  const qualifications={en:['Qualification Jobs:','8th Pass','10th Pass','12th Pass','Graduation','BA','BSc','BCom','ITI','Diploma','BTech / BE','B.Ed','Post Graduate','All Jobs'],hi:['योग्यता के अनुसार नौकरियाँ:','8वीं पास','10वीं पास','12वीं पास','स्नातक','कला स्नातक','विज्ञान स्नातक','वाणिज्य स्नातक','आईटीआई','डिप्लोमा','बीटेक / बीई','बी.एड.','स्नातकोत्तर','सभी नौकरियाँ']};
  const main={en:['Home','Latest Jobs','Admit Card','Results','Answer Key','Syllabus','Exam Dates','Last Date Reminder','Jobs by Category','Tools','Job Archive','Post Job','Admin'],hi:['होम','नवीनतम नौकरियाँ','एडमिट कार्ड','रिजल्ट','उत्तर कुंजी','सिलेबस','परीक्षा तिथि','अंतिम तिथि रिमाइंडर','श्रेणी के अनुसार नौकरी','टूल्स','नौकरी संग्रह','नौकरी पोस्ट करें','एडमिन']};
@@ -160,5 +166,6 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
  language(lang);
+ window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();
 </script></body></html>
