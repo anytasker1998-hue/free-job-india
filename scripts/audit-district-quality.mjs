@@ -92,7 +92,8 @@ for (const record of records) {
     }
   }
 }
-const districtRecords = records.filter(record => record.isDistrict);\nconst indexableRecords = districtRecords.filter(record => !record.isNoindex);\nconst analyticsMissing = records.filter(record => !record.hasAnalyticsLoader);\nconst footerMissing = records.filter(record => record.missingPolicy.length > 0);
+const districtRecords = records.filter(record => record.isDistrict);
+const indexableRecords = districtRecords.filter(record => !record.isNoindex);\nconst analyticsMissing = records.filter(record => !record.hasAnalyticsLoader);\nconst footerMissing = records.filter(record => record.missingPolicy.length > 0);
 const documentFrequency = new Map();
 for (const record of indexableRecords) {
   for (const shingle of record.shingles) documentFrequency.set(shingle, (documentFrequency.get(shingle) || 0) + 1);
