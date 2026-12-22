@@ -436,8 +436,9 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 | [021](question-audit/2026-12-22-batch-021.md) | `sscChslQuestions#41–#50` | 10 |
 | [022](question-audit/2026-12-22-batch-022.md) | `sscMtsQuestions#1–#10` | 10 |
 | [023](question-audit/2026-12-22-batch-023.md) | `sscMtsQuestions#11–#20` | 10 |
+| [024](question-audit/2026-12-22-batch-024.md) | `sscMtsQuestions#21–#30` | 10 |
 
-**Batch total:** 230 item-level answer/explanation checks across 23 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
+**Batch total:** 240 item-level answer/explanation checks across 24 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
 
 ### Corrections recorded separately
 
@@ -447,6 +448,6 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 ### Current scope and remaining limitations
 
 - The current source contains 18 question banks and 1,088 records (the bank counts are in the Question Bank Audit workflow output).
-- The 230 records above have individual review ledgers. Other records remain to be checked in subsequent batches.
+- The 240 records above have individual review ledgers. Other records remain to be checked in subsequent batches.
 - A prior project target refers to 583 explanations and 1,089 answer checks. No item-ID manifest for the 583-explanation subset has been found, and the live repository count is 1,088 records. Do not report that target as completed until the exact IDs are reconciled and all items are individually checked.
 - Automated structure and duplicate audits validate data shape, answer indexes and duplicate patterns; they do not establish factual correctness. Official-source fact-checking continues separately.
