@@ -1,0 +1,52 @@
+name: Switch site to custom domain
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_base_url:
+        description: "Purchased HTTPS root domain, e.g. https://freejobindia.online/"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: switch-site-base-url
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Rewrite canonical, sitemap, internal and social URLs
+        env:
+          SITE_BASE_URL: \${{ inputs.site_base_url }}
+        run: node scripts/switch-site-base-url.mjs
+      - name: Write GitHub Pages custom-domain CNAME
+        env:
+          SITE_BASE_URL: \${{ inputs.site_base_url }}
+        run: node -e "const fs=require('node:fs');const u=new URL(process.env.SITE_BASE_URL);fs.writeFileSync('CNAME',u.hostname+'\\n')"
+      - name: Validate metadata and generated job SEO
+        run: |
+          node scripts/audit-page-metadata.mjs
+          node scripts/validate-generated-seo.mjs
+      - name: Commit domain migration
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Switch Free Job India to custom domain"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No domain migration changes."
+          fi
