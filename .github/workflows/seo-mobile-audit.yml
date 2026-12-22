@@ -9,6 +9,7 @@ on:
       - "scripts/audit-page-metadata.mjs"
       - "scripts/audit-location-content.mjs"
       - "scripts/audit-district-quality.mjs"
+      - "scripts/audit-official-external-links.mjs"
       - "scripts/fix-main-page-analytics-and-footer.mjs"
       - "scripts/ensure-location-footer-policy-links.mjs"
       - "scripts/fix-district-job-section-headings.mjs"
@@ -23,6 +24,7 @@ on:
       - "scripts/audit-page-metadata.mjs"
       - "scripts/audit-location-content.mjs"
       - "scripts/audit-district-quality.mjs"
+      - "scripts/audit-official-external-links.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
@@ -49,6 +51,8 @@ jobs:
         run: node scripts/audit-page-metadata.mjs
       - name: Audit location-page content depth (read-only)
         run: node scripts/audit-location-content.mjs
+      - name: Check official district source links (live HTTP audit)
+        run: node scripts/audit-official-external-links.mjs
       - name: Audit district duplicate content and internal links (read-only)
         run: node scripts/audit-district-quality.mjs
 
