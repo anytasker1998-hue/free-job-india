@@ -1,7 +1,12 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // Sync the latest main branch in the workflow before generation to avoid stale-output push conflicts.
 // If Firebase cannot be read, fail before changing the generated output.
-const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const DEFAULT_SITE_BASE_URL = "https://anytasker1998-hue.github.io/free-job-india/";
+const configuredSite = new URL(process.env.SITE_BASE_URL || DEFAULT_SITE_BASE_URL);
+if (configuredSite.protocol !== "https:" || configuredSite.search || configuredSite.hash) {
+  throw new Error("SITE_BASE_URL must be an HTTPS site base URL without query or hash.");
+}
+const SITE = configuredSite.origin + (configuredSite.pathname.endsWith("/") ? configuredSite.pathname : configuredSite.pathname + "/");
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
