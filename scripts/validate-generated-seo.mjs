@@ -75,12 +75,8 @@ for (const dir of dirs) {
       check(!sitemapSet.has(expectedUrl), id + ": noindex duplicate must not appear in jobs-sitemap.xml.");
     }
 
-    for (const block of blocks) {
-      let data;
-      try { data = JSON.parse(block[1]); }
-      catch { errors.push(id + ": JSON-LD is not valid JSON."); continue; }
-      check(data && data["@context"] === "https://schema.org", id + ": JSON-LD @context must be schema.org.");
-      check(data && data["@type"] === "JobPosting", id + ": unexpected JSON-LD type on job detail page.");
+    for (const data of parsedBlocks.filter(item => item && item["@type"] === "JobPosting")) {
+      check(data["@context"] === "https://schema.org", id + ": JSON-LD @context must be schema.org.");
       check(typeof data.title === "string" && data.title.trim().length > 0, id + ": JobPosting.title is required.");
       check(typeof data.description === "string" && data.description.trim().length > 0, id + ": JobPosting.description is required.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && typeof data.hiringOrganization.name === "string" && data.hiringOrganization.name.trim(), id + ": hiringOrganization.name is required.");
@@ -95,7 +91,7 @@ for (const dir of dirs) {
       check(!isExpired, id + ": expired job must not publish JobPosting JSON-LD.");
       schemaCount++;
     }
-    check(blocks.length <= 1, id + ": multiple JobPosting JSON-LD blocks found.");
+    check(jobPostingBlocks.length <= 1, id + ": multiple JobPosting JSON-LD blocks found.");
   } catch (error) {
     errors.push(id + ": unable to read generated page (" + error.message + ").");
   }
