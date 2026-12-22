@@ -50,7 +50,7 @@ function getJobLastDate(job) {
   }
 
   const monthNames = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
-  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\s+(" + monthNames + ")\.?[,]?\s+(20\\d{2})\\b", "gi"))];
+  const monthDates = [...segment.matchAll(new RegExp("\\b(\\d{1,2})\\s+(" + monthNames + ")\\.?[,]?\\s+(20\\d{2})\\b", "gi"))];
   if (monthDates.length) {
     const [, day, monthName, year] = monthDates[monthDates.length - 1];
     const month = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(monthName.slice(0, 3).toLowerCase()) + 1;
