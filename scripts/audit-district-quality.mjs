@@ -85,32 +85,35 @@ for (const record of records) {
     }
   }
 }
+const indexableRecords = records.filter(record => !record.isNoindex);
 const documentFrequency = new Map();
-for (const record of records) {
+for (const record of indexableRecords) {
   for (const shingle of record.shingles) documentFrequency.set(shingle, (documentFrequency.get(shingle) || 0) + 1);
 }
 // Exclude phrases repeated across more than 2% of district pages; these are likely shared templates,
 // navigation-adjacent copy or state-wide boilerplate rather than district-specific duplication.
 const boilerplateCutoff = Math.max(3, Math.floor(records.length * 0.02));
-for (const record of records) {
+for (const record of indexableRecords) {
   record.informativeShingles = new Set([...record.shingles].filter(shingle => (documentFrequency.get(shingle) || 0) <= boilerplateCutoff));
 }
-for (let i = 0; i < records.length; i++) {
-  if (records[i].informativeShingles.size < 8) continue;
-  for (let j = i + 1; j < records.length; j++) {
-    if (records[j].informativeShingles.size < 8) continue;
-    const score = similarity(records[i].informativeShingles, records[j].informativeShingles);
-    if (score >= 0.82) duplicateCandidates.push({ a: records[i].rel, b: records[j].rel, similarity: Number(score.toFixed(3)) });
+for (let i = 0; i < indexableRecords.length; i++) {
+  if (indexableRecords[i].informativeShingles.size < 8) continue;
+  for (let j = i + 1; j < indexableRecords.length; j++) {
+    if (indexableRecords[j].informativeShingles.size < 8) continue;
+    const score = similarity(indexableRecords[i].informativeShingles, indexableRecords[j].informativeShingles);
+    if (score >= 0.82) duplicateCandidates.push({ a: indexableRecords[i].rel, b: indexableRecords[j].rel, similarity: Number(score.toFixed(3)) });
   }
 }
-const missingH1 = records.filter(p => p.h1.length !== 1);
+const missingH1 = indexableRecords.filter(p => p.h1.length !== 1);
 const h1Groups = new Map();
-for (const p of records) if (p.h1[0]) h1Groups.set(p.h1[0], [...(h1Groups.get(p.h1[0]) || []), p.rel]);
+for (const p of indexableRecords) if (p.h1[0]) h1Groups.set(p.h1[0], [...(h1Groups.get(p.h1[0]) || []), p.rel]);
 const repeatedH1 = [...h1Groups.entries()].filter(([, files]) => files.length > 1);
 const summary = [
   "# District internal-link and duplicate-content audit",
   "",
   "- District pages scanned: " + records.length,
+  "- Indexable district pages: " + indexableRecords.length,
+  "- Noindex district pages: " + (records.length - indexableRecords.length),
   "- Broken internal links / anchors: " + broken.length,
   "- Near-duplicate body candidates after excluding phrases found on >2% of pages (5-word shingle Jaccard >= 0.82): " + duplicateCandidates.length,
   "- Pages without exactly one non-empty H1: " + missingH1.length,
