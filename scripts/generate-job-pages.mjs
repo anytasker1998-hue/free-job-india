@@ -317,7 +317,10 @@ function pageFor(id, job, duplicateOf = "") {
     allow_ad_personalization_signals: false
   });
 </script>
-<link rel="canonical" href="${esc(duplicateOf || url)}">\n<script src="${SITE}assets/js/site-preferences.js" defer></script>
+<link rel="canonical" href="${esc(duplicateOf || url)}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","@id":"${SITE}#organization","name":"Free Job India","url":"${SITE}","logo":{"@type":"ImageObject","url":"${SITE}assets/free-job-india-icon-192.png"},"founder":{"@type":"Person","name":"Rinu Behera"},"description":"Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."}
+</script>\n<script src="${SITE}assets/js/site-preferences.js" defer></script>
 <link rel="icon" type="image/png" sizes="192x192" href="${SITE}assets/free-job-india-icon-192.png">
 <link rel="icon" type="image/svg+xml" href="${SITE}assets/free-job-india-logo.svg">
 <meta property="og:type" content="article">
