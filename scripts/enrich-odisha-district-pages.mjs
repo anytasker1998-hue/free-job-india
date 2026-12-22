@@ -3,14 +3,14 @@ import path from 'node:path';
 
 const root = process.cwd();
 const districts = {
-  angul: ['Angul', 'angul'],
+  angul: ['Angul', 'anugola'],
   balangir: ['Balangir', 'balangir'],
-  balasore: ['Balasore', 'balasore'],
-  bargarh: ['Bargarh', 'bargarh'],
+  balasore: ['Balasore', 'baleshwar'],
+  bargarh: ['Bargarh', 'baragada'],
   bhadrak: ['Bhadrak', 'bhadrak'],
   boudh: ['Boudh', 'boudh'],
-  cuttack: ['Cuttack', 'cuttack'],
-  deogarh: ['Deogarh', 'deogarh'],
+  cuttack: ['Cuttack', 'kataka'],
+  deogarh: ['Deogarh', 'debagada'],
   dhenkanal: ['Dhenkanal', 'dhenkanal'],
   gajapati: ['Gajapati', 'gajapati'],
   ganjam: ['Ganjam', 'ganjam'],
@@ -18,21 +18,21 @@ const districts = {
   jajpur: ['Jajpur', 'jajpur'],
   jharsuguda: ['Jharsuguda', 'jharsuguda'],
   kalahandi: ['Kalahandi', 'kalahandi'],
-  kandhamal: ['Kandhamal', 'kandhamal'],
+  kandhamal: ['Kandhamal', 'kandhamala'],
   kendrapara: ['Kendrapara', 'kendrapada'],
-  keonjhar: ['Keonjhar', 'keonjhar'],
+  keonjhar: ['Keonjhar', 'kendujhar'],
   khordha: ['Khordha', 'khordha'],
   koraput: ['Koraput', 'koraput'],
   malkangiri: ['Malkangiri', 'malkangiri'],
   mayurbhanj: ['Mayurbhanj', 'mayurbhanj'],
   nabarangpur: ['Nabarangpur', 'nabarangpur'],
-  nayagarh: ['Nayagarh', 'nayagarh'],
+  nayagarh: ['Nayagarh', 'nayagada'],
   nuapada: ['Nuapada', 'nuapada'],
   puri: ['Puri', 'puri'],
   rayagada: ['Rayagada', 'rayagada'],
   sambalpur: ['Sambalpur', 'sambalpur'],
   subarnapur: ['Subarnapur', 'subarnapur'],
-  sundargarh: ['Sundargarh', 'sundargarh']
+  sundargarh: ['Sundargarh', 'sundaragada']
 };
 
 let updated = 0;
