@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1328,7 +1328,7 @@ function setLanguage(lang){
 }
 document.getElementById("langEn").addEventListener("click",()=>setLanguage("en"));
 document.getElementById("langHi").addEventListener("click",()=>setLanguage("hi"));
-let savedLanguage="hi";try{savedLanguage=localStorage.getItem("fji-language")||"hi"}catch(e){}
+let savedLanguage="en";try{savedLanguage=localStorage.getItem("fji-language")||"en"}catch(e){}
 setLanguage(savedLanguage);
 // Translate UI text added later by job cards, detail pages, quizzes and update feeds.
 const languageObserver=new MutationObserver(records=>{
