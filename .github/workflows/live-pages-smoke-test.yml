@@ -1,6 +1,10 @@
 name: Live Pages HTTP smoke test
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-pages-smoke-test.yml'
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
