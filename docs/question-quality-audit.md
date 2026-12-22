@@ -432,8 +432,9 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 | [017](question-audit/2026-12-22-batch-017.md) | `sscChslQuestions#1–#10` | 10 |
 | [018](question-audit/2026-12-22-batch-018.md) | `sscChslQuestions#11–#20` | 10 |
 | [019](question-audit/2026-12-22-batch-019.md) | `sscChslQuestions#21–#30` | 10 |
+| [020](question-audit/2026-12-22-batch-020.md) | `sscChslQuestions#31–#40` | 10 |
 
-**Batch total:** 190 item-level answer/explanation checks across 19 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
+**Batch total:** 200 item-level answer/explanation checks across 20 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
 
 ### Corrections recorded separately
 
