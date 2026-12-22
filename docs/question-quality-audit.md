@@ -405,3 +405,41 @@ Arithmetic and reasoning items were verified by direct calculation; English gram
 - [Odisha Tourism — Udayagiri and Khandagiri Caves](https://odishatourism.gov.in/en/places/udayagiri-khandagiri-caves)
 - [Reserve Bank of India — Instruments of Monetary Policy](https://www.rbi.org.in/scripts/FS_Overview.aspx?fn=2752)
 - [Government of Odisha — Former Chief Ministers](https://www.budget.odisha.gov.in/former-cms)
+
+
+## Consolidated review register — 22 December 2026
+
+This section indexes the new item-level review ledgers merged on 22 December. Each linked ledger records exact bank/item IDs, question text, options, stored answer index, explanation and verification source or independent calculation method.
+
+| Batch | Bank and item range | Records |
+|---|---|---:|
+| [001](question-audit/2026-12-22-batch-001.md) | General `questions#1–#10` | 10 |
+| [002](question-audit/2026-12-22-batch-002.md) | `sharedPracticeQuestions#1–#10` | 10 |
+| [003](question-audit/2026-12-22-batch-003.md) | `opscPrelimsQuestions#21–#30` | 10 |
+| [004](question-audit/2026-12-22-batch-004.md) | `opscPrelimsQuestions#31–#40` | 10 |
+| [005](question-audit/2026-12-22-batch-005.md) | `opscPrelimsQuestions#41–#50` | 10 |
+| [006](question-audit/2026-12-22-batch-006.md) | `opscPrelimsQuestions#1–#10` | 10 |
+| [007](question-audit/2026-12-22-batch-007.md) | `odishaPoliceQuestions#1–#10` | 10 |
+| [008](question-audit/2026-12-22-batch-008.md) | `odishaPoliceQuestions#11–#20` | 10 |
+| [009](question-audit/2026-12-22-batch-009.md) | `odishaPoliceQuestions#21–#30` | 10 |
+| [010](question-audit/2026-12-22-batch-010.md) | `odishaPoliceQuestions#31–#40` | 10 |
+| [011](question-audit/2026-12-22-batch-011.md) | `odishaPoliceQuestions#41–#50` | 10 |
+| [012](question-audit/2026-12-22-batch-012.md) | `sscCglQuestions#1–#10` | 10 |
+| [013](question-audit/2026-12-22-batch-013.md) | `sscCglQuestions#11–#20` | 10 |
+| [014](question-audit/2026-12-22-batch-014.md) | `sscCglQuestions#21–#30` | 10 |
+| [015](question-audit/2026-12-22-batch-015.md) | `sscCglQuestions#31–#40` | 10 |
+| [016](question-audit/2026-12-22-batch-016.md) | `sscCglQuestions#41–#50` | 10 |
+
+**Batch total:** 160 item-level answer/explanation checks across 16 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
+
+### Corrections recorded separately
+
+- [IBPS Clerk duplicate replacement](https://github.com/anytasker1998-hue/free-job-india/pull/259): replaced a repeated savings-account item with an IMPS question; structural and question-bank audits passed.
+- [Hirakud wording clarification](https://github.com/anytasker1998-hue/free-job-india/pull/265): removed an ambiguous historical “began operating in 1956” date from OPSC question #31; the verified Mahanadi answer remains unchanged.
+
+### Current scope and remaining limitations
+
+- The current source contains 18 question banks and 1,088 records (the bank counts are in the Question Bank Audit workflow output).
+- The 160 records above have individual review ledgers. Other records remain to be checked in subsequent batches.
+- A prior project target refers to 583 explanations and 1,089 answer checks. No item-ID manifest for the 583-explanation subset has been found, and the live repository count is 1,088 records. Do not report that target as completed until the exact IDs are reconciled and all items are individually checked.
+- Automated structure and duplicate audits validate data shape, answer indexes and duplicate patterns; they do not establish factual correctness. Official-source fact-checking continues separately.
