@@ -28,6 +28,7 @@ let schemaCount = 0;
 let expiredCount = 0;
 let indexableCount = 0;
 const pageIds = new Set();
+const noindexPageIds = new Set();
 
 for (const dir of dirs) {
   const id = dir.name;
@@ -44,6 +45,7 @@ for (const dir of dirs) {
     check(metaDescription.length <= 160, id + ": meta description exceeds 160 characters.");
     check(!/[…]/.test(metaDescription), id + ": meta description contains a clipped-word ellipsis.");
     const isNoindex = /noindex/i.test(robots);
+    if (isNoindex) noindexPageIds.add(id);
     const isExpired = /class="status closed"/i.test(html);
     const expectedUrl = SITE + "jobs/" + encodeURIComponent(id) + "/";
 
@@ -103,6 +105,8 @@ for (const entry of latest.jobs || []) {
   check(!latestIds.has(entry.id), "latest-jobs.json contains duplicate job ID " + entry.id + ".");
   latestIds.add(entry.id);
   check(pageIds.has(entry.id), "latest-jobs.json references a missing page: " + entry.id + ".");
+  check(!noindexPageIds.has(entry.id), "latest-jobs.json must not feature a noindex duplicate page: " + entry.id + ".");
+  check(sitemapSet.has(SITE + "jobs/" + encodeURIComponent(entry.id) + "/"), "latest-jobs.json entry is missing from the canonical jobs sitemap: " + entry.id + ".");
 }
 for (const id of approvedIds) {
   check(pageIds.has(id), "Approved Firebase job is missing its generated page: " + id + ".");
