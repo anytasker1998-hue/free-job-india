@@ -392,7 +392,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
 <div class="overview-item"><span>Last Date</span><strong>${esc(last||'Check notification')}</strong></div>
 </div></section>
-${!expired&&apply?`<div class="applybar"><a class="apply" href="${esc(apply)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
+${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
 <div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><a href="${SITE}">← Home / Free Job India</a></p></div>
@@ -429,6 +429,19 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
+ document.addEventListener('click',event=>{
+  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
+  if(!link)return;
+  let applyUrl='',linkDomain='unknown';
+  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
+  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
+   job_id:link.dataset.jobId||'',
+   job_title:link.dataset.jobTitle||'',
+   link_url:applyUrl,
+   link_domain:linkDomain,
+   link_text:(link.textContent||'').trim().slice(0,100)
+  });
+ });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();
