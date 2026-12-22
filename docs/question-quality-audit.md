@@ -405,3 +405,35 @@ Arithmetic and reasoning items were verified by direct calculation; English gram
 - [Odisha Tourism — Udayagiri and Khandagiri Caves](https://odishatourism.gov.in/en/places/udayagiri-khandagiri-caves)
 - [Reserve Bank of India — Instruments of Monetary Policy](https://www.rbi.org.in/scripts/FS_Overview.aspx?fn=2752)
 - [Government of Odisha — Former Chief Ministers](https://www.budget.odisha.gov.in/former-cms)
+
+
+## Review batch — 22 December 2026 (OPSC Prelims questions 21–30)
+
+**Scope and method:** Reviewed the question stems, options, answer-key indices and explanations against official court, state administration, tourism, heritage, constitutional and historical sources.
+
+| Question | Correct option | Audit result |
+|---:|---|---|
+| 21 | Cuttack | Verified. The Orissa High Court's official contact page identifies the High Court as being in Cuttack. |
+| 22 | Brackish water lagoon | Verified. Chilika Development Authority describes Chilika as the largest brackish-water lagoon on India's east coast. |
+| 23 | Sambar deer | Verified. Odisha Review, published by the Government of Odisha, identifies Sambar as the state's animal. |
+| 24 | Kharavela | Verified. Odisha Review's heritage article associates the Hathigumpha inscription at Udayagiri with Kalinga ruler Kharavela. |
+| 25 | Kendujhar | Verified. The Kendujhar district administration places Maa Tarini Pitha at Ghatagaon in Kendujhar district. |
+| 26 | Ratnagiri, Udayagiri and Lalitgiri | Verified. Odisha Tourism identifies these three sites as the Buddhist Diamond Triangle. |
+| 27 | Eighth Schedule | Verified. The Constitution's Eighth Schedule lists the scheduled languages. |
+| 28 | Appliqué work | Verified. Odisha Tourism states that Pipili is renowned for traditional appliqué work, locally known as Chandua. |
+| 29 | Quit India Movement | Verified. Government of Odisha historical material records Gandhi's “Do or Die” call in connection with the Quit India Movement. |
+| 30 | Bhubaneswar | Verified. The Odisha Legislative Assembly's official contact page gives its address in Bhubaneswar. |
+
+**Outcome:** 10/10 answer-key indices match the correct options. The explanations are consistent with the keyed answers. No correction was required.
+
+**Primary references:**
+- [Orissa High Court — Contact Us](https://www.orissahighcourt.nic.in/contact-us/)
+- [Chilika Development Authority — Visit Chilika](https://www.chilika.com/page.php?pid=visit-chilika)
+- [Odisha Review — Sambar, the State Animal of Orissa](https://magazines.odisha.gov.in/Orissareview/dec2005/engpdf/sambar_the_state_animal_of_orissa.pdf)
+- [Odisha Review — Hathigumpha Inscription and Kharavela](https://magazines.odisha.gov.in/Orissareview/2020/Jan/engpdf/51-56.pdf)
+- [Kendujhar District Administration — Maa Tarini Pitha, Ghatagaon](https://kendujhar.odisha.gov.in/en/tourism/tourist-places/maa-tarini-pitha-ghatagaon)
+- [Odisha Tourism — Buddhist Diamond Triangle](https://odishatourism.gov.in/en/iconic-odisha)
+- [Legislative Department — Constitution of India, Eighth Schedule](https://www.legislative.gov.in/static/uploads/2025/08/7af1daa22d65f9d04c00ae9b9aa5a799.pdf)
+- [Odisha Tourism — Pipili Appliqué Craft](https://odishatourism.gov.in/en/places/pipili)
+- [Odisha Review — Quit India Movement and “Do or Die”](https://magazines.odisha.gov.in/orissareview/2022/Nov/engpdf/1-5.pdf)
+- [Odisha Legislative Assembly — Contact Us](https://assembly.odisha.gov.in/ContactUs.aspx)
