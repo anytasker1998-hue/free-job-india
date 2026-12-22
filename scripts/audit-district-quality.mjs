@@ -12,7 +12,7 @@ async function walk(dir) {
       if (!ignored.has(entry.name)) await walk(path.join(dir, entry.name));
     } else if (entry.isFile() && entry.name.toLowerCase() === "index.html") {
       const rel = path.relative(ROOT, path.join(dir, entry.name)).replaceAll(path.sep, "/");
-      if (rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name) });
+      if (rel.split("/").length === 2 || rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name), isDistrict: rel.split("/").length === 3 });
     }
   }
 }
@@ -66,7 +66,12 @@ for (const page of pages) {
   const isNoindex = /noindex/i.test(robots);
   const ids = new Set([...html.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi)].map(m => m[1]));
   const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attrs(m[0])).filter(a => a.href);
-  records.push({ ...page, html, bodyText, shingles: shingles(bodyText), h1, ids, links, isNoindex });
+  const footerHtml = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
+  const footerHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(m => m[1]);
+  const requiredPolicyFiles = ["about.html","contact.html","privacy-policy.html","terms.html"];
+  const missingPolicy = requiredPolicyFiles.filter(target => !footerHrefs.some(href => href.endsWith(target)));
+  const hasAnalyticsLoader = html.includes("G-9BD370Z2PW") || html.includes("location-pages.js") || html.includes("district-jobs.js");
+  records.push({ ...page, html, bodyText, shingles: shingles(bodyText), h1, ids, links, isNoindex, missingPolicy, hasAnalyticsLoader });
 }
 const recordByPath = new Map(records.map(r => [r.rel, r]));
 for (const record of records) {
@@ -87,7 +92,7 @@ for (const record of records) {
     }
   }
 }
-const indexableRecords = records.filter(record => !record.isNoindex);
+const districtRecords = records.filter(record => record.isDistrict);\nconst indexableRecords = districtRecords.filter(record => !record.isNoindex);\nconst analyticsMissing = records.filter(record => !record.hasAnalyticsLoader);\nconst footerMissing = records.filter(record => record.missingPolicy.length > 0);
 const documentFrequency = new Map();
 for (const record of indexableRecords) {
   for (const shingle of record.shingles) documentFrequency.set(shingle, (documentFrequency.get(shingle) || 0) + 1);
@@ -113,13 +118,22 @@ const repeatedH1 = [...h1Groups.entries()].filter(([, files]) => files.length > 
 const summary = [
   "# District internal-link and duplicate-content audit",
   "",
-  "- District pages scanned: " + records.length,
+  "- State and district pages scanned: " + records.length,
+  "- District pages scanned: " + districtRecords.length,
   "- Indexable district pages: " + indexableRecords.length,
-  "- Noindex district pages: " + (records.length - indexableRecords.length),
+  "- Noindex district pages: " + (districtRecords.length - indexableRecords.length),
+  "- Pages without a detected GA4 loader: " + analyticsMissing.length,
+  "- Pages missing About/Contact/Privacy/Terms footer links: " + footerMissing.length,
   "- Broken internal links / anchors: " + broken.length,
   "- Near-duplicate body candidates after excluding phrases found on >2% of pages (5-word shingle Jaccard >= 0.82): " + duplicateCandidates.length,
   "- Pages without exactly one non-empty H1: " + missingH1.length,
   "- Repeated H1 groups: " + repeatedH1.length,
+  "",
+  "## GA4 loader gaps",
+  ...(analyticsMissing.length ? analyticsMissing.map(x => "- " + x.rel) : ["- None detected"]),
+  "",
+  "## Missing policy footer links",
+  ...(footerMissing.length ? footerMissing.map(x => "- " + x.rel + ": " + x.missingPolicy.join(", ")) : ["- None detected"]),
   "",
   "## Broken internal links",
   ...(broken.length ? broken.map(x => "- " + x.from + " -> " + x.href + " (" + x.reason + ")") : ["- None detected"]),
