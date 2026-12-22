@@ -2,7 +2,12 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const DEFAULT_SITE_BASE_URL = "https://anytasker1998-hue.github.io/free-job-india/";
+const configuredSite = new URL(process.env.SITE_BASE_URL || DEFAULT_SITE_BASE_URL);
+if (configuredSite.protocol !== "https:" || configuredSite.search || configuredSite.hash) {
+  throw new Error("SITE_BASE_URL must be an HTTPS site base URL without query or hash.");
+}
+const SITE = configuredSite.origin + (configuredSite.pathname.endsWith("/") ? configuredSite.pathname : configuredSite.pathname + "/");
 const JOBS_DIR = path.join(ROOT, "jobs");
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
