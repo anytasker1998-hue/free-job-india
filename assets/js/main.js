@@ -28,39 +28,10 @@
     }
     return questionBanksPromise;
   }
- const body=document.body, themeBtn=document.getElementById('themeToggle');
- if(themeBtn){
-  function applyTheme(mode){
-   const dark=mode==='dark';
-   body.classList.toggle('theme-dark',dark);
-   document.documentElement.classList.toggle('theme-dark',dark);
-   themeBtn.textContent=dark?'☀ Light Mode':'☾ Dark Mode';
-   themeBtn.setAttribute('aria-label',dark?'Light Mode: switch to light theme':'Dark Mode: switch to dark theme');
-   themeBtn.setAttribute('aria-pressed',String(dark));
-   themeBtn.title=dark?'Switch to light theme':'Switch to dark theme';
-   const themeMeta=document.querySelector('meta[name="theme-color"]');
-   if(themeMeta)themeMeta.setAttribute('content',dark?'#101318':'#17365d');
-   try{localStorage.setItem('fji-theme',mode)}catch(e){}
-  }
-  let saved='light';
-  try{saved=localStorage.getItem('fji-theme')==='dark'?'dark':'light'}catch(e){}
-  applyTheme(saved);
-  themeBtn.addEventListener('click',function(){
-   applyTheme(body.classList.contains('theme-dark')?'light':'dark');
-  });
- }
- const eyeBtn=document.getElementById('eyeProtectionToggle');
- if(eyeBtn){
-  function applyEyeProtection(enabled){
-   document.documentElement.classList.toggle('eye-protection',enabled);
-   eyeBtn.setAttribute('aria-pressed',String(enabled));
-   eyeBtn.textContent=enabled?'👁 Eye Care On':'👁 Eye Care';
-   eyeBtn.setAttribute('aria-label',enabled?'Eye Care On: turn off eye protection':'Eye Care: turn on eye protection');
-   try{localStorage.setItem('fji-eye-protection',enabled?'on':'off')}catch(e){}
-  }
-  let eyeEnabled=false;try{eyeEnabled=localStorage.getItem('fji-eye-protection')==='on'}catch(e){}
-  applyEyeProtection(eyeEnabled);
-  eyeBtn.addEventListener('click',()=>applyEyeProtection(!document.documentElement.classList.contains('eye-protection')));
+ const themeBtn=document.getElementById('themeToggle'),eyeBtn=document.getElementById('eyeProtectionToggle');
+ if(window.fjiSetDisplayMode){
+  const mode=(()=>{try{return localStorage.getItem('fji-display-mode')||(localStorage.getItem('fji-eye-protection')==='on'?'eye':localStorage.getItem('fji-theme')==='dark'?'dark':'light')}catch(e){return 'light'}})();
+  window.fjiSetDisplayMode(mode,false);
  }
 
  let questions=[];
