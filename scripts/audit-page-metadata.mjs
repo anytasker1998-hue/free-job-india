@@ -53,7 +53,7 @@ for (const file of htmlFiles) {
   if (!isNoindex) {
     const hasAnalyticsLoader = html.includes("G-9BD370Z2PW") || html.includes("location-pages.js") || html.includes("district-jobs.js");
     if (!hasAnalyticsLoader) analyticsMissing.push(file);
-    const footerHtml = html.match(/<footer\\b[^>]*>[\\s\\S]*?<\\/footer>/i)?.[0] || "";
+    const footerHtml = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0] || "";
     const footerHrefs = [...footerHtml.matchAll(/href=["']([^"']+)["']/gi)].map(m => m[1]);
     const requiredFooterLinks = ["about.html","contact.html","privacy-policy.html","terms.html"];
     const missing = requiredFooterLinks.filter(target => !footerHrefs.some(href => href.endsWith(target)));
