@@ -8529,15 +8529,15 @@
       "e": "A semiconductor diode conducts mainly in the forward direction and blocks current in the reverse direction under normal operating conditions. / अर्धचालक डायोड सामान्य संचालन में मुख्यतः अग्र दिशा में धारा प्रवाहित करता है और विपरीत दिशा में रोकता है।"
     },
     {
-      "q": "In a simple series circuit, which quantity is the same through every component? | साधारण श्रेणी परिपथ में प्रत्येक घटक से कौन-सी राशि समान रहती है?",
+      "q": "What is the function of a pantograph on an electric locomotive? | इलेक्ट्रिक लोकोमोटिव में पैंटोग्राफ का कार्य क्या है?",
       "o": [
-        "Voltage",
-        "Current",
-        "Resistance",
-        "Power"
+        "Collect electric current from the overhead wire / ओवरहेड तार से विद्युत धारा लेना",
+        "Convert electrical energy into mechanical energy / विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलना",
+        "Cool the traction motor / ट्रैक्शन मोटर को ठंडा करना",
+        "Apply the train brakes / ट्रेन के ब्रेक लगाना"
       ],
-      "a": 1,
-      "e": "The same current flows through all components connected in series. / श्रेणी क्रम में जुड़े सभी घटकों से समान धारा गुजरती है।"
+      "a": 0,
+      "e": "A pantograph maintains sliding contact with the overhead contact wire and collects electrical power for the locomotive. / पैंटोग्राफ ओवरहेड संपर्क तार से फिसलता हुआ संपर्क बनाए रखता है और लोकोमोटिव के लिए विद्युत शक्ति प्राप्त करता है।"
     },
     {
       "q": "In an ideal parallel circuit, which quantity is the same across each branch? | आदर्श समानांतर परिपथ की प्रत्येक शाखा में कौन-सी राशि समान रहती है?",
