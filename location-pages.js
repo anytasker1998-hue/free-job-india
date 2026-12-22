@@ -51,6 +51,20 @@ function ensureLocationFavicons(){
   const meta=document.createElement('meta');meta.name='theme-color';meta.content='#17365d';document.head.append(meta);
  }
 }
+function installOrganizationSchema(){
+ if(document.querySelector('script[data-fji-organization-schema]'))return;
+ const script=document.createElement('script');
+ script.type='application/ld+json';
+ script.dataset.fjiOrganizationSchema='true';
+ script.textContent=JSON.stringify({
+  "@context":"https://schema.org","@type":"Organization",
+  "@id":ROOT+"#organization","name":"Free Job India","url":ROOT,
+  "logo":{"@type":"ImageObject","url":ROOT+"assets/free-job-india-icon-192.png"},
+  "founder":{"@type":"Person","name":"Rinu Behera"},
+  "description":"Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."
+ });
+ document.head.appendChild(script);
+}
 function installBrand(){
  const header=document.querySelector('header');if(!header)return;
  ensureLocationFavicons();
@@ -155,6 +169,7 @@ if(!document.querySelector('script[src*="assets/js/site-preferences.js"]')){
  preferencesScript.defer=true;
  document.head.appendChild(preferencesScript);
 }
+installOrganizationSchema();
 installBrand();
 installDistrictResources();
 async function loadApprovedJobsFallback(){
