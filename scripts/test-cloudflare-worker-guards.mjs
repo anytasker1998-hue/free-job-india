@@ -826,17 +826,17 @@ assert.match(frontend, /function setLanguage\(lang\)[\s\S]*?document\.documentEl
   "Language switcher must update the document language");
 assert.ok(frontendHtml.includes('<script src="assets/js/site-preferences.js"></script>'),
   "Homepage must load the shared display-preferences controller");
-assert.match(displayPreferences, /window\\.fjiSetDisplayMode=applyMode/,
+assert.match(displayPreferences, /window\.fjiSetDisplayMode=applyMode/,
   "Shared display controller must expose its mode setter");
-assert.match(displayPreferences, /root\\.classList\\.toggle\\('theme-dark',mode==='dark'\\)/,
+assert.match(displayPreferences, /root\.classList\.toggle\('theme-dark',mode==='dark'\)/,
   "Shared display controller must apply dark mode");
-assert.match(displayPreferences, /root\\.classList\\.toggle\\('eye-protection',mode==='eye'\\)/,
+assert.match(displayPreferences, /root\.classList\.toggle\('eye-protection',mode==='eye'\)/,
   "Shared display controller must apply eye-protection mode");
-assert.match(displayPreferences, /theme\\.addEventListener\\('click'/,
+assert.match(displayPreferences, /theme\.addEventListener\('click'/,
   "Shared display controller must bind the dark/light toggle");
-assert.match(displayPreferences, /eye\\.addEventListener\\('click'/,
+assert.match(displayPreferences, /eye\.addEventListener\('click'/,
   "Shared display controller must bind the eye-protection toggle");
-assert.match(displayPreferences, /localStorage\\.setItem\\(KEY,mode\\)/,
+assert.match(displayPreferences, /localStorage\.setItem\(KEY,mode\)/,
   "Shared display controller must persist the selected mode");
 assert.match(frontend, /id="postForm"/,
   "Public job submission form must exist");
