@@ -38,7 +38,7 @@ const states = {
       kannur:['Kannur','kannur.nic.in'], kasaragod:['Kasaragod','kasargod.nic.in'], kollam:['Kollam','kollam.nic.in'],
       kottayam:['Kottayam','kottayam.nic.in'], kozhikode:['Kozhikode','kozhikode.nic.in'], malappuram:['Malappuram','malappuram.nic.in'],
       palakkad:['Palakkad','palakkad.nic.in'], pathanamthitta:['Pathanamthitta','pathanamthitta.nic.in'],
-      thrissur:['Thrissur','thrissur.nic.in'], trivandrum:['Thiruvananthapuram','trivandrum.nic.in'], wayanad:['Wayanad','wayanad.gov.in']
+      thrissur:['Thrissur','thrissur.nic.in'], thiruvananthapuram:['Thiruvananthapuram','trivandrum.nic.in'], wayanad:['Wayanad','wayanad.gov.in']
     }
   },
   'delhi': {
