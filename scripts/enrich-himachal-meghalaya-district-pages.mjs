@@ -6,7 +6,7 @@ const states = {
   'himachal-pradesh': {
     label: 'Himachal Pradesh',
     directory: 'https://himachalpradesh.s3waas.gov.in/',
-    employment: 'https://eemis.hp.nic.in/',
+    employment: 'https://eemis.hp.gov.in/',
     employmentLabel: 'Himachal Pradesh Employment Exchange Job Portal',
     districts: {
       bilaspur: ['Bilaspur', 'hpbilaspur.nic.in'],
