@@ -1,0 +1,47 @@
+name: Live Pages HTTP smoke test
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check live website and sitemap endpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://anytasker1998-hue.github.io/free-job-india"
+          check_200() {
+            local path="$1"
+            local status
+            status="$(curl -L -sS --max-time 20 -o /tmp/fji-smoke-body -w '%{http_code}' "$BASE$path")"
+            echo "$status $BASE$path"
+            test "$status" = "200"
+          }
+          check_200 "/"
+          check_200 "/odisha/"
+          check_200 "/odisha/khordha/"
+          check_200 "/jobs/-P9DgBYZTMdhNiwi5Ktt/"
+          check_200 "/robots.txt"
+          check_200 "/sitemap.xml"
+          check_200 "/jobs-sitemap.xml"
+          check_200 "/main-pages-sitemap.xml"
+          check_200 "/404.html"
+
+      - name: Confirm unknown URL returns HTTP 404
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://anytasker1998-hue.github.io/free-job-india/__fji_404_smoke_test__/"
+          STATUS="$(curl -L -sS --max-time 20 -o /tmp/fji-404-body -w '%{http_code}' "$URL")"
+          echo "$STATUS $URL"
+          test "$STATUS" = "404"
