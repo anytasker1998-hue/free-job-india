@@ -36,6 +36,8 @@ jobs:
             python -m pip install cairosvg
             python -c "import cairosvg; cairosvg.svg2png(url='assets/free-job-india-logo.svg', write_to='assets/free-job-india-icon-192.png', output_width=192, output_height=192)"
           fi
+      - name: Normalize redundant district page title tags
+        run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
         run: node scripts/generate-job-pages.mjs
       - name: Validate generated SEO output before publishing
@@ -46,6 +48,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add jobs jobs-sitemap.xml latest-jobs.json approved-job-manifest.json assets/free-job-india-icon-192.png
+            git add -u
             git commit -m "Generate SEO job pages and sitemap"
             git pull --rebase origin main
             git push
