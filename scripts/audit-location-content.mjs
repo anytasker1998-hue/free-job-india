@@ -38,24 +38,29 @@ walk(root);
 for (const page of pages) {
   const html = fs.readFileSync(page.full, 'utf8');
   page.wordCount = visibleMain(html).length;
+  const robotsMeta = html.match(/<meta\\b(?=[^>]*\\bname=["']robots["'])(?=[^>]*\\bcontent=["']([^"']*)["'])[^>]*>/i);
+  page.isNoindex = /noindex/i.test(robotsMeta?.[1] || "");
   page.hasOfficialSource = new RegExp("https?://(?:www\\.)?(?:gov\\.in|nic\\.in|[a-z0-9-]+\\.gov\\.in|[a-z0-9-]+\\.nic\\.in)", "i").test(html);
   page.hasLocalContext = /<(?:h2|h3)\b[^>]*>[^<]*(?:economy|industry|education|healthcare|about (?:the )?district|local (?:economy|employment)|district profile)/i.test(html);
   page.hasJobsSection = /<h[23]\b[^>]*>[^<]*(?:latest|approved|government|private).{0,45}jobs/i.test(html);
 }
-pages.sort((a, b) => a.wordCount - b.wordCount);
-const low = pages.filter(p => p.wordCount < 180);
-const medium = pages.filter(p => p.wordCount >= 180 && p.wordCount < 250);
-const healthy = pages.filter(p => p.wordCount >= 250);
-const noOfficialSource = pages.filter(p => !p.hasOfficialSource);
-const noLocalContext = pages.filter(p => !p.hasLocalContext);
-const lowAndNoSource = pages.filter(p => p.wordCount < 180 && !p.hasOfficialSource);
-const lowAndNoContext = pages.filter(p => p.wordCount < 180 && !p.hasLocalContext);
+const pagesToAudit = pages.filter(page => !page.isNoindex);
+const excludedNoindex = pages.length - pagesToAudit.length;
+pagesToAudit.sort((a, b) => a.wordCount - b.wordCount);
+const low = pagesToAudit.filter(p => p.wordCount < 180);
+const medium = pagesToAudit.filter(p => p.wordCount >= 180 && p.wordCount < 250);
+const healthy = pagesToAudit.filter(p => p.wordCount >= 250);
+const noOfficialSource = pagesToAudit.filter(p => !p.hasOfficialSource);
+const noLocalContext = pagesToAudit.filter(p => !p.hasLocalContext);
+const lowAndNoSource = pagesToAudit.filter(p => p.wordCount < 180 && !p.hasOfficialSource);
+const lowAndNoContext = pagesToAudit.filter(p => p.wordCount < 180 && !p.hasLocalContext);
 const summary = [
   '# Location page content-depth audit',
   '',
   '| Measure | Pages |',
   '|---|---:|',
-  '| Total district pages scanned | ' + pages.length + ' |',
+  '| Indexable district pages scanned | ' + pagesToAudit.length + ' |',
+  '| Noindex district pages excluded | ' + excludedNoindex + ' |',
   '| Under 180 visible words (review first) | ' + low.length + ' |',
   '| 180–249 visible words (review) | ' + medium.length + ' |',
   '| 250+ visible words | ' + healthy.length + ' |',
@@ -70,7 +75,7 @@ const summary = [
   '',
   '| Words | Official source | Local context | Jobs section | Page |',
   '|---:|---|---|---|---|',
-  ...pages.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + (p.hasOfficialSource ? 'Detected' : 'Missing') + ' | ' + (p.hasLocalContext ? 'Detected' : 'Missing') + ' | ' + (p.hasJobsSection ? 'Detected' : 'Missing') + ' | ' + p.rel + ' |')
+  ...pagesToAudit.slice(0, 100).map(p => '| ' + p.wordCount + ' | ' + (p.hasOfficialSource ? 'Detected' : 'Missing') + ' | ' + (p.hasLocalContext ? 'Detected' : 'Missing') + ' | ' + (p.hasJobsSection ? 'Detected' : 'Missing') + ' | ' + p.rel + ' |')
 ].join('\n');
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
