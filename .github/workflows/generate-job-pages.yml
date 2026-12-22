@@ -21,6 +21,7 @@ on:
       - 'scripts/enrich-arunachal-district-pages.mjs'
       - 'scripts/enrich-nagaland-district-pages.mjs'
       - 'scripts/normalize-district-resource-headings.mjs'
+      - 'scripts/enrich-jk-ladakh-district-pages.mjs'
       - 'scripts/enrich-west-bengal-district-pages.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
@@ -83,6 +84,8 @@ jobs:
         run: node scripts/enrich-arunachal-district-pages.mjs
       - name: Add official Nagaland district and employment resources
         run: node scripts/enrich-nagaland-district-pages.mjs
+      - name: Add official Jammu and Kashmir and Ladakh district employment resources
+        run: node scripts/enrich-jk-ladakh-district-pages.mjs
       - name: Normalize local employment headings on enriched district pages
         run: node scripts/normalize-district-resource-headings.mjs
       - name: Add verified West Bengal district and employment resources
