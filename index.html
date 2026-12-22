@@ -1808,7 +1808,7 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
   </div>
   <div class="job-card-actions">
    ${!admin?`<a class="action job-more-link" href="${detailHref}">${label('Preview','पूर्वावलोकन')}</a>`:''}
-   ${apply&&!isJobExpired(j)?`<a class="action apply" href="${escapeHtml(apply)}" target="_blank" rel="noopener noreferrer">${label('Apply Online','ऑनलाइन आवेदन करें')}</a>`:''}
+   ${apply&&!isJobExpired(j)?`<a class="action apply" href="${escapeHtml(apply)}" data-job-id="${escapeHtml(id)}" data-job-title="${escapeHtml(j.title||'')}" target="_blank" rel="noopener noreferrer">${label('Apply Online','ऑनलाइन आवेदन करें')}</a>`:''}
    ${admin?`<button data-edit="${escapeHtml(id)}" type="button">Edit</button> <button data-approve="${escapeHtml(id)}" type="button">Approve</button> <button class="danger" data-delete="${escapeHtml(id)}" type="button">Delete</button>`:''}
   </div>
   ${admin&&details?`<details class="job-more"><summary>View full details</summary><div class="details formatted-details">${formatJobDetails(details)}</div></details>`:''}
