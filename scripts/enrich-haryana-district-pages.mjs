@@ -10,6 +10,7 @@ const districts = {
   fatehabad: ['Fatehabad', 'fatehabad.gov.in'],
   gurugram: ['Gurugram', 'gurugram.gov.in'],
   hisar: ['Hisar', 'hisar.gov.in'],
+  hansi: ['Hansi', 'hansi.haryana.gov.in'],
   jhajjar: ['Jhajjar', 'jhajjar.nic.in'],
   jind: ['Jind', 'jind.gov.in'],
   kaithal: ['Kaithal', 'kaithal.gov.in'],
@@ -39,7 +40,7 @@ for (const [slug, [district, domain]] of Object.entries(districts)) {
   const section = `<section class="card" id="fji-haryana-district-resources">
 <h2>${district} District Government and Employment Resources</h2>
 <p>For district administration notices, public information, department contacts and local announcements in ${district}, consult the official district administration website. Recruitment notices may be issued by district offices, state departments or recruitment boards. Always read the original advertisement and verify eligibility, age limit, fee, selection process, application dates and official application link before applying.</p>
-<p><a href="https://${domain}/" target="_blank" rel="noopener">Official ${district} District Administration Website</a> · <a href="https://www.haryana.gov.in/districts/" target="_blank" rel="noopener">Government of Haryana District Directory (22 districts)</a> · <a href="https://www.haryana.gov.in/" target="_blank" rel="noopener">Haryana State Portal</a></p>
+<p><a href="https://${domain}/" target="_blank" rel="noopener">Official ${district} District Administration Website</a> · <a href="https://www.haryana.gov.in/districts/" target="_blank" rel="noopener">Government of Haryana District Directory</a> · <a href="https://www.haryana.gov.in/" target="_blank" rel="noopener">Haryana State Portal</a></p>
 <h3>Haryana employment and career services</h3>
 <p>The Government of Haryana's <a href="https://hrex.gov.in/" target="_blank" rel="noopener">Directorate of Employment portal</a> provides job-seeker registration, renewal, transfer requests, qualification updates, job-fair information and employer services. For wider job search and career guidance, consult the <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service</a>.</p>
 <h3>How to verify a district vacancy</h3>
