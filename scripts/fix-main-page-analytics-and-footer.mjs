@@ -39,7 +39,13 @@ for (const relative of targets) {
   const prefix = rootRelative === "." ? "" : rootRelative + "/";
   const footerMatch = /<\/footer>/i.exec(html);
   if (!footerMatch) {
-    console.log("No footer found: " + relative);
+    const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
+      links.map(([target,label]) => '<a href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+      '</nav>';
+    const footer = '<footer><p>Free Job India · Job Listings</p>' + nav + '</footer>';
+    html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, footer + '</body>') : html + footer;
+    footersUpdated++;
+    changed = true;
   } else {
     const footerStart = html.lastIndexOf("<footer", footerMatch.index);
     const footerHtml = footerStart >= 0 ? html.slice(footerStart, footerMatch.index) : "";
