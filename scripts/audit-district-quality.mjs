@@ -1,0 +1,124 @@
+import { readdir, readFile, appendFile } from "node:fs/promises";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const BASE_PATH = "/free-job-india/";
+const ignored = new Set([".git", "node_modules", "dist", "coverage", "jobs", "india"]);
+const pages = [];
+
+async function walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!ignored.has(entry.name)) await walk(path.join(dir, entry.name));
+    } else if (entry.isFile() && entry.name.toLowerCase() === "index.html") {
+      const rel = path.relative(ROOT, path.join(dir, entry.name)).replaceAll(path.sep, "/");
+      if (rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name) });
+    }
+  }
+}
+
+function visibleText(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(script|style|nav|header|footer|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&").replace(/&quot;|&#34;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
+    .toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(" ") || "";
+}
+function shingles(text) {
+  const words = text.split(/\s+/).filter(Boolean), set = new Set();
+  for (let i = 0; i + 4 < words.length; i++) set.add(words.slice(i, i + 5).join(" "));
+  return set;
+}
+function similarity(a, b) {
+  const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+  let intersection = 0;
+  for (const item of small) if (large.has(item)) intersection++;
+  const union = a.size + b.size - intersection;
+  return union ? intersection / union : 0;
+}
+function attrs(tag) {
+  const out = {};
+  for (const m of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) out[m[1].toLowerCase()] = m[2] ?? m[3] ?? m[4] ?? "";
+  return out;
+}
+function fileForHref(href, sourceRel) {
+  let url;
+  try { url = new URL(href, "https://site.invalid" + BASE_PATH + sourceRel); } catch { return null; }
+  if (url.origin !== "https://site.invalid") return null;
+  let pathname = decodeURIComponent(url.pathname);
+  if (pathname.startsWith(BASE_PATH)) pathname = pathname.slice(BASE_PATH.length);
+  else if (pathname.startsWith("/")) pathname = pathname.slice(1);
+  if (!pathname || pathname.endsWith("/")) pathname += "index.html";
+  else if (!path.extname(pathname)) pathname += "/index.html";
+  return { target: pathname, hash: url.hash.slice(1) };
+}
+
+await walk(ROOT);
+pages.sort((a, b) => a.rel.localeCompare(b.rel));
+const records = [], broken = [], duplicateCandidates = [];
+for (const page of pages) {
+  const html = await readFile(page.file, "utf8");
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || html;
+  const bodyText = visibleText(main);
+  const h1 = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => visibleText(m[1])).filter(Boolean);
+  const ids = new Set([...html.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi)].map(m => m[1]));
+  const links = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attrs(m[0])).filter(a => a.href);
+  records.push({ ...page, html, bodyText, shingles: shingles(bodyText), h1, ids, links });
+}
+const recordByPath = new Map(records.map(r => [r.rel, r]));
+for (const record of records) {
+  for (const link of record.links) {
+    const resolved = fileForHref(link.href, record.rel);
+    if (!resolved) continue;
+    const targetPath = path.join(ROOT, resolved.target);
+    let targetHtml;
+    try { targetHtml = await readFile(targetPath, "utf8"); } catch {}
+    if (targetHtml === undefined) {
+      broken.push({ from: record.rel, href: link.href, reason: "target file missing" });
+      continue;
+    }
+    if (resolved.hash) {
+      const targetRecord = recordByPath.get(resolved.target);
+      const targetIds = targetRecord?.ids || new Set([...targetHtml.matchAll(/\b(?:id|name)=["']([^"']+)["']/gi)].map(m => m[1]));
+      if (!targetIds.has(resolved.hash)) broken.push({ from: record.rel, href: link.href, reason: "anchor missing" });
+    }
+  }
+}
+for (let i = 0; i < records.length; i++) {
+  if (records[i].shingles.size < 12) continue;
+  for (let j = i + 1; j < records.length; j++) {
+    if (records[j].shingles.size < 12) continue;
+    const score = similarity(records[i].shingles, records[j].shingles);
+    if (score >= 0.82) duplicateCandidates.push({ a: records[i].rel, b: records[j].rel, similarity: Number(score.toFixed(3)) });
+  }
+}
+const missingH1 = records.filter(p => p.h1.length !== 1);
+const h1Groups = new Map();
+for (const p of records) if (p.h1[0]) h1Groups.set(p.h1[0], [...(h1Groups.get(p.h1[0]) || []), p.rel]);
+const repeatedH1 = [...h1Groups.entries()].filter(([, files]) => files.length > 1);
+const summary = [
+  "# District internal-link and duplicate-content audit",
+  "",
+  "- District pages scanned: " + records.length,
+  "- Broken internal links / anchors: " + broken.length,
+  "- Near-duplicate body candidates (5-word shingle Jaccard >= 0.82): " + duplicateCandidates.length,
+  "- Pages without exactly one non-empty H1: " + missingH1.length,
+  "- Repeated H1 groups: " + repeatedH1.length,
+  "",
+  "## Broken internal links",
+  ...(broken.length ? broken.map(x => "- " + x.from + " -> " + x.href + " (" + x.reason + ")") : ["- None detected"]),
+  "",
+  "## Near-duplicate review candidates (top 100)",
+  ...(duplicateCandidates.length ? duplicateCandidates.sort((a,b) => b.similarity-a.similarity).slice(0,100).map(x => "- " + x.similarity + " | " + x.a + " <> " + x.b) : ["- None detected"]),
+  "",
+  "## H1 issues",
+  ...(missingH1.length ? missingH1.map(x => "- " + x.rel + " (" + x.h1.length + " H1 elements)") : ["- None detected"]),
+  "",
+  "## Repeated H1 groups",
+  ...(repeatedH1.length ? repeatedH1.map(([h, files]) => "- " + h + ": " + files.join(", ")) : ["- None detected"]),
+  "",
+  "> Read-only heuristic. Similarity candidates require human review; only internal links and anchors are tested, not external link availability."
+].join("\n");
+console.log(summary);
+if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
