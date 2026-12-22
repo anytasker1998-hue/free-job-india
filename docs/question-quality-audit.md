@@ -342,3 +342,34 @@ Arithmetic and reasoning items were verified by direct calculation; English gram
 **Outcome:** 27/27 answer-key indices match the correct answers. All 27 explanations are consistent with the keyed answers. No correction was required. No question-bank source code or live website content was changed.
 
 **References used for fact checks:** [NCERT Mathematics and Science textbooks](https://ncert.nic.in/textbook.php); [NCERT History textbooks](https://ncert.nic.in/textbook.php); [Ministry of Panchayati Raj — Panchayati Raj Institutions](https://panchayat.gov.in/); [CAST — Universal Design for Learning](https://www.cast.org/what-we-do/universal-design-for-learning/). Mathematical answers were independently recalculated. Odia word meanings and grammar were checked in sentence context and standard usage.
+
+
+## Review batch — 22 December 2026 (OPSC Prelims questions 1–10)
+
+**Scope and method:** Checked each question stem, all four options, stored answer index and bilingual explanation against government, constitutional, heritage or examination-authority sources. No question-bank source code was changed.
+
+| Question | Correct option | Audit result |
+|---:|---|---|
+| 1 | Mahanadi | Verified. The Sambalpur district administration states that Hirakud Dam stands across the Mahanadi. |
+| 2 | Mahanadi and Kathajodi | Verified. The Cuttack district profile places the city between the Mahanadi and Kathajodi rivers. |
+| 3 | Sankh and South Koel | Verified. Government of Odisha and Odisha environmental reference material identify the Sankh and Koel/South Koel confluence at Vedavyas near Rourkela as the origin of the Brahmani. |
+| 4 | 1936 | Verified. Odisha became a separate province on 1 April 1936. |
+| 5 | Odissi | Verified. Odisha Tourism identifies Odisha as the birthplace of Odissi. |
+| 6 | Konark | Verified. The Archaeological Survey of India identifies the Sun Temple at Konarak, Odisha. |
+| 7 | Article 17 | Verified. Article 17 abolishes untouchability and forbids its practice in any form. |
+| 8 | Article 280 | Verified. Article 280 provides for the constitution of the Finance Commission by the President. |
+| 9 | Panchayati Raj | Verified. The 73rd Constitutional Amendment concerns Panchayats and constitutional local self-government. |
+| 10 | UPSC | Verified. UPSC's official Examination Division states that it conducts the Civil Services Examination. |
+
+**Outcome:** 10/10 answer-key indices match the correct options. The explanations are consistent with the keyed answers. No correction was required.
+
+**Primary references:**
+- [Sambalpur District Administration — Hirakud Dam](https://sambalpur.odisha.gov.in/en/tourism/tourist-places/hirakud-dam)
+- [Cuttack District Administration — District Profile](https://cuttack.odisha.gov.in/en/about-district/district-profile)
+- [Government of Odisha — Topography / Brahmani River](https://odisha.gov.in/en/odisha-profile/topography); [Odisha State Pollution Control Board — River System of Orissa](https://ospcboard.odisha.gov.in/wp-content/plugins/publication/uploads/files_1501932744_1481204503.pdf)
+- [Odisha Legislative Assembly — Brief History](https://assembly.odisha.gov.in/Home.aspx)
+- [Odisha Tourism — Culture, Music and Dance](https://odishatourism.gov.in/en/culture-music-dance)
+- [Archaeological Survey of India — Sun Temple, Konarak](https://asi.nic.in/pages/WorldHeritageKonarak)
+- [Legislative Department — Constitution of India](https://www.legislative.gov.in/static/uploads/2025/07/76b9f1c47176fc65accc160f19c982b7.pdf)
+- [Ministry of Panchayati Raj — 73rd Constitutional Amendment Act, 1992](https://panchayat.gov.in/document/73rd-constitutional-amendment-act-1992/)
+- [UPSC — Examination Division](https://www.upsc.gov.in/about-us/divisions/examination/)
