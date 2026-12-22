@@ -1,5 +1,5 @@
 name: SEO Metadata and Mobile Lighthouse Audit
-# Re-run after district-content and internal-link improvements.
+# Re-run after district-content, main-page wiring and internal-link improvements.
 
 on:
   workflow_dispatch:
