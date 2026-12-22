@@ -85,11 +85,21 @@ for (const record of records) {
     }
   }
 }
+const documentFrequency = new Map();
+for (const record of records) {
+  for (const shingle of record.shingles) documentFrequency.set(shingle, (documentFrequency.get(shingle) || 0) + 1);
+}
+// Exclude phrases repeated across more than 2% of district pages; these are likely shared templates,
+// navigation-adjacent copy or state-wide boilerplate rather than district-specific duplication.
+const boilerplateCutoff = Math.max(3, Math.floor(records.length * 0.02));
+for (const record of records) {
+  record.informativeShingles = new Set([...record.shingles].filter(shingle => (documentFrequency.get(shingle) || 0) <= boilerplateCutoff));
+}
 for (let i = 0; i < records.length; i++) {
-  if (records[i].shingles.size < 12) continue;
+  if (records[i].informativeShingles.size < 8) continue;
   for (let j = i + 1; j < records.length; j++) {
-    if (records[j].shingles.size < 12) continue;
-    const score = similarity(records[i].shingles, records[j].shingles);
+    if (records[j].informativeShingles.size < 8) continue;
+    const score = similarity(records[i].informativeShingles, records[j].informativeShingles);
     if (score >= 0.82) duplicateCandidates.push({ a: records[i].rel, b: records[j].rel, similarity: Number(score.toFixed(3)) });
   }
 }
@@ -102,7 +112,7 @@ const summary = [
   "",
   "- District pages scanned: " + records.length,
   "- Broken internal links / anchors: " + broken.length,
-  "- Near-duplicate body candidates (5-word shingle Jaccard >= 0.82): " + duplicateCandidates.length,
+  "- Near-duplicate body candidates after excluding phrases found on >2% of pages (5-word shingle Jaccard >= 0.82): " + duplicateCandidates.length,
   "- Pages without exactly one non-empty H1: " + missingH1.length,
   "- Repeated H1 groups: " + repeatedH1.length,
   "",
