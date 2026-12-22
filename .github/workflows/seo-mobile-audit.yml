@@ -47,6 +47,10 @@ jobs:
         run: node --check scripts/switch-site-base-url.mjs
       - name: Check main-page analytics repair script syntax
         run: node --check scripts/fix-main-page-analytics-and-footer.mjs
+      - name: Check page metadata audit script syntax
+        run: node --check scripts/audit-page-metadata.mjs
+      - name: Check official external-link audit script syntax
+        run: node --check scripts/audit-official-external-links.mjs
       - name: Audit all HTML pages
         run: node scripts/audit-page-metadata.mjs
       - name: Audit location-page content depth (read-only)
