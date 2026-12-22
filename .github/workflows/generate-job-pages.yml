@@ -33,6 +33,7 @@ on:
       - 'scripts/enrich-karnataka-district-pages.mjs'
       - 'scripts/fix-district-job-section-headings.mjs'
       - 'scripts/ensure-location-footer-policy-links.mjs'
+      - 'scripts/fix-main-page-analytics-and-footer.mjs'
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
@@ -120,6 +121,8 @@ jobs:
         run: node scripts/fix-district-job-section-headings.mjs
       - name: Ensure state and district footers link to policy pages
         run: node scripts/ensure-location-footer-policy-links.mjs
+      - name: Repair analytics and policy footers on non-resource main pages
+        run: node scripts/fix-main-page-analytics-and-footer.mjs
       - name: Normalize redundant district page title tags
         run: node scripts/normalize-location-page-titles.mjs
       - name: Generate static job pages and sitemap
