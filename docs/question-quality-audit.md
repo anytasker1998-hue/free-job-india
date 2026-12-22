@@ -373,3 +373,35 @@ Arithmetic and reasoning items were verified by direct calculation; English gram
 - [Legislative Department — Constitution of India](https://www.legislative.gov.in/static/uploads/2025/07/76b9f1c47176fc65accc160f19c982b7.pdf)
 - [Ministry of Panchayati Raj — 73rd Constitutional Amendment Act, 1992](https://panchayat.gov.in/document/73rd-constitutional-amendment-act-1992/)
 - [UPSC — Examination Division](https://www.upsc.gov.in/about-us/divisions/examination/)
+
+
+## Review batch — 22 December 2026 (OPSC Prelims questions 11–20)
+
+**Scope and method:** Reviewed each stem, four options, stored answer index and explanation against agricultural, climate, legal, heritage, port, judicial, legislative, monetary-policy and Odisha government sources.
+
+| Question | Correct option | Audit result |
+|---:|---|---|
+| 11 | Black soil | Verified. ICAR's soil reference identifies black (Regur/Vertisol) soil as suitable for cotton. |
+| 12 | Carbon dioxide | Verified. The IPCC identifies CO₂ as the most important greenhouse gas emitted by human activities. |
+| 13 | 2005 | Verified. India Code records the Right to Information Act as Act No. 22 of 2005, enacted on 15 June 2005. |
+| 14 | Biosphere reserve | Verified. UNESCO lists Similipal as a Biosphere Reserve in India. |
+| 15 | Paradip | Verified. Paradip Port Authority identifies Paradip as a major port and the only major port in Odisha. |
+| 16 | Kesavananda Bharati | Verified. Supreme Court of India material associates the Kesavananda Bharati case (1973) with the basic-structure doctrine. |
+| 17 | 147 | Verified. The Odisha Legislative Assembly's current 17th Assembly member list shows 147 elected members/seats. |
+| 18 | Jainism | Verified. Odisha Tourism states that Udayagiri and Khandagiri caves were carved as retreats for Jain monks. |
+| 19 | RBI lends to banks | Verified as the best option among the choices, with a terminology nuance. RBI's current definition describes the repo rate as the rate at which it provides liquidity under the LAF to eligible participants against government and other approved securities. The explanation should be understood in that broader official sense. |
+| 20 | Nabakrushna Choudhury | Verified. Odisha government records show that he succeeded Harekrushna Mahtab on 12 May 1950. |
+
+**Outcome:** 10/10 answer-key indices match the correct options. The explanations are consistent with the keyed answers. Question 19's explanation is simplified; the RBI's broader LAF wording is recorded above for accuracy. No answer-key correction was required.
+
+**Primary references:**
+- [ICAR — India BRICS Agriculture Report, soil classification and suitable crops](https://www.icar.gov.in/sites/default/files/Circulars/India_BRICS_Agriculture_Report.pdf)
+- [IPCC — Climate Change 2021, Chapter 4](https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-4/)
+- [India Code — Right to Information Act, 2005](https://www.indiacode.nic.in/indiacode/handle/123456789/17520)
+- [UNESCO — Similipal Biosphere Reserve](https://www.unesco.org/en/mab/similipal)
+- [Paradip Port Authority — Port History](https://paradipport.gov.in/port-history/)
+- [Supreme Court of India — Annual Report, The Constitution at 67](https://api.sci.gov.in/pdf/AnnualReports/The%20Constitution%20at%2067.pdf)
+- [Odisha Legislative Assembly — 17th Assembly members](https://assembly.odisha.gov.in/MemberofAssembly.aspx)
+- [Odisha Tourism — Udayagiri and Khandagiri Caves](https://odishatourism.gov.in/en/places/udayagiri-khandagiri-caves)
+- [Reserve Bank of India — Instruments of Monetary Policy](https://www.rbi.org.in/scripts/FS_Overview.aspx?fn=2752)
+- [Government of Odisha — Former Chief Ministers](https://www.budget.odisha.gov.in/former-cms)
