@@ -22,7 +22,7 @@ const districts = {
   'lower-subansiri': ['Lower Subansiri', 'lowersubansiri.nic.in'],
   namsai: ['Namsai', 'namsai.nic.in'],
   'pakke-kessang': ['Pakke-Kessang', null],
-  papum-pare: ['Papum Pare', 'papumpare.nic.in'],
+  'papum-pare': ['Papum Pare', 'papumpare.nic.in'],
   'shi-yomi': ['Shi Yomi', 'shiyomi.nic.in'],
   siang: ['Siang', 'siang.nic.in'],
   tawang: ['Tawang', 'tawang.nic.in'],
