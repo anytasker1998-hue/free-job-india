@@ -69,7 +69,7 @@ const summary = [
   '| Under 180 words and no official source link | ' + lowAndNoSource.length + ' |',
   '| Under 180 words and no local-context section | ' + lowAndNoContext.length + ' |',
   '',
-  '> This is a content-depth screening heuristic, not an AdSense approval test. Word count alone does not establish quality or originality.',
+  '> This is a static-HTML content-depth screening heuristic, not an AdSense approval test. Word count alone does not establish quality or originality; client-rendered sections are not counted, and pages still need accurate, useful district-specific information.',
   '',
   '## Lowest-content pages (first 100)',
   '',
