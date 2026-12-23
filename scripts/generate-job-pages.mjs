@@ -262,6 +262,20 @@ function pageFor(id, job, duplicateOf = "") {
   };
   if (posted) schema.datePosted = posted;
   if (last) schema.validThrough = last + "T23:59:00+05:30";
+  // Emit machine-readable salary only when the notice gives one unambiguous
+  // numeric amount; do not guess ranges, pay levels, or post-wise salary bands.
+  const salaryMatch = salary.match(/^\s*(?:₹|Rs\.?\s*)([\d,]+)\s*(?:\/\s*(month|year|hour))?\s*$/i);
+  if (salaryMatch) {
+    schema.baseSalary = {
+      "@type": "MonetaryAmount",
+      currency: "INR",
+      value: {
+        "@type": "QuantitativeValue",
+        value: Number(salaryMatch[1].replace(/,/g, "")),
+        unitText: (salaryMatch[2] || "MONTH").toUpperCase()
+      }
+    };
+  }
   if (apply) schema.directApply = true;
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
   const schemaAllowed = !!(title && org && location && detailsRaw && posted && last && !expired && !duplicateOf);
