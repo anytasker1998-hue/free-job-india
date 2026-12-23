@@ -81,6 +81,9 @@ assert.match(source, /async function releaseGlobalJobKey\([\s\S]*?reservationId[
   "Temporary duplicate locks must be conditionally released after each submission attempt");
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
 
+const seoWorkflow = readFileSync(resolve(root, ".github/workflows/generate-job-pages.yml"), "utf8");
+assert.match(seoWorkflow, /git add jobs jobs-sitemap\.xml latest-jobs\.json approved-jobs-snapshot\.json/,
+  "SEO workflow must commit the generated approved-jobs snapshot so static filters can load it");
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 const sitemapIndex = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 assert.match(robots, /^Sitemap: https:\/\/anytasker1998-hue\.github\.io\/free-job-india\/sitemap\.xml$/m,
