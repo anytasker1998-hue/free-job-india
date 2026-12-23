@@ -48,6 +48,14 @@ jobs:
           check_200 "/main-pages-sitemap.xml"
           check_200 "/404.html"
 
+      - name: Verify homepage main bundle is deferred
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://anytasker1998-hue.github.io/free-job-india"
+          curl -fsSL --max-time 20 "$BASE/" -o /tmp/fji-homepage.html
+          grep -F '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html
+
       - name: Validate live sitemap XML and canonical host
         shell: bash
         run: |
