@@ -65,6 +65,14 @@ fetch(new URL('latest-jobs.json', document.baseURI).href)
       "name": "Free Job India",
       "url": "https://anytasker1998-hue.github.io/free-job-india/",
       "description": "Government and private job notifications, admit cards, results and employment updates across India.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://anytasker1998-hue.github.io/free-job-india/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
       "inLanguage": ["hi", "en"],
       "publisher": {
         "@id": "https://anytasker1998-hue.github.io/free-job-india/#organization"
@@ -409,13 +417,15 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
     let applyUrl = '';
     let linkDomain = 'unknown';
     try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
-    window.fjiTrackEvent('job_apply_click', {
+    const eventParams = {
       job_id: link.dataset.jobId || '',
       job_title: link.dataset.jobTitle || '',
       link_url: applyUrl,
       link_domain: linkDomain,
       link_text: (link.textContent || '').trim().slice(0, 100)
-    });
+    };
+    window.fjiTrackEvent('job_apply_click', eventParams);
+    window.fjiTrackEvent('outbound_apply_click', eventParams);
   });
   (function deferAnalyticsScript(){
     const loadAnalytics = function(){
@@ -1722,7 +1732,18 @@ async function renderExamUpdates(section){
 }
 $('archiveBack').onclick=()=>showPage('home');
 async function applyFullJobFilters(){const request=++fullJobFilterRequest;liveJobsPage=1;try{const data=await loadAllApprovedJobs();if(request!==fullJobFilterRequest)return;renderLive(data);}catch(err){if(request===fullJobFilterRequest)$('liveJobs').textContent='Search error: '+err.message;}}
-$('homeSearchForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(fullJobFilterTimer);applyFullJobFilters();});
+$('homeSearchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ clearTimeout(fullJobFilterTimer);
+ const params=new URLSearchParams(location.search);
+ const term=$('homeSearch').value.trim();
+ if(term)params.set('q',term);else params.delete('q');
+ const query=params.toString();
+ history.replaceState({},'',SITE_URL+(query?'?'+query:''));
+ applyFullJobFilters();
+});
+const initialSearchTerm=new URLSearchParams(location.search).get('q');
+if(initialSearchTerm){$('homeSearch').value=initialSearchTerm;applyFullJobFilters();}
 $('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));clearTimeout(fullJobFilterTimer);if($('homeSearch').value.trim()||hasFilters||activeStateCode){fullJobFilterTimer=setTimeout(()=>applyFullJobFilters(),160);}else{fullJobFilterRequest++;resetToLatestJobs();}});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
   clearTimeout(fullJobFilterTimer);activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
@@ -1951,6 +1972,7 @@ function jobPostingJsonLd(j,id){
   'description':description,
   'datePosted':posted,'validThrough':last+'T23:59:00+05:30',
   'hiringOrganization':{'@type':'Organization','name':org},
+  'identifier':{'@type':'PropertyValue','name':org,'value':id},
   'educationRequirements':cleanText(j.qualification)||undefined,
   'jobLocation':{'@type':'Place','address':{
    '@type':'PostalAddress',
@@ -2021,6 +2043,9 @@ function showJobDetail(id,j){
   setSeo('Job Not Found | Free Job India','यह नौकरी उपलब्ध नहीं है।',jobDetailUrl(id),'noindex,follow');return;
  }
  const expired=isJobExpired(j),last=getJobLastDate(j),url=jobDetailUrl(id),applyUrl=getApplyUrl(j);
+ if(typeof window.fjiTrackEvent==='function')window.fjiTrackEvent('job_view',{
+  job_id:id,job_title:cleanText(j.title),organisation:cleanText(j.org),job_location:cleanText(j.location)
+ });
  const descriptionText=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | '));const description=descriptionText.length>155?descriptionText.slice(0,155).replace(/\s+\S*$/,'').trimEnd():descriptionText;
  const lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
