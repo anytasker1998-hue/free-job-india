@@ -534,6 +534,10 @@ await writeFile("jobs-sitemap.xml", sitemap, "utf8");
 const directoryJobs = entries
   .filter(([id, job]) => !duplicateOfById.has(id) && clean(job.title))
   .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
+await writeFile("approved-jobs-snapshot.json", JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  jobs: directoryJobs.map(([id, job]) => ({ id, job }))
+}) + "\n", "utf8");
 const directoryItems = directoryJobs.map(([id, job]) => {
   const title = esc(clean(job.title));
   const org = esc(clean(job.org));
