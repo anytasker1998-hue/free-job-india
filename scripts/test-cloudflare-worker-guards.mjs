@@ -644,7 +644,7 @@ const searchCacheLoader = frontend.slice(
   frontend.indexOf("async function loadAllApprovedJobs(){"),
   frontend.indexOf("\n\nasync function resetToLatestJobs", frontend.indexOf("async function loadAllApprovedJobs(){"))
 );
-assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<30000/,
+assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<120000/,
   "Full approved-job search cache must refresh within 120 seconds");
 assert.match(searchCacheLoader, /if\(fullJobsCachePromise\)return fullJobsCachePromise/,
   "Concurrent full-job searches must share one in-flight Firebase read");
