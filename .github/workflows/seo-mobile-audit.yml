@@ -78,3 +78,5 @@ jobs:
           configPath: .lighthouserc.json
           uploadArtifacts: true
           temporaryPublicStorage: true
+
+# Re-run audit after homepage main.js defer optimization (2026-12-23).
