@@ -824,6 +824,10 @@ assert.match(frontend, /id="langHi"[^>]*onclick="setLanguage\('hi'\)"/,
   "Hindi language control must call the language switcher");
 assert.match(frontend, /function setLanguage\(lang\)[\s\S]*?document\.documentElement\.lang=lang/,
   "Language switcher must update the document language");
+assert.match(frontendHtml, /window\.setTimeout\(loadAnalytics, 5000\)/,
+  "GA4 network code must wait until the first mobile interactions have had time to complete");
+assert.match(frontendHtml, /window\.addEventListener\('pagehide', loadAnalytics/,
+  "Queued GA4 events must still be flushed when a visitor leaves early");
 assert.ok(frontendHtml.includes('<script src="assets/js/site-preferences.js"></script>'),
   "Homepage must load the shared display-preferences controller");
 assert.match(displayPreferences, /window\.fjiSetDisplayMode=applyMode/,
