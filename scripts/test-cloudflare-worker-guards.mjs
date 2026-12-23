@@ -845,7 +845,7 @@ assert.match(frontend, /const jobDetailRequests=new Map\(\)[\s\S]*?jobDetailRequ
   "Concurrent requests for the same job detail must be deduplicated");
 assert.match(frontend, /let examUpdatesFeedCache=null[\s\S]*?examUpdatesFeedCacheAt>5\*60\*1000/,
   "Exam update feed must be cached for repeat navigation");
-assert.match(mainJs, /async function getApprovedJobsResourceData\(\)[\s\S]*?approvedJobsResourceCacheAt<120000[\s\S]*?approvedJobsResourcePromise/,
+assert.match(frontendMain, /async function getApprovedJobsResourceData\(\)[\s\S]*?approvedJobsResourceCacheAt<120000[\s\S]*?approvedJobsResourcePromise/,
   "Resource pages must share a short-lived approved-jobs cache and deduplicate concurrent Worker requests");
 console.log("PASS: new job links bypass delayed static deployment and stale static job URLs fall back to the live app");
 
