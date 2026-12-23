@@ -74,3 +74,5 @@ jobs:
           STATUS="$(curl -L -sS --max-time 20 -o /tmp/fji-404-body -w '%{http_code}' "$URL")"
           echo "$STATUS $URL"
           test "$STATUS" = "404"
+
+# Re-run live Pages and sitemap smoke checks after homepage optimization (2026-12-23).
