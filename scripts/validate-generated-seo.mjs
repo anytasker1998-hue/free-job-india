@@ -28,6 +28,9 @@ check(homepageText.includes('data-job-id="${escapeHtml(id)}"'),
 check(homepageText.includes('data-job-title="${escapeHtml(j.title||\'\')}"'),
   "Homepage job-card Apply links must include the job title for GA4 tracking.");
 check(homepageText.includes("job_apply_click"), "Homepage job apply-click GA4 tracking is missing.");
+check(homepageText.includes("outbound_apply_click"), "Homepage outbound apply-click GA4 tracking is missing.");
+check(homepageText.includes("job_view"), "Homepage job-view GA4 tracking is missing.");
+check(homepageText.includes('"@type": "SearchAction"') && homepageText.includes("?q={search_term_string}"), "Website SearchAction must target the supported q search URL.");
 
 const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
 check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
@@ -94,6 +97,10 @@ for (const dir of dirs) {
         id + ": generated Apply link must carry its job title for GA4 tracking.");
       check(html.includes("job_apply_click"),
         id + ": generated job page is missing the apply-click GA4 event listener.");
+      check(html.includes("outbound_apply_click"),
+        id + ": generated job page is missing the outbound apply-click GA4 event listener.");
+      check(html.includes("job_view"),
+        id + ": generated job page is missing the job-view GA4 event.");
     }
     pageIds.add(id);
 
@@ -142,6 +149,7 @@ for (const dir of dirs) {
       check(typeof data.title === "string" && data.title.trim().length > 0, id + ": JobPosting.title is required.");
       check(typeof data.description === "string" && data.description.trim().length > 0, id + ": JobPosting.description is required.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && typeof data.hiringOrganization.name === "string" && data.hiringOrganization.name.trim(), id + ": hiringOrganization.name is required.");
+      check(data.identifier && data.identifier["@type"] === "PropertyValue" && String(data.identifier.value || "").trim(), id + ": JobPosting.identifier is required.");
       check(data.jobLocation && data.jobLocation["@type"] === "Place" && data.jobLocation.address, id + ": jobLocation.address is required.");
       check(data.jobLocation?.address?.addressCountry === "IN", id + ": jobLocation.addressCountry must be IN.");
       check(typeof data.datePosted === "string" && !Number.isNaN(Date.parse(data.datePosted)), id + ": datePosted must be a valid date.");
