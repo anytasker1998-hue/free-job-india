@@ -288,7 +288,7 @@ function pageFor(id, job, duplicateOf = "") {
     <a href="${SITE}?fjiQualification=8th">8th Pass</a><a href="${SITE}?fjiQualification=10th">10th Pass</a><a href="${SITE}?fjiQualification=12th">12th Pass</a><a href="${SITE}?fjiQualification=Graduation">Graduation</a><a href="${SITE}?fjiQualification=BA">BA</a><a href="${SITE}?fjiQualification=BSc">BSc</a><a href="${SITE}?fjiQualification=BCom">BCom</a><a href="${SITE}?fjiQualification=ITI">ITI</a><a href="${SITE}?fjiQualification=Diploma">Diploma</a><a href="${SITE}?fjiQualification=BTech">BTech / BE</a><a href="${SITE}?fjiQualification=BEd">B.Ed</a><a href="${SITE}?fjiQualification=Postgraduate">Post Graduate</a><a href="${SITE}">All Jobs</a>
   </nav>
   <nav class="job-main-nav" aria-label="Main menu">
-    <a href="${SITE}">Home</a><a href="${SITE}">Latest Jobs</a><a href="${SITE}">Admit Card</a><a href="${SITE}">Results</a><a href="${SITE}">Answer Key</a><a href="${SITE}">Syllabus</a><a href="${SITE}">Exam Dates</a><a href="${SITE}">Last Date Reminder</a><a href="${SITE}">Jobs by Category</a><a href="${SITE}">Tools</a><a href="${SITE}">Job Archive</a><a href="${SITE}">Post Job</a><a href="${SITE}">Admin</a>
+    <a href="${SITE}">Home</a><a href="${SITE}">Latest Jobs</a><a href="${SITE}">Admit Card</a><a href="${SITE}">Results</a><a href="${SITE}">Answer Key</a><a href="${SITE}">Syllabus</a><a href="${SITE}">Exam Dates</a><a href="${SITE}">Last Date Reminder</a><a href="${SITE}">Jobs by Category</a><a href="${SITE}">Tools</a><a href="${SITE}jobs/">Job Archive</a><a href="${SITE}">Post Job</a><a href="${SITE}">Admin</a>
   </nav>
   <section class="job-daily-banner" aria-label="Daily message">
     <div><strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span></div>
