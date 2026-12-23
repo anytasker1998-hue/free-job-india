@@ -846,6 +846,10 @@ assert.match(frontend, /window\.fjiTurnstileLoaded[\s\S]*?turnstile\.render\(mou
   "Turnstile widget must be rendered with the expected submission action");
 assert.match(frontend, /window\.fjiResetTurnstile\s*=\s*function\s*\(\s*\)[\s\S]*?turnstile\.reset/,
   "Turnstile widget must be reset after submission attempts");
+assert.match(frontend, /window\.fjiLoadTurnstile\s*=\s*function\s*\(\s*\)[\s\S]*?script\.dataset\.fjiTurnstile\s*=\s*'true'[\s\S]*?script\.onload/,
+  "Turnstile must load on demand when the Post Job page is opened");
+assert.doesNotMatch(frontendHtml, /<script[^>]+src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/,
+  "Turnstile must not load on the homepage before the Post Job page is opened");
 console.log("PASS: responsive two-column mobile navigation");
 console.log("PASS: English/Hindi language controls and document language update");
 console.log("PASS: theme click handler and saved theme preference");
