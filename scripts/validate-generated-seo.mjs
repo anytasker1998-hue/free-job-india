@@ -22,6 +22,17 @@ const approvedIdSet = new Set(approvedIds);
 check(approvedIds.length > 0, "Approved-job manifest is empty or missing approvedJobIds.");
 check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains duplicate IDs.");
 
+const notFoundText = await readFile(path.join(ROOT, "404.html"), "utf8");
+const legacyJobRouteMatcher = /^(.*\/)jobs\/([^/]+)\/?$/;
+check(notFoundText.includes(String.raw`location.pathname.match(/^(.*\/)jobs\/([^/]+)\/?$/)`),
+  "404 page must contain a valid legacy /jobs/<id>/ redirect matcher.");
+for (const route of ["/free-job-india/jobs/job_123/", "/free-job-india/jobs/job-456"]) {
+  const match = route.match(legacyJobRouteMatcher);
+  check(Boolean(match && match[2]), "404 legacy job redirect matcher failed for " + route + ".");
+}
+check(!legacyJobRouteMatcher.test("/free-job-india/contact.html"),
+  "404 legacy job redirect matcher must not redirect ordinary missing pages.");
+
 const homepageText = await readFile(path.join(ROOT, "index.html"), "utf8");
 check(homepageText.includes('data-job-id="${escapeHtml(id)}"'),
   "Homepage job-card Apply links must include the job ID for GA4 tracking.");
