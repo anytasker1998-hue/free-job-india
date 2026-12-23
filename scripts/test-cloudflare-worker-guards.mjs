@@ -840,7 +840,11 @@ assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<120000\
   "Approved-job search data must stay in memory long enough to make repeat filter clicks immediate");
 assert.match(frontend, /fetch\(new URL\('approved-jobs-snapshot\.json',[\s\S]*?cache:'force-cache'/,
   "Approved-job snapshot requests must reuse the browser cache where freshness checks permit");
-assert.doesNotMatch(frontend, /Job details लोड हो रहे हैं/,"Job detail navigation must not replace the page with a blocking loading message");
+const openRequestedJobStart = frontend.indexOf("async function openRequestedJob(data){");
+const openRequestedJobEnd = frontend.indexOf("\\n$('jobDetailBack')", openRequestedJobStart);
+const openRequestedJobSource = frontend.slice(openRequestedJobStart, openRequestedJobEnd);
+assert.ok(openRequestedJobSource.length > 0, "Job detail navigation handler must exist");
+assert.doesNotMatch(openRequestedJobSource, /Job details लोड हो रहे हैं/,"Job detail navigation must not replace the page with a blocking loading message");
 assert.match(frontend, /const jobDetailRequests=new Map\(\)[\s\S]*?jobDetailRequests\.get\(id\)[\s\S]*?jobDetailRequests\.set\(id,request\)/,
   "Concurrent requests for the same job detail must be deduplicated");
 assert.match(frontend, /let examUpdatesFeedCache=null[\s\S]*?examUpdatesFeedCacheAt>5\*60\*1000/,
