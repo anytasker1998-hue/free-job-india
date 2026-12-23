@@ -426,12 +426,14 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
       document.head.appendChild(script);
     };
+    // Keep the GA4 event queue active, but let the first mobile interactions finish
+    // before downloading/executing the relatively heavy analytics bundle.
     const schedule = function(){
-      if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, {timeout: 4000});
-      else window.setTimeout(loadAnalytics, 1800);
+      window.setTimeout(loadAnalytics, 5000);
     };
     if (document.readyState === 'complete') schedule();
     else window.addEventListener('load', schedule, {once: true});
+    window.addEventListener('pagehide', loadAnalytics, {once: true});
   })();
 </script>
   <link rel="preload" as="script" href="assets/js/main.js">
