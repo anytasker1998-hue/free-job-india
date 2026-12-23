@@ -154,6 +154,12 @@ for (const dir of dirs) {
       check(data.jobLocation?.address?.addressCountry === "IN", id + ": jobLocation.addressCountry must be IN.");
       check(typeof data.datePosted === "string" && !Number.isNaN(Date.parse(data.datePosted)), id + ": datePosted must be a valid date.");
       check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
+      check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && String(data.hiringOrganization.name || "").trim(), id + ": hiringOrganization is required.");
+      check(data.jobLocation && data.jobLocation.address && data.jobLocation.address.addressCountry === "IN", id + ": jobLocation must include an Indian address.");
+      if (data.baseSalary) {
+        check(data.baseSalary["@type"] === "MonetaryAmount" && data.baseSalary.currency === "INR", id + ": baseSalary must use INR MonetaryAmount.");
+        check(data.baseSalary.value && data.baseSalary.value["@type"] === "QuantitativeValue" && Number.isFinite(Number(data.baseSalary.value.value)) && Number(data.baseSalary.value.value) > 0, id + ": baseSalary value must be a positive numeric QuantitativeValue.");
+      }
       if (data.datePosted && data.validThrough && Date.parse(data.datePosted) > Date.parse(data.validThrough)) {
         errors.push(id + ": datePosted is later than validThrough.");
       }
