@@ -654,6 +654,8 @@ assert.match(seoGenerator, /approved-jobs-snapshot\.json[\s\S]*?directoryJobs\.m
   "SEO generation must publish an approved-only static snapshot for fast archive and filter views");
 assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?approved-jobs-snapshot\.json[\s\S]*?15\*60\*1000/,
   "Full-job filters must prefer a fresh static approved-jobs snapshot and reject snapshots older than 15 minutes");
+assert.match(frontend, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)[\s\S]*?Object\.fromEntries\(livePageItems\|\|\[\]\)/,
+  "Full search must merge fresh realtime first-page jobs into the static snapshot so newly approved jobs are searchable immediately");
 assert.match(frontend, /fullJobsCache=await fetchApprovedJobsSnapshot\(\)[\s\S]*?get\(ref\(db,'approvedJobs'\)\)[\s\S]*?fetchApprovedJobsFromWorker\(\)/,
   "Static snapshot loading must fall back to Firebase and then the existing Worker feed without changing access rules");
 console.log("PASS: full job search keeps a short-lived cache and deduplicates concurrent reads");
