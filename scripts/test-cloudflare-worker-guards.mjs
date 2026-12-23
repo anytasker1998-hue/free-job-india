@@ -822,6 +822,22 @@ assert.match(resumeBlock, /timer=setInterval\(\(\)=>\{if\(ended\)return;left=Mat
 
 
  
+// Job detail routes must not depend on asynchronous static page generation.
+const notFoundPage = readFileSync(resolve(root, "404.html"), "utf8");
+const jobCardStart = frontend.indexOf("function jobCard(j,id,admin=false,useStaticUrl=false){");
+const jobCardEnd = frontend.indexOf("\nconst SITE_URL=", jobCardStart);
+const jobCardSource = frontend.slice(jobCardStart, jobCardEnd);
+assert.ok(jobCardSource.length > 0, "Job card renderer must exist");
+assert.match(jobCardSource, /const detailHref=jobDetailUrl\(id\)/,
+  "New job cards must open the app query route immediately instead of a static page that may not be deployed yet");
+assert.doesNotMatch(jobCardSource, /useStaticUrl\?jobStaticUrl\(id\)/,
+  "Job card links must not depend on asynchronous static page generation");
+assert.match(notFoundPage, /location\.replace\(match\[1\]\+'\?job='\+encodeURIComponent\(id\)\)/,
+  "A missing generated job page must fall back to the live app job route instead of showing a dead 404");
+assert.match(notFoundPage, /jobs\\\\\/\(\[\^\/\]\+\)/,
+  "404 fallback must only match a single job ID path segment");
+console.log("PASS: new job links bypass delayed static deployment and stale static job URLs fall back to the live app");
+
 // Mobile navigation, language switching, theme and public submission UI checks.
 assert.match(frontend, /nav\.mainnav\{[^}]*grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/,
   "Desktop navigation must retain its multi-column layout");
