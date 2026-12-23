@@ -9,6 +9,7 @@ on:
       # Run output validation only after the generator publishes its complete output.
       - '.github/workflows/validate-seo-job-generator.yml'
       - 'scripts/validate-generated-seo.mjs'
+      - 'scripts/generate-job-pages.mjs'
       - 'jobs/**/index.html'
       - 'jobs-sitemap.xml'
       - 'latest-jobs.json'
@@ -39,5 +40,7 @@ jobs:
         run: node --check scripts/generate-job-pages.mjs
       - name: Check SEO validator JavaScript syntax
         run: node --check scripts/validate-generated-seo.mjs
+      - name: Regenerate approved job output for a fresh validation
+        run: node scripts/generate-job-pages.mjs
       - name: Validate generated job pages, JobPosting JSON-LD, sitemap and latest jobs
         run: node scripts/validate-generated-seo.mjs
