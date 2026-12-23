@@ -66,7 +66,7 @@ assert.ok(resourcePracticeStart.includes("mockState.value=targetSector==='odisha
   "Odisha state exam selection must set the Odisha state filter before rebuilding mock categories");
 console.log("PASS: Resource guide Practice action preserves the selected exam, sector and Odisha state");
 
-const frontend = frontendHtml.replace('<script src="assets/js/main.js"></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
+const frontend = frontendHtml.replace('<script src="assets/js/main.js" defer></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
 assert.match(source, /async function reserveGlobalJobKey\([\s\S]*?If-Match/,
   "Global job identity must use Firebase ETag reservation to prevent cross-IP concurrent duplicates");
 assert.match(source, /async function findExistingJobDuplicate\([\s\S]*?approvedJobs\.json[\s\S]*?pendingJobs\.json/,
