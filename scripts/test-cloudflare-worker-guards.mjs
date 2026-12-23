@@ -647,6 +647,12 @@ assert.match(searchCacheLoader, /if\(fullJobsCachePromise\)return fullJobsCacheP
   "Concurrent full-job searches must share one in-flight Firebase read");
 assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
   "The shared search request must be cleared after completion or failure");
+assert.match(seoGenerator, /approved-jobs-snapshot\.json[\s\S]*?directoryJobs\.map\(\(\[id, job\]\) => \(\{ id, job \}\)\)/,
+  "SEO generation must publish an approved-only static snapshot for fast archive and filter views");
+assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?15\*60\*1000[\s\S]*?approved-jobs-snapshot\.json/,
+  "Full-job filters must prefer a fresh static approved-jobs snapshot and reject snapshots older than 15 minutes");
+assert.match(frontend, /fullJobsCache=await fetchApprovedJobsSnapshot\(\)[\s\S]*?get\(ref\(db,'approvedJobs'\)\)[\s\S]*?fetchApprovedJobsFromWorker\(\)/,
+  "Static snapshot loading must fall back to Firebase and then the existing Worker feed without changing access rules");
 console.log("PASS: full job search refreshes its cache within 30 seconds and deduplicates concurrent reads");
 
 const liveSearchStart = frontend.indexOf("function renderLive(data){");
