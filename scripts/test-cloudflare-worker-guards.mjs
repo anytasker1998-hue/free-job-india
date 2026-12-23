@@ -836,6 +836,17 @@ assert.match(notFoundPage, /location\.replace\(match\[1\]\+'\?job='\+encodeURICo
   "A missing generated job page must fall back to the live app job route instead of showing a dead 404");
 assert.match(notFoundPage, /jobs\\\\\/\(\[\^\/\]\+\)/,
   "404 fallback must only match a single job ID path segment");
+assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<120000\)/,
+  "Approved-job search data must stay in memory long enough to make repeat filter clicks immediate");
+assert.match(frontend, /fetch\(new URL\('approved-jobs-snapshot\.json',[\s\S]*?cache:'force-cache'/,
+  "Approved-job snapshot requests must reuse the browser cache where freshness checks permit");
+assert.doesNotMatch(frontend, /Job details लोड हो रहे हैं/,"Job detail navigation must not replace the page with a blocking loading message");
+assert.match(frontend, /const jobDetailRequests=new Map\(\)[\s\S]*?jobDetailRequests\.get\(id\)[\s\S]*?jobDetailRequests\.set\(id,request\)/,
+  "Concurrent requests for the same job detail must be deduplicated");
+assert.match(frontend, /let examUpdatesFeedCache=null[\s\S]*?examUpdatesFeedCacheAt>5\*60\*1000/,
+  "Exam update feed must be cached for repeat navigation");
+assert.match(mainJs, /async function getApprovedJobsResourceData\(\)[\s\S]*?approvedJobsResourceCacheAt<120000[\s\S]*?approvedJobsResourcePromise/,
+  "Resource pages must share a short-lived approved-jobs cache and deduplicate concurrent Worker requests");
 console.log("PASS: new job links bypass delayed static deployment and stale static job URLs fall back to the live app");
 
 // Mobile navigation, language switching, theme and public submission UI checks.
