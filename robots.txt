@@ -1,3 +1,14 @@
 User-agent: *
 Allow: /
+
+# Keep private or non-canonical app routes out of search results.
+# These rules are crawl guidance only; Firebase rules and authentication enforce security.
+Disallow: /admin/
+Disallow: /pending/
+Disallow: /private/
+Disallow: /*?job=
+Disallow: /*&job=
+
 Sitemap: https://anytasker1998-hue.github.io/free-job-india/sitemap.xml
+Sitemap: https://anytasker1998-hue.github.io/free-job-india/jobs-sitemap.xml
+Sitemap: https://anytasker1998-hue.github.io/free-job-india/main-pages-sitemap.xml
