@@ -1660,7 +1660,7 @@ function showPage(name,preserveScroll=false){
   }
   Object.entries(pages).forEach(([key,el])=>el.classList.toggle('hidden',key!==name));
   Object.entries(navs).forEach(([key,el])=>el.classList.toggle('active',key===name));
-  if(name==='post')window.fjiTurnstileLoaded?.();
+  if(name==='post')window.fjiLoadTurnstile?.();
   if(!preserveScroll)window.scrollTo({top:0,behavior:'instant'});
 }
 navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
@@ -2881,8 +2881,27 @@ window.fjiResetTurnstile = function () {
     window.turnstile.reset(window.fjiTurnstileWidgetId);
   }
 };
+/* Load Turnstile only when a visitor opens Post Job; submission still requires a fresh token. */
+window.fjiLoadTurnstile = function () {
+  if (window.turnstile) {
+    window.fjiTurnstileLoaded();
+    return;
+  }
+  if (document.querySelector('script[data-fji-turnstile]')) return;
+  var script = document.createElement('script');
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fjiTurnstileLoaded&render=explicit';
+  script.async = true;
+  script.defer = true;
+  script.dataset.fjiTurnstile = 'true';
+  script.onload = function () { window.fjiTurnstileLoaded(); };
+  script.onerror = function () {
+    script.remove();
+    var mount = document.getElementById('fjiTurnstile');
+    if (mount) mount.textContent = 'Security check could not load. Please reopen Post Job and try again.';
+  };
+  document.head.appendChild(script);
+};
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=fjiTurnstileLoaded&render=explicit" async defer></script>
 
 
 
