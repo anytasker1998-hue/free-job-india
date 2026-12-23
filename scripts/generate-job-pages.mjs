@@ -217,6 +217,7 @@ function pageFor(id, job, duplicateOf = "") {
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(job.qualification || job.qualificationHi);
+  const employmentType = clean(job.employmentType || job.employment_type);
   // Keep snippets readable: truncate only at whole-word boundaries and never
   // leave a trailing ellipsis or a half word in the search description.
   const shorten = (value, limit) => {
@@ -247,6 +248,8 @@ function pageFor(id, job, duplicateOf = "") {
     title,
     description: paragraphs || `<p>${esc(title)}</p>`,
     hiringOrganization: { "@type": "Organization", name: org },
+    identifier: { "@type": "PropertyValue", name: org, value: id },
+    ...(employmentType ? { employmentType } : {}),
     jobLocation: { "@type": "Place", address: {
       "@type": "PostalAddress",
       addressLocality: district || location,
@@ -414,6 +417,7 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
  const displayMode=()=>{try{return localStorage.getItem('fji-display-mode')||(localStorage.getItem('fji-eye-protection')==='on'?'eye':localStorage.getItem('fji-theme')==='dark'?'dark':'light')}catch(e){return 'light'}};
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
+ if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'${esc(id)}',job_title:'${esc(title)}'});
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});
@@ -434,13 +438,17 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
   if(!link)return;
   let applyUrl='',linkDomain='unknown';
   try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
-  if(typeof window.gtag==='function')window.gtag('event','job_apply_click',{
-   job_id:link.dataset.jobId||'',
-   job_title:link.dataset.jobTitle||'',
-   link_url:applyUrl,
-   link_domain:linkDomain,
-   link_text:(link.textContent||'').trim().slice(0,100)
-  });
+  if(typeof window.gtag==='function'){
+   const eventParams={
+    job_id:link.dataset.jobId||'',
+    job_title:link.dataset.jobTitle||'',
+    link_url:applyUrl,
+    link_domain:linkDomain,
+    link_text:(link.textContent||'').trim().slice(0,100)
+   };
+   window.gtag('event','job_apply_click',eventParams);
+   window.gtag('event','outbound_apply_click',eventParams);
+  }
  });
  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
