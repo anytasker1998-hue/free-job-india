@@ -645,7 +645,7 @@ const searchCacheLoader = frontend.slice(
   frontend.indexOf("\n\nasync function resetToLatestJobs", frontend.indexOf("async function loadAllApprovedJobs(){"))
 );
 assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<30000/,
-  "Full approved-job search cache must refresh within 30 seconds");
+  "Full approved-job search cache must refresh within 120 seconds");
 assert.match(searchCacheLoader, /if\(fullJobsCachePromise\)return fullJobsCachePromise/,
   "Concurrent full-job searches must share one in-flight Firebase read");
 assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
@@ -656,7 +656,7 @@ assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?appr
   "Full-job filters must prefer a fresh static approved-jobs snapshot and reject snapshots older than 15 minutes");
 assert.match(frontend, /fullJobsCache=await fetchApprovedJobsSnapshot\(\)[\s\S]*?get\(ref\(db,'approvedJobs'\)\)[\s\S]*?fetchApprovedJobsFromWorker\(\)/,
   "Static snapshot loading must fall back to Firebase and then the existing Worker feed without changing access rules");
-console.log("PASS: full job search refreshes its cache within 30 seconds and deduplicates concurrent reads");
+console.log("PASS: full job search keeps a short-lived cache and deduplicates concurrent reads");
 
 const liveSearchStart = frontend.indexOf("function renderLive(data){");
 const liveSearchEnd = frontend.indexOf("\nfunction renderPagedJobs(items)", liveSearchStart);
