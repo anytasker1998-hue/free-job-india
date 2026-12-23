@@ -29,8 +29,8 @@ assert.doesNotMatch(teamSection, /data-fji-src|\.b64/,
 
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/question-banks.js")]);
 assert.doesNotThrow(() => new Function(frontendMain), "Extracted main JavaScript must pass a complete syntax parse");
-assert.ok(frontendHtml.includes('<script src="assets/js/main.js"></script>'),
-  "Homepage must load its extracted main JavaScript asset");
+assert.match(frontendHtml, /<script src="assets\\/js\\/main\\.js" defer><\\/script>/,
+  "Homepage must defer its extracted main JavaScript asset without removing it");
 assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
   "Homepage must preload its main JavaScript asset");
 assert.ok(frontendMain.length > 50000 && frontendMain.length < 100000,
