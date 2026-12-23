@@ -1,6 +1,21 @@
 (function(){
  // Function declarations are hoisted within this IIFE; export the handler before UI setup.
  window.__fjiShowResource=showResource;
+  let approvedJobsResourceCache=null,approvedJobsResourceCacheAt=0,approvedJobsResourcePromise=null;
+  async function getApprovedJobsResourceData(){
+    if(approvedJobsResourceCache&&Date.now()-approvedJobsResourceCacheAt<120000)return approvedJobsResourceCache;
+    if(approvedJobsResourcePromise)return approvedJobsResourcePromise;
+    approvedJobsResourcePromise=(async()=>{
+      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'},cache:'default'});
+      if(!response.ok)throw new Error('Approved jobs could not be loaded');
+      const records=await response.json();
+      if(!records||typeof records!=='object'||Array.isArray(records))throw new Error('Approved jobs feed returned invalid data');
+      approvedJobsResourceCache=records;approvedJobsResourceCacheAt=Date.now();
+      return records;
+    })();
+    try{return await approvedJobsResourcePromise;}
+    finally{approvedJobsResourcePromise=null;}
+  }
   let questionBanksPromise=null;
   function ensureQuestionBanksLoaded(){
     if(window.__FJI_QUESTION_BANKS_READY)return Promise.resolve();
@@ -107,13 +122,11 @@
     intro.textContent=currentLang==='en'?'Eligibility is shown only when it is present in an approved job record. Missing details are not guessed; open the job notice to verify the official requirements.':'योग्यता वही दिखाई जाएगी जो स्वीकृत नौकरी के रिकॉर्ड में दी गई है। जो जानकारी उपलब्ध नहीं है, उसका अनुमान नहीं लगाया जाएगा; आधिकारिक शर्तों के लिए भर्ती नोटिस खोलें।';
     const status=document.createElement('p');
     status.className='resource-intro';status.setAttribute('role','status');
-    status.textContent=currentLang==='en'?'Loading approved job eligibility…':'स्वीकृत नौकरियों की योग्यता लोड हो रही है…';
+    status.textContent='';
     const list=document.createElement('div');
     section.append(heading,intro,status,list);box.appendChild(section);
     try{
-      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
-      if(!response.ok)throw new Error('Approved jobs could not be loaded');
-      const records=await response.json();
+      const records=await getApprovedJobsResourceData();
       const jobs=Object.entries(records&&typeof records==='object'?records:{})
        .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
        .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0,qualification:String(job.qualification||job.eligibility||'').trim(),ageLimit:String(job.ageLimit||job.age||'').trim(),details:String(job.details||job.description||'')}))
@@ -234,14 +247,12 @@
     const status=document.createElement('p');
     status.className='resource-intro';
     status.setAttribute('role','status');
-    status.textContent=currentLang==='en'?'Loading approved syllabus links…':'स्वीकृत सिलेबस लिंक लोड हो रहे हैं…';
+    status.textContent='';
     const list=document.createElement('div');
     section.append(heading,intro,status,list);
     box.appendChild(section);
     try{
-      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
-      if(!response.ok)throw new Error('Approved jobs could not be loaded');
-      const records=await response.json();
+      const records=await getApprovedJobsResourceData();
       const jobs=Object.entries(records&&typeof records==='object'?records:{})
         .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
         .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0}))
@@ -286,14 +297,12 @@
     const status=document.createElement('p');
     status.className='resource-intro';
     status.setAttribute('role','status');
-    status.textContent=currentLang==='en'?'Loading approved recruitment links…':'स्वीकृत भर्ती लिंक लोड हो रहे हैं…';
+    status.textContent='';
     const list=document.createElement('div');
     section.append(heading,intro,status,list);
     box.appendChild(section);
     try{
-      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
-      if(!response.ok)throw new Error('Approved jobs could not be loaded');
-      const records=await response.json();
+      const records=await getApprovedJobsResourceData();
       const jobs=Object.entries(records&&typeof records==='object'?records:{})
         .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
         .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0}))
@@ -337,13 +346,11 @@
     intro.textContent=currentLang==='en'?'Selection stages are shown from each approved recruitment record when supplied. Open the recruitment details for the official notification; stages differ by post and notification.':'जहाँ भर्ती रिकॉर्ड में चयन चरण दिए गए हैं, वे परीक्षा/पद के अनुसार दिखेंगे। आधिकारिक नोटिफिकेशन के लिए भर्ती विवरण खोलें; चयन चरण पद और नोटिफिकेशन के अनुसार अलग होते हैं।';
     const status=document.createElement('p');
     status.className='resource-intro';status.setAttribute('role','status');
-    status.textContent=currentLang==='en'?'Loading approved recruitment selection details…':'स्वीकृत भर्तियों की चयन प्रक्रिया लोड हो रही है…';
+    status.textContent='';
     const list=document.createElement('div');
     section.append(heading,intro,status,list);box.appendChild(section);
     try{
-      const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{headers:{accept:'application/json'}});
-      if(!response.ok)throw new Error('Approved jobs could not be loaded');
-      const records=await response.json();
+      const records=await getApprovedJobsResourceData();
       const jobs=Object.entries(records&&typeof records==='object'?records:{})
        .filter(([id,job])=>job&&typeof job==='object'&&String(job.title||'').trim())
        .map(([id,job])=>({id,title:String(job.title).trim(),org:String(job.org||'').trim(),category:String(job.category||'Other').trim(),createdAt:Number(job.createdAt)||0,details:String(job.details||job.description||''),selectionProcess:String(job.selectionProcess||job.selection||'').trim()}))
