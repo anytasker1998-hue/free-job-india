@@ -644,6 +644,81 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
  .fji-qualification-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
+<style id="fji-responsive-layout-final">
+/* Final mobile/tablet layout guard: keep the homepage readable at narrow and desktop-mode phone widths. */
+@media (max-width: 1000px) {
+  main.site-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  main.site-layout > .resource-sidebar,
+  main.site-layout > #mainContent {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  main.site-layout > .resource-sidebar {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 10px !important;
+  }
+  main.site-layout > .resource-sidebar .sidebar-heading,
+  main.site-layout > .resource-sidebar .sidebar-note {
+    grid-column: 1 / -1 !important;
+  }
+  main.site-layout #mainContent,
+  main.site-layout #homePage,
+  main.site-layout .panel,
+  main.site-layout .home-hero {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  nav.mainnav {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  nav.mainnav button {
+    min-height: 44px;
+    padding: 8px 5px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .fji-category-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fji-qualification-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  nav.mainnav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  main.site-layout > .resource-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .top-controls {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .top-controls button {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
@@ -2800,80 +2875,6 @@ window.fjiResetTurnstile = function () {
 
 
 
-<style id="fji-responsive-layout-final">
-/* Final mobile/tablet layout guard: keep the homepage readable at narrow and desktop-mode phone widths. */
-@media (max-width: 1000px) {
-  main.site-layout {
-    grid-template-columns: minmax(0, 1fr) !important;
-    gap: 10px !important;
-  }
-  main.site-layout > .resource-sidebar,
-  main.site-layout > #mainContent {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  main.site-layout > .resource-sidebar {
-    position: static !important;
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    padding: 10px !important;
-  }
-  main.site-layout > .resource-sidebar .sidebar-heading,
-  main.site-layout > .resource-sidebar .sidebar-note {
-    grid-column: 1 / -1 !important;
-  }
-  main.site-layout #mainContent,
-  main.site-layout #homePage,
-  main.site-layout .panel,
-  main.site-layout .home-hero {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  nav.mainnav {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-  }
-  nav.mainnav button {
-    min-height: 44px;
-    padding: 8px 5px;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-  }
-  .fji-category-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-  .fji-qualification-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-@media (max-width: 600px) {
-  nav.mainnav {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  main.site-layout > .resource-sidebar {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .top-controls {
-    left: 8px;
-    right: 8px;
-    top: 8px;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-  .top-controls button {
-    min-height: 36px;
-    padding: 6px 8px;
-    font-size: 11px;
-  }
-}
-</style>
+
 </body>
 </html>
