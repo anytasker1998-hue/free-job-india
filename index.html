@@ -2279,15 +2279,31 @@ async function fetchApprovedJobsFromWorker(){
  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Approved jobs backup feed returned invalid data.');
  return data;
 }
+async function fetchApprovedJobsSnapshot(){
+ const response=await fetch(new URL('approved-jobs-snapshot.json',document.baseURI).href,{cache:'no-cache'});
+ if(!response.ok)throw new Error('Static approved-jobs snapshot unavailable ('+response.status+').');
+ const payload=await response.json();
+ const generatedAt=Date.parse(payload&&payload.generatedAt||'');
+ if(!Array.isArray(payload&&payload.jobs)||!Number.isFinite(generatedAt)||generatedAt>Date.now()+60000||Date.now()-generatedAt>15*60*1000){
+  throw new Error('Static approved-jobs snapshot is invalid or older than 15 minutes.');
+ }
+ return Object.fromEntries(payload.jobs.filter(item=>item&&typeof item.id==='string'&&item.job&&typeof item.job==='object').map(item=>[item.id,item.job]));
+}
 async function loadAllApprovedJobs(){
  if(fullJobsCache&&Date.now()-fullJobsCacheAt<30000)return fullJobsCache;
  if(fullJobsCachePromise)return fullJobsCachePromise;
  fullJobsCachePromise=(async()=>{
   try{
-   const snap=await get(ref(db,'approvedJobs'));
-   fullJobsCache=snap.val()||{};
-  }catch(firebaseError){
-   fullJobsCache=await fetchApprovedJobsFromWorker();
+   // Search, archive and reminder views use the generated public snapshot first.
+   // It contains approved jobs only and avoids a slow full-database read on first click.
+   fullJobsCache=await fetchApprovedJobsSnapshot();
+  }catch(snapshotError){
+   try{
+    const snap=await get(ref(db,'approvedJobs'));
+    fullJobsCache=snap.val()||{};
+   }catch(firebaseError){
+    fullJobsCache=await fetchApprovedJobsFromWorker();
+   }
   }
   fullJobsCacheAt=Date.now();
   return fullJobsCache;
