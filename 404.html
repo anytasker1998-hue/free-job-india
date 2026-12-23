@@ -45,7 +45,7 @@ small{display:block;margin-top:24px;color:#667085}
 <script>
 (function(){
   // Route missing generated /jobs/<id>/ pages through the app while deployment catches up.
-  const match=location.pathname.match(/^(.*\\/)jobs\\/([^/]+)\\/?$/);
+  const match=location.pathname.match(/^(.*\/)jobs\/([^/]+)\/?$/);
   if(!match)return;
   let id;
   try{id=decodeURIComponent(match[2]);}catch(_){return;}
