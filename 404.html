@@ -42,5 +42,16 @@ small{display:block;margin-top:24px;color:#667085}
 </div>
 <small>Free Job India · Government &amp; Private Jobs · Free Exam Resources</small>
 </main>
+<script>
+(function(){
+  // Route missing generated /jobs/<id>/ pages through the app while deployment catches up.
+  const match=location.pathname.match(/^(.*\\/)jobs\\/([^/]+)\\/?$/);
+  if(!match)return;
+  let id;
+  try{id=decodeURIComponent(match[2]);}catch(_){return;}
+  if(!/^[A-Za-z0-9_-]{1,128}$/.test(id))return;
+  location.replace(match[1]+'?job='+encodeURIComponent(id));
+})();
+</script>
 <script src="/free-job-india/assets/js/site-preferences.js" defer></script></body>
 </html>
