@@ -1888,7 +1888,10 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
  const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
- const detailHref=useStaticUrl?jobStaticUrl(id):jobDetailUrl(id);
+ // User-facing job links must open through the homepage app immediately.
+ // Static /jobs/<id>/ pages are generated asynchronously after approval; linking
+ // to them here can show GitHub Pages 404 before that deployment finishes.
+ const detailHref=jobDetailUrl(id);
  const label=(en,hi)=>lang==='hi'?hi:en;
  return `<article class="job job-compact">
   <h3>${admin?escapeHtml(title):`<a href="${detailHref}">${escapeHtml(title)}</a>`}</h3>
