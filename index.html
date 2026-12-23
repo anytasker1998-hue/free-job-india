@@ -2311,7 +2311,9 @@ async function loadAllApprovedJobs(){
   try{
    // Search, archive and reminder views use the generated public snapshot first.
    // It contains approved jobs only and avoids a slow full-database read on first click.
-   fullJobsCache=await fetchApprovedJobsSnapshot();
+   const snapshotJobs=await fetchApprovedJobsSnapshot();
+   // Merge the newest realtime first-page records so just-approved jobs remain searchable while the periodic snapshot rebuilds.
+   fullJobsCache={...snapshotJobs,...Object.fromEntries(livePageItems||[])};
   }catch(snapshotError){
    try{
     const snap=await get(ref(db,'approvedJobs'));
