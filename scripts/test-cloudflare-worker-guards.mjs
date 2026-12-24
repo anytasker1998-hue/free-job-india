@@ -580,7 +580,7 @@ try {
 
   // TBA is accepted and proceeds to the mocked Turnstile network call, which fails closed.
    const awaitedDate = await worker.fetch(makeRequest({ payload: validPayload({ lastDate: 'TBA', lastDateStatus: 'awaited' }) }), { FIREBASE_SERVICE_ACCOUNT_JSON: 'not-used', TURNSTILE_SECRET: 'not-used' });
-   assert.equal(awaitedDate.status, 503);
+   assert.equal(awaitedDate.status, 403); // Date validation passed; the request is then rejected for its missing Turnstile token.
 
    // Invalid future-shaped calendar date and too-fast form submissions are rejected before external calls.
    const invalidDate = await worker.fetch(
