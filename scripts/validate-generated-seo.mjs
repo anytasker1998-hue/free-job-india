@@ -93,6 +93,7 @@ let expiredCount = 0;
 let indexableCount = 0;
 const pageIds = new Set();
 const noindexPageIds = new Set();
+const expiredPageIds = new Set();
 const canonicalByPage = new Map();
 
 for (const dir of dirs) {
@@ -141,6 +142,7 @@ for (const dir of dirs) {
     const jobPostingBlocks = parsedBlocks.filter(data => data && data["@type"] === "JobPosting");
     if (isExpired) {
       expiredCount++;
+      expiredPageIds.add(id);
       check(jobPostingBlocks.length === 0, id + ": expired job must not publish JobPosting JSON-LD.");
     }
     if (isNoindex) {
