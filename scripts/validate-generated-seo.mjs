@@ -39,7 +39,10 @@ check(homepageText.includes('data-job-id="${escapeHtml(id)}"'),
 check(homepageText.includes('data-job-title="${escapeHtml(j.title||\'\')}"'),
   "Homepage job-card Apply links must include the job title for GA4 tracking.");
 check(homepageText.includes("job_apply_click"), "Homepage job apply-click GA4 tracking is missing.");
-check(homepageText.includes("outbound_apply_click"), "Homepage outbound apply-click GA4 tracking is missing.");
+check((homepageText.match(/window\.fjiTrackEvent\('job_apply_click'/g) || []).length === 1,
+  "Homepage must send exactly one job_apply_click GA4 event per Apply click.");
+check(!homepageText.includes("outbound_apply_click") && !homepageText.includes("fjiTrackEvent('apply_click'"),
+  "Homepage must not send legacy duplicate Apply-click event names.");
 check(!homepageText.includes("link_url: applyUrl"), "Apply-click analytics must not send full destination URLs or query parameters.");
 check(homepageText.includes("job_view"), "Homepage job-view GA4 tracking is missing.");
 check(homepageText.includes('"@type": "SearchAction"') && homepageText.includes("?q={search_term_string}"), "Website SearchAction must target the supported q search URL.");
@@ -111,8 +114,10 @@ for (const dir of dirs) {
         id + ": generated Apply link must carry its job title for GA4 tracking.");
       check(html.includes("job_apply_click"),
         id + ": generated job page is missing the apply-click GA4 event listener.");
-      check(html.includes("outbound_apply_click"),
-        id + ": generated job page is missing the outbound apply-click GA4 event listener.");
+      check((html.match(/gtag\('event', 'job_apply_click'/g) || []).length === 1,
+        id + ": generated job page must contain exactly one job_apply_click GA4 listener.");
+      check(!html.includes("outbound_apply_click") && !html.includes("gtag('event', 'apply_click'"),
+        id + ": generated job page must not send legacy duplicate Apply-click event names.");
       check(!html.includes("link_url: applyUrl"), id + ": apply-click analytics must not send full destination URLs or query parameters.");
       check(html.includes("job_view"),
         id + ": generated job page is missing the job-view GA4 event.");
