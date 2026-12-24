@@ -21,7 +21,7 @@
     if (!link) return;
     let applyUrl = '', linkDomain = 'unknown';
     try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
-    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
     gtag('event', 'apply_click', params);
     gtag('event', 'job_apply_click', params);
     gtag('event', 'outbound_apply_click', params);
