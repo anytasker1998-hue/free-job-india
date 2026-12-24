@@ -93,6 +93,7 @@ let expiredCount = 0;
 let indexableCount = 0;
 const pageIds = new Set();
 const noindexPageIds = new Set();
+const canonicalByPage = new Map();
 
 for (const dir of dirs) {
   const id = dir.name;
@@ -116,6 +117,7 @@ for (const dir of dirs) {
     pageIds.add(id);
 
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1] || "";
+    canonicalByPage.set(id, canonical);
     const robots = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] || "";
     const metaDescription = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
     check(metaDescription.length > 0, id + ": meta description is missing.");
@@ -200,6 +202,25 @@ for (const id of approvedIds) {
   check(pageIds.has(id), "Approved Firebase job is missing its generated page: " + id + ".");
 }
 const stalePageIds = [...pageIds].filter(id => !approvedIdSet.has(id));
+
+// Stale folders may remain only as deliberate noindex duplicate aliases.
+// Their canonical target must be a current approved, indexable page present in the sitemap.
+for (const id of stalePageIds) {
+  const canonical = canonicalByPage.get(id) || "";
+  let targetId = "";
+  try {
+    const parsed = new URL(canonical);
+    const prefix = SITE + "jobs/";
+    if (parsed.href.startsWith(prefix) && parsed.pathname.endsWith("/")) {
+      targetId = decode(parsed.pathname.slice(prefix.length, -1));
+    }
+  } catch {}
+  check(noindexPageIds.has(id), id + ": stale generated folder must be noindex.");
+  check(Boolean(targetId) && approvedIdSet.has(targetId), id + ": stale folder canonical must target a currently approved job.");
+  check(Boolean(targetId) && pageIds.has(targetId), id + ": stale folder canonical target page is missing.");
+  check(Boolean(targetId) && !noindexPageIds.has(targetId), id + ": stale folder canonical target must be indexable.");
+  check(Boolean(canonical) && sitemapSet.has(canonical), id + ": stale folder canonical target must be present in jobs-sitemap.xml.");
+}
 
 for (const url of sitemapUrls) {
   check(url.startsWith(SITE + "jobs/"), "Sitemap contains a URL outside the job-page path: " + url);
