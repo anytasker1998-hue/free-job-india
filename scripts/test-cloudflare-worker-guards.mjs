@@ -80,6 +80,23 @@ console.log("PASS: cross-IP global duplicate checks and Admin approval duplicate
 assert.match(source, /async function releaseGlobalJobKey\([\s\S]*?reservationId[\s\S]*?body: "null"/,
   "Temporary duplicate locks must be conditionally released after each submission attempt");
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('search_used'/,
+  "Homepage search submissions must send the search_used event without raw search text");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('filter_used'/,
+  "Homepage state, category, qualification and district filters must send filter_used");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('state_page_view'/,
+  "Homepage state selection must send state_page_view");
+assert.match(seoGenerator, /gtag\('event', 'apply_click'/,
+  "Generated job pages must send apply_click when the official apply link is clicked");
+assert.match(seoGenerator, /gtag\('event', 'share_click'/,
+  "Generated job pages must send share_click from the job share control");
+assert.match(frontendHtml, /fjiTrackEvent\('apply_click'/,
+  "Dynamic job detail pages must send apply_click");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('share_click'/,
+  "Dynamic job detail pages must send share_click");
+const locationAnalytics = readFileSync(resolve(root, "location-pages.js"), "utf8");
+assert.match(locationAnalytics, /gtag\('event','state_page_view'/,
+  "Static state landing pages must send state_page_view");
 
 const seoWorkflow = readFileSync(resolve(root, ".github/workflows/generate-job-pages.yml"), "utf8");
 assert.match(seoWorkflow, /git add jobs jobs-sitemap\.xml latest-jobs\.json approved-jobs-snapshot\.json/,
