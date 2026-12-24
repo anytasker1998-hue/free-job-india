@@ -423,9 +423,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
       link_domain: linkDomain,
       link_text: (link.textContent || '').trim().slice(0, 100)
     };
-    window.fjiTrackEvent('apply_click', eventParams);
     window.fjiTrackEvent('job_apply_click', eventParams);
-    window.fjiTrackEvent('outbound_apply_click', eventParams);
   });
   (function deferAnalyticsScript(){
     const loadAnalytics = function(){
