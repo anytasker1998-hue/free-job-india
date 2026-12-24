@@ -963,8 +963,8 @@ assert.match(frontend, /@media\(prefers-reduced-motion:reduce\)\{[^}]*\.fji-logo
   "Logo animation must stop when reduced motion is requested");
 assert.match(frontend, /@media\(max-width:760px\)\{[\s\S]*?\.exam-workspace\{grid-template-columns:minmax\(0,1fr\)\}/,
   "Mock-test workspace must collapse to one column on mobile");
-assert.match(frontend, /nav\.mainnav button\{min-height:44px\}/,
-  "Mobile navigation buttons must meet a 44px minimum touch height");
+assert.match(frontend, /@media\(max-width:600px\)\{[^}]*nav\.mainnav button\{min-height:48px/,
+  "Mobile navigation buttons must meet a 48px minimum touch height");
 assert.match(frontend, /\.resource-sidebar button\{min-height:42px\}/,
   "Mobile resource buttons must remain comfortably tappable");
 assert.match(frontend, /<div class="top-controls" role="group" aria-label="Display and language controls">/,
