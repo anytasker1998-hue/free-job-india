@@ -475,8 +475,9 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 | [060](question-audit/2026-12-24-batch-060-sbi-po.md) | `sbiPoQuestions#21–#30` | 10 |
 | [061](question-audit/2026-12-24-batch-061-sbi-po.md) | `sbiPoQuestions#31–#40` | 10 |
 | [062](question-audit/2026-12-24-batch-062-sbi-po.md) | `sbiPoQuestions#41–#50` | 10 |
+| [063](question-audit/2026-12-24-batch-063-sbi-clerk.md) | `sbiClerkQuestions#1–#10` | 10 |
 
-**Batch total:** 615 item-level answer/explanation checks across 62 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
+**Batch total:** 625 item-level answer/explanation checks across 63 ledgers. This is a count of records in these new batches, not a certification of every item in the question banks.
 
 ### Corrections recorded separately
 
@@ -487,6 +488,6 @@ This section indexes the new item-level review ledgers merged on 22 December. Ea
 ### Current scope and remaining limitations
 
 - The current source contains 18 question banks and 1,088 records (the bank counts are in the Question Bank Audit workflow output).
-- The 615 records above have individual review ledgers. Other records remain to be checked in subsequent batches.
+- The 625 records above have individual review ledgers. Other records remain to be checked in subsequent batches.
 - A prior project target refers to 583 explanations and 1,089 answer checks. No item-ID manifest for the 583-explanation subset has been found, and the live repository count is 1,088 records. Do not report that target as completed until the exact IDs are reconciled and all items are individually checked.
 - Automated structure and duplicate audits validate data shape, answer indexes and duplicate patterns; they do not establish factual correctness. Official-source fact-checking continues separately.
