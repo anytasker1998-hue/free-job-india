@@ -2556,6 +2556,7 @@ $('postForm').addEventListener('submit',async e=>{
   }
   window.fjiTrackEvent?.('job_post_submission_success', {submission_status:'pending_review'});
   $('postForm').reset();
+   $('lastDate').disabled=false;$('lastDate').required=false;
   $('postMsg').textContent='पोस्ट भेज दी गई। Admin Approval के बाद Live Jobs में दिखाई देगी।';
  }catch(err){$('postMsg').textContent='पोस्ट नहीं हो सकी: '+err.message;}
  finally{window.fjiResetTurnstile?.();if(submitButton)submitButton.disabled=false;}
