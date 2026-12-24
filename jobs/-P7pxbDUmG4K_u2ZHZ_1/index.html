@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P7pxbDUmG4K_u2ZHZ_1/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>AIIMS Bhubaneswar Recruitment 2026 – Short Summary</p><p>विवरण (Particulars)</p><p>जानकारी (Details)</p><p>---</p><p>---</p><p>संगठन (Organisation)</p><p>AIIMS Bhubaneswar (Dept. of Gastroenterology)</p><p>पद का नाम (Post Name)</p><p>Project Research Scientist –I (Non-Medical)</p><p>विज्ञापन संख्या (Advt. No.)</p><p>AIIMS/BBSR/GE/ACT Trial-2026</p><p>कुल पद (Vacancy)</p><p>01 (Purely Temporary / Contractual)</p><p>वेतन (Salary)</p><p>₹56,000 + 20% HRA (₹11,200) = ₹67,200 / माह</p><p>आयु सीमा (Age Limit)</p><p>अधिकतम 35 वर्ष (इंटरव्यू की तिथि तक; SC/ST/OBC/PWD को नियमानुसार छूट)</p><p>योग्यता (Qualification)</p><p>Public Health, Home Science, Nutrition या Community Science में Post Graduate डिग्री (या Integrated PG)</p><p>आवेदन शुल्क (Fee)</p><p>कोई शुल्क निर्धारित नहीं (No Fee Specified)</p><p>आवेदन की अंतिम तिथि</p><p><strong>09 दिसंबर 2026 (शाम 5:</strong> 00 बजे तक)</p><p>योग्यता सूची (Eligibility List)</p><p>14 दिसंबर 2026 तक वेबसाइट पर जारी होगी</p><p>Walk-in Interview</p><p><strong>18 दिसंबर 2026 (रिपोर्टिंग समय:</strong> सुबह 9:00 AM, इंटरव्यू: 11:00 AM)</p><p>आधिकारिक वेबसाइट</p><p>aiimsbhubaneswar.nic.in</p><p>आवेदन कैसे करें (How to Apply – 2 अनिवार्य स्टेप्स)</p><p><strong>Email भेजें:</strong> आधिकारिक नोटिफिकेशन (पेज 5–8) में दिए गए फॉर्मेट को भरकर, फोटो व हस्ताक्षर के साथ सभी प्रमाण पत्रों को एक ही PDF (Single PDF) में मर्ज करें और 09-12-2026 (शाम 5:00 PM) से पहले aiimsbbsrgastroresearch@gmail.com पर भेजें।</p><p><strong>Email Subject:</strong> Application for the post of Project Research Scientist –I (Non-Medical) project entitled &quot;Effect of Timing of Biliary Drainage (Urgent versus Early) in Patients with Severe Acute Cholangitis: An Investigator Initiated Open Label Randomized controlled trial (ACT trial)&quot;</p><p><strong>Google Form भरें:</strong> ईमेल भेजने के साथ ही 09-12-2026 (शाम 5:00 PM) से पहले इस Google Form को भरना अनिवार्य है, अन्यथा आवेदन रद्द कर दिया जाएगा।</p><p>जरूरी बातें (Important Notes)</p><p><strong>वांछनीय (Desirable):</strong> 1 वर्ष का रिसर्च अनुभव, Odia, Hindi और English का ज्ञान, तथा MS Office/Excel/SPSS की जानकारी।</p><p><strong>इंटरव्यू के दिन ले जाने वाले दस्तावेज:</strong> सभी ओरिजिनल सर्टिफिकेट्स (योग्यता, जन्मतिथि, अनुभव, जाति/दिव्यांग प्रमाण पत्र), 1 फोटो, आईडी प्रूफ (Aadhaar/PAN/Voter ID/DL) और सभी की 1 स्व-सत्यापित (Self-attested) फोटोकॉपी।</p><p><strong>कार्यकाल:</strong> शुरुआत में 11 महीने के लिए, जिसे परफॉरमेंस और ICMR की मंजूरी के आधार पर अधिकतम 3 साल तक बढ़ाया जा सकता है।</p><p>aiimsbhubaneswar.nic.in</p></div></section>
 <p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>
-<div class="job-footer"><p class="muted">Job ID: -P7pxbDUmG4K_u2ZHZ_1</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P7pxbDUmG4K_u2ZHZ_1</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P7pxbDUmG4K_u2ZHZ_1',job_title:'AIIMS Bhubaneswar (Dept. of Gastroenterology)'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P7pxbDUmG4K_u2ZHZ_1',job_title:'AIIMS Bhubaneswar (Dept. of Gastroenterology)'});
+  try{if(navigator.share){await navigator.share({title:'AIIMS Bhubaneswar (Dept. of Gastroenterology)',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

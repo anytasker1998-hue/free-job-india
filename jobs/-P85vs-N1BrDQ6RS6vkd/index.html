@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P85vs-N1BrDQ6RS6vkd/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="applybar"><a class="apply job-apply-link" href="https://www.bobcaps.in/careers" data-job-id="-P85vs-N1BrDQ6RS6vkd" data-job-title="BOBCAPS Business Development Manager (Off Roll) Recruitment 2026–27" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><h3 class="detail-heading">Recruitment Overview</h3><p>BOB Capital Markets Ltd. (BOBCAPS), a wholly owned subsidiary of Bank of Baroda, has invited applications from experienced professionals for the role of Business Development Manager (Off Roll). This is a full-time, on-site position focused on opening Demat &amp; Trading (2-in-1) accounts, acquiring new clients, and selling retail broking products. Eligible applicants can submit their resumes via email on or before 31 January 2027.</p><p><strong>Organization:</strong> BOB Capital Markets Ltd. (BOBCAPS)</p><p><strong>Post Name:</strong> Business Development Manager (Off Roll)</p><p><strong>Employment Type:</strong> Full-Time, On-Site (Off-Roll / Non-Regular Payroll)</p><p><strong>Total Vacancies:</strong> Not Disclosed (PAN India Requirement)</p><p><strong>Application Mode:</strong> Email Only (careers@bobcaps.in)</p><p><strong>Official Website:</strong> https://www.bobcaps.in/careers</p><h3 class="detail-heading">Important Dates</h3><p><strong>Last Date to Submit Application:</strong> 31 January 2027</p><p><strong>Interview / Interaction Date:</strong> To be communicated individually to shortlisted applicants</p><h3 class="detail-heading">Application Fee</h3><p><strong>All Categories:</strong> Nil (Rs. 0/-)</p><p>Eligibility Criteria &amp; Experience</p><h3 class="detail-heading">Educational Qualification</h3><p>Minimum Class 12th Pass (10+2) or Graduation degree from a recognized Board or University.</p><p><strong>Mandatory Experience:</strong> At least 6 months of work experience in the Capital Market sector. Preference will be given to candidates experienced in opening Demat &amp; Trading accounts and selling broking products.</p><h3 class="detail-heading">Age Limit</h3><p>Not specified in the official notification.</p><p><strong>Key Skills:</strong> Sales and marketing proficiency, Customer Relationship Management (CRM), and strong communication skills.</p><p>Key Responsibilities</p><p class="detail-bullet">• Promoting and facilitating the opening of Demat &amp; Trading (2-in-1) accounts.</p><p class="detail-bullet">• Driving new client acquisition and selling broking products.</p><p class="detail-bullet">• Coordinating with Bank of Baroda branches, maintaining client relationships, and meeting assigned sales targets.</p><p>Selection Process &amp; Pay Scale</p><p><strong>Selection Stages:</strong> Initial screening of applications based on educational qualification and capital market experience, followed by an interview/interaction for shortlisted candidates.</p><p><strong>Remuneration / CTC:</strong> Not disclosed in the notification; compensation details will be shared during the interview stage.</p><h3 class="detail-heading">How to Apply</h3><p class="detail-step">1. Prepare an updated resume/CV clearly highlighting your educational qualification and minimum 6 months of Capital Market / Demat &amp; Broking sales experience.</p><p class="detail-step">2. Compose an email addressed to careers@bobcaps.in.</p><p class="detail-step">3. Enter the exact mandatory subject line: Application for the post of Business Development Manager (Off Roll).</p><p class="detail-step">4. Attach your resume and supporting documents, and send the email on or before 31 January 2027.</p></div></section>
 
-<div class="job-footer"><p class="muted">Job ID: -P85vs-N1BrDQ6RS6vkd</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P85vs-N1BrDQ6RS6vkd</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P85vs-N1BrDQ6RS6vkd',job_title:'BOBCAPS Business Development Manager (Off Roll) Recruitment 2026–27'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P85vs-N1BrDQ6RS6vkd',job_title:'BOBCAPS Business Development Manager (Off Roll) Recruitment 2026–27'});
+  try{if(navigator.share){await navigator.share({title:'BOBCAPS Business Development Manager (Off Roll) Recruitment 2026–27',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P8E-BlMU4RbGrcWn6qI/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>Total Posts, Advertisement No., Qualification, Age Limit, Application Dates and full details:</p><p>State Bank of India (SBI) has released the notification for regular recruitment of 21 Rajbhasha Adhikari (Specialist Cadre Officer in JMGS-I) posts under Advertisement No. CRPD/SCO/2026-27/32. Eligible candidates can apply online through the official SBI Careers portal.</p><p class="detail-step">1. Advertisement No. &amp; Vacancy Details: 21 Posts (Provisional)</p><p><strong>Advertisement No.:</strong> CRPD/SCO/2026-27/32</p><p><strong>Post Name:</strong> Rajbhasha Adhikari (Regular – JMGS-I)</p><p><strong>Category-Wise Vacancies:</strong> UR: 10, OBC: 05, SC: 03, EWS: 02, ST: 01 (Total: 21; includes 1 horizontal PwBD-VI vacancy)</p><p class="detail-step">2. Important Dates (Cut-off Date: 31.10.2026)</p><p><strong>Online Registration &amp; Fee Payment Start Date:</strong> 30 November 2026</p><p><strong>Last Date for Online Registration &amp; Fee Payment:</strong> 20 December 2026</p><p><strong>Tentative Online Written Exam Date:</strong> January 2027</p><p class="detail-step">3. Educational Qualification &amp; Experience (as on 31.10.2026)</p><p><strong>Mandatory Qualification:</strong> Master&#39;s degree from a recognized university:</p><p>In Hindi with English as a compulsory/elective subject or medium of examination at degree level; OR</p><p>In English with Hindi as a compulsory/elective subject or medium of examination at degree level; OR</p><p>In any other subject with Hindi/English medium and the other language as a compulsory/elective subject or medium at degree level (as specified in the notification).</p><p><strong>Mandatory Experience:</strong> Minimum 1 year of post-qualification full-time work experience in English-to-Hindi and vice-versa translation in Central/State Govt., Autonomous/Statutory Body, PSU, or BFSI sector.</p><p><strong>Desirable / Additional Skills:</strong> Reading/writing skills in one Indian language other than Hindi &amp; English; studying an Eighth Schedule language (other than Hindi) at the 10th level is preferred.</p><p class="detail-step">4. Age Limit (as on 31.10.2026)</p><p><strong>Minimum Age:</strong> 23 Years</p><p><strong>Maximum Age:</strong> 32 Years (for Unreserved candidates)</p><p><strong>Age Relaxation:</strong> 3 years for OBC (NCL), 5 years for SC/ST, and 10 to 15 years for PwBD as per rules (non-cumulative).</p><p class="detail-step">5. Application Fee (Non-Refundable)</p><p><strong>General / EWS / OBC:</strong> ₹750/-</p><p><strong>SC / ST / PwBD:</strong> Nil (No fee)</p><p class="detail-step">6. Selection Process &amp; Exam Pattern</p><p><strong>Stages:</strong> Online Written Test + Interview (Final Merit: 70% Written Test weightage + 30% Interview weightage; no negative marking).</p><p>Written Test Structure:</p><p><strong>General Aptitude (Qualifying – not counted in merit):</strong> Reasoning (25 Qs / 25 Marks), General Awareness (25 Qs / 25 Marks), English Language (25 Qs / 25 Marks) – Total 60 mins.</p><p><strong>Professional Knowledge (Objective):</strong> 25 Questions / 25 Marks – 20 mins (Official Language Act/Rules/Policy, Hindi Grammar, Parliamentary Committee on OL).</p><p><strong>Descriptive Test:</strong> 26 Questions / 75 Marks – 100 mins (Translation, Unseen Passage, Passage Writing, Sentence Making, Synonyms in English &amp; Hindi; Hindi typing via Inscript or Remington/GAIL layout).</p><p><strong>Interview:</strong> 100 Marks.</p><p class="detail-step">7. How to Apply</p><p>Eligible candidates must apply online via https://sbi.bank.in/web/careers/current-openings under Advt. No. CRPD/SCO/2026-27/32 on or before 20 December 2026. Keep scanned photo, signature, left-hand thumb impression, handwritten declaration, live photo capture, and required PDF documents ready before submitting and paying the fee online.</p></div></section>
 <p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>
-<div class="job-footer"><p class="muted">Job ID: -P7gPNnVcfOA2aJd0_Fs</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P7gPNnVcfOA2aJd0_Fs</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P7gPNnVcfOA2aJd0_Fs',job_title:'SBI Rajbhasha Adhikari Recruitment 2026 (21 Posts)'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P7gPNnVcfOA2aJd0_Fs',job_title:'SBI Rajbhasha Adhikari Recruitment 2026 (21 Posts)'});
+  try{if(navigator.share){await navigator.share({title:'SBI Rajbhasha Adhikari Recruitment 2026 (21 Posts)',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

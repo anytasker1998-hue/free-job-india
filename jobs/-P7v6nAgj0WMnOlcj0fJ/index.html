@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P7v6nAgj0WMnOlcj0fJ/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p><strong>Total Posts:</strong> 70 (Danger Building Worker - DBW)</p><p><strong>Advertisement No.:</strong> 1002/Tenure/PER(RC)/OFBL/2026</p><p><strong>Job Type:</strong> Contract Basis (Initially 1 year, extendable up to maximum 4 years)</p><p><strong>Application Mode:</strong> Offline (By Post Only)</p><h3 class="detail-heading">Application Fee</h3><p>NIL (All Categories)</p><h3 class="detail-heading">Important Dates</h3><p><strong>Forwarding / Notice Date:</strong> 20 November 2026</p><p><strong>Last Date to Apply:</strong> 17 December 2026 (within 21 days of Employment News publication)</p><p>Eligibility &amp; Qualification:</p><p><strong>Primary Requirement:</strong> National Apprenticeship Certificate (NAC) from NCVT in AOCP (Attendant Operator Chemical Plant) trade.</p><p class="detail-bullet">• Feeder Trades (considered only if AOCP candidates are not available): IMCP, MMCP, LACP, PPO, Fitter General, Machinist, Turner, Sheet Metal Worker, Electrician, Electronic Mechanic, Boiler Attendant, Mechanic Industrial Electronics, and Refrigeration and Air Conditioning Mechanic.</p><p><strong>Nationality:</strong> Must be a citizen of India.</p><p><strong>PwBD Status:</strong> Not eligible (post not identified for PwBD).</p><p>Age Limit (as on closing date):</p><p><strong>General Category:</strong> 18 to 40 years</p><p><strong>Age Relaxation:</strong> SC/ST – 5 years (for SC/ST reserved posts), OBC (Non-Creamy Layer) – 3 years (for OBC reserved posts), Ex-Serviceman – Period of Military Service + 3 years.</p><p>Training &amp; Service Terms:</p><p class="detail-bullet">• Priority to AOCP trade apprentices of Ordnance Factories and Govt/Govt-affiliated private institutions.</p><p class="detail-bullet">• Compulsory 1-month in-house explosives safety training after selection; feeder trade candidates also get 2 months on-job training and must submit consent/undertaking to work as DBW/CPW.</p><p class="detail-bullet">• Contract is for 1 year initially, extendable up to 4 years total; no claim for regular absorption. Termination notice is 1 month (or Basic Pay + DA), or 15 days&#39; notice if rated poor twice in half-yearly assessments.</p><h3 class="detail-heading">Selection Process</h3><p class="detail-step">1. Category-wise shortlisting based on NCVT (NAC) marks.</p><p class="detail-step">2. Document Verification and Trade/Practical Test on the same day (medium: English or Hindi).</p><p class="detail-step">3. Final merit list: 80% weightage to NAC marks + 20% weightage to Trade/Practical Test.</p><p>Documents to Enclose:</p><p class="detail-bullet">• 10th / SSLC certificate (for Date of Birth) and other educational certificates/mark sheets</p><p class="detail-bullet">• National Trade Certificate (NAC) and trade mark sheet</p><p class="detail-bullet">• Identity proof (such as Aadhaar / valid ID) and experience certificate (if applicable)</p><p class="detail-bullet">• Caste/Category certificate (SC/ST/OBC-NCL/EWS) in prescribed format, OBC-NCL declaration (Appendix-I), or Ex-Serviceman proof</p><p class="detail-bullet">• 2 photographs (1 pasted on form, 1 extra self-attested with name and DOB on back)</p><p>How to Apply Offline:</p><p>Download and print the prescribed application form (and Appendix-I if applicable), fill it in BLOCK LETTERS, sign in ink, attach required document copies, and superscribe the envelope with &quot;APPLICATION FOR THE POST OF TENURE BASED DBW ON CONTRACT BASIS&quot;. Send by post before 17 December 2026 to:</p><p>The Chief General Manager, Ordnance Factory Badmal, PO - Badmal, District - Balangir, Pin - 767070, Odisha.</p><p><strong>Note:</strong> Please verify all details on the official notification at munitionsindia.in before applying.</p></div></section>
 <p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>
-<div class="job-footer"><p class="muted">Job ID: -P7v6nAgj0WMnOlcj0fJ</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P7v6nAgj0WMnOlcj0fJ</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P7v6nAgj0WMnOlcj0fJ',job_title:'OFBL Danger Building Worker Recruitment 2026 – Apply Offline for 70 Posts'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P7v6nAgj0WMnOlcj0fJ',job_title:'OFBL Danger Building Worker Recruitment 2026 – Apply Offline for 70 Posts'});
+  try{if(navigator.share){await navigator.share({title:'OFBL Danger Building Worker Recruitment 2026 – Apply Offline for 70 Posts',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

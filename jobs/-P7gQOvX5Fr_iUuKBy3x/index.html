@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P7gQOvX5Fr_iUuKBy3x/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>Total Posts, Advertisement No., Qualification, Age Limit, Application Dates and full details:</p><p>Rashtriya Chemicals and Fertilizers Limited (RCF Ltd.) has released Advertisement No. 15072026 for 81 vacancies across Technician Trainee, Equipment Attendant Grade II, and Junior Fireman Grade II posts. Eligible candidates can apply online through the official RCF website.</p><p class="detail-step">1. Advertisement No. &amp; Vacancy Details: 81 Posts</p><p><strong>Advertisement No.:</strong> 15072026</p><p><strong>Technician (Mechanical) Trainee (TECHTR_MECH/15072026):</strong> 11 Posts</p><p><strong>Technician (Electrical) Trainee (TECHTR_ELEC/15072026):</strong> 20 Posts</p><p><strong>Technician (Instrumentation) Trainee (TECHTR_INSTR/15072026):</strong> 09 Posts (includes 2 ST backlog posts)</p><p><strong>Equipment Attendant Grade II (EQUIP_ATTNDT/15072026):</strong> 16 Posts</p><p><strong>Junior Fireman Grade II (JR_FIRE/15072026):</strong> 25 Posts</p><p class="detail-step">2. Important Dates (Eligibility Cut-Off Date: 01 February 2026)</p><p><strong>Online Application Start Date:</strong> 05 December 2026 (from 8:00 AM)</p><p><strong>Last Date to Apply Online:</strong> 19 December 2026 (up to 5:00 PM)</p><p><strong>Online Exam &amp; Skill Test Dates:</strong> To Be Announced on official website</p><p class="detail-step">3. Educational Qualification &amp; Experience (as on 01.02.2026)</p><p><strong>Technician Trainee (Mech / Elec / Instr):</strong> Full-time regular Diploma in relevant/allied Engineering discipline with 1-year BOAT training (or eligible Sandwich Diploma) with min. 55% marks (50% for SC/ST). For Instrumentation, B.Sc. Physics (with Chemistry) + NCVT Instrument Mechanic (Chemical Plant) is also eligible.</p><p><strong>Equipment Attendant Grade II:</strong> SSC Pass + Valid Heavy Motor Vehicle (HMV) Driving Licence + minimum 2 years of HMV driving experience.</p><p><strong>Junior Fireman Grade II:</strong> SSC + 6-month full-time Fireman Certificate Course from a recognized institute + Valid HMV Driving Licence + minimum 1 year of industrial firefighting experience.(Note: Final-year/semester candidates are not eligible).</p><p class="detail-step">4. Age Limit (as on 01 February 2026)</p><p><strong>Unreserved / EWS:</strong> Maximum 30 Years</p><p><strong>OBC (NCL):</strong> Maximum 33 Years</p><p><strong>SC / ST:</strong> Maximum 35 Years</p><p><strong>Age Relaxation:</strong> Up to 10–15 years for PwBD, and applicable relaxation for Ex-Servicemen and 1984 riot victims as per rules.</p><p class="detail-step">5. Application Fee</p><p><strong>General / EWS / OBC-NCL:</strong> ₹700/- + GST and Bank Charges</p><p><strong>SC / ST / Female / PwBD / Ex-Servicemen:</strong> Nil (Exempted)</p><p class="detail-step">6. Selection Process &amp; Exam Pattern</p><p><strong>Stages:</strong> Computer-Based Online Test + Document Scrutiny + Qualifying Skill Test + Medical Examination (No personal interview; final merit based 100% on Online Test marks in 1:7 shortlisting ratio).</p><p><strong>Online Test:</strong> 100 Multiple-Choice Questions, 200 Marks, 90 Minutes duration (2 marks per right answer, -0.25 negative marking). Includes 80 technical/post-related questions (160 marks) and 20 general questions across English, Quantitative Aptitude, Reasoning &amp; GK (40 marks), conducted in Marathi, Hindi, and English at Mumbai and Nagpur centres.</p><p class="detail-step">7. How to Apply</p><p>Visit https://www.rcfltd.com, go to HR -&gt; Recruitment, select Advertisement No. 15072026, register online, upload required photo, signature, left thumb impression, handwritten declaration, and PDF documents, pay the applicable fee, and submit before 19 December 2026 (5:00 PM).</p></div></section>
 <p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>
-<div class="job-footer"><p class="muted">Job ID: -P7gQOvX5Fr_iUuKBy3x</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P7gQOvX5Fr_iUuKBy3x</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P7gQOvX5Fr_iUuKBy3x',job_title:'RCF Technician Trainee, Equipment Attendant &amp; Junior Fireman Recruitment 2026 (81 Posts)'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P7gQOvX5Fr_iUuKBy3x',job_title:'RCF Technician Trainee, Equipment Attendant &amp; Junior Fireman Recruitment 2026 (81 Posts)'});
+  try{if(navigator.share){await navigator.share({title:'RCF Technician Trainee, Equipment Attendant &amp; Junior Fireman Recruitment 2026 (81 Posts)',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

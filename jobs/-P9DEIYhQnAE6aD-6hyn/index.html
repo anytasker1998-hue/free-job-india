@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P9DEIYhQnAE6aD-6hyn/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="applybar"><a class="apply job-apply-link" href="https://www.nfsu.ac.in/Contractual_Recruitment" data-job-id="-P9DEIYhQnAE6aD-6hyn" data-job-title="NFSU Recruitment 2026-27 – Apply Online for 03 JSO, SSA &amp; Lab Assistant Posts" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>OVERVIEW &amp; VACANCY DETAILS</p><p>National Forensic Sciences University (NFSU), Bhubaneswar Campus, Odisha has released a recruitment notification (dated 18-12-2026) inviting online applications for 03 purely contractual vacancies: Junior Scientific Officer (JSO), Senior Scientific Assistant (SSA), and Laboratory Assistant (LA). Eligible candidates can apply online on or before 07 January 2027 and report for the interview on 11 January 2027 at 08:30 AM.</p><p><strong>Recruiting Organisation:</strong> National Forensic Sciences University (NFSU), Bhubaneswar Campus</p><p><strong>Job Type:</strong> Purely Contractual</p><p><strong>Job Location:</strong> Bhubaneswar, Odisha</p><p><strong>Total Vacancies:</strong> 03 Posts (01 each):</p><p class="detail-step">1. Junior Scientific Officer (JSO): 01 Post — ₹60,200/month (consolidated, exclusive of statutory deductions)</p><p class="detail-step">2. Senior Scientific Assistant (SSA): 01 Post — ₹47,400/month (consolidated, exclusive of statutory deductions)</p><p class="detail-step">3. Laboratory Assistant (LA): 01 Post — ₹34,200/month (consolidated, exclusive of statutory deductions)</p><h3 class="detail-heading">Age Limit</h3><p>JSO — Max 35 years (upper age limit not applicable for serving State/Central Govt./University/Board/Corporation employees); SSA &amp; LA — Max 30 years</p><h3 class="detail-heading">Application Fee</h3><p>₹500/- (General/OBC/others); SC/ST/PwD — Exempted (Pay online via https://rzp.io/rzp/contrecruit_2026 or QR code)</p><p><strong>Selection Mode:</strong> Interview (subject to eligibility verification; no TA/DA)</p><p><strong>Official Website:</strong> https://www.nfsu.ac.in</p><h3 class="detail-heading">IMPORTANT DATES</h3><p><strong>Advertisement Date:</strong> 18-12-2026</p><p><strong>Last Date to Apply Online:</strong> 07-01-2027</p><p><strong>Interview Date &amp; Reporting Time:</strong> 11-01-2027 (08:30 AM)</p><p>POST-WISE QUALIFICATION &amp; EXPERIENCE</p><p><strong>Junior Scientific Officer (JSO):</strong> Master&#39;s degree in Cyber Security / Digital Forensics / IT / Computer Science / Electronics &amp; Communication (2 yrs experience in Industry/Govt./Research org.) OR BE/B.Tech (IT/CS/ECE) / M.Sc (IT) / MCA (5 yrs experience). Desirable: CISSP/ISMS/LA/CISA/ISA/CEH, FACT PLUS, English &amp; Hindi knowledge.</p><p><strong>Senior Scientific Assistant (SSA):</strong> Master&#39;s degree in Forensic Science with specialization in Forensic Physics / Chemistry / Toxicology / Instrumentation.</p><p><strong>Laboratory Assistant (LA):</strong> Bachelor&#39;s degree in Cyber Security / Digital Forensics / CS / IT / Electronics &amp; Communication.</p><h3 class="detail-heading">DOCUMENTS REQUIRED</h3><p class="detail-bullet">• Documents uploaded in the Google Form link + online fee transaction receipt</p><p class="detail-bullet">• All original certificates/marksheets (education, experience, name-change proof if any — avoid printing government ID numbers)</p><p class="detail-bullet">• Serially numbered &amp; indexed set of supporting documents</p><h3 class="detail-heading">HOW TO APPLY ONLINE</h3><p class="detail-step">1. Check the official recruitment notice on https://www.nfsu.ac.in/Contractual_Recruitment.</p><p class="detail-step">2. Pay the ₹500/- fee (if applicable) via https://rzp.io/rzp/contrecruit_2026 or QR code and submit the Google Form with documents on or before 07-01-2027.</p><p class="detail-step">3. Report on 11-01-2027 at 08:30 AM at NFSU Bhubaneswar Campus with originals and fee receipt.</p></div></section>
 
-<div class="job-footer"><p class="muted">Job ID: -P9DEIYhQnAE6aD-6hyn</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P9DEIYhQnAE6aD-6hyn</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P9DEIYhQnAE6aD-6hyn',job_title:'NFSU Recruitment 2026-27 – Apply Online for 03 JSO, SSA &amp; Lab Assistant Posts'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P9DEIYhQnAE6aD-6hyn',job_title:'NFSU Recruitment 2026-27 – Apply Online for 03 JSO, SSA &amp; Lab Assistant Posts'});
+  try{if(navigator.share){await navigator.share({title:'NFSU Recruitment 2026-27 – Apply Online for 03 JSO, SSA &amp; Lab Assistant Posts',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

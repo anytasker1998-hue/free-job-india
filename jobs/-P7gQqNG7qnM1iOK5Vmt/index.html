@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P7W6AfWr_5bNxfPYU9b/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>Total Posts, Advertisement No., Qualification, Age Limit, Application Dates and full details:</p><p>Railway Recruitment Cell (RRC), Northern Railway has issued Employment Notice No. RRC/NR-04/2026-27/Sports Quota (dated 25 November 2026) for 21 vacancies under Open Advertisement Sports Quota for 2026–27 across 19 sport and event groups. Eligible sportspersons can apply online through the official RRC NR portal.</p><p class="detail-step">1. Employment Notice No. &amp; Vacancy Details: 21 Posts</p><p><strong>Employment Notice No.:</strong> RRC/NR-04/2026-27/Sports Quota</p><p><strong>Disciplines &amp; Events (21 Posts):</strong> Athletics Men (200m – 1, 110m Hurdles – 1), Athletics Women (10km – 1), Archery Men (Recurve – 1), Hockey Men (Forward – 1), Hockey Women (Defender – 1), Cricket Women (Top Order Batsman – 1), Gymnastics Men (All-Rounder/Pommel Horse – 1), Volleyball Men (Libero – 1, Setter – 1), Table Tennis Men (Singles – 1), Kabaddi Men (Left Raider – 1), Kabaddi Women (Left Corner – 1), Boxing Men (75 Kg – 1), Shooting Men (10m Air Pistol – 1), Shooting Women (10m Air Pistol – 1), Handball Men (Left Wing – 1), Handball Women (Right Wing – 1), Wrestling Women (53 Kg – 1), Kho-Kho Men (All-Rounder – 1), Basketball Women (Shooter – 1).(Note: Separate applications and fees are required if applying for more than one event/sport).</p><p class="detail-step">2. Important Dates</p><p><strong>Notification Date:</strong> 25 November 2026</p><p><strong>Online Application Start Date:</strong> 01 December 2026 (from 12:00 Noon)</p><p><strong>Last Date to Apply Online:</strong> 30 December 2026 (up to 11:59 PM)</p><p><strong>Expected Sports Trial Period:</strong> February 2027</p><p class="detail-step">3. Educational &amp; Sports Qualification</p><p>Educational Qualification (as on notification date):</p><p><strong>Pay Levels 2 &amp; 3:</strong> Class 12 (+2) or equivalent from a recognized institution.</p><p><strong>Pay Levels 4 &amp; 5:</strong> Graduation in any discipline from a recognized university.</p><p><strong>Sports Qualification:</strong> Active sportsperson with recognized sports achievements from 01 April 2024 up to the notification date in recognized championships/events matching the advertised discipline and playing position (higher international medal standards for Levels 4 &amp; 5; specified international/national/inter-university/federation cup norms for Levels 2 &amp; 3).</p><p class="detail-step">4. Age Limit (as on 01 January 2027)</p><p><strong>Minimum Age:</strong> 18 Years</p><p><strong>Maximum Age:</strong> 25 Years</p><p><strong>Age Relaxation:</strong> Not permitted (no upper or lower age relaxation for any category).</p><p class="detail-step">5. Application Fee (With Trial Refund Rule)</p><p><strong>General / Other Candidates:</strong> ₹500/- (₹400/- refundable after appearing in the trial, less bank charges)</p><p>SC / ST / Women / Minorities / Economically Backward Class (family income &lt; ₹50,000/year): ₹250/- (₹250/- refundable after appearing in the trial, less bank charges)</p><p class="detail-step">6. Selection Process &amp; Probation</p><p><strong>Selection Stages:</strong> Screening &amp; Document Verification + Sports Trials (40 marks; min. 25 marks to be declared FIT) + Assessment of Recognized Sports Achievements (50 marks) + Educational Qualification &amp; General Intelligence/Personality (10 marks) + Medical Examination.</p><p><strong>Minimum Overall Qualifying Marks:</strong> 70/100 for Pay Levels 4 &amp; 5; 65/100 for Pay Levels 2 &amp;</p><p>3.</p><p><strong>Probation Period:</strong> 2 Years.</p><p class="detail-step">7. How to Apply</p><p>Eligible candidates must visit https://www.rrcnr.org, locate Employment Notice No. RRC/NR-04/2026-27/Sports Quota, read the detailed notification, fill out the online application form, upload educational and sports certificates, pay the fee online, and submit before 30 December 2026 (11:59 PM).</p></div></section>
 <p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>
-<div class="job-footer"><p class="muted">Job ID: -P7gQqNG7qnM1iOK5Vmt</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P7gQqNG7qnM1iOK5Vmt</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P7gQqNG7qnM1iOK5Vmt',job_title:'RRC Northern Railway Sports Quota Recruitment 2026 (21 Sportsperson Posts)'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P7gQqNG7qnM1iOK5Vmt',job_title:'RRC Northern Railway Sports Quota Recruitment 2026 (21 Sportsperson Posts)'});
+  try{if(navigator.share){await navigator.share({title:'RRC Northern Railway Sports Quota Recruitment 2026 (21 Sportsperson Posts)',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});

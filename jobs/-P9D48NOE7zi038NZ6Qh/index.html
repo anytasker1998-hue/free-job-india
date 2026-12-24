@@ -16,6 +16,16 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/jobs/-P9D48NOE7zi038NZ6Qh/">
 <script type="application/ld+json">
@@ -131,7 +141,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="applybar"><a class="apply job-apply-link" href="https://www.kaimindia.in/" data-job-id="-P9D48NOE7zi038NZ6Qh" data-job-title="KAIM Charkhi Dadri Recruitment 2026-27 – Apply Offline for 12 Assistant Professor, Technical Assistant &amp; Library Attenda" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details"><p>OVERVIEW &amp; VACANCY DETAILS</p><p>Kedarnath Aggarwal Institute of Management (KAIM), Charkhi Dadri, Haryana (approved by AICTE and affiliated to MDU, Rohtak) has published a recruitment notification dated 18 December 2026 inviting offline applications for 12 regular posts across its BBA and BCA programmes. Eligible candidates must send their completed application to the Chairman of the Institute by registered post or by hand within 21 days (on or before 08 January 2027), along with a copy to the DCDC, MDU, Rohtak.</p><p><strong>Recruiting Organisation:</strong> Kedarnath Aggarwal Institute of Management (KAIM), Charkhi Dadri, Haryana</p><p><strong>Advertisement Date:</strong> 18-12-2026</p><p><strong>Nature of Appointment:</strong> Regular Basis (BBA / BCA Programmes)</p><p><strong>Job Location:</strong> R.K. Gupta Marg, Charkhi Dadri-127306, Haryana</p><p><strong>Total Vacancies:</strong> 12 Posts:</p><p class="detail-step">1. Assistant Professor (BBA — Teaching): 05 Posts</p><p class="detail-step">2. Assistant Professor (BCA — Teaching): 05 Posts</p><p class="detail-step">3. Technical Assistant (Non-Teaching): 01 Post</p><p class="detail-step">4. Library Attendant (Non-Teaching): 01 Post</p><h3 class="detail-heading">Pay Scale</h3><p>As per AICTE / MDU Rohtak norms (exact amount not printed in the advertisement)</p><p class="detail-bullet">• Age Limit / Application Fee /</p><h3 class="detail-heading">Selection Process</h3><p>Not specified in the official notification</p><p><strong>Enquiries:</strong> Email: info@kaimindia.in</p><p><strong>Mobile:</strong> 9813163592</p><p><strong>Official Website:</strong> https://www.kaimindia.in</p><h3 class="detail-heading">IMPORTANT DATES</h3><p><strong>Notification Release Date:</strong> 18-12-2026</p><p><strong>Last Date for Receipt of Application:</strong> 08-01-2027 (within 21 days)</p><p>ELIGIBILITY CRITERIA (QUALIFICATION &amp; EXPERIENCE)</p><p class="detail-bullet">• Assistant Professor (BBA &amp; BCA), Technical Assistant &amp; Library Attendant: Qualification and experience are as per AICTE / MDU Rohtak norms. Candidates should refer to the official notification and institute website for discipline-specific eligibility details.</p><h3 class="detail-heading">DOCUMENTS REQUIRED</h3><p class="detail-bullet">• Photocopies of all testimonials attached to the application sent to the Chairman, KAIM.</p><p class="detail-bullet">• Complete set of supporting documents attached to the copy sent to the DCDC, MDU, Rohtak.</p><p>HOW TO APPLY OFFLINE</p><p class="detail-step">1. Download the prescribed application form from the Institute&#39;s official website: https://www.kaimindia.in.</p><p class="detail-step">2. Fill in the form completely and attach photocopies of all required testimonials.</p><p class="detail-step">3. Send the application by Registered Post or deliver it by hand on or before 08-01-2027 to: The Chairman, Kedarnath Aggarwal Institute of Management, R.K. Gupta Marg, Charkhi Dadri-127306 (Haryana).</p><p class="detail-step">4. Mandatory Step: Also send a separate copy of the application form along with all supporting documents to the DCDC, MDU, Rohtak. Applications not received at both places or incomplete applications will NOT be entertained.</p></div></section>
 
-<div class="job-footer"><p class="muted">Job ID: -P9D48NOE7zi038NZ6Qh</p><p><a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: -P9D48NOE7zi038NZ6Qh</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="https://anytasker1998-hue.github.io/free-job-india/">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -151,6 +161,14 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'-P9D48NOE7zi038NZ6Qh',job_title:'KAIM Charkhi Dadri Recruitment 2026-27 – Apply Offline for 12 Assistant Professor, Technical Assistant &amp; Library Attenda'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'-P9D48NOE7zi038NZ6Qh',job_title:'KAIM Charkhi Dadri Recruitment 2026-27 – Apply Offline for 12 Assistant Professor, Technical Assistant &amp; Library Attenda'});
+  try{if(navigator.share){await navigator.share({title:'KAIM Charkhi Dadri Recruitment 2026-27 – Apply Offline for 12 Assistant Professor, Technical Assistant &amp; Library Attenda',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});
