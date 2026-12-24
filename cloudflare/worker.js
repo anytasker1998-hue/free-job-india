@@ -444,8 +444,9 @@ export default {
       const location = clean(payload.location, 120);
       const qualification = clean(payload.qualification, 500);
       const details = clean(payload.details, 10000);
-      const lastDate = clean(payload.lastDate, 10);
-      const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
+      const dateAwaited = payload.lastDateStatus === 'awaited' && String(payload.lastDate || '').trim().toUpperCase() === 'TBA';
+       const lastDate = dateAwaited ? 'TBA' : clean(payload.lastDate, 10);
+       const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
       const formOpenedAt = Number(payload.formOpenedAt || 0);
 
       const todayIndia = new Intl.DateTimeFormat("en-CA", {
@@ -456,7 +457,7 @@ export default {
       }).format(new Date());
 
       if (!title || !org || !location || !qualification ||
-          !details || !validDate(lastDate) || lastDate < todayIndia) {
+          !details || (!dateAwaited && (!validDate(lastDate) || lastDate < todayIndia))) {
         return json({ ok: false, error: "Please complete all required fields and enter a valid future last date." }, 400, origin);
       }
       if (!Number.isFinite(formOpenedAt) || formOpenedAt <= 0 ||
@@ -563,7 +564,8 @@ export default {
         apply: applyUrl,
         applyUrl,
         lastDate,
-        details,
+         lastDateStatus: dateAwaited ? 'awaited' : 'known',
+         details,
         status: "pending",
         createdAt: Date.now()
       };
