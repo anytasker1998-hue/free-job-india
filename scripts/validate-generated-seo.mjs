@@ -132,6 +132,10 @@ for (const dir of dirs) {
     check(canonical.length > 0, id + ": canonical URL is missing.");
     check(canonical === expectedUrl || (isNoindex && canonical.startsWith(SITE + "jobs/")), id + ": canonical URL does not match its job page.");
     check(robots.length > 0, id + ": robots meta tag is missing.");
+    for (const section of ["Latest Jobs", "Admit Card", "Results", "Answer Key", "Syllabus", "Exam Dates", "Last Date Reminder", "Jobs by Category", "Tools", "Job Archive", "Post Job", "Admin"]) {
+      const expectedNavLink = 'href="' + SITE + '?fjiSection=' + encodeURIComponent(section) + '">' + section + '</a>';
+      check(html.includes(expectedNavLink), id + ": main navigation link is missing or incorrect for " + section + ".");
+    }
 
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
     const parsedBlocks = [];
