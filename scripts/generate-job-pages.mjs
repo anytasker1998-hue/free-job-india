@@ -529,6 +529,7 @@ for (const [duplicateId, primaryId] of verifiedDuplicatePairs) {
 }
 
 const urls = [];
+const expiredIds = new Set();
 for (const [id, job] of entries) {
   const page = pageFor(id, job, duplicateOfById.get(id) || "");
   const dir = path.join("jobs", id);
@@ -543,7 +544,8 @@ for (const [id, job] of entries) {
     : Number.isFinite(lastmodValue) && lastmodValue > 0
       ? new Date(lastmodValue).toISOString().slice(0,10)
       : "";
-  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
+  if (page.expired) expiredIds.add(id);
+  if (!duplicateOfById.has(id) && !page.expired) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -581,6 +583,7 @@ await writeFile(path.join("jobs", "index.html"), jobsDirectoryHtml, "utf8");
 // remain in Firebase and their own noindex pages, but must not surface as
 // fresh homepage links that point searchers to a duplicate URL.
 const latestJobs = directoryJobs
+  .filter(([id]) => !expiredIds.has(id))
   .slice(0, 21)
   .map(([id, job]) => ({ id, job }));
 await writeFile("latest-jobs.json", JSON.stringify({
