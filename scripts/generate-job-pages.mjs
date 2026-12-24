@@ -339,9 +339,7 @@ function pageFor(id, job, duplicateOf = "") {
     let applyUrl = '', linkDomain = 'unknown';
     try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
     const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
-    gtag('event', 'apply_click', params);
     gtag('event', 'job_apply_click', params);
-    gtag('event', 'outbound_apply_click', params);
   });
 </script>
 <link rel="canonical" href="${esc(duplicateOf || url)}">
@@ -465,24 +463,7 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
   const daily=document.querySelector('.job-daily-banner>div:first-child');if(daily){daily.innerHTML=code==='hi'?'<strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span>':'<strong>🌟 Today’s Motivation</strong><span>Today’s effort builds tomorrow’s success.</span>';}
  }
  document.querySelectorAll('[data-job-lang]').forEach(el=>el.addEventListener('click',()=>language(el.dataset.jobLang)));
- document.addEventListener('click',event=>{
-  const link=event.target&&event.target.closest?event.target.closest('a.job-apply-link'):null;
-  if(!link)return;
-  let applyUrl='',linkDomain='unknown';
-  try{applyUrl=new URL(link.href,window.location.href).href;linkDomain=new URL(applyUrl).hostname}catch(e){}
-  if(typeof window.gtag==='function'){
-   const eventParams={
-    job_id:link.dataset.jobId||'',
-    job_title:link.dataset.jobTitle||'',
-    link_url:applyUrl,
-    link_domain:linkDomain,
-    link_text:(link.textContent||'').trim().slice(0,100)
-   };
-   window.gtag('event','job_apply_click',eventParams);
-   window.gtag('event','outbound_apply_click',eventParams);
-  }
- });
- language(lang);
+  language(lang);
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==lang)language(event.newValue);});
 })();
 </script></body></html>`;
