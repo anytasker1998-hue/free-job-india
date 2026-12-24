@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   extractJobUrls, extractJobEntries, selectUrlsToNotify, hasJobPostingSchema, inspectJobPage, normalizeQueue,
-  updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl
+  updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, getDueRetryUrls
 } from "../indexing-retry-queue.mjs";
 
 const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -47,7 +47,7 @@ test("rejects noindex pages", () => {
   assert.equal(inspectJobPage(html, url), "noindex");
 });
 test("normalizes malformed queue entries and deduplicates URLs", () => {
-  assert.deepEqual(normalizeQueue([{url:"https://x.test/a",attempts:1},{url:"https://x.test/a",attempts:2},{url:"bad"}]), [{url:"https://x.test/a",attempts:2,lastStatus:null,lastError:""}]);
+  assert.deepEqual(normalizeQueue([{url:"https://x.test/a",attempts:1},{url:"https://x.test/a",attempts:2},{url:"bad"}]), [{url:"https://x.test/a",attempts:2,lastStatus:null,lastError:"",nextAttemptAt:null}]);
 });
 test("increments retry count and drops URLs at the retry limit", () => {
   let q = [];
@@ -77,4 +77,15 @@ test("records permanently skipped URLs until their sitemap lastmod changes", () 
   const history = recordProcessedUrl({}, url, "2026-12-21");
   assert.deepEqual(selectUrlsToNotify(entries, history, [], true), [prefix + "jobs/active/"]);
   assert.deepEqual(selectUrlsToNotify([{ url, lastmod: "2026-12-22" }], history, [], true), [url]);
+});
+
+test("sets exponential retry delays and returns only due queued URLs", () => {
+  const now = Date.parse("2026-12-24T00:00:00.000Z");
+  let queue = updateRetryQueue([], "https://x.test/a", { status: 503, now });
+  assert.equal(queue[0].nextAttemptAt, "2026-12-24T00:15:00.000Z");
+  assert.deepEqual(getDueRetryUrls(queue, now), []);
+  assert.deepEqual(getDueRetryUrls(queue, now + 15 * 60_000), ["https://x.test/a"]);
+  queue = updateRetryQueue(queue, "https://x.test/a", { status: 503, now: now + 15 * 60_000 });
+  assert.equal(queue[0].nextAttemptAt, "2026-12-24T01:15:00.000Z");
+  assert.deepEqual(getDueRetryUrls(queue, now + 30 * 60_000), []);
 });

@@ -333,6 +333,16 @@ function pageFor(id, job, duplicateOf = "") {
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  document.addEventListener('click', function(event) {
+    const link = event.target && event.target.closest ? event.target.closest('a.job-apply-link') : null;
+    if (!link) return;
+    let applyUrl = '', linkDomain = 'unknown';
+    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+    const params = { job_id: link.dataset.jobId || '', job_title: link.dataset.jobTitle || '', link_url: applyUrl, link_domain: linkDomain, link_text: (link.textContent || '').trim().slice(0, 100) };
+    gtag('event', 'apply_click', params);
+    gtag('event', 'job_apply_click', params);
+    gtag('event', 'outbound_apply_click', params);
+  });
 </script>
 <link rel="canonical" href="${esc(duplicateOf || url)}">
 <script type="application/ld+json">
@@ -412,7 +422,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
-<div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><a href="${SITE}">← Home / Free Job India</a></p></div>
+<div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="${SITE}">← Home / Free Job India</a></p></div>
 </article></main>
 <footer class="site-footer">
   <div class="footer-inner">
@@ -432,6 +442,14 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
  syncMode();
  if(typeof window.gtag==='function')window.gtag('event','job_view',{job_id:'${esc(id)}',job_title:'${esc(title)}'});
+ const shareButton=document.getElementById('shareJobBtn');
+ if(shareButton)shareButton.addEventListener('click',async()=>{
+  if(typeof window.gtag==='function')window.gtag('event','share_click',{job_id:'${esc(id)}',job_title:'${esc(title)}'});
+  try{if(navigator.share){await navigator.share({title:'${esc(title)}',text:'Free Job India recruitment update',url:location.href});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(location.href);alert('Job link copied!');}
+  else{window.prompt('Copy this job link:',location.href);}}
+  catch(error){if(error&&error.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें।');}
+ });
  if(theme)theme.addEventListener('click',()=>{const mode=displayMode()==='dark'?'light':'dark';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme',mode);localStorage.setItem('fji-eye-protection','off')}catch(e){}syncMode();});
  if(eye)eye.addEventListener('click',()=>{const mode=displayMode()==='eye'?'light':'eye';try{localStorage.setItem('fji-display-mode',mode);localStorage.setItem('fji-theme','light');localStorage.setItem('fji-eye-protection',mode==='eye'?'on':'off')}catch(e){}syncMode();});
  window.addEventListener('storage',e=>{if(['fji-display-mode','fji-theme','fji-eye-protection'].includes(e.key))syncMode();});
@@ -529,6 +547,7 @@ for (const [duplicateId, primaryId] of verifiedDuplicatePairs) {
 }
 
 const urls = [];
+const expiredIds = new Set();
 for (const [id, job] of entries) {
   const page = pageFor(id, job, duplicateOfById.get(id) || "");
   const dir = path.join("jobs", id);
@@ -543,7 +562,8 @@ for (const [id, job] of entries) {
     : Number.isFinite(lastmodValue) && lastmodValue > 0
       ? new Date(lastmodValue).toISOString().slice(0,10)
       : "";
-  if (!duplicateOfById.has(id)) urls.push({ url: page.url, lastmod });
+  if (page.expired) expiredIds.add(id);
+  if (!duplicateOfById.has(id) && !page.expired) urls.push({ url: page.url, lastmod });
 }
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -581,6 +601,7 @@ await writeFile(path.join("jobs", "index.html"), jobsDirectoryHtml, "utf8");
 // remain in Firebase and their own noindex pages, but must not surface as
 // fresh homepage links that point searchers to a duplicate URL.
 const latestJobs = directoryJobs
+  .filter(([id]) => !expiredIds.has(id))
   .slice(0, 21)
   .map(([id, job]) => ({ id, job }));
 await writeFile("latest-jobs.json", JSON.stringify({

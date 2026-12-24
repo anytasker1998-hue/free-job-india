@@ -8,6 +8,10 @@ if(typeof window!=='undefined'&&!window.__fjiAnalyticsScheduled){
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
   window.gtag('js',new Date());
   window.gtag('config','G-9BD370Z2PW',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const locationContext=window.__fjiLocationPageContext;
+  if(locationContext&&locationContext.stateCode&&!locationContext.isDistrict){
+   window.gtag('event','state_page_view',{state_code:locationContext.stateCode,state_name:locationContext.stateName});
+  }
   const gaScript=document.createElement('script');
   gaScript.async=true;
   gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
@@ -25,6 +29,7 @@ const STATE_DISTRICTS={"andaman-nicobar":["nicobar","north-middle-andaman","sout
 const config={apiKey:'AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM',authDomain:'free-job-india-e8971.firebaseapp.com',databaseURL:'https://free-job-india-e8971-default-rtdb.firebaseio.com',projectId:'free-job-india-e8971',storageBucket:'free-job-india-e8971.firebasestorage.app',messagingSenderId:'195035148870',appId:'1:195035148870:web:211c38b79f35937f9c5047'};
 const basePath=new URL(ROOT).pathname;const relativePath=location.pathname.startsWith(basePath)?location.pathname.slice(basePath.length):location.pathname.replace(/^\/+/, '');const parts=relativePath.split('/').filter(Boolean),stateSlug=parts[0]||'',isJobPage=stateSlug==='jobs',isIndiaDirectory=stateSlug==='india',districtSlug=(isJobPage||isIndiaDirectory)?'':(parts[1]||'');
 const stateCode=STATE_CODES[stateSlug]||'',stateName=STATE_NAMES[stateCode]||stateSlug.replace(/-/g,' ');
+window.__fjiLocationPageContext=stateCode?{stateCode,stateName,isDistrict:!!districtSlug}:null;
 const districtAliases={'khordha':['khordha','khurda','bhubaneswar','bbsr'],'subarnapur':['subarnapur','sonepur'],'balasore':['balasore','baleswar'],'kaimur':['kaimur','bhabua'],'purnia':['purnia','purnea'],'east-champaran':['east champaran','purbi champaran','purba champaran'],'west-champaran':['west champaran','pashchim champaran','paschim champaran'],'sundargarh':['sundargarh','rourkela'],'ganjam':['ganjam','berhampur','brahmapur'],'mayurbhanj':['mayurbhanj','baripada'],'koraput':['koraput','jeypore'],'kalahandi':['kalahandi','bhawanipatna'],'jagatsinghpur':['jagatsinghpur','paradip'],'keonjhar':['keonjhar','kendujhar'],'balangir':['balangir','bolangir'],'jajpur':['jajpur','jajpur road'],'bargarh':['bargarh','baragarh']};
 const districtName=districtSlug.replace(/-/g,' ');
 const normalize=v=>{

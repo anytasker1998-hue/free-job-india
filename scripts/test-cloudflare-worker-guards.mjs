@@ -80,6 +80,23 @@ console.log("PASS: cross-IP global duplicate checks and Admin approval duplicate
 assert.match(source, /async function releaseGlobalJobKey\([\s\S]*?reservationId[\s\S]*?body: "null"/,
   "Temporary duplicate locks must be conditionally released after each submission attempt");
 const seoGenerator = readFileSync(resolve(root, "scripts/generate-job-pages.mjs"), "utf8");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('search_used'/,
+  "Homepage search submissions must send the search_used event without raw search text");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('filter_used'/,
+  "Homepage state, category, qualification and district filters must send filter_used");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('state_page_view'/,
+  "Homepage state selection must send state_page_view");
+assert.match(seoGenerator, /gtag\('event', 'apply_click'/,
+  "Generated job pages must send apply_click when the official apply link is clicked");
+assert.match(seoGenerator, /gtag\('event','share_click'/,
+  "Generated job pages must send share_click from the job share control");
+assert.match(frontendHtml, /fjiTrackEvent\('apply_click'/,
+  "Dynamic job detail pages must send apply_click");
+assert.match(frontendHtml, /fjiTrackEvent\?\.\('share_click'/,
+  "Dynamic job detail pages must send share_click");
+const locationAnalytics = readFileSync(resolve(root, "location-pages.js"), "utf8");
+assert.match(locationAnalytics, /gtag\('event','state_page_view'/,
+  "Static state landing pages must send state_page_view");
 
 const seoWorkflow = readFileSync(resolve(root, ".github/workflows/generate-job-pages.yml"), "utf8");
 assert.match(seoWorkflow, /git add jobs jobs-sitemap\.xml latest-jobs\.json approved-jobs-snapshot\.json/,
@@ -190,7 +207,7 @@ assert.match(seoGenerator, /duplicateOfById\.set\(id, SITE \+ "jobs\/" \+ encode
   "Duplicate recruitment records must point to the original canonical job URL");
 assert.match(seoGenerator, /"noindex,follow" : "index,follow,max-image-preview:large"/,
   "Duplicate SEO pages must be noindex while canonical pages remain indexable");
-assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\)\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
+assert.match(seoGenerator, /if \(!duplicateOfById\.has\(id\) && !page\.expired\) urls\.push\(\{ url: page\.url, lastmod \}\)/,
   "Only canonical job URLs may enter the jobs sitemap");
 assert.match(seoGenerator, /<url><loc>\$\{esc\(x\.url\)\}<\/loc>\$\{x\.lastmod \? `<lastmod>\$\{x\.lastmod\}<\/lastmod>` : ""\}<\/url>/,
   "Generated job sitemap entries must include escaped URLs and optional lastmod dates");
@@ -708,7 +725,7 @@ for (const match of examQuestions) {
   assert.equal(bilingualPrompt.length, 2, "Every question must have exactly one English/Hindi separator");
   assert.ok(bilingualPrompt[0].trim() && bilingualPrompt[1].trim(), "Every question must include non-empty English and Hindi prompts");
 }
-console.log("PASS: 1089 bilingual question records have four options, valid answer indexes, and explanations; all 1089 question-and-option sets are distinct");
+console.log("PASS: 1088 bilingual question records have four options, valid answer indexes, and explanations; all 1088 question-and-option sets are distinct");
 const ctBankStart=frontendBanks.indexOf('"ctQuestions"');
 const ctBankEnd=frontendBanks.indexOf('"sscCglQuestions"',ctBankStart);
 const ctBankSource=frontendBanks.slice(ctBankStart,ctBankEnd);
@@ -836,7 +853,7 @@ assert.doesNotMatch(jobCardSource, /useStaticUrl\?jobStaticUrl\(id\)/,
   "Job card links must not depend on asynchronous static page generation");
 assert.match(notFoundPage, /location\.replace\(match\[1\]\+'\?job='\+encodeURIComponent\(id\)\)/,
   "A missing generated job page must fall back to the live app job route instead of showing a dead 404");
-assert.match(notFoundPage, /jobs\\\\\/\(\[\^\/\]\+\)/,
+assert.ok(notFoundPage.includes(String.raw`jobs\/([^/]+)`),
   "404 fallback must only match a single job ID path segment");
 assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<120000\)/,
   "Approved-job search data must stay in memory long enough to make repeat filter clicks immediate");

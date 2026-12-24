@@ -424,6 +424,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
       link_domain: linkDomain,
       link_text: (link.textContent || '').trim().slice(0, 100)
     };
+    window.fjiTrackEvent('apply_click', eventParams);
     window.fjiTrackEvent('job_apply_click', eventParams);
     window.fjiTrackEvent('outbound_apply_click', eventParams);
   });
@@ -1638,6 +1639,14 @@ document.querySelectorAll('.backToJobs').forEach(btn=>btn.addEventListener('clic
 const pages={home:$('homePage'),post:$('postPage'),admin:$('adminPage'),resource:$('resourcePage'),archive:$('archivePage')};
 const navs={home:$('homeNav'),post:$('postNav'),admin:$('adminNav')};
 let activeStateCode='';
+let lastTrackedStatePage='';
+function trackStatePageView(value){
+ const code=canonicalStateCode(value)||String(value||'').trim().toUpperCase();
+ if(!code)return;
+ if(lastTrackedStatePage===code)return;
+ lastTrackedStatePage=code;
+ window.fjiTrackEvent?.('state_page_view',{state_code:code,state_name:STATE_NAMES[code]||code});
+}
 const JOBS_PER_PAGE=20;
 let liveJobsPage=1;
 let livePageItems=[];
@@ -1737,6 +1746,7 @@ $('homeSearchForm').addEventListener('submit',e=>{
  clearTimeout(fullJobFilterTimer);
  const params=new URLSearchParams(location.search);
  const term=$('homeSearch').value.trim();
+ if(term)window.fjiTrackEvent?.('search_used',{search_length:term.length,search_mode:'job_search'});
  if(term)params.set('q',term);else params.delete('q');
  const query=params.toString();
  history.replaceState({},'',SITE_URL+(query?'?'+query:''));
@@ -1746,7 +1756,7 @@ const initialSearchTerm=new URLSearchParams(location.search).get('q');
 if(initialSearchTerm){$('homeSearch').value=initialSearchTerm;applyFullJobFilters();}
 $('homeSearch').addEventListener('input',()=>{const p=new URLSearchParams(location.search);const hasFilters=!!(p.get('fjiState')||p.get('fjiCategory')||p.get('fjiQualification')||p.get('fjiDistrict'));clearTimeout(fullJobFilterTimer);if($('homeSearch').value.trim()||hasFilters||activeStateCode){fullJobFilterTimer=setTimeout(()=>applyFullJobFilters(),160);}else{fullJobFilterRequest++;resetToLatestJobs();}});
 document.querySelectorAll('[data-state]').forEach(btn=>btn.addEventListener('click',()=>{
-  clearTimeout(fullJobFilterTimer);activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;liveJobsPage=1;
+  clearTimeout(fullJobFilterTimer);activeStateCode=canonicalStateCode(btn.dataset.state)||btn.dataset.state;trackStatePageView(activeStateCode);window.fjiTrackEvent?.('filter_used',{filter_type:'state',filter_value:activeStateCode});liveJobsPage=1;
   document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b===btn));
   const params=new URLSearchParams(location.search);params.set('fjiState',activeStateCode);params.delete('fjiDistrict');history.pushState({},'',SITE_URL+'?'+params.toString());
   showPage('home',true);$('homeSearch').value='';
@@ -1761,6 +1771,10 @@ function applyIncomingJobFilters(){
  const requestedQualification=params.get('fjiQualification')||'';
  const requestedDistrict=params.get('fjiDistrict')||'';
  const requestedSection=params.get('fjiSection')||'';
+ if(requestedState)trackStatePageView(requestedState);
+ if(requestedCategory)window.fjiTrackEvent?.('filter_used',{filter_type:'category',filter_value:requestedCategory});
+ if(requestedQualification)window.fjiTrackEvent?.('filter_used',{filter_type:'qualification',filter_value:requestedQualification});
+ if(requestedDistrict)window.fjiTrackEvent?.('filter_used',{filter_type:'district',filter_value:requestedDistrict});
  activeStateCode=canonicalStateCode(requestedState);
  document.querySelectorAll('[data-state]').forEach(b=>b.classList.toggle('active',b.dataset.state===activeStateCode));
  if(requestedState||requestedCategory||requestedQualification||requestedDistrict){
@@ -1801,6 +1815,7 @@ document.addEventListener('click',e=>{
  else if(value)params.set(param,value);
  // Keep other active filters; state, category and qualification should combine.
  const query=params.toString();
+ window.fjiTrackEvent?.('filter_used',{filter_type:isCategory?'category':'qualification',filter_value:value||'All'});
  history.pushState({},'',SITE_URL+(query?'?'+query:''));
  showPage('home',true);
  applyIncomingJobFilters();
@@ -2063,7 +2078,7 @@ function showJobDetail(id,j){
  ${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:''}
  <footer class="job-detail-footer"><span class="small">Job ID: ${escapeHtml(id)}</span><div><button type="button" id="shareJobBtn">↗ ${lang==='hi'?'नौकरी शेयर करें':'Share Job'}</button> <a class="job-permalink" href="${url}">${lang==='hi'?'स्थायी लिंक':'Permanent Link'}</a></div></footer>
  </article>`;
- const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
+ const shareButton=$('shareJobBtn');if(shareButton)shareButton.addEventListener('click',async()=>{window.fjiTrackEvent?.('share_click',{job_id:id,job_title:cleanText(j.title)});try{if(navigator.share){await navigator.share({title:j.title||'Free Job India',text:description,url});}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);alert('Job link copied!');}else{prompt('Copy this job link:',url);}}catch(err){if(err&&err.name!=='AbortError')alert('Share नहीं हो सका। इस लिंक को कॉपी करें: '+url);}});
  setSeo((j.title||'Job Details')+' | Free Job India',description,jobStaticUrl(id),expired?'noindex,follow':'index,follow');
  document.querySelectorAll('script[data-jobposting="true"]').forEach(x=>x.remove());
  const schema=jobPostingJsonLd(j,id);
