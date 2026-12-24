@@ -126,7 +126,7 @@ h2{font-size:19px}
 nav.mainnav{background:var(--navy);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:2px;padding:6px;border-top:4px solid var(--saffron);border-bottom:4px solid var(--green)}
 nav.mainnav button{width:100%;margin:0;padding:9px 5px;border:0;border-radius:6px;background:transparent;color:#fff;font-size:13px;font-weight:700;white-space:normal;line-height:1.25}
 nav.mainnav button:hover,nav.mainnav button.active{background:#0e2746;color:#fff}
-@media(max-width:600px){nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px}nav.mainnav button{min-height:44px;padding:7px 5px;font-size:12px;line-height:1.2}}
+@media(max-width:600px){nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px}nav.mainnav button{min-height:48px;padding:7px 5px;font-size:12px;line-height:1.2}}
 .statebar{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px 10px;background:#fff;border-bottom:1px solid var(--line)}
 .statebar button{flex:0 0 auto;padding:5px 9px;margin:0;background:#fff;color:#174b87;border:1px solid #c9d6e6;border-radius:5px;font-size:12px;font-weight:600}
 .statebar button:hover,.statebar button.active{background:#e9f5e8;border-color:var(--green)}
@@ -392,7 +392,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
  .top-controls{left:8px;right:8px;top:8px;justify-content:center;gap:4px}
  .top-controls button{padding:6px 7px;font-size:11px}
  nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px}
- nav.mainnav button{min-height:44px;padding:8px 4px;font-size:12px}
+ nav.mainnav button{min-height:48px;padding:8px 4px;font-size:12px}
 }
 .theme-dark header{background:#1b2028;border-color:#46505e}
 .theme-dark .brand p{color:#e3e8ef}
@@ -420,7 +420,6 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
     const eventParams = {
       job_id: link.dataset.jobId || '',
       job_title: link.dataset.jobTitle || '',
-      link_url: applyUrl,
       link_domain: linkDomain,
       link_text: (link.textContent || '').trim().slice(0, 100)
     };
@@ -500,7 +499,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 /* Mobile-first main navigation: compact two-column tap targets */
 @media(max-width:600px){
  nav.mainnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
- nav.mainnav button{min-height:44px;padding:9px 6px;font-size:12px;line-height:1.2;text-align:center}
+ nav.mainnav button{min-height:48px;padding:9px 6px;font-size:12px;line-height:1.2;text-align:center}
  .fji-category-nav a,.fji-qualification-nav a{min-height:44px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
  .brand{padding:10px 9px}
  .brand h1{font-size:22px}
@@ -536,7 +535,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 .brand .language button{position:relative!important;z-index:1000000!important;pointer-events:auto!important;touch-action:manipulation!important;min-height:36px!important}
 .brand .top-controls{z-index:999998!important}
 .brand .brand-logo-area{pointer-events:none!important}
-@media(max-width:600px){.brand{padding:56px 9px 12px!important}nav.mainnav button{min-height:44px}.resource-sidebar button{min-height:42px}}
+@media(max-width:600px){.brand{padding:56px 9px 12px!important}nav.mainnav button{min-height:48px}.resource-sidebar button{min-height:42px}}
 </style>
 <style id="fji-language-final-fix">
 .language{position:fixed!important;top:8px!important;right:8px!important;z-index:2147483000!important;display:flex!important;gap:6px!important;pointer-events:auto!important}
