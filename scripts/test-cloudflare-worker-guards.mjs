@@ -725,7 +725,7 @@ for (const match of examQuestions) {
   assert.equal(bilingualPrompt.length, 2, "Every question must have exactly one English/Hindi separator");
   assert.ok(bilingualPrompt[0].trim() && bilingualPrompt[1].trim(), "Every question must include non-empty English and Hindi prompts");
 }
-console.log("PASS: 1089 bilingual question records have four options, valid answer indexes, and explanations; all 1089 question-and-option sets are distinct");
+console.log("PASS: 1088 bilingual question records have four options, valid answer indexes, and explanations; all 1088 question-and-option sets are distinct");
 const ctBankStart=frontendBanks.indexOf('"ctQuestions"');
 const ctBankEnd=frontendBanks.indexOf('"sscCglQuestions"',ctBankStart);
 const ctBankSource=frontendBanks.slice(ctBankStart,ctBankEnd);
