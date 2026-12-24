@@ -974,7 +974,9 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
           <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुन सकते हैं। “Any / All Qualifications” चुनने पर बाकी विकल्प अपने-आप हट जाएँगे।</small>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Healthcare">Healthcare & Medical</option><option value="IT Software">IT & Software</option><option value="Finance Insurance">Finance & Insurance</option><option value="Sales Marketing">Sales & Marketing</option><option value="Agriculture Allied">Agriculture & Allied</option><option value="Manufacturing Production">Manufacturing & Production</option><option value="Hospitality Tourism">Hospitality & Tourism</option><option value="Logistics Transport">Logistics & Transport</option><option value="Research Development">Research & Development</option><option value="Legal Law">Legal & Law</option><option value="Media Communication">Media & Communication</option><option value="Social Work NGO">Social Work & NGO</option><option value="Apprenticeship Internship">Apprenticeship & Internship</option><option value="PSU">PSU & Government Undertakings</option><option value="Skilled Trades">Skilled Trades & Technician</option><option value="Customer Service BPO">Customer Service & BPO</option><option value="Construction Infrastructure">Construction & Infrastructure</option><option value="Retail Ecommerce">Retail & E-commerce</option><option value="Environment Forestry">Environment & Forestry</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="500"></label>
-          <label><span>Last Date to Apply (auto-expiry के लिए जरूरी)</span><input id="lastDate" type="date" required></label>
+          <label><span>Last Date to Apply</span><input id="lastDate" type="date"></label>
+          <label class="full"><input id="lastDateAwaited" type="checkbox"> Last Date अभी घोषित नहीं हुई है / To be announced (Detailed notification awaited)</label>
+          <small class="full small">आधिकारिक अंतिम तारीख उपलब्ध न हो तो यह विकल्प चुनें। अनुमान से तारीख न डालें।</small>
           <label class="full"><span data-i18n="details">Total Posts, Qualification, Age Limit, Dates आदि</span><textarea id="details" rows="10" data-i18n-placeholder="details" placeholder="Recruitment Overview: ... Total Vacancies: ... Important Dates: ... Qualification: ... Age Limit: ... Application Fee: ... Selection Process: ... How to Apply: ..." required maxlength="10000"></textarea></label><small class="full small">पूरी official जानकारी यहाँ paste करें। Heading और bullet points लिखेंगे तो Job Detail में वे अलग-अलग sections में दिखेंगे; एक ही line में paste करने पर भी वेबसाइट common headings को अलग करने की कोशिश करेगी।</small>
           <details class="full job-more"><summary>हिंदी जानकारी भरें (वैकल्पिक) / Add Hindi details (optional)</summary>
             <label class="full"><span>नौकरी का नाम हिंदी में / Job Title in Hindi</span><input id="titleHi" maxlength="120"></label>
@@ -1867,15 +1869,11 @@ function findDuplicateJob(candidate,records,excludeId){
  }
  return null;
 }
-function normalizeJob(j){
- const x={...(j||{})},u=getApplyUrl(x);
- if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}
- x.qualification=inferQualification(x);x.category=inferCategory(x);
- x.lastDate=validIsoDate(x.lastDate)||getJobLastDate(x)||'';
- return x;
-}
-function getJobLastDate(j){
- if(j&&validIsoDate(j.lastDate))return validIsoDate(j.lastDate);
+function isDateAwaited(j){return !!(j&&(j.lastDateStatus==='awaited'||String(j.lastDate||'').trim().toUpperCase()==='TBA'));}
+function dateAwaitedLabel(lang){return lang==='hi'?'घोषित होना बाकी (विस्तृत अधिसूचना प्रतीक्षित)':'To be announced (Detailed notification awaited)';}
+function displayJobLastDate(j,lang){return isDateAwaited(j)?dateAwaitedLabel(lang):getJobLastDate(j)||(lang==='hi'?'अधिसूचना देखें':'Check notification');}
+function normalizeJob(j){const x={...(j||{})},u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);x.lastDate=isDateAwaited(x)?'TBA':(validIsoDate(x.lastDate)||getJobLastDate(x)||'');return x;}
+function getJobLastDate(j){if(isDateAwaited(j))return '';if(j&&validIsoDate(j.lastDate))return validIsoDate(j.lastDate);
  const text=[j&&j.details,j&&j.detailsHi].filter(Boolean).join(' ');
  const label=/(?:last\s*date(?:\s*to\s*apply)?|closing\s*date|application\s+dates?|अंतिम\s+तिथि|आवेदन\s+की\s+अंतिम\s+तिथि|आवेदन\s+की\s+आखिरी\s+तारीख)/ig;
  let segment=text,lastIndex=-1,m;
@@ -1922,7 +1920,7 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
  j=normalizeJob(j);
  // Keep the already-rendered public job data ready so opening a job does not wait for another Firebase request.
  if(!admin&&id){window.__fjiStaticJobsCache=window.__fjiStaticJobsCache||{};window.__fjiStaticJobsCache[id]=j;}
- const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en';
+ const apply=getApplyUrl(j),last=getJobLastDate(j),lang=isHindiSelected()?'hi':'en',lastDisplay=displayJobLastDate(j,lang);
  const title=jobText(j,'title'),org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details');
  // User-facing job links must open through the homepage app immediately.
@@ -1938,7 +1936,7 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
    ${j.qualification?`<span>🎓 ${escapeHtml(/^any$/i.test(String(j.qualification))?label('All qualifications','सभी योग्यताएँ'):localizedJobMeta(j.qualification,lang,'qualification'))}</span>`:''}
    ${j.category?`<span>🏷️ ${escapeHtml(localizedJobMeta(j.category,lang,'category'))}</span>`:''}
    ${salary?`<span>💰 ${escapeHtml(salary)}</span>`:''}
-   ${last?`<span>🗓️ ${label('Last date','अंतिम तिथि')}: ${escapeHtml(last)}</span>`:''}
+   ${last||isDateAwaited(j)?`<span>🗓️ ${label('Last date','अंतिम तिथि')}: ${escapeHtml(lastDisplay)}</span>`:''}
   </div>
   <div class="job-card-actions">
    ${!admin?`<a class="action job-more-link" href="${detailHref}">${label('Preview','पूर्वावलोकन')}</a>`:''}
@@ -2072,7 +2070,7 @@ function showJobDetail(id,j){
  <div class="job-overview-item"><span>${lang==='hi'?'योग्यता':'Qualification'}</span><strong>${escapeHtml(j.qualification?localizedJobMeta(j.qualification,lang,'qualification'):(lang==='hi'?'नोटिफिकेशन में देखें':'See notification'))}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'विभाग / सेक्टर':'Department / Sector'}</span><strong>${escapeHtml(j.category?localizedJobMeta(j.category,lang,'category'):(lang==='hi'?'निर्दिष्ट नहीं':'Not specified'))}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
- <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(last||'Check notification')}</strong></div>
+ <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(displayJobLastDate(j,lang))}</strong></div>
  </div></section>
  ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" data-job-id="${escapeHtml(id)}" data-job-title="${escapeHtml(title)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
  <section class="job-description-section"><h2>${lang==='hi'?'पूरी भर्ती जानकारी':'Detailed Recruitment Information'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div></section>
@@ -2509,19 +2507,22 @@ $('qualification').addEventListener('change',event=>{
  else if(changed!==any&&changed.checked&&any){any.checked=false;}
 });
 const postFormOpenedAt=Date.now();
+$('lastDateAwaited')?.addEventListener('change',e=>{const input=$('lastDate');if(input){input.disabled=e.target.checked;input.required=!e.target.checked;if(e.target.checked)input.value='';}});
 $('postForm').addEventListener('submit',async e=>{
  e.preventDefault();
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
  if(Date.now()-postFormOpenedAt<3000){$('postMsg').textContent='कृपया फॉर्म ध्यान से भरें और कुछ सेकंड बाद Submit करें।';return;}
- const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['lastDate','Last Date'],['details','Job Details']];
+ const dateAwaited=!!$('lastDateAwaited')?.checked;
+ const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
+ if(!dateAwaited&&!String($('lastDate')?.value||'').trim())missing.push(['lastDate','Last Date']);
  if(!getSelectedQualifications().length)missing.push(['qualification','Qualification']);
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
- const normalizedDate=validIsoDate(dateValue);
+ const normalizedDate=dateAwaited?'TBA':validIsoDate(dateValue);
  let validApplyUrl=!applyValue;
  if(applyValue){try{const parsedApplyUrl=new URL(applyValue);validApplyUrl=['http:','https:'].includes(parsedApplyUrl.protocol)&&!!parsedApplyUrl.hostname&&!parsedApplyUrl.username&&!parsedApplyUrl.password;}catch(_){validApplyUrl=false;}}
  if(!window.fjiTurnstileToken){$('postMsg').textContent='कृपया सुरक्षा जाँच पूरी करें।';return;}
- if(missing.length||!validApplyUrl||!normalizedDate||normalizedDate<indiaToday()){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
+ if(missing.length||!validApplyUrl||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())){ $('postMsg').textContent='कृपया Title, Organization, Location, कम-से-कम एक Qualification, सही भविष्य की Last Date और Job Details भरें। Apply Link में केवल सही http/https official URL दें। Job Sector और Apply Link वैकल्पिक हैं।';return; }
  const submitButton=e.submitter||$('postForm').querySelector('[type=submit]');
  if(submitButton?.disabled)return;
  if(submitButton)submitButton.disabled=true;
@@ -2538,7 +2539,7 @@ $('postForm').addEventListener('submit',async e=>{
     titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
     locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
     detailsHi:$('detailsHi').value.trim(),
-    apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,details:$('details').value.trim(),
+    apply:applyValue,applyUrl:applyValue,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',details:$('details').value.trim(),
      turnstileToken:window.fjiTurnstileToken,
     companyWebsite:$('companyWebsite')?.value||'',formOpenedAt:postFormOpenedAt
    })
