@@ -118,3 +118,5 @@ jobs:
           test "$STATUS" = "404"
 
 # Resolve a current job URL from the sitemap so archived jobs do not break smoke tests.
+
+# Re-run live HTTP checks on workflow-file changes as well as successful Pages deployments.
