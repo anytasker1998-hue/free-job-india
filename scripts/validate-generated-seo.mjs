@@ -40,6 +40,7 @@ check(homepageText.includes('data-job-title="${escapeHtml(j.title||\'\')}"'),
   "Homepage job-card Apply links must include the job title for GA4 tracking.");
 check(homepageText.includes("job_apply_click"), "Homepage job apply-click GA4 tracking is missing.");
 check(homepageText.includes("outbound_apply_click"), "Homepage outbound apply-click GA4 tracking is missing.");
+check(!homepageText.includes("link_url: applyUrl"), "Apply-click analytics must not send full destination URLs or query parameters.");
 check(homepageText.includes("job_view"), "Homepage job-view GA4 tracking is missing.");
 check(homepageText.includes('"@type": "SearchAction"') && homepageText.includes("?q={search_term_string}"), "Website SearchAction must target the supported q search URL.");
 
@@ -112,6 +113,7 @@ for (const dir of dirs) {
         id + ": generated job page is missing the apply-click GA4 event listener.");
       check(html.includes("outbound_apply_click"),
         id + ": generated job page is missing the outbound apply-click GA4 event listener.");
+      check(!html.includes("link_url: applyUrl"), id + ": apply-click analytics must not send full destination URLs or query parameters.");
       check(html.includes("job_view"),
         id + ": generated job page is missing the job-view GA4 event.");
     }
