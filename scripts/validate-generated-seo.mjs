@@ -150,9 +150,11 @@ for (const dir of dirs) {
     }
     check(parsedBlocks.every(data => data && ["JobPosting", "Organization"].includes(data["@type"])),
       id + ": unexpected JSON-LD type on job detail page.");
-    if (!isNoindex) {
+    if (isExpired) {
+      check(!sitemapSet.has(expectedUrl), id + ": expired archive page must not appear in jobs-sitemap.xml.");
+    } else if (!isNoindex) {
       indexableCount++;
-      check(sitemapSet.has(expectedUrl), id + ": indexable canonical page is missing from jobs-sitemap.xml.");
+      check(sitemapSet.has(expectedUrl), id + ": active indexable canonical page is missing from jobs-sitemap.xml.");
     } else {
       check(!sitemapSet.has(expectedUrl), id + ": noindex duplicate must not appear in jobs-sitemap.xml.");
     }
@@ -196,7 +198,8 @@ for (const entry of latest.jobs || []) {
   latestIds.add(entry.id);
   check(pageIds.has(entry.id), "latest-jobs.json references a missing page: " + entry.id + ".");
   check(!noindexPageIds.has(entry.id), "latest-jobs.json must not feature a noindex duplicate page: " + entry.id + ".");
-  check(sitemapSet.has(SITE + "jobs/" + encodeURIComponent(entry.id) + "/"), "latest-jobs.json entry is missing from the canonical jobs sitemap: " + entry.id + ".");
+  check(!/class="status closed"/i.test(await readFile(path.join(JOBS_DIR, entry.id, "index.html"), "utf8")), "latest-jobs.json must not feature an expired archive page: " + entry.id + ".");
+  check(sitemapSet.has(SITE + "jobs/" + encodeURIComponent(entry.id) + "/"), "latest-jobs.json entry is missing from the active jobs sitemap: " + entry.id + ".");
 }
 for (const id of approvedIds) {
   check(pageIds.has(id), "Approved Firebase job is missing its generated page: " + id + ".");
