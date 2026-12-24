@@ -1,5 +1,6 @@
 export const MAX_ATTEMPTS = 5;
 export const MAX_DAILY_NOTIFICATIONS = 200;
+export const RETRY_BACKOFF_MS = [15 * 60_000, 60 * 60_000, 4 * 60 * 60_000, 12 * 60 * 60_000];
 
 export function extractJobUrls(xml, sitePrefix) {
   return [...xml.matchAll(/<loc>\s*(https:\/\/[^<]+)\s*<\/loc>/g)]
@@ -69,17 +70,17 @@ export function normalizeQueue(value) {
     if (!item || typeof item.url !== "string" || !item.url.startsWith("https://")) continue;
     const attempts = Number.isInteger(item.attempts) && item.attempts >= 0 ? item.attempts : 0;
     if (attempts >= MAX_ATTEMPTS) continue;
-    byUrl.set(item.url, { url: item.url, attempts, lastStatus: item.lastStatus ?? null, lastError: String(item.lastError ?? "").slice(0, 500) });
+    byUrl.set(item.url, { url: item.url, attempts, lastStatus: item.lastStatus ?? null, lastError: String(item.lastError ?? "").slice(0, 500), nextAttemptAt: typeof item.nextAttemptAt === "string" && !Number.isNaN(Date.parse(item.nextAttemptAt)) ? item.nextAttemptAt : null });
   }
   return [...byUrl.values()];
 }
 
-export function updateRetryQueue(queue, url, { status = null, error = "Temporary failure" } = {}) {
+export function updateRetryQueue(queue, url, { status = null, error = "Temporary failure", now = Date.now() } = {}) {
   const current = normalizeQueue(queue);
   const previous = current.find(item => item.url === url);
   const attempts = (previous?.attempts ?? 0) + 1;
   const next = current.filter(item => item.url !== url);
-  if (attempts < MAX_ATTEMPTS) next.push({ url, attempts, lastStatus: status, lastError: String(error).slice(0, 500) });
+  if (attempts < MAX_ATTEMPTS) next.push({ url, attempts, lastStatus: status, lastError: String(error).slice(0, 500), nextAttemptAt: new Date(now + RETRY_BACKOFF_MS[Math.min(attempts - 1, RETRY_BACKOFF_MS.length - 1)]).toISOString() });
   return next;
 }
 
@@ -104,4 +105,8 @@ export function isDailyQuotaExceeded(status, body) {
 // makes the URL eligible for another inspection automatically.
 export function recordProcessedUrl(history, url, lastmod = "") {
   return { ...normalizeSentHistory(history), [url]: String(lastmod || "").slice(0, 40) };
+}
+
+export function getDueRetryUrls(queue, now = Date.now()) {
+  return normalizeQueue(queue).filter(item => !item.nextAttemptAt || Date.parse(item.nextAttemptAt) <= now).map(item => item.url);
 }
