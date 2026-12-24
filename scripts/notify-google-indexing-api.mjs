@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import {
   extractJobEntries, selectUrlsToNotify, inspectJobPage, normalizeQueue, normalizeSentHistory, updateRetryQueue,
-  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, MAX_DAILY_NOTIFICATIONS
+  removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, MAX_DAILY_NOTIFICATIONS, getDueRetryUrls
 } from "./indexing-retry-queue.mjs";
 
 const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
@@ -68,8 +68,10 @@ export async function runNotifier({ fetchImpl = fetch, serviceAccountJson = proc
   const history = await readHistory();
   const queuedUrls = queue.map(item => item.url);
   const newOnly = process.env.INDEXING_NEW_ONLY === "true";
-  const urls = selectUrlsToNotify(entries, history, queuedUrls, newOnly).slice(0, MAX_DAILY_NOTIFICATIONS);
-  console.log("Found " + entries.length + " sitemap URLs, " + queuedUrls.length + " queued retries; mode=" + (newOnly ? "new-only" : "retry-and-changes") + ", processing " + urls.length + ".");
+  const dueRetries = new Set(getDueRetryUrls(queue));
+  const selected = selectUrlsToNotify(entries, history, queuedUrls, newOnly);
+  const urls = (newOnly ? selected : selected.filter(url => !queuedUrls.includes(url) || dueRetries.has(url))).slice(0, MAX_DAILY_NOTIFICATIONS);
+  console.log("Found " + entries.length + " sitemap URLs, " + queuedUrls.length + " queued retries (" + dueRetries.size + " due); mode=" + (newOnly ? "new-only" : "retry-and-changes") + ", processing " + urls.length + ".");
   if (!urls.length) return { sent: 0, skipped: 0, failed: 0, queued: queue.length };
   const token = await createAccessToken(serviceAccount, fetchImpl);
   let sent = 0, skipped = 0, failed = 0;
