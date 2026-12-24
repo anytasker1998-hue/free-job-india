@@ -210,8 +210,9 @@ for (const id of stalePageIds) {
   let targetId = "";
   try {
     const parsed = new URL(canonical);
-    const prefix = SITE + "jobs/";
-    if (parsed.href.startsWith(prefix) && parsed.pathname.endsWith("/")) {
+    const siteOrigin = new URL(SITE).origin;
+    const prefix = new URL(SITE).pathname + "jobs/";
+    if (parsed.origin === siteOrigin && parsed.pathname.startsWith(prefix) && parsed.pathname.endsWith("/")) {
       targetId = decode(parsed.pathname.slice(prefix.length, -1));
     }
   } catch {}
