@@ -225,7 +225,11 @@ for (const id of stalePageIds) {
   check(Boolean(targetId) && approvedIdSet.has(targetId), id + ": stale folder canonical must target a currently approved job.");
   check(Boolean(targetId) && pageIds.has(targetId), id + ": stale folder canonical target page is missing.");
   check(Boolean(targetId) && !noindexPageIds.has(targetId), id + ": stale folder canonical target must be indexable.");
-  check(Boolean(canonical) && sitemapSet.has(canonical), id + ": stale folder canonical target must be present in jobs-sitemap.xml.");
+  if (targetId && expiredPageIds.has(targetId)) {
+    check(!sitemapSet.has(canonical), id + ": stale folder canonical target is an expired archive and must stay out of jobs-sitemap.xml.");
+  } else {
+    check(Boolean(canonical) && sitemapSet.has(canonical), id + ": stale folder canonical target must be present in jobs-sitemap.xml.");
+  }
 }
 
 for (const url of sitemapUrls) {
