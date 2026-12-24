@@ -79,7 +79,7 @@ test("records permanently skipped URLs until their sitemap lastmod changes", () 
   assert.deepEqual(selectUrlsToNotify([{ url, lastmod: "2026-12-22" }], history, [], true), [url]);
 });
 
-test("sets increasing retry delays and returns only due queued URLs", () => {
+test("sets exponential retry delays and returns only due queued URLs", () => {
   const now = Date.parse("2026-12-24T00:00:00.000Z");
   let queue = updateRetryQueue([], "https://x.test/a", { status: 503, now });
   assert.equal(queue[0].nextAttemptAt, "2026-12-24T00:15:00.000Z");
