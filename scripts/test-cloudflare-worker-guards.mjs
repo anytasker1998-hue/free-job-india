@@ -88,7 +88,7 @@ assert.match(frontendHtml, /fjiTrackEvent\?\.\('state_page_view'/,
   "Homepage state selection must send state_page_view");
 assert.match(seoGenerator, /gtag\('event', 'apply_click'/,
   "Generated job pages must send apply_click when the official apply link is clicked");
-assert.match(seoGenerator, /gtag\('event', 'share_click'/,
+assert.match(seoGenerator, /gtag\('event','share_click'/,
   "Generated job pages must send share_click from the job share control");
 assert.match(frontendHtml, /fjiTrackEvent\('apply_click'/,
   "Dynamic job detail pages must send apply_click");
