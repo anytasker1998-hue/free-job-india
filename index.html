@@ -2419,11 +2419,11 @@ function renderApprovedJobsAdmin(data){
    const edited={...j,apply:getApplyUrl(j)};
    for(const [key,label] of fields){const value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
-    const normalizedDate=validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),apply=getApplyUrl({apply:rawApply});
-    if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||normalizedDate<indiaToday()||!edited.details||(rawApply&&!apply)){alert('Save नहीं हुआ: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
+    const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),apply=getApplyUrl({apply:rawApply});
+    if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!apply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    btn.disabled=true;
    try{
-     await update(ref(db,'approvedJobs/'+id),{title:edited.title,org:edited.org,location:edited.location,qualification:edited.qualification,category:edited.category,lastDate:normalizedDate,details:edited.details,apply,applyUrl:apply,status:'approved'});
+     await update(ref(db,'approvedJobs/'+id),{title:edited.title,org:edited.org,location:edited.location,qualification:edited.qualification,category:edited.category,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',details:edited.details,apply,applyUrl:apply,status:'approved'});
     const seoTriggered=await triggerSeoRefresh();
     alert(seoTriggered?'Live Job update हो गई और SEO Generator trigger हो गया।':'Live Job update हो गई। SEO का scheduled refresh जारी रहेगा।');
    }catch(error){alert('Update error: '+error.message);}
@@ -2452,10 +2452,10 @@ function renderPending(data){
    const edited={...j,apply:getApplyUrl(j)};
    for(const pair of fields){const key=pair[0],label=pair[1],value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
-    const normalizedDate=validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),safeApply=getApplyUrl({apply:rawApply});
-    if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||normalizedDate<indiaToday()||!edited.details||(rawApply&&!safeApply)){alert('Save नहीं हुआ: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
+    const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),safeApply=getApplyUrl({apply:rawApply});
+    if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!safeApply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    try{
-     await update(ref(db,'pendingJobs/'+id),{...edited,apply:safeApply,applyUrl:safeApply,lastDate:normalizedDate,status:'pending'});
+     await update(ref(db,'pendingJobs/'+id),{...edited,apply:safeApply,applyUrl:safeApply,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',status:'pending'});
     alert('Pending post update हो गई।');
    }catch(error){alert('Save error: '+error.message);}
   };
@@ -2464,8 +2464,8 @@ function renderPending(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.approve,j=normalizeJob(data[id]||{});
-   const validDate=validIsoDate(j.lastDate),rawApply=String(j.applyUrl||j.apply||'').trim(),safeApply=getApplyUrl(j);
-   if(!j.title||!j.org||!j.location||!j.qualification||!validDate||validDate<indiaToday()||!j.details||(rawApply&&!safeApply)){alert('Approval रोक दिया गया: जरूरी जानकारी और भविष्य की सही Last Date भरें। Apply Link दिया है तो वह सही HTTP/HTTPS URL होना चाहिए।');return;}
+   const dateAwaited=isDateAwaited(j),validDate=validIsoDate(j.lastDate),rawApply=String(j.applyUrl||j.apply||'').trim(),safeApply=getApplyUrl(j);
+   if(!j.title||!j.org||!j.location||!j.qualification||(!dateAwaited&&(!validDate||validDate<indiaToday()))||!j.details||(rawApply&&!safeApply)){alert('Approval रोक दिया गया: Last Date की सही भविष्य की तारीख दें या To be announced विकल्प चुनें। Apply Link दिया है तो वह सही HTTP/HTTPS URL होना चाहिए।');return;}
    try{
     const approvedSnapshot=await get(ref(db,'approvedJobs'));
     const approvedDuplicate=findDuplicateJob(j,approvedSnapshot.val()||{},id);
@@ -2476,7 +2476,7 @@ function renderPending(data){
    if(!confirm('इस Job को Live Jobs में प्रकाशित करें? Approval के बाद SEO page और sitemap तुरंत generate करने का trigger भेजा जाएगा।'))return;
    btn.disabled=true;
    try{
-    await update(ref(db),{['approvedJobs/'+id]:{...j,apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
+    await update(ref(db),{['approvedJobs/'+id]:{...j,lastDate:dateAwaited?'TBA':validDate,lastDateStatus:dateAwaited?'awaited':'known',apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt:Date.now()},['pendingJobs/'+id]:null});
     const seoTriggered=await triggerSeoRefresh();
     if(window.__pendingJobsCache&&typeof window.__pendingJobsCache==='object'){
      delete window.__pendingJobsCache[id];
