@@ -436,11 +436,12 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 </div></section>
 ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 
-\${officialJobUrl||careerPageUrl||notificationPdfUrl?\\\`<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">
-\${officialJobUrl?\\\`<a class="official-link job-apply-link" href="\\\${esc(officialJobUrl)}" data-job-id="\\\${esc(id)}" data-job-title="\\\${esc(title)}" target="_blank" rel="noopener noreferrer"><strong>Official Job Notice</strong><span>भर्ती की आधिकारिक सूचना ↗</span></a>\\\`:''}
-\${careerPageUrl?\\\`<a class="official-link job-apply-link" href="\\\${esc(careerPageUrl)}" data-job-id="\\\${esc(id)}" data-job-title="\\\${esc(title)}" target="_blank" rel="noopener noreferrer"><strong>Official Career Page</strong><span>विभाग / कंपनी का भर्ती पेज ↗</span></a>\\\`:''}
-\${notificationPdfUrl?\\\`<a class="official-link job-apply-link" href="\\\${esc(notificationPdfUrl)}" data-job-id="\\\${esc(id)}" data-job-title="\\\${esc(title)}" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span></a>\\\`:''}
-</div><p class="apply-note">Links open the recruiting authority's website. Check the official notice before applying.</p></section>\\\`:''}
+
+${officialJobUrl||careerPageUrl||notificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
+(officialJobUrl?'<a class="official-link job-apply-link" href="'+esc(officialJobUrl)+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Job Notice</strong><span>भर्ती की आधिकारिक सूचना ↗</span></a>':'')+
+(careerPageUrl?'<a class="official-link job-apply-link" href="'+esc(careerPageUrl)+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Career Page</strong><span>विभाग / कंपनी का भर्ती पेज ↗</span></a>':'')+
+(notificationPdfUrl?'<a class="official-link job-apply-link" href="'+esc(notificationPdfUrl)+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span></a>':'')+
+'</div><p class="apply-note">Links open the recruiting authority website. Check the official notice before applying.</p></section>':''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
 <div class="job-footer"><p class="muted">Job ID: ${esc(id)}</p><p><button type="button" id="shareJobBtn" style="padding:8px 12px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#174b87;font-weight:700;cursor:pointer">Share Job ↗</button> <a href="${SITE}">← Home / Free Job India</a></p></div>
