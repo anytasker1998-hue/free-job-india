@@ -2460,7 +2460,26 @@ function renderApprovedJobsAdmin(data){
   if(!actions)return;
   const edit=document.createElement('button');edit.type='button';edit.textContent='Edit';edit.dataset.approvedEdit=id;
   const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='Delete';del.dataset.approvedDelete=id;
-  actions.append(edit,del);
+  const searchLinks=document.createElement('button');searchLinks.type='button';searchLinks.textContent='Search Official Links';searchLinks.dataset.approvedSearchLinks=id;
+  actions.append(edit,del,searchLinks);
+ });
+ container.querySelectorAll('[data-approved-search-links]').forEach(btn=>{
+  btn.onclick=async()=>{
+   if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
+   btn.disabled=true;btn.textContent='Searching...';
+   try{
+    const token=await auth.currentUser.getIdToken();
+    const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/discover-official-links',{
+     method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+     body:JSON.stringify({jobId:btn.dataset.approvedSearchLinks})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(result.error||'Search start failed');
+    $('approvedJobsAdminMsg').textContent='Official link search शुरू हो गई है। कुछ समय बाद Refresh करें।';
+    alert('Official links search शुरू हो गई है। Results आने के बाद Edit में suggestions दिखेंगे।');
+   }catch(error){alert('Search error: '+error.message);}
+   finally{btn.disabled=false;btn.textContent='Search Official Links';}
+  };
  });
  container.querySelectorAll('[data-approved-edit]').forEach(btn=>{
   btn.onclick=async()=>{
@@ -2468,7 +2487,17 @@ function renderApprovedJobsAdmin(data){
    const id=btn.dataset.approvedEdit,raw=data[id];if(!raw)return;
    const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Job Notice URL'],['careerPageUrl','Official Career Page URL'],['notificationPdfUrl','Official Notification PDF URL']];
    const edited={...j,apply:getApplyUrl(j)};
-   for(const [key,label] of fields){const value=prompt(label,String(j[key]||''));if(value===null)return;edited[key]=value.trim();}
+   const linkCandidates=Array.isArray(raw.officialLinkSuggestions?.candidates)?raw.officialLinkSuggestions.candidates:[];
+   const firstSuggestion=kind=>linkCandidates.find(item=>item&&item.kind===kind&&item.url)?.url||'';
+   if(linkCandidates.length){
+    alert('Automatic search suggestions (verify official source before saving):\\n\\n'+linkCandidates.slice(0,8).map((item,n)=>(n+1)+'. '+(item.title||item.url)+'\\n'+item.url).join('\\n\\n'));
+   }else if(raw.officialLinkSuggestions?.status==='unavailable'){
+    alert('Automatic link search unavailable रहा। Search Official Links button से दोबारा कोशिश करें।');
+   }
+   for(const [key,label] of fields){
+    const suggested=key==='officialJobUrl'?firstSuggestion('notice'):key==='careerPageUrl'?firstSuggestion('career'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
+    const value=prompt(label,String(j[key]||suggested||''));if(value===null)return;edited[key]=value.trim();
+   }
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
     const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),apply=getApplyUrl({apply:rawApply});
     if(!edited.title||!edited.org||!edited.location||!edited.qualification||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!apply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
