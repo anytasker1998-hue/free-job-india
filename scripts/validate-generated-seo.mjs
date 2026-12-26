@@ -89,6 +89,12 @@ for (const childUrl of sitemapIndexUrls) {
 }
 check(sitemapIndexSet.has(SITE + "jobs-sitemap.xml"), "sitemap.xml does not reference jobs-sitemap.xml.");
 check(sitemapIndexSet.has(SITE + "main-pages-sitemap.xml"), "sitemap.xml does not reference main-pages-sitemap.xml.");
+const jobsIndexEntries = [...sitemapIndexText.matchAll(/<sitemap>\\s*<loc>([^<]+)<\\/loc>([\\s\\S]*?)<\\/sitemap>/g)]
+  .filter(match => match[1].trim() === SITE + "jobs-sitemap.xml");
+check(jobsIndexEntries.length === 1, "sitemap.xml must contain exactly one jobs-sitemap.xml entry.");
+const jobsIndexLastmod = jobsIndexEntries[0]?.[2].match(/<lastmod>([^<]+)<\\/lastmod>/)?.[1] || "";
+check(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(jobsIndexLastmod),
+  "sitemap.xml jobs-sitemap.xml entry must have a valid UTC lastmod timestamp.");
 check(sitemapUrls.length > 0, "jobs-sitemap.xml contains no URLs.");
 check(sitemapSet.size === sitemapUrls.length, "jobs-sitemap.xml contains duplicate URLs.");
 
