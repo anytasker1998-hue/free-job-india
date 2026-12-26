@@ -562,7 +562,7 @@ if (previousJobsSitemap !== sitemap) {
   const indexPath = "sitemap.xml";
   const indexText = await readFile(indexPath, "utf8");
   const jobsSitemapUrl = SITE + "jobs-sitemap.xml";
-  const escapedUrl = jobsSitemapUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\await writeFile("jobs-sitemap.xml", sitemap, "utf8");");
+  const escapedUrl = jobsSitemapUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const entryPattern = new RegExp(
     `(<sitemap>\\s*<loc>${escapedUrl}<\\/loc>)(?:\\s*<lastmod>[^<]*<\\/lastmod>)?(\\s*<\\/sitemap>)`,
     "g"
