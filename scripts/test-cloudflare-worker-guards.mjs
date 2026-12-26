@@ -514,6 +514,14 @@ try {
   );
   assert.equal(unsafeApplyUrl.status, 400);
 
+  for (const field of ["officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+    const unsafeOfficialUrl = await worker.fetch(
+      makeRequest({ payload: validPayload({ [field]: "javascript:alert(1)" }) }),
+      { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+    );
+    assert.equal(unsafeOfficialUrl.status, 400, field + " must reject unsafe URL schemes");
+  }
+
   // A filled honeypot is rejected before CAPTCHA verification or database writes.
   const honeypot = await worker.fetch(
     makeRequest({ payload: validPayload({ companyWebsite: "spam.example" }) }),
@@ -602,6 +610,7 @@ try {
   console.log("PASS: actual streamed request body capped at 30 KB");
   console.log("PASS: malformed JSON rejected");
   console.log("PASS: unsafe application URLs rejected");
+  console.log("PASS: unsafe official notice, career and PDF URLs rejected");
   console.log("PASS: honeypot rejected before external calls");
   console.log("PASS: missing Turnstile secret fails closed");
   console.log("PASS: missing Turnstile token rejected before Firebase");
