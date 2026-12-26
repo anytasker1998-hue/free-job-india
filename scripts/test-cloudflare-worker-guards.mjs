@@ -400,7 +400,7 @@ assert.ok(recordMatch, "Worker pending job record must exist");
 for (const field of [
   "title", "org", "location", "salary", "qualification", "category",
   "titleHi", "orgHi", "locationHi", "salaryHi", "detailsHi",
-  "apply", "applyUrl", "lastDate", "details", "status", "createdAt"
+  "apply", "applyUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl", "lastDate", "details", "status", "createdAt"
 ]) {
   assert.match(recordMatch[1], new RegExp("\\b" + field + "(?:\\s*:|\\s*,)"), `Pending job record must include ${field}`);
 }
@@ -655,7 +655,7 @@ const adminEditApplyChecks = frontend.split("\n").filter(line => line.includes("
 assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply:rawApply})")), "Approved-job Admin edits must use strict URL parsing");
 assert.ok(adminEditApplyChecks.filter(line => line.includes("getApplyUrl({apply:rawApply})")).length >= 2, "Pending and Approved Admin edits must use strict URL parsing");
 console.log("PASS: Admin Pending and Approved edits use strict URL validation");
-const adminSafeApplyWrites = frontend.split("\n").filter(line => line.includes("apply:safeApply,applyUrl:safeApply") || line.includes("apply,applyUrl:apply,status:'approved'"));
+const adminSafeApplyWrites = frontend.split("\n").filter(line => line.includes("apply:safeApply,applyUrl:safeApply") || line.includes("apply,applyUrl:apply,status:'approved'") || line.includes("apply,applyUrl:apply,...officialLinks,status:'approved'"));
 assert.ok(adminSafeApplyWrites.some(line => line.includes("apply:safeApply,applyUrl:safeApply")), "Pending Admin edits must store only the normalized safe URL");
 assert.ok(adminSafeApplyWrites.some(line => line.includes("apply,applyUrl:apply,status:'approved'")), "Approved Admin edits must store only the normalized safe URL");
 console.log("PASS: Admin job edits store normalized safe Apply URLs");
