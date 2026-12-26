@@ -93,7 +93,7 @@ const jobsIndexEntries = [...sitemapIndexText.matchAll(/<sitemap>\s*<loc>([^<]+)
   .filter(match => match[1].trim() === SITE + "jobs-sitemap.xml");
 check(jobsIndexEntries.length === 1, "sitemap.xml must contain exactly one jobs-sitemap.xml entry.");
 const jobsIndexLastmod = jobsIndexEntries[0]?.[2].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "";
-check(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(jobsIndexLastmod),
+check(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/.test(jobsIndexLastmod) && !Number.isNaN(Date.parse(jobsIndexLastmod)),
   "sitemap.xml jobs-sitemap.xml entry must have a valid UTC lastmod timestamp.");
 check(sitemapUrls.length > 0, "jobs-sitemap.xml contains no URLs.");
 check(sitemapSet.size === sitemapUrls.length, "jobs-sitemap.xml contains duplicate URLs.");
