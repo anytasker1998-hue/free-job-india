@@ -283,7 +283,7 @@ function pageFor(id, job, duplicateOf = "") {
   const siteHeader = `
 <div class="job-site-header">
   <div class="job-flag-strip" aria-hidden="true"></div>
-  <header class="job-brand-header">
+  <header id="jobBrandArea" class="job-brand-header">
     <a class="job-brand-link" href="${SITE}" aria-label="Free Job India Home">
       <img src="${SITE}assets/free-job-india-logo.svg" width="76" height="76" alt="Free Job India logo">
       <span>FREE JOB INDIA</span>
@@ -310,7 +310,7 @@ function pageFor(id, job, duplicateOf = "") {
   </nav>
   <section class="job-daily-banner" aria-label="Daily message">
     <div><strong>🌟 आज की प्रेरणा</strong><span>आज की मेहनत, कल की सफलता बनेगी।</span></div>
-    <div><span class="job-greeting-message">आपका दिन मंगलमय हो! मेहनत करते रहें, आगे बढ़ते रहें।</span></div>
+    <div id="jobFestivalGreeting" aria-live="polite"><span class="job-greeting-message">आपका दिन मंगलमय हो! मेहनत करते रहें, आगे बढ़ते रहें।</span></div>
   </section>
   <nav class="job-state-nav" aria-label="Jobs by state">
     ${["AN","AP","AR","AS","BR","CH","CG","DN","DL","GA","GJ","HR","HP","JK","JH","KA","KL","LA","LD","MH","MN","ML","MZ","NL","OD","PY","PB","RJ","SK","TN","TS","TR","UP","UK","WB","MP"].map(code => `<a href="${SITE}?fjiState=${code}">${code}</a>`).join("")}
@@ -367,7 +367,13 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 :root{font-family:Arial,sans-serif;color:#172033;background:#f5f7fa}
 .job-site-header{background:#fff;border-bottom:1px solid #dce3eb}
 .job-flag-strip{height:7px;background:linear-gradient(to bottom,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66% 100%)}
-.job-brand-header{position:relative;text-align:center;padding:12px 14px 10px}.job-brand-link{gap:4px}.job-brand-link img{width:68px;height:68px}.job-header-controls{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}.job-header-controls button{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;background:#17365d;color:#fff;font-size:11px;font-weight:700;cursor:pointer}.job-language-links{position:static;display:flex;gap:4px}.job-language-links button{background:#fff;color:#17365d}
+.job-brand-header{position:relative;text-align:center;padding:12px 14px 10px}
+.job-brand-header.festival-logo-active .job-brand-link{display:inline-flex;padding:5px 16px;border-radius:18px;background:linear-gradient(120deg,var(--festival-bg),transparent 50%,var(--festival-bg));outline:2px solid var(--festival-border);outline-offset:2px;box-shadow:0 0 0 5px rgba(23,54,93,.07),0 5px 18px rgba(20,35,59,.10)}
+.job-brand-header.festival-logo-active:before,.job-brand-header.festival-logo-active:after{position:absolute;top:5px;z-index:1;pointer-events:none;line-height:1}
+.job-brand-header.festival-logo-active:before{content:attr(data-festival-emoji);right:calc(50% - 190px);font-size:24px}
+.job-brand-header.festival-logo-active:after{content:"✦  ✧";left:calc(50% - 190px);font-size:17px;letter-spacing:5px;color:var(--festival-accent)}
+.theme-dark .job-brand-header.festival-logo-active .job-brand-link{background:linear-gradient(120deg,#252c36,#1b2028,#252c36)}
+.job-brand-link{gap:4px}.job-brand-link img{width:68px;height:68px}.job-header-controls{position:absolute;right:12px;top:10px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}.job-header-controls button{border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;background:#17365d;color:#fff;font-size:11px;font-weight:700;cursor:pointer}.job-language-links{position:static;display:flex;gap:4px}.job-language-links button{background:#fff;color:#17365d}
 .job-brand-link{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#17365d;font-size:clamp(21px,4vw,32px);font-weight:800;letter-spacing:.4px}
 .job-brand-link img{width:76px;height:76px;object-fit:contain}
 .job-brand-header p{margin:4px 0 0;color:#475467;font-size:13px;font-weight:600}
@@ -388,7 +394,7 @@ ${schemaAllowed ? '<script type="application/ld+json">' + JSON.stringify(schema)
 .job-state-nav{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:7px 10px;background:#fff;border-bottom:1px solid #dce3eb}
 .job-state-nav a{flex:0 0 auto;padding:5px 9px;background:#fff;color:#174b87;border:1px solid #c9d6e6;border-radius:5px;font-size:12px;font-weight:700;text-decoration:none}
 .job-state-nav a:hover{background:#e9f5e8;border-color:#138808}
-@media(max-width:650px){.job-brand-header{padding:58px 10px 10px}.job-brand-link{font-size:20px}.job-brand-link img{width:58px;height:58px}.job-header-controls{left:8px;right:8px;top:8px;justify-content:center}.job-language-links{position:static;justify-content:center;margin:0}.job-category-nav{display:flex;justify-content:center;flex-wrap:wrap}.job-category-nav a{text-align:center;padding:9px 4px}.job-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.job-qualification-nav strong{grid-column:1/-1;text-align:center}.job-qualification-nav a{text-align:center;padding:8px 3px;font-size:11px}.job-main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.job-daily-banner{grid-template-columns:1fr;padding:0 10px}.job-daily-banner>div{min-height:76px}}
+@media(max-width:650px){.job-brand-header{padding:58px 10px 10px}.job-brand-header.festival-logo-active .job-brand-link{padding:4px 9px}.job-brand-header.festival-logo-active:before{right:5px;top:5px;font-size:20px}.job-brand-header.festival-logo-active:after{left:5px;top:5px;font-size:14px}.job-brand-link{font-size:20px}.job-brand-link img{width:58px;height:58px}.job-header-controls{left:8px;right:8px;top:8px;justify-content:center}.job-language-links{position:static;justify-content:center;margin:0}.job-category-nav{display:flex;justify-content:center;flex-wrap:wrap}.job-category-nav a{text-align:center;padding:9px 4px}.job-qualification-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.job-qualification-nav strong{grid-column:1/-1;text-align:center}.job-qualification-nav a{text-align:center;padding:8px 3px;font-size:11px}.job-main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.job-daily-banner{grid-template-columns:1fr;padding:0 10px}.job-daily-banner>div{min-height:76px}}
 .theme-dark{color-scheme:dark;background:#101318!important;color:#edf0f4!important}.theme-dark .job-site-header,.theme-dark .job-category-nav,.theme-dark .job-qualification-nav,.theme-dark .job-state-nav{background:#1b2028;border-color:#46505e}.theme-dark .job-site-header .job-brand-header{background:#1b2028!important;border-color:#46505e!important}.theme-dark .job-brand-link,.theme-dark .job-brand-header p,.theme-dark .job-qualification-nav strong,.theme-dark .job-greeting-message{color:#edf0f4}
 /* Keep the shared brand name and subtitle readable in dark mode on every generated job page. */
 html.theme-dark .job-site-header .job-brand-link,html.theme-dark .job-site-header .job-brand-link span{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-shadow:none!important}
@@ -435,7 +441,57 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
 <script>
 (function(){
  const root=document.documentElement,theme=document.getElementById('jobThemeToggle'),eye=document.getElementById('jobEyeToggle');
- const langKey='fji-language';
+ // Festival calendar matches the homepage and uses India Standard Time.
+  const festivalParts=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const festivalPart=type=>festivalParts.find(item=>item.type===type)?.value||'';
+  const festivalKey=festivalPart('year')+'-'+festivalPart('month')+'-'+festivalPart('day');
+  const festivalMonthDay=festivalPart('month')+'-'+festivalPart('day');
+  const festivals={
+   '2026-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a'],
+   '2027-01-01':['🎉','नववर्ष 2027 की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
+   '2027-01-14':['🌾','मकर संक्रांति की हार्दिक शुभकामनाएँ!','आपके जीवन में सुख, समृद्धि और नई ऊर्जा आए।','#fff0d9','#ff9933','#b45b00'],
+   '2027-01-15':['🌞','पोंगल और माघ बिहू की शुभकामनाएँ!','फसल, खुशहाली और समृद्धि का उत्सव मंगलमय हो।','#fff4dc','#e4a11b','#9a5b00'],
+   '2027-01-26':['🇮🇳','गणतंत्र दिवस की हार्दिक शुभकामनाएँ!','आइए, एक मजबूत और शिक्षित भारत का निर्माण करें।','#fff0e4','#138808','#17365d'],
+   '2027-03-06':['🔱','महाशिवरात्रि की हार्दिक शुभकामनाएँ!','आपके जीवन में शांति, शक्ति और सद्भाव बना रहे।','#f0ebff','#7652b5','#49317c'],
+   '2027-03-10':['🌙','ईद की हार्दिक शुभकामनाएँ!','आपके घर में अमन, खुशियाँ और बरकत रहे।','#e8f7ee','#138808','#176b3a'],
+   '2027-03-23':['🎨','होली की हार्दिक शुभकामनाएँ!','रंगों का यह त्योहार आपके जीवन को खुशियों से भर दे।','#ffe8f1','#e83e8c','#9a245c'],
+   '2027-04-07':['🌸','उगादी और नववर्ष की शुभकामनाएँ!','नई शुरुआत आपके लिए सफलता और समृद्धि लाए।','#fff0f5','#d65b91','#8a3158'],
+   '2027-04-14':['🙏','अंबेडकर जयंती की शुभकामनाएँ!','शिक्षा, समानता और न्याय के मूल्यों को आगे बढ़ाएँ।','#eaf2ff','#2563eb','#17365d'],
+   '2027-04-15':['🏹','राम नवमी की हार्दिक शुभकामनाएँ!','सत्य, साहस और मर्यादा का संदेश जीवन में अपनाएँ।','#fff2dc','#ff9933','#9a4e00'],
+   '2027-05-17':['🌙','ईद-उल-अजहा की शुभकामनाएँ!','त्याग, दया और भाईचारे का संदेश सब तक पहुँचे।','#e8f7ee','#138808','#176b3a'],
+   '2027-07-05':['🚩','जगन्नाथ रथ यात्रा की हार्दिक शुभकामनाएँ!','जय जगन्नाथ! सभी के जीवन में मंगल और खुशहाली हो।','#fff1df','#d97706','#8a3d08'],
+   '2027-08-15':['🇮🇳','स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ!','गर्व से कहें — जय हिंद, जय भारत!','#fff0e4','#138808','#17365d'],
+   '2027-08-25':['🦚','जन्माष्टमी की हार्दिक शुभकामनाएँ!','श्रीकृष्ण की कृपा से जीवन में प्रेम और आनंद बना रहे।','#eef5ff','#3b82f6','#174b87'],
+   '2027-09-04':['🐘','गणेश चतुर्थी की हार्दिक शुभकामनाएँ!','गणपति बप्पा आपके सभी शुभ कार्य सफल करें।','#fff0df','#e58a16','#934c00'],
+   '2027-10-02':['🕊️','गांधी जयंती पर शुभकामनाएँ!','सत्य और अहिंसा के मार्ग पर आगे बढ़ें।','#f2f7ed','#138808','#23613b'],
+   '2027-10-09':['🏹','दशहरा की हार्दिक शुभकामनाएँ!','अच्छाई की हमेशा बुराई पर जीत हो।','#fff0df','#ff9933','#9a4e00'],
+   '2027-10-29':['🪔','दीपावली की हार्दिक शुभकामनाएँ!','आपके घर-आँगन में सुख, समृद्धि और रोशनी आए। शुभ दीपावली!','#fff1cc','#f59e0b','#a34b00'],
+   '2027-11-14':['🙏','गुरु नानक जयंती की शुभकामनाएँ!','सेवा, समानता और प्रेम का संदेश फैलाएँ।','#eef6ff','#2563eb','#17365d'],
+   '2027-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
+  };
+  const recurringFestivals={
+   '01-01':['🎉','नववर्ष की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
+   '01-26':['🇮🇳','गणतंत्र दिवस की हार्दिक शुभकामनाएँ!','आइए, एक मजबूत और शिक्षित भारत का निर्माण करें।','#fff0e4','#138808','#17365d'],
+   '08-15':['🇮🇳','स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ!','गर्व से कहें — जय हिंद, जय भारत!','#fff0e4','#138808','#17365d'],
+   '10-02':['🕊️','गांधी जयंती पर शुभकामनाएँ!','सत्य और अहिंसा के मार्ग पर आगे बढ़ें।','#f2f7ed','#138808','#23613b'],
+   '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
+  };
+  const festival=festivals[festivalKey]||recurringFestivals[festivalMonthDay];
+  const brand=document.getElementById('jobBrandArea'),greeting=document.getElementById('jobFestivalGreeting');
+  if(brand){
+   brand.classList.toggle('festival-logo-active',Boolean(festival));
+   if(festival){
+    brand.dataset.festivalEmoji=festival[0];
+    brand.style.setProperty('--festival-bg',festival[3]);
+    brand.style.setProperty('--festival-border',festival[4]);
+    brand.style.setProperty('--festival-accent',festival[5]);
+   }else{
+    delete brand.dataset.festivalEmoji;
+    brand.style.removeProperty('--festival-bg');brand.style.removeProperty('--festival-border');brand.style.removeProperty('--festival-accent');
+   }
+  }
+  if(greeting&&festival)greeting.innerHTML='<strong>'+festival[1]+'</strong><span class="job-greeting-message">'+festival[2]+'</span>';
+  const langKey='fji-language';
  let lang='en';try{lang=localStorage.getItem(langKey)||'en'}catch(e){}
  const displayMode=()=>{try{return localStorage.getItem('fji-display-mode')||(localStorage.getItem('fji-eye-protection')==='on'?'eye':localStorage.getItem('fji-theme')==='dark'?'dark':'light')}catch(e){return 'light'}};
  const syncMode=()=>{const mode=displayMode();root.classList.toggle('theme-dark',mode==='dark');root.classList.toggle('eye-protection',mode==='eye');if(theme){theme.textContent=mode==='dark'?'☀ Light Mode':'☾ Dark Mode';theme.setAttribute('aria-pressed',String(mode==='dark'));}if(eye){eye.textContent=mode==='eye'?'👁 Eye Care On':'👁 Eye Care';eye.setAttribute('aria-pressed',String(mode==='eye'));}};
