@@ -303,6 +303,82 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 // Atomically reject an identical job payload submitted again within two minutes.
 // Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
 
+
+// Search public web results after a job is saved. Results are stored as suggestions
+// for Admin review only; they are never published as official links automatically.
+async function discoverOfficialLinks(env, pendingId, title, org) {
+  const searchedAt = Date.now();
+  try {
+    const response = await fetch("https://api.firecrawl.dev/v2/search", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({
+        query: '"' + title + '" "' + org + '" official recruitment notification career page PDF India',
+        limit: 8,
+        lang: "en",
+        country: "in"
+      })
+    });
+    if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
+    const result = await response.json();
+    const rows = Array.isArray(result.data) ? result.data : [];
+    const blockedHosts = /(^|\\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\\./i;
+    const candidates = [];
+    const seen = new Set();
+    for (const row of rows) {
+      let parsed;
+      try { parsed = new URL(String(row.url || "")); } catch { continue; }
+      if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password ||
+          blockedHosts.test(parsed.hostname) || seen.has(parsed.href)) continue;
+      seen.add(parsed.href);
+      const path = (parsed.pathname + parsed.search).toLowerCase();
+      const titleText = clean(row.title, 180);
+      const description = clean(row.description || row.snippet, 360);
+      const kind = /\\.pdf(?:$|[?#])|pdf|notification|advertisement|detailed notice/i.test(path + " " + titleText)
+        ? "pdf"
+        : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
+          ? "career"
+          : "notice";
+      candidates.push({ kind, url: parsed.href, title: titleText, description });
+      if (candidates.length >= 8) break;
+    }
+    const accessToken = await googleAccessToken(env);
+    const write = await fetch(DB_URL + "/pendingJobs/" + encodeURIComponent(pendingId) + ".json", {
+      method: "PATCH",
+      headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        officialLinkSuggestions: {
+          status: candidates.length ? "found" : "no_results",
+          searchedAt,
+          provider: "web_search",
+          candidates
+        }
+      })
+    });
+    if (!write.ok) throw new Error("Could not save link suggestions");
+  } catch (error) {
+    console.error("Official link discovery failed:", error?.message || "unknown error");
+    try {
+      const accessToken = await googleAccessToken(env);
+      await fetch(DB_URL + "/pendingJobs/" + encodeURIComponent(pendingId) + ".json", {
+        method: "PATCH",
+        headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          officialLinkSuggestions: {
+            status: "unavailable",
+            searchedAt,
+            provider: "web_search",
+            candidates: []
+          }
+        })
+      });
+    } catch (saveError) {
+      console.error("Could not save link discovery status:", saveError?.message || "unknown error");
+    }
+  }
+}
+
 async function dispatchSeoWorkflow(env) {
   if (!env.GITHUB_ACTIONS_TOKEN) throw new Error("GitHub Actions token secret is missing");
   const response = await fetch(
@@ -335,7 +411,7 @@ export default {
       console.error("Scheduled SEO workflow dispatch failed:", error?.message || "unknown error");
     }
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     if (request.method === "OPTIONS") {
       return new Response(null, {
@@ -589,10 +665,13 @@ export default {
       }
 
       const saved = await savedResponse.json();
+      if (ctx && typeof ctx.waitUntil === "function" && saved.name) {
+        ctx.waitUntil(discoverOfficialLinks(env, saved.name, title, org));
+      }
       return json({
         ok: true,
         id: saved.name,
-        message: "Job submitted for admin review."
+        message: "Job submitted for admin review. Official link search started."
       }, 201, origin);
     } catch (error) {
       return json({ ok: false, error: "Submission could not be processed." }, 400, origin);
