@@ -347,7 +347,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
     if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
     const result = await response.json();
     const rows = Array.isArray(result.data) ? result.data : [];
-    const blockedHosts = /(^|\\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\\./i;
+    const blockedHosts = /(^|\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\./i;
     const candidates = [];
     const seen = new Set();
     for (const row of rows) {
@@ -359,7 +359,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       const path = (parsed.pathname + parsed.search).toLowerCase();
       const titleText = clean(row.title, 180);
       const description = clean(row.description || row.snippet, 360);
-      const kind = /\\.pdf(?:$|[?#])|pdf|notification|advertisement|detailed notice/i.test(path + " " + titleText)
+      const kind = /\.pdf(?:$|[?#])|pdf|notification|advertisement|detailed notice/i.test(path + " " + titleText)
         ? "pdf"
         : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
           ? "career"
@@ -386,6 +386,48 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       console.error("Could not save link discovery status:", saveError?.message || "unknown error");
     }
   }
+}
+
+
+async function backfillOfficialLinkSearch(env) {
+  if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) return;
+  const accessToken = await googleAccessToken(env);
+  const [pendingResponse, approvedResponse] = await Promise.all([
+    fetch(DB_URL + "/pendingJobs.json", { headers: { "Authorization": "Bearer " + accessToken } }),
+    fetch(DB_URL + "/approvedJobs.json", { headers: { "Authorization": "Bearer " + accessToken } })
+  ]);
+  if (!pendingResponse.ok || !approvedResponse.ok) {
+    throw new Error("Could not load jobs for automatic official-link backfill");
+  }
+  const pending = await pendingResponse.json() || {};
+  const approved = await approvedResponse.json() || {};
+  const now = Date.now();
+  const jobs = [
+    ...Object.entries(pending).map(([id, job]) => ({ id, job, collection: "pendingJobs" })),
+    ...Object.entries(approved).map(([id, job]) => ({ id, job, collection: "approvedJobs" }))
+  ].filter(({ job }) => {
+    if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
+    const missingLinks = !job.officialJobUrl || !job.careerPageUrl || !job.notificationPdfUrl;
+    if (!missingLinks) return false;
+    const suggestions = job.officialLinkSuggestions || {};
+    const searchedAt = Number(suggestions.searchedAt || 0);
+    if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) return false;
+    if (suggestions.status === "no_results" && searchedAt > now - 24 * 60 * 60 * 1000) return false;
+    if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
+    if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
+    return true;
+  }).sort((a, b) => Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
+
+  const batch = jobs.slice(0, 2);
+  for (let index = 0; index < batch.length; index++) {
+    const item = batch[index];
+    console.log("Automatic official-link backfill:", item.collection, item.id);
+    await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+    if (index < batch.length - 1) {
+      await new Promise(resolve => setTimeout(resolve, 12000));
+    }
+  }
+  if (batch.length) console.log("Automatic official-link backfill completed:", batch.length);
 }
 
 async function dispatchSeoWorkflow(env) {
@@ -418,6 +460,11 @@ export default {
       console.log("Scheduled SEO workflow dispatched successfully.");
     } catch (error) {
       console.error("Scheduled SEO workflow dispatch failed:", error?.message || "unknown error");
+    }
+    try {
+      await backfillOfficialLinkSearch(env);
+    } catch (error) {
+      console.error("Automatic official-link backfill failed:", error?.message || "unknown error");
     }
   },
   async fetch(request, env, ctx) {
