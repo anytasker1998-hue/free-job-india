@@ -304,9 +304,33 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 // Only a one-way fingerprint is stored; job text and visitor IP are not persisted here.
 
 
+// Save suggestions on whichever record currently owns this job. A job may be
+// approved while the background search is running; never recreate an orphan pending node.
+async function saveOfficialLinkSuggestions(env, jobId, suggestions) {
+  const accessToken = await googleAccessToken(env);
+  const encodedId = encodeURIComponent(jobId);
+  const [pendingResponse, approvedResponse] = await Promise.all([
+    fetch(DB_URL + "/pendingJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } }),
+    fetch(DB_URL + "/approvedJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } })
+  ]);
+  if (!pendingResponse.ok || !approvedResponse.ok) throw new Error("Could not locate the job record");
+  const pending = await pendingResponse.json();
+  const approved = await approvedResponse.json();
+  const target = approved && typeof approved === "object" ? "approvedJobs" :
+    pending && typeof pending === "object" ? "pendingJobs" : "";
+  if (!target) throw new Error("Job record no longer exists");
+  const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
+    method: "PATCH",
+    headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
+    body: JSON.stringify({ officialLinkSuggestions: suggestions })
+  });
+  if (!write.ok) throw new Error("Could not save link suggestions");
+  return target;
+}
+
 // Search public web results after a job is saved. Results are stored as suggestions
 // for Admin review only; they are never published as official links automatically.
-async function discoverOfficialLinks(env, pendingId, title, org) {
+async function discoverOfficialLinks(env, jobId, title, org) {
   const searchedAt = Date.now();
   try {
     const response = await fetch("https://api.firecrawl.dev/v2/search", {
@@ -343,35 +367,20 @@ async function discoverOfficialLinks(env, pendingId, title, org) {
       candidates.push({ kind, url: parsed.href, title: titleText, description });
       if (candidates.length >= 8) break;
     }
-    const accessToken = await googleAccessToken(env);
-    const write = await fetch(DB_URL + "/pendingJobs/" + encodeURIComponent(pendingId) + ".json", {
-      method: "PATCH",
-      headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        officialLinkSuggestions: {
-          status: candidates.length ? "found" : "no_results",
-          searchedAt,
-          provider: "web_search",
-          candidates
-        }
-      })
+    await saveOfficialLinkSuggestions(env, jobId, {
+      status: candidates.length ? "found" : "no_results",
+      searchedAt,
+      provider: "web_search",
+      candidates
     });
-    if (!write.ok) throw new Error("Could not save link suggestions");
   } catch (error) {
     console.error("Official link discovery failed:", error?.message || "unknown error");
     try {
-      const accessToken = await googleAccessToken(env);
-      await fetch(DB_URL + "/pendingJobs/" + encodeURIComponent(pendingId) + ".json", {
-        method: "PATCH",
-        headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          officialLinkSuggestions: {
-            status: "unavailable",
-            searchedAt,
-            provider: "web_search",
-            candidates: []
-          }
-        })
+      await saveOfficialLinkSuggestions(env, jobId, {
+        status: "unavailable",
+        searchedAt,
+        provider: "web_search",
+        candidates: []
       });
     } catch (saveError) {
       console.error("Could not save link discovery status:", saveError?.message || "unknown error");
@@ -453,6 +462,45 @@ export default {
         return json({ ok: true, message: "SEO generation triggered" }, 202, origin);
       } catch {
         return json({ ok: false, error: "SEO trigger could not be completed" }, 502, origin);
+      }
+    }
+
+    // Admin-only retry for jobs already in Pending or Approved. Search runs in the
+    // background and saves to the record's current location.
+    if (request.method === "POST" && url.pathname === "/discover-official-links") {
+      if (origin !== SITE_ORIGIN) return json({ ok: false, error: "Origin not allowed" }, 403, origin);
+      const authorization = request.headers.get("Authorization") || "";
+      const idToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+      if (!idToken) return json({ ok: false, error: "Admin sign-in required" }, 401, origin);
+      try {
+        const identityResponse = await fetch(
+          "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken }) }
+        );
+        if (!identityResponse.ok) return json({ ok: false, error: "Admin session could not be verified" }, 401, origin);
+        const identity = await identityResponse.json();
+        if (!Array.isArray(identity.users) || identity.users[0]?.localId !== ADMIN_UID) {
+          return json({ ok: false, error: "Admin permission required" }, 403, origin);
+        }
+        const body = await readJsonLimited(request, 4000);
+        if (body.tooLarge) return json({ ok: false, error: "Request is too large" }, 413, origin);
+        const jobId = clean(body.payload?.jobId, 128);
+        if (!jobId || !/^[A-Za-z0-9_-]+$/.test(jobId)) return json({ ok: false, error: "Valid Job ID required" }, 400, origin);
+        const accessToken = await googleAccessToken(env);
+        const [pendingResponse, approvedResponse] = await Promise.all([
+          fetch(DB_URL + "/pendingJobs/" + encodeURIComponent(jobId) + ".json", { headers: { "Authorization": "Bearer " + accessToken } }),
+          fetch(DB_URL + "/approvedJobs/" + encodeURIComponent(jobId) + ".json", { headers: { "Authorization": "Bearer " + accessToken } })
+        ]);
+        if (!pendingResponse.ok || !approvedResponse.ok) return json({ ok: false, error: "Could not load job record" }, 502, origin);
+        const pending = await pendingResponse.json();
+        const approved = await approvedResponse.json();
+        const job = approved || pending;
+        if (!job || typeof job !== "object") return json({ ok: false, error: "Job not found" }, 404, origin);
+        if (!ctx || typeof ctx.waitUntil !== "function") return json({ ok: false, error: "Background search unavailable" }, 503, origin);
+        ctx.waitUntil(discoverOfficialLinks(env, jobId, clean(job.title, 120), clean(job.org, 160)));
+        return json({ ok: true, message: "Official link search started", jobId }, 202, origin);
+      } catch {
+        return json({ ok: false, error: "Official link search could not be started" }, 502, origin);
       }
     }
 
