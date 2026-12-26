@@ -33,7 +33,7 @@ A GitHub Pages job-information website backed by Firebase Authentication and Rea
 
 - The root `sitemap.xml` is a sitemap index referencing state/territory, India, job and main-page sitemap files.
 - `robots.txt` allows public crawling and references the root sitemap index (`sitemap.xml`); it does not list child sitemaps individually.
-- The SEO workflow fetches approved jobs through the Worker `/approved-jobs` endpoint, generates static job detail pages, and refreshes `jobs-sitemap.xml`. It does not rewrite the root sitemap index or the state/main-page sitemap files.
+- The SEO workflow fetches approved jobs through the Worker `/approved-jobs` endpoint, generates static job detail pages, refreshes `jobs-sitemap.xml`, and synchronizes the root sitemap index `lastmod` when the job sitemap content changes. It does not rewrite the state/main-page sitemap files.
 - Expired job pages remain available as archive pages, but the generator omits their Apply button and JobPosting structured data. Duplicate job pages are marked noindex and excluded from the job sitemap.
 - JobPosting JSON-LD is emitted only when the required job facts and dates are valid. Search indexing and rich-result display are controlled by Google and are not guaranteed.
 - The workflow schedule is configured for every 10 minutes, but GitHub Actions scheduled runs can be delayed. Check the Actions run history rather than assuming every interval ran.

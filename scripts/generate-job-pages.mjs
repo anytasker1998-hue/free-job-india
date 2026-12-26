@@ -8,7 +8,7 @@ if (configuredSite.protocol !== "https:" || configuredSite.search || configuredS
 }
 const SITE = configuredSite.origin + (configuredSite.pathname.endsWith("/") ? configuredSite.pathname : configuredSite.pathname + "/");
 const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const response = await fetch(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
@@ -553,7 +553,27 @@ const sitemap = [
   ...urls.map(x => `  <url><loc>${esc(x.url)}</loc>${x.lastmod ? `<lastmod>${x.lastmod}</lastmod>` : ""}</url>`),
   '</urlset>', ''
 ].join("\n");
+const previousJobsSitemap = await readFile("jobs-sitemap.xml", "utf8").catch(() => "");
 await writeFile("jobs-sitemap.xml", sitemap, "utf8");
+
+// Keep the sitemap-index lastmod synchronized with the actual child sitemap
+// content change. Avoid touching sitemap.xml on no-op scheduled runs.
+if (previousJobsSitemap !== sitemap) {
+  const indexPath = "sitemap.xml";
+  const indexText = await readFile(indexPath, "utf8");
+  const jobsSitemapUrl = SITE + "jobs-sitemap.xml";
+  const escapedUrl = jobsSitemapUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const entryPattern = new RegExp(
+    `(<sitemap>\\s*<loc>${escapedUrl}<\\/loc>)(?:\\s*<lastmod>[^<]*<\\/lastmod>)?(\\s*<\\/sitemap>)`,
+    "g"
+  );
+  const matches = [...indexText.matchAll(entryPattern)];
+  if (matches.length !== 1) {
+    throw new Error(`Expected exactly one ${jobsSitemapUrl} entry in sitemap.xml; found ${matches.length}.`);
+  }
+  const updatedIndex = indexText.replace(entryPattern, `$1<lastmod>${new Date().toISOString()}</lastmod>$2`);
+  await writeFile(indexPath, updatedIndex, "utf8");
+}
 
 const directoryJobs = entries
   .filter(([id, job]) => !duplicateOfById.has(id) && clean(job.title))
