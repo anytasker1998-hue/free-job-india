@@ -236,8 +236,14 @@ const pendingAdminBlock = frontend.slice(
 assert.ok(approvedAdminBlock.length > 0 && pendingAdminBlock.length > 0,
   "Admin management handlers must exist");
 const adminGuard = /if\(!auth\.currentUser\|\|auth\.currentUser\.uid!==ADMIN_UID\)/;
-assert.equal((approvedAdminBlock.match(new RegExp(adminGuard.source, "g")) || []).length, 2,
-  "Approved Job edit and delete handlers must both check Admin UID");
+assert.equal((approvedAdminBlock.match(new RegExp(adminGuard.source, "g")) || []).length, 3,
+  "Approved Job edit, search and delete handlers must all check Admin UID");
+assert.match(approvedAdminBlock, /discover-official-links/,
+  "Approved Live Jobs must provide an authenticated retry for official-link discovery");
+assert.match(source, /saveOfficialLinkSuggestions[\s\S]*?approvedJobs[\s\S]*?pendingJobs/,
+  "Official-link suggestions must be saved on the job's current Pending or Approved record");
+assert.match(source, /url\.pathname === "\/discover-official-links"[\s\S]*?identity\.users\[0\]\?\.localId !== ADMIN_UID/,
+  "Manual official-link discovery retries must verify the Admin UID");
 assert.equal((pendingAdminBlock.match(new RegExp(adminGuard.source, "g")) || []).length, 3,
   "Pending edit, approve and delete handlers must all check Admin UID");
 assert.match(pendingAdminBlock,
