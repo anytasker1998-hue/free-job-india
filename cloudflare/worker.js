@@ -447,6 +447,9 @@ export default {
       const dateAwaited = payload.lastDateStatus === 'awaited' && String(payload.lastDate || '').trim().toUpperCase() === 'TBA';
        const lastDate = dateAwaited ? 'TBA' : clean(payload.lastDate, 10);
        const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
+      const officialJobUrl = clean(payload.officialJobUrl, 1000);
+      const careerPageUrl = clean(payload.careerPageUrl, 1000);
+      const notificationPdfUrl = clean(payload.notificationPdfUrl, 1000);
       const formOpenedAt = Number(payload.formOpenedAt || 0);
 
       const todayIndia = new Intl.DateTimeFormat("en-CA", {
@@ -466,16 +469,14 @@ export default {
         return json({ ok: false, error: "Please review the form and try again." }, 400, origin);
       }
 
-      if (applyUrl) {
+      for (const [label, value] of [["application", applyUrl], ["official job notice", officialJobUrl], ["career page", careerPageUrl], ["notification PDF", notificationPdfUrl]]) {
+        if (!value) continue;
         let parsed;
-        try {
-          parsed = new URL(applyUrl);
-        } catch {
-          return json({ ok: false, error: "Invalid application URL." }, 400, origin);
+        try { parsed = new URL(value); } catch {
+          return json({ ok: false, error: "Invalid " + label + " URL." }, 400, origin);
         }
-        if (!["http:", "https:"].includes(parsed.protocol) ||
-            parsed.username || parsed.password) {
-          return json({ ok: false, error: "Only a valid official http/https link is allowed." }, 400, origin);
+        if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) {
+          return json({ ok: false, error: "Only valid official http/https links are allowed." }, 400, origin);
         }
       }
 
@@ -563,6 +564,9 @@ export default {
         detailsHi: clean(payload.detailsHi, 10000),
         apply: applyUrl,
         applyUrl,
+        officialJobUrl,
+        careerPageUrl,
+        notificationPdfUrl,
         lastDate,
          lastDateStatus: dateAwaited ? 'awaited' : 'known',
          details,

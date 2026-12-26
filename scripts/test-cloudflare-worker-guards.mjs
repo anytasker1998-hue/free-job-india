@@ -400,7 +400,7 @@ assert.ok(recordMatch, "Worker pending job record must exist");
 for (const field of [
   "title", "org", "location", "salary", "qualification", "category",
   "titleHi", "orgHi", "locationHi", "salaryHi", "detailsHi",
-  "apply", "applyUrl", "lastDate", "details", "status", "createdAt"
+  "apply", "applyUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl", "lastDate", "details", "status", "createdAt"
 ]) {
   assert.match(recordMatch[1], new RegExp("\\b" + field + "(?:\\s*:|\\s*,)"), `Pending job record must include ${field}`);
 }
@@ -514,6 +514,14 @@ try {
   );
   assert.equal(unsafeApplyUrl.status, 400);
 
+  for (const field of ["officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+    const unsafeOfficialUrl = await worker.fetch(
+      makeRequest({ payload: validPayload({ [field]: "javascript:alert(1)" }) }),
+      { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+    );
+    assert.equal(unsafeOfficialUrl.status, 400, field + " must reject unsafe URL schemes");
+  }
+
   // A filled honeypot is rejected before CAPTCHA verification or database writes.
   const honeypot = await worker.fetch(
     makeRequest({ payload: validPayload({ companyWebsite: "spam.example" }) }),
@@ -602,6 +610,7 @@ try {
   console.log("PASS: actual streamed request body capped at 30 KB");
   console.log("PASS: malformed JSON rejected");
   console.log("PASS: unsafe application URLs rejected");
+  console.log("PASS: unsafe official notice, career and PDF URLs rejected");
   console.log("PASS: honeypot rejected before external calls");
   console.log("PASS: missing Turnstile secret fails closed");
   console.log("PASS: missing Turnstile token rejected before Firebase");
@@ -655,9 +664,9 @@ const adminEditApplyChecks = frontend.split("\n").filter(line => line.includes("
 assert.ok(adminEditApplyChecks.some(line => line.includes("getApplyUrl({apply:rawApply})")), "Approved-job Admin edits must use strict URL parsing");
 assert.ok(adminEditApplyChecks.filter(line => line.includes("getApplyUrl({apply:rawApply})")).length >= 2, "Pending and Approved Admin edits must use strict URL parsing");
 console.log("PASS: Admin Pending and Approved edits use strict URL validation");
-const adminSafeApplyWrites = frontend.split("\n").filter(line => line.includes("apply:safeApply,applyUrl:safeApply") || line.includes("apply,applyUrl:apply,status:'approved'"));
+const adminSafeApplyWrites = frontend.split("\n").filter(line => line.includes("apply:safeApply,applyUrl:safeApply") || line.includes("apply,applyUrl:apply,status:'approved'") || line.includes("apply,applyUrl:apply,...officialLinks,status:'approved'"));
 assert.ok(adminSafeApplyWrites.some(line => line.includes("apply:safeApply,applyUrl:safeApply")), "Pending Admin edits must store only the normalized safe URL");
-assert.ok(adminSafeApplyWrites.some(line => line.includes("apply,applyUrl:apply,status:'approved'")), "Approved Admin edits must store only the normalized safe URL");
+assert.ok(adminSafeApplyWrites.some(line => line.includes("apply,applyUrl:apply,status:'approved'") || line.includes("apply,applyUrl:apply,...officialLinks,status:'approved'")), "Approved Admin edits must store only the normalized safe URL");
 console.log("PASS: Admin job edits store normalized safe Apply URLs");
 const approvalHandler = frontend.split("\n").filter(line => line.includes("rawApply=") || line.includes("rawApply&&!safeApply") || line.includes("apply:safeApply,applyUrl:safeApply"));
 assert.ok(approvalHandler.some(line => line.includes("rawApply&&!safeApply")), "Approval must reject a supplied but unsafe apply URL");
