@@ -447,7 +447,7 @@ export default {
           "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "Referer": SITE_ORIGIN + "/free-job-india/" },
             body: JSON.stringify({ idToken })
           }
         );
@@ -475,7 +475,7 @@ export default {
       try {
         const identityResponse = await fetch(
           "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
-          { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken }) }
+          { method: "POST", headers: { "Content-Type": "application/json", "Referer": SITE_ORIGIN + "/free-job-india/" }, body: JSON.stringify({ idToken }) }
         );
         if (!identityResponse.ok) return json({ ok: false, error: "Admin session could not be verified" }, 401, origin);
         const identity = await identityResponse.json();
