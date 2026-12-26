@@ -1085,6 +1085,8 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
         <h3>Approved Live Jobs Management</h3>
         <p class="small">यहाँ से Live Jobs की जानकारी Edit या Delete कर सकते हैं। Delete करने से पहले पुष्टि माँगी जाएगी।</p>
         <p id="approvedJobsAdminMsg" role="status">Approved Jobs लोड हो रहे हैं...</p>
+        <div class="form-actions"><button id="searchAllOfficialLinksBtn" type="button">Search All Official Links</button><button id="stopBulkOfficialLinksBtn" type="button" class="danger" disabled>Stop</button></div>
+        <p id="bulkOfficialLinksStatus" class="small" role="status" aria-live="polite">सभी Live Jobs के official links एक-एक करके खोजें। Results suggestions के रूप में आएँगे; Admin verification जरूरी है।</p>
         <div id="approvedJobsAdmin" class="jobs"></div>
         <h3>Pending Posts</h3>
         <p id="pendingJobsStatus" role="status" aria-live="polite">Admin login के बाद Pending posts लोड होंगी।</p>
@@ -2833,6 +2835,46 @@ $('copyDuplicateExpiredAuditBtn').addEventListener('click',async()=>{
  const field=$('duplicateExpiredAuditReport');if(!field.value)return;
  try{await navigator.clipboard.writeText(field.value);$('duplicateExpiredAuditMsg').textContent='Audit report copy हो गई। इसे यहाँ भेजें।';}
  catch(err){field.focus();field.select();$('duplicateExpiredAuditMsg').textContent='Report select है। Copy दबाकर यहाँ paste करें।';}
+});
+let bulkOfficialLinksStopRequested=false;
+$('searchAllOfficialLinksBtn').addEventListener('click',async()=>{
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
+ const jobs=Object.entries(window.__approvedJobsAdminCache||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+ if(!jobs.length){$('bulkOfficialLinksStatus').textContent='कोई Approved Live Job नहीं मिली।';return;}
+ if(!confirm('कुल '+jobs.length+' Approved Live Jobs के official links क्रम से खोजें? पहले से मिले suggestions छोड़े जाएँगे। इसमें लगभग 15–20 मिनट लग सकते हैं। Admin page खुला रखें।'))return;
+ const start=$('searchAllOfficialLinksBtn'),stop=$('stopBulkOfficialLinksBtn'),status=$('bulkOfficialLinksStatus');
+ const startedKey='fji-official-link-bulk-started-v1';
+ let started=new Set();try{started=new Set(JSON.parse(sessionStorage.getItem(startedKey)||'[]'));}catch(_){}
+ bulkOfficialLinksStopRequested=false;start.disabled=true;stop.disabled=false;
+ let queued=0,skipped=0,failed=0;
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ try{
+  const token=await auth.currentUser.getIdToken();
+  for(let i=0;i<jobs.length;i++){
+   if(bulkOfficialLinksStopRequested)break;
+   const [jobId,raw]=jobs[i],suggestions=raw&&raw.officialLinkSuggestions;
+   if((Array.isArray(suggestions?.candidates)&&suggestions.candidates.length)||started.has(jobId)){
+    skipped++;status.textContent='Progress '+(i+1)+'/'+jobs.length+' — queued '+queued+', skipped '+skipped+', errors '+failed;continue;
+   }
+   try{
+    const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/discover-official-links',{
+     method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},
+     body:JSON.stringify({jobId})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.ok)throw new Error(result.error||('HTTP '+response.status));
+    queued++;started.add(jobId);try{sessionStorage.setItem(startedKey,JSON.stringify([...started]));}catch(_){}
+   }catch(error){failed++;}
+   status.textContent='Progress '+(i+1)+'/'+jobs.length+' — search started '+queued+', skipped '+skipped+', errors '+failed+'. कृपया Admin page खुला रखें।';
+   if(i<jobs.length-1&&!bulkOfficialLinksStopRequested)await wait(12000);
+  }
+  status.textContent=(bulkOfficialLinksStopRequested?'रोक दिया गया। ':'Bulk search dispatch पूरा। ')+'Started: '+queued+', skipped: '+skipped+', errors: '+failed+'. Results आने पर Edit में suggestions जाँचें।';
+ }catch(error){status.textContent='Bulk search रुक गई: '+error.message;}
+ finally{start.disabled=false;stop.disabled=true;}
+});
+$('stopBulkOfficialLinksBtn').addEventListener('click',()=>{
+ bulkOfficialLinksStopRequested=true;
+ $('bulkOfficialLinksStatus').textContent='वर्तमान request पूरी होने के बाद रुक जाएगा...';
 });
 async function refreshPendingJobsAdmin(){
  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){$('pendingJobsStatus').textContent='Pending posts देखने के लिए Admin login जरूरी है।';return;}
