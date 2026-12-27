@@ -306,7 +306,7 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 
 // Save suggestions on whichever record currently owns this job. A job may be
 // approved while the background search is running; never recreate an orphan pending node.
-async function saveOfficialLinkSuggestions(env, jobId, suggestions) {
+async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLinks = {}) {
   const accessToken = await googleAccessToken(env);
   const encodedId = encodeURIComponent(jobId);
   const [pendingResponse, approvedResponse] = await Promise.all([
@@ -318,18 +318,56 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions) {
   const approved = await approvedResponse.json();
   const target = approved && typeof approved === "object" ? "approvedJobs" :
     pending && typeof pending === "object" ? "pendingJobs" : "";
+  const record = target === "approvedJobs" ? approved : pending;
   if (!target) throw new Error("Job record no longer exists");
+  const patch = { officialLinkSuggestions: suggestions };
+  // Never replace a URL that an Admin has already entered. Only publish candidates
+  // that pass the conservative organization-domain and job-title checks below.
+  for (const field of ["officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+    if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field];
+  }
   const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
     method: "PATCH",
     headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
-    body: JSON.stringify({ officialLinkSuggestions: suggestions })
+    body: JSON.stringify(patch)
   });
-  if (!write.ok) throw new Error("Could not save link suggestions");
-  return target;
+  if (!write.ok) throw new Error("Could not save official-link results");
+  return { collection: target, publishedFields: Object.keys(patch).filter(key => key !== "officialLinkSuggestions") };
 }
 
-// Search public web results after a job is saved. Results are stored as suggestions
-// for Admin review only; they are never published as official links automatically.
+// A search result is eligible for automatic publication only when its hostname
+// contains a meaningful part of the hiring organization's name (or is an Indian
+// government/education domain) AND its indexed title/snippet matches the job title.
+// Third-party job portals and generic search results remain Admin suggestions.
+function verifiedOfficialLinkAssignments(candidates, title, org) {
+  const words = value => String(value || "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim().split(/\\s+/)
+    .filter(word => word.length >= 4 && !/^(limited|ltd|private|pvt|company|corporation|department|government|india|recruitment|notification|official|authority|board|commission|university|institute|national|state)$/.test(word));
+  const orgWords = words(org);
+  const titleWords = words(title);
+  const isOfficialDomain = host => /\\.(gov\\.in|nic\\.in|ac\\.in|edu\\.in)$/i.test(host);
+  const verified = candidates.filter(candidate => {
+    let host = "";
+    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
+    const hostMatchesOrg = orgWords.some(word => host.includes(word));
+    if (!hostMatchesOrg && !isOfficialDomain(host)) return false;
+    const evidence = (candidate.title + " " + candidate.description).toLowerCase();
+    const titleMatches = titleWords.filter(word => evidence.includes(word)).length;
+    return titleMatches >= Math.min(2, Math.max(1, titleWords.length));
+  });
+  const assignments = {};
+  const choose = kind => verified.find(candidate => candidate.kind === kind);
+  const notice = choose("notice");
+  const career = choose("career");
+  const pdf = choose("pdf");
+  if (notice) assignments.officialJobUrl = notice.url;
+  if (career) assignments.careerPageUrl = career.url;
+  if (pdf) assignments.notificationPdfUrl = pdf.url;
+  return assignments;
+}
+
+// Search results are retained for Admin review; only candidates that pass the
+// strict organization-domain and job-title checks are copied into Official fields.
 async function discoverOfficialLinks(env, jobId, title, org) {
   const searchedAt = Date.now();
   try {
@@ -377,16 +415,19 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       if (candidates.length >= 8) break;
     }
     const status = candidates.length ? "found" : "no_results";
-    const savedTo = await saveOfficialLinkSuggestions(env, jobId, {
+    const verifiedLinks = verifiedOfficialLinkAssignments(candidates, title, org);
+    const saved = await saveOfficialLinkSuggestions(env, jobId, {
       status,
       searchedAt,
       provider: "firecrawl_v2",
       candidates
-    });
+    }, verifiedLinks);
     console.log("Official link search saved:", JSON.stringify({
-      collection: savedTo,
+      collection: saved.collection,
       status,
       candidateCount: candidates.length,
+      verifiedPublishedCount: saved.publishedFields.length,
+      publishedFields: saved.publishedFields,
       noticeCount: candidates.filter(item => item.kind === "notice").length,
       careerCount: candidates.filter(item => item.kind === "career").length,
       pdfCount: candidates.filter(item => item.kind === "pdf").length
