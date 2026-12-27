@@ -536,15 +536,16 @@ export default {
   // Cloudflare Cron triggers this every five minutes and GitHub rebuilds from approvedJobs.
   async scheduled(controller, env) {
     try {
+      await backfillOfficialLinkSearch(env);
+    } catch (error) {
+      console.error("Automatic official-link backfill failed:", error?.message || "unknown error");
+    }
+    // Generate static pages only after this run's Firebase link updates are saved.
+    try {
       await dispatchSeoWorkflow(env);
       console.log("Scheduled SEO workflow dispatched successfully.");
     } catch (error) {
       console.error("Scheduled SEO workflow dispatch failed:", error?.message || "unknown error");
-    }
-    try {
-      await backfillOfficialLinkSearch(env);
-    } catch (error) {
-      console.error("Automatic official-link backfill failed:", error?.message || "unknown error");
     }
   },
   async fetch(request, env, ctx) {
