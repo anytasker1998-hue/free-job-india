@@ -489,7 +489,7 @@ async function backfillOfficialLinkSearch(env) {
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
     return true;
-  }).sort((a, b) => Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
+  }).sort((a, b) => Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs") || Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
 
   const batch = jobs.slice(0, 12);
   console.log("Automatic official-link backfill queue:", JSON.stringify({

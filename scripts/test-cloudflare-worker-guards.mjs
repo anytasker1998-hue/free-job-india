@@ -15,6 +15,7 @@ assert.ok(source.includes('console.log("Official link search saved:", JSON.strin
 for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:"]) assert.ok(source.includes(key), "Official-link success telemetry is missing " + key);
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
 assert.ok(source.includes('console.log("Automatic official-link backfill queue:", JSON.stringify({') && source.includes("eligibleJobs:") && source.includes("batchSize:"), "Automatic backfill must log eligible queue size and current batch size.");
+assert.ok(source.includes('Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs")'), "Approved jobs must be prioritized ahead of pending jobs in the automatic official-link backfill queue.");
 assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org)") &&
   source.includes("hostMatchesOrg") && source.includes("titleMatches >="),
   "Only official-looking organization domains with matching job-title evidence may be auto-published.");
