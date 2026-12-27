@@ -16,7 +16,7 @@ assert.ok(source.includes('console.log("Official link search saved:", JSON.strin
 // job's exact hostname (including acronym domains), but still requires title evidence.
 assert.match(source, /trustedOfficialUrls/);
 assert.match(source, /trustedHosts\.has\(host\)/);
-assert.match(source, /verifiedOfficialLinkAssignments\(suggestions\.candidates, job\.title, job\.org, \[job\.officialJobUrl, job\.careerPageUrl\]\)/);
+assert.match(source, /verifiedOfficialLinkAssignments\(suggestions\.candidates, record\.title, record\.org, trustedOfficialUrls\)/);
 for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:"]) assert.ok(source.includes(key), "Official-link success telemetry is missing " + key);
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
 assert.ok(source.includes('console.log("Automatic official-link backfill queue:", JSON.stringify({') && source.includes("eligibleJobs:") && source.includes("batchSize:"), "Automatic backfill must log eligible queue size and current batch size.");
