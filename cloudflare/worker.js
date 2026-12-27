@@ -346,7 +346,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
     });
     if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
     const result = await response.json();
-    const rows = Array.isArray(result.data) ? result.data : [];
+    const rows = Array.isArray(result.data?.web) ? result.data.web : Array.isArray(result.data) ? result.data : [];
     const blockedHosts = /(^|\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\./i;
     const candidates = [];
     const seen = new Set();
@@ -371,7 +371,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
     const savedTo = await saveOfficialLinkSuggestions(env, jobId, {
       status,
       searchedAt,
-      provider: "web_search",
+      provider: "firecrawl_v2",
       candidates
     });
     console.log("Official link search saved:", JSON.stringify({
@@ -388,7 +388,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       const savedTo = await saveOfficialLinkSuggestions(env, jobId, {
         status: "unavailable",
         searchedAt,
-        provider: "web_search",
+        provider: "firecrawl_v2",
         candidates: []
       });
       console.log("Official link search status saved:", JSON.stringify({
@@ -426,7 +426,7 @@ async function backfillOfficialLinkSearch(env) {
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) return false;
-    if (suggestions.status === "no_results" && searchedAt > now - 24 * 60 * 60 * 1000) return false;
+    if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 24 * 60 * 60 * 1000) return false;
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
     return true;
