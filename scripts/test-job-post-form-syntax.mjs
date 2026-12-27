@@ -19,4 +19,5 @@ for (const match of scripts) {
   checked++;
 }
 assert.ok(checked > 0, "Expected at least one inline JavaScript block");
+assert.ok(html.includes("officialLinksSection") && html.includes('class="job-detail-official-links"'), "Homepage job-detail view must render official career, notice and optional PDF links.");
 console.log("PASS: all " + checked + " inline JavaScript blocks, including Job Post submit handler, parse successfully");
