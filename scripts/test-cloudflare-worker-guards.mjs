@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
 assert.ok(source.includes("Array.isArray(result.data?.web)"), "Firecrawl v2 web search results must be read from data.web.");
+assert.ok(source.includes('suggestions.provider === "firecrawl_v2"'), "Legacy no-results searches must be eligible for automatic retry after the Firecrawl response parser fix.");
 assert.ok(source.includes('console.log("Official link search saved:", JSON.stringify({'), "Successful official-link searches must log after Firebase saves succeed.");
 for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:"]) assert.ok(source.includes(key), "Official-link success telemetry is missing " + key);
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
