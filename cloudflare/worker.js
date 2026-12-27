@@ -333,20 +333,29 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions) {
 async function discoverOfficialLinks(env, jobId, title, org) {
   const searchedAt = Date.now();
   try {
-    const response = await fetch("https://api.firecrawl.dev/v2/search", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({
-        query: '"' + title + '" "' + org + '" official recruitment notification career page PDF India',
-        limit: 8,
-        lang: "en",
-        country: "in"
-      })
-    });
-    if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
-    const result = await response.json();
-    const rows = Array.isArray(result.data?.web) ? result.data.web : Array.isArray(result.data) ? result.data : [];
+    const searchQueries = [
+      '"' + title + '" "' + org + '" official recruitment notification career page PDF India',
+      title + ' ' + org + ' official recruitment notice career page notification PDF India'
+    ];
+    let rows = [];
+    for (const query of searchQueries) {
+      const response = await fetch("https://api.firecrawl.dev/v2/search", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({
+          query,
+          limit: 8,
+          lang: "en",
+          country: "in"
+        })
+      });
+      if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
+      const result = await response.json();
+      const foundRows = Array.isArray(result.data?.web) ? result.data.web : Array.isArray(result.data) ? result.data : [];
+      rows = rows.concat(foundRows);
+      if (rows.length >= 8) break;
+    }
     const blockedHosts = /(^|\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\./i;
     const candidates = [];
     const seen = new Set();
@@ -426,7 +435,7 @@ async function backfillOfficialLinkSearch(env) {
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) return false;
-    if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 24 * 60 * 60 * 1000) return false;
+    if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
     return true;
