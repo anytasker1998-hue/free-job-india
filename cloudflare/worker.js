@@ -323,7 +323,7 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
   const patch = { officialLinkSuggestions: suggestions };
   // Never replace a URL that an Admin has already entered. Only publish candidates
   // that pass the conservative organization-domain and job-title checks below.
-  for (const field of ["officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+  for (const field of ["applyUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
     if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field];
   }
   const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
@@ -357,11 +357,13 @@ function verifiedOfficialLinkAssignments(candidates, title, org) {
   });
   const assignments = {};
   const choose = kind => verified.find(candidate => candidate.kind === kind);
-  const notice = choose("notice");
+  const apply = choose("apply");
   const career = choose("career");
+  const notice = choose("notice");
   const pdf = choose("pdf");
-  if (notice) assignments.officialJobUrl = notice.url;
-  if (career) assignments.careerPageUrl = career.url;
+  if (apply) assignments.applyUrl = apply.url;
+  if (career) assignments.officialJobUrl = career.url;
+  if (notice) assignments.careerPageUrl = notice.url;
   if (pdf) assignments.notificationPdfUrl = pdf.url;
   return assignments;
 }
@@ -471,7 +473,7 @@ async function backfillOfficialLinkSearch(env) {
     ...Object.entries(approved).map(([id, job]) => ({ id, job, collection: "approvedJobs" }))
   ].filter(({ job }) => {
     if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
-    const missingLinks = !job.officialJobUrl || !job.careerPageUrl || !job.notificationPdfUrl;
+    const missingLinks = !job.applyUrl || !job.officialJobUrl || !job.careerPageUrl;
     if (!missingLinks) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
