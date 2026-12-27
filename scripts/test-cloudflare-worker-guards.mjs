@@ -22,6 +22,9 @@ assert.ok(source.includes("if (!record[field] && verifiedLinks[field]) patch[fie
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
   "Official-link telemetry must report how many verified fields were published.");
+assert.ok(source.includes("return Object.keys(verified).some(field => !job[field]);"),
+  "Backfill must select only jobs with at least one verified candidate for a still-empty Official field.");
+
 
 
 
