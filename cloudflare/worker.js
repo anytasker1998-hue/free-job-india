@@ -346,7 +346,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
     });
     if (!response.ok) throw new Error("Search provider returned HTTP " + response.status);
     const result = await response.json();
-    const rows = Array.isArray(result.data) ? result.data : [];
+    const rows = Array.isArray(result.data?.web) ? result.data.web : Array.isArray(result.data) ? result.data : [];
     const blockedHosts = /(^|\.)(google|bing|yahoo|duckduckgo|facebook|instagram|youtube|x|twitter|linkedin|wikipedia|indeed|naukri|shiksha)\./i;
     const candidates = [];
     const seen = new Set();
