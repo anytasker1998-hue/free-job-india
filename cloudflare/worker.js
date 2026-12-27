@@ -485,7 +485,7 @@ async function backfillOfficialLinkSearch(env) {
     return true;
   }).sort((a, b) => Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
 
-  const batch = jobs.slice(0, 20);
+  const batch = jobs.slice(0, 12);
   console.log("Automatic official-link backfill queue:", JSON.stringify({
     eligibleJobs: jobs.length,
     batchSize: batch.length
