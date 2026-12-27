@@ -341,14 +341,14 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
 // Third-party job portals and generic search results remain Admin suggestions.
 function verifiedOfficialLinkAssignments(candidates, title, org) {
   const words = value => String(value || "").toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ").trim().split(/\\s+/)
+    .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/)
     .filter(word => word.length >= 4 && !/^(limited|ltd|private|pvt|company|corporation|department|government|india|recruitment|notification|official|authority|board|commission|university|institute|national|state)$/.test(word));
   const orgWords = words(org);
   const titleWords = words(title);
-  const isOfficialDomain = host => /\\.(gov\\.in|nic\\.in|ac\\.in|edu\\.in)$/i.test(host);
+  const isOfficialDomain = host => /\.(gov\.in|nic\.in|ac\.in|edu\.in)$/i.test(host);
   const verified = candidates.filter(candidate => {
     let host = "";
-    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
+    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
     const hostMatchesOrg = orgWords.some(word => host.includes(word));
     if (!hostMatchesOrg && !isOfficialDomain(host)) return false;
     const evidence = (candidate.title + " " + candidate.description).toLowerCase();
