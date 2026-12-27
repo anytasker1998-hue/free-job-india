@@ -11,13 +11,12 @@ assert.ok(source.includes("Array.isArray(result.data?.web)"), "Firecrawl v2 web 
 assert.ok(source.includes("const searchQueries = [") && source.includes("if (rows.length >= 8) break;"), "Official-link discovery must try a broader fallback query when the exact search returns too few results.");
 assert.ok(source.includes('suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000'), "Jobs with no search results must be eligible for another automatic attempt after six hours.");
 assert.ok(source.includes('suggestions.provider === "firecrawl_v2"'), "Legacy no-results searches must be eligible for automatic retry after the Firecrawl response parser fix.");
-assert.ok(source.includes('
+assert.ok(source.includes('console.log("Official link search saved:", JSON.stringify({'), "Successful official-link searches must log after Firebase saves succeed.");
 // Official-link auto-publication may trust an existing official URL for this same
 // job's exact hostname (including acronym domains), but still requires title evidence.
 assert.match(source, /trustedOfficialUrls/);
 assert.match(source, /trustedHosts\.has\(host\)/);
 assert.match(source, /verifiedOfficialLinkAssignments\(suggestions\.candidates, job\.title, job\.org, \[job\.officialJobUrl, job\.careerPageUrl\]\)/);
-console.log("Official link search saved:", JSON.stringify({'), "Successful official-link searches must log after Firebase saves succeed.");
 for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:"]) assert.ok(source.includes(key), "Official-link success telemetry is missing " + key);
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
 assert.ok(source.includes('console.log("Automatic official-link backfill queue:", JSON.stringify({') && source.includes("eligibleJobs:") && source.includes("batchSize:"), "Automatic backfill must log eligible queue size and current batch size.");
