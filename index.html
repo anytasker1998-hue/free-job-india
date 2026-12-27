@@ -1022,8 +1022,8 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
           <small id="qualificationHelp" class="full small">एक से अधिक योग्यता चुन सकते हैं। “Any / All Qualifications” चुनने पर बाकी विकल्प अपने-आप हट जाएँगे।</small>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Healthcare">Healthcare & Medical</option><option value="IT Software">IT & Software</option><option value="Finance Insurance">Finance & Insurance</option><option value="Sales Marketing">Sales & Marketing</option><option value="Agriculture Allied">Agriculture & Allied</option><option value="Manufacturing Production">Manufacturing & Production</option><option value="Hospitality Tourism">Hospitality & Tourism</option><option value="Logistics Transport">Logistics & Transport</option><option value="Research Development">Research & Development</option><option value="Legal Law">Legal & Law</option><option value="Media Communication">Media & Communication</option><option value="Social Work NGO">Social Work & NGO</option><option value="Apprenticeship Internship">Apprenticeship & Internship</option><option value="PSU">PSU & Government Undertakings</option><option value="Skilled Trades">Skilled Trades & Technician</option><option value="Customer Service BPO">Customer Service & BPO</option><option value="Construction Infrastructure">Construction & Infrastructure</option><option value="Retail Ecommerce">Retail & E-commerce</option><option value="Environment Forestry">Environment & Forestry</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="1000"></label>
-          <label class="full"><span>Official Job Notice URL (optional)</span><input id="officialJobUrl" type="url" placeholder="https://official-website.gov.in/recruitment/notice" maxlength="1000"></label>
-          <label class="full"><span>Official Career Page URL (optional)</span><input id="careerPageUrl" type="url" placeholder="https://official-website.gov.in/careers" maxlength="1000"></label>
+          <label class="full"><span>Official Career Page URL (optional)</span><input id="officialJobUrl" type="url" placeholder="https://official-website.gov.in/careers" maxlength="1000"></label>
+          <label class="full"><span>Official Notice / Notification URL (optional)</span><input id="careerPageUrl" type="url" placeholder="https://official-website.gov.in/recruitment/notice" maxlength="1000"></label>
           <label class="full"><span>Official Notification PDF URL (optional)</span><input id="notificationPdfUrl" type="url" placeholder="https://official-website.gov.in/files/notification.pdf" maxlength="1000"></label>
           <label><span>Last Date to Apply</span><input id="lastDate" type="date"></label>
           <label class="full"><input id="lastDateAwaited" type="checkbox"> Last Date अभी घोषित नहीं हुई है / To be announced (Detailed notification awaited)</label>
@@ -2487,7 +2487,7 @@ function renderApprovedJobsAdmin(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.approvedEdit,raw=data[id];if(!raw)return;
-   const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Job Notice URL'],['careerPageUrl','Official Career Page URL'],['notificationPdfUrl','Official Notification PDF URL']];
+   const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Notice / Notification URL'],['notificationPdfUrl','Official Notification PDF URL']];
    const edited={...j,apply:getApplyUrl(j)};
    const linkCandidates=Array.isArray(raw.officialLinkSuggestions?.candidates)?raw.officialLinkSuggestions.candidates:[];
    const firstSuggestion=kind=>linkCandidates.find(item=>item&&item.kind===kind&&item.url)?.url||'';
@@ -2497,7 +2497,7 @@ function renderApprovedJobsAdmin(data){
     alert('Automatic link search unavailable रहा। Search Official Links button से दोबारा कोशिश करें।');
    }
    for(const [key,label] of fields){
-    const suggested=key==='officialJobUrl'?firstSuggestion('notice'):key==='careerPageUrl'?firstSuggestion('career'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
+    const suggested=key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
     const value=prompt(label,String(j[key]||suggested||''));if(value===null)return;edited[key]=value.trim();
    }
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
@@ -2532,7 +2532,7 @@ function renderPending(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.edit,j=normalizeJob(data[id]);if(!j)return;
-   const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Job Notice URL'],['careerPageUrl','Official Career Page URL'],['notificationPdfUrl','Official Notification PDF URL']];
+   const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Notice / Notification URL'],['notificationPdfUrl','Official Notification PDF URL']];
    const edited={...j,apply:getApplyUrl(j)};
    const linkCandidates=Array.isArray(j.officialLinkSuggestions?.candidates)?j.officialLinkSuggestions.candidates:[];
    const firstSuggestion=kind=>linkCandidates.find(item=>item&&item.kind===kind&&item.url)?.url||'';
@@ -2544,7 +2544,7 @@ function renderPending(data){
    }
    for(const pair of fields){
     const key=pair[0],label=pair[1];
-    const suggested=key==='officialJobUrl'?firstSuggestion('notice'):key==='careerPageUrl'?firstSuggestion('career'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
+    const suggested=key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
     const value=prompt(label,String(j[key]||suggested||''));
     if(value===null)return;
     edited[key]=value.trim();
