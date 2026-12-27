@@ -410,9 +410,11 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       const description = clean(row.description || row.snippet, 360);
       const kind = /\.pdf(?:$|[?#])|pdf|notification|advertisement|detailed notice/i.test(path + " " + titleText)
         ? "pdf"
-        : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
-          ? "career"
-          : "notice";
+        : /apply|application|online.?form|registration|register/i.test(path + " " + titleText)
+          ? "apply"
+          : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
+            ? "career"
+            : "notice";
       candidates.push({ kind, url: parsed.href, title: titleText, description });
       if (candidates.length >= 8) break;
     }
