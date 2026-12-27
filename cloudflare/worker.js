@@ -477,7 +477,7 @@ async function backfillOfficialLinkSearch(env) {
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
       const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org);
-      return !Object.keys(verified).some(field => !job[field]);
+      return Object.keys(verified).some(field => !job[field]);
     }
     if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
