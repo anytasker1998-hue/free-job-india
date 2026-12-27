@@ -18,6 +18,10 @@ assert.ok(source.includes('console.log("Automatic official-link backfill queue:"
 assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org)") &&
   source.includes("hostMatchesOrg") && source.includes("titleMatches >="),
   "Only official-looking organization domains with matching job-title evidence may be auto-published.");
+assert.ok(source.includes("/apply|application|online.?form|registration|register/i") &&
+  source.includes('if (apply) assignments.applyUrl = apply.url'),
+  "Application portal results must be classified separately and saved to applyUrl.");
+
 assert.ok(source.includes("if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field]"),
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
