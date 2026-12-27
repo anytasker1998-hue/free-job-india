@@ -367,21 +367,35 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       candidates.push({ kind, url: parsed.href, title: titleText, description });
       if (candidates.length >= 8) break;
     }
-    await saveOfficialLinkSuggestions(env, jobId, {
-      status: candidates.length ? "found" : "no_results",
+    const status = candidates.length ? "found" : "no_results";
+    const savedTo = await saveOfficialLinkSuggestions(env, jobId, {
+      status,
       searchedAt,
       provider: "web_search",
       candidates
     });
+    console.log("Official link search saved:", JSON.stringify({
+      collection: savedTo,
+      status,
+      candidateCount: candidates.length,
+      noticeCount: candidates.filter(item => item.kind === "notice").length,
+      careerCount: candidates.filter(item => item.kind === "career").length,
+      pdfCount: candidates.filter(item => item.kind === "pdf").length
+    }));
   } catch (error) {
     console.error("Official link discovery failed:", error?.message || "unknown error");
     try {
-      await saveOfficialLinkSuggestions(env, jobId, {
+      const savedTo = await saveOfficialLinkSuggestions(env, jobId, {
         status: "unavailable",
         searchedAt,
         provider: "web_search",
         candidates: []
       });
+      console.log("Official link search status saved:", JSON.stringify({
+        collection: savedTo,
+        status: "unavailable",
+        candidateCount: 0
+      }));
     } catch (saveError) {
       console.error("Could not save link discovery status:", saveError?.message || "unknown error");
     }
@@ -419,6 +433,10 @@ async function backfillOfficialLinkSearch(env) {
   }).sort((a, b) => Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
 
   const batch = jobs.slice(0, 2);
+  console.log("Automatic official-link backfill queue:", JSON.stringify({
+    eligibleJobs: jobs.length,
+    batchSize: batch.length
+  }));
   for (let index = 0; index < batch.length; index++) {
     const item = batch[index];
     console.log("Automatic official-link backfill:", item.collection, item.id);
