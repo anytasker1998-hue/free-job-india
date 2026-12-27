@@ -321,10 +321,15 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
   const record = target === "approvedJobs" ? approved : pending;
   if (!target) throw new Error("Job record no longer exists");
   const patch = { officialLinkSuggestions: suggestions };
-  // Never replace a URL that an Admin has already entered. Only publish candidates
-  // that pass the conservative organization-domain and job-title checks below.
+  // Existing career/notice URLs are trusted anchors when a recruiting body uses
+  // an acronym domain; never use the apply URL as an official-domain anchor.
+  const trustedOfficialUrls = [record.officialJobUrl, record.careerPageUrl].filter(Boolean);
+  const verifiedAssignments = suggestions && Array.isArray(suggestions.candidates)
+    ? verifiedOfficialLinkAssignments(suggestions.candidates, record.title, record.org, trustedOfficialUrls)
+    : verifiedLinks;
+  // Never replace a URL that an Admin has already entered.
   for (const field of ["applyUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
-    if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field];
+    if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field];
   }
   const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
     method: "PATCH",
@@ -339,18 +344,28 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
 // contains a meaningful part of the hiring organization's name (or is an Indian
 // government/education domain) AND its indexed title/snippet matches the job title.
 // Third-party job portals and generic search results remain Admin suggestions.
-function verifiedOfficialLinkAssignments(candidates, title, org) {
+function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficialUrls = []) {
   const words = value => String(value || "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/)
     .filter(word => word.length >= 4 && !/^(limited|ltd|private|pvt|company|corporation|department|government|india|recruitment|notification|official|authority|board|commission|university|institute|national|state)$/.test(word));
   const orgWords = words(org);
   const titleWords = words(title);
   const isOfficialDomain = host => /\.(gov\.in|nic\.in|ac\.in|edu\.in)$/i.test(host);
+  // An Admin-entered official URL is a trusted domain anchor for this same job.
+  // Search results may use an acronym/short institutional domain, but must stay
+  // on that exact hostname and still match the job title evidence below.
+  const trustedHosts = new Set(trustedOfficialUrls.map(value => {
+    try {
+      const parsed = new URL(String(value || ""));
+      return ["http:", "https:"].includes(parsed.protocol) && !parsed.username && !parsed.password
+        ? parsed.hostname.toLowerCase().replace(/^www\\./, "") : "";
+    } catch { return ""; }
+  }).filter(Boolean));
   const verified = candidates.filter(candidate => {
     let host = "";
-    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
+    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
     const hostMatchesOrg = orgWords.some(word => host.includes(word));
-    if (!hostMatchesOrg && !isOfficialDomain(host)) return false;
+    if (!hostMatchesOrg && !isOfficialDomain(host) && !trustedHosts.has(host)) return false;
     const evidence = (candidate.title + " " + candidate.description).toLowerCase();
     const titleMatches = titleWords.filter(word => evidence.includes(word)).length;
     return titleMatches >= Math.min(2, Math.max(1, titleWords.length));
@@ -480,7 +495,7 @@ async function backfillOfficialLinkSearch(env) {
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
-      const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org);
+      const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org, [job.officialJobUrl, job.careerPageUrl]);
       // Retry incomplete searches after six hours so one weak result set cannot
       // permanently block the remaining jobs from the oldest-first queue.
       return Object.keys(verified).some(field => !job[field]) || searchedAt < now - 6 * 60 * 60 * 1000;

@@ -12,18 +12,23 @@ assert.ok(source.includes("const searchQueries = [") && source.includes("if (row
 assert.ok(source.includes('suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000'), "Jobs with no search results must be eligible for another automatic attempt after six hours.");
 assert.ok(source.includes('suggestions.provider === "firecrawl_v2"'), "Legacy no-results searches must be eligible for automatic retry after the Firecrawl response parser fix.");
 assert.ok(source.includes('console.log("Official link search saved:", JSON.stringify({'), "Successful official-link searches must log after Firebase saves succeed.");
+// Official-link auto-publication may trust an existing official URL for this same
+// job's exact hostname (including acronym domains), but still requires title evidence.
+assert.match(source, /trustedOfficialUrls/);
+assert.match(source, /trustedHosts\.has\(host\)/);
+assert.match(source, /verifiedOfficialLinkAssignments\(suggestions\.candidates, job\.title, job\.org, \[job\.officialJobUrl, job\.careerPageUrl\]\)/);
 for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:"]) assert.ok(source.includes(key), "Official-link success telemetry is missing " + key);
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
 assert.ok(source.includes('console.log("Automatic official-link backfill queue:", JSON.stringify({') && source.includes("eligibleJobs:") && source.includes("batchSize:"), "Automatic backfill must log eligible queue size and current batch size.");
 assert.ok(source.includes('Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs")'), "Approved jobs must be prioritized ahead of pending jobs in the automatic official-link backfill queue.");
-assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org)") &&
+assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficialUrls = [])") &&
   source.includes("hostMatchesOrg") && source.includes("titleMatches >="),
   "Only official-looking organization domains with matching job-title evidence may be auto-published.");
 assert.ok(source.includes("/apply|application|online.?form|registration|register/i") &&
   source.includes('if (apply) assignments.applyUrl = apply.url'),
   "Application portal results must be classified separately and saved to applyUrl.");
 
-assert.ok(source.includes("if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field]"),
+assert.ok(source.includes("if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field]"),
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
   "Official-link telemetry must report how many verified fields were published.");
