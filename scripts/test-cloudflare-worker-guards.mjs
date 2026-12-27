@@ -21,14 +21,14 @@ for (const key of ["candidateCount:", "noticeCount:", "careerCount:", "pdfCount:
 assert.ok(source.includes('console.log("Official link search status saved:", JSON.stringify({') && source.includes('status: "unavailable"'), "Failed official-link searches must log that the unavailable status was saved.");
 assert.ok(source.includes('console.log("Automatic official-link backfill queue:", JSON.stringify({') && source.includes("eligibleJobs:") && source.includes("batchSize:"), "Automatic backfill must log eligible queue size and current batch size.");
 assert.ok(source.includes('Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs")'), "Approved jobs must be prioritized ahead of pending jobs in the automatic official-link backfill queue.");
-assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org)") &&
+assert.ok(source.includes("function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficialUrls = [])") &&
   source.includes("hostMatchesOrg") && source.includes("titleMatches >="),
   "Only official-looking organization domains with matching job-title evidence may be auto-published.");
 assert.ok(source.includes("/apply|application|online.?form|registration|register/i") &&
   source.includes('if (apply) assignments.applyUrl = apply.url'),
   "Application portal results must be classified separately and saved to applyUrl.");
 
-assert.ok(source.includes("if (!record[field] && verifiedLinks[field]) patch[field] = verifiedLinks[field]"),
+assert.ok(source.includes("if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field]"),
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
   "Official-link telemetry must report how many verified fields were published.");
