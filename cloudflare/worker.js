@@ -479,7 +479,9 @@ async function backfillOfficialLinkSearch(env) {
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
       const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org);
-      return Object.keys(verified).some(field => !job[field]);
+      // Retry incomplete searches after six hours so one weak result set cannot
+      // permanently block the remaining jobs from the oldest-first queue.
+      return Object.keys(verified).some(field => !job[field]) || searchedAt < now - 6 * 60 * 60 * 1000;
     }
     if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;

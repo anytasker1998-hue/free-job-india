@@ -22,8 +22,11 @@ assert.ok(source.includes("if (!record[field] && verifiedLinks[field]) patch[fie
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
   "Official-link telemetry must report how many verified fields were published.");
-assert.ok(source.includes("return Object.keys(verified).some(field => !job[field]);"),
-  "Backfill must select only jobs with at least one verified candidate for a still-empty Official field.");
+assert.ok(source.includes("searchedAt < now - 6 * 60 * 60 * 1000"),
+  "Incomplete official-link searches must retry after a cooldown instead of blocking the queue.");
+
+assert.ok(source.includes("return Object.keys(verified).some(field => !job[field]) || searchedAt < now - 6 * 60 * 60 * 1000;"),
+  "Backfill must select jobs with verified empty fields and retry incomplete searches after six hours.");
 
 
 
