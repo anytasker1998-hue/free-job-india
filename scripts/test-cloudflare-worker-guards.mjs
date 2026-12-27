@@ -7,11 +7,11 @@ import { dirname, resolve, relative as relativePath } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
-assert.match(source, /Official link search saved:[\\s\\S]*?candidateCount:[\\s\\S]*?noticeCount:[\\s\\S]*?careerCount:[\\s\\S]*?pdfCount:/,
+assert.match(source, /Official link search saved:[\s\\S]*?candidateCount:[\s\\S]*?noticeCount:[\s\\S]*?careerCount:[\s\\S]*?pdfCount:/,
   "Successful official-link searches must log candidate counts by link type only after Firebase saves succeed");
-assert.match(source, /Official link search status saved:[\\s\\S]*?status: "unavailable"/,
+assert.match(source, /Official link search status saved:[\s\\S]*?status: "unavailable"/,
   "Failed official-link searches must log that the unavailable status was saved");
-assert.match(source, /Automatic official-link backfill queue:[\\s\\S]*?eligibleJobs:[\\s\\S]*?batchSize:/,
+assert.match(source, /Automatic official-link backfill queue:[\s\\S]*?eligibleJobs:[\s\\S]*?batchSize:/,
   "Automatic backfill must log eligible queue size and current batch size");
 
 
