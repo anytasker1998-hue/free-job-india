@@ -475,14 +475,17 @@ async function backfillOfficialLinkSearch(env) {
     if (!missingLinks) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
-    if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) return false;
+    if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
+      const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org);
+      return !Object.keys(verified).some(field => !job[field]);
+    }
     if (suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
     return true;
   }).sort((a, b) => Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
 
-  const batch = jobs.slice(0, 2);
+  const batch = jobs.slice(0, 20);
   console.log("Automatic official-link backfill queue:", JSON.stringify({
     eligibleJobs: jobs.length,
     batchSize: batch.length
@@ -490,9 +493,18 @@ async function backfillOfficialLinkSearch(env) {
   for (let index = 0; index < batch.length; index++) {
     const item = batch[index];
     console.log("Automatic official-link backfill:", item.collection, item.id);
-    await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
-    if (index < batch.length - 1) {
-      await new Promise(resolve => setTimeout(resolve, 12000));
+    const suggestions = item.job.officialLinkSuggestions || {};
+    if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
+      const verifiedLinks = verifiedOfficialLinkAssignments(suggestions.candidates, item.job.title, item.job.org);
+      const saved = await saveOfficialLinkSuggestions(env, item.id, suggestions, verifiedLinks);
+      console.log("Verified saved suggestions applied:", JSON.stringify({
+        collection: saved.collection,
+        jobId: item.id,
+        publishedFields: saved.publishedFields
+      }));
+    } else {
+      await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+      if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
     }
   }
   if (batch.length) console.log("Automatic official-link backfill completed:", batch.length);
