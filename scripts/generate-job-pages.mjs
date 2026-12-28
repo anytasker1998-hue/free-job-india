@@ -175,13 +175,15 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P9D0uwkCay0RFWK8bFO", {
     officialJobUrl: "https://www.wapcos.co.in/",
     careerPageUrl: "https://rep.wapcos.co.in/careers/WAPCOS/HR/TPI%20%26%20RDSS/TECH/2026//",
-    notificationPdfUrl: "https://rep.wapcos.co.in/careers/documents/a88b6e35-897f-4511-b860-34613a91891f/download/"
+    notificationPdfUrl: "https://rep.wapcos.co.in/careers/documents/a88b6e35-897f-4511-b860-34613a91891f/download/",
+    applyUrl: "https://rep.wapcos.co.in/careers/WAPCOS/HR/TPI%20%26%20RDSS/TECH/2026//"
   }],
   // NFSU Bhubaneswar JSO, Senior Scientific Assistant and Laboratory Assistant: exact university notice PDF.
   ["-P9DEIYhQnAE6aD-6hyn", {
     officialJobUrl: "https://nfsu.ac.in/",
     careerPageUrl: "https://nfsu.ac.in/Contractual_Recruitment",
-    notificationPdfUrl: "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/NFSUB_JSO_LA_SSA_Advertisement.pdf"
+    notificationPdfUrl: "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/NFSUB_JSO_LA_SSA_Advertisement.pdf",
+    applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdiBoPgBPGoUfwPzyd3n8uHmqnKjhm6DNc9p9fxqxBXJmXjmw/viewform"
   }]
 ]);
 function lastDate(job, id = "") {
@@ -322,7 +324,7 @@ function pageFor(id, job, duplicateOf = "") {
   }
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
-  const apply = safeApply(job.applyUrl || job.apply);
+  const apply = safeApply(overrides.applyUrl || job.applyUrl || job.apply);
   const officialJobUrl = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
   const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
