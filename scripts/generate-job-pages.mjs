@@ -107,7 +107,12 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9Cr3-kUNiPMHaNdun-", "2026-12-28"], // HPRCA Fireman official portal
   ["-P8t50XOek43msK_lMbj", "2026-12-28"], // Mandi Samiti Sakti official recruitment portal
   ["-P8sw0gyPk--QUkz8QV6", "2026-12-28"], // Munger PDS: exact official district notice PDF
-  ["-P7VmJfnph6pVqfXQEM8", "2026-12-28"]  // OSSC CHSL Specialist official portal
+  ["-P7VmJfnph6pVqfXQEM8", "2026-12-28"], // OSSC CHSL Specialist official portal
+  ["-P9CmSOdC3La_TbOTwYe", "2026-12-28"], // IIMA Postdoctoral Fellow: current official December 2026 PDF
+  ["-P9D3h71A9sz7gFQHu_B", "2026-12-28"], // MHU Karnal: current Advt. 06/2026 PDF
+  ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
+  ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
+  ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"]  // BOBCAPS Business Development Manager: verified careers listing
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
