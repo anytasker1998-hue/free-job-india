@@ -151,6 +151,10 @@ for (const dir of dirs) {
     check(metaDescription.length > 0, id + ": meta description is missing.");
     check(metaDescription.length <= 160, id + ": meta description exceeds 160 characters.");
     const officialSection = html.match(/<section class="official-links">([\s\S]*?)<\/section>/i)?.[1] || "";
+    if (id === "-P8sH4S0WS2zG2QC98B4") {
+      check(!/andssw1\.and\.nic\.in/i.test(officialSection), id + ": retired ANIIMS recruitment host must not be published.");
+      check(officialSection.includes("https://aniims.andamannicobar.gov.in/notices.html"), id + ": current ANIIMS official recruitment notice centre must be linked.");
+    }
     if (officialSection) {
       const officialAnchors = [...officialSection.matchAll(/<a class="official-link[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi)];
       const officialHrefs = officialAnchors.map(match => match[1]);
