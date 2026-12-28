@@ -358,12 +358,12 @@ function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficial
     try {
       const parsed = new URL(String(value || ""));
       return ["http:", "https:"].includes(parsed.protocol) && !parsed.username && !parsed.password
-        ? parsed.hostname.toLowerCase().replace(/^www\\./, "") : "";
+        ? parsed.hostname.toLowerCase().replace(/^www\./, "") : "";
     } catch { return ""; }
   }).filter(Boolean));
   const verified = candidates.filter(candidate => {
     let host = "";
-    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\\./, ""); } catch { return false; }
+    try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
     const hostMatchesOrg = orgWords.some(word => host.includes(word));
     if (!hostMatchesOrg && !isOfficialDomain(host) && !trustedHosts.has(host)) return false;
     const evidence = (candidate.title + " " + candidate.description).toLowerCase();
