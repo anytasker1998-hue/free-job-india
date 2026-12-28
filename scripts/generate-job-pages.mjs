@@ -90,6 +90,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
   ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links
   ["-P9Cla7CvfyDAx2cxQpg", "2026-12-28"], // Anand Agricultural University: corrected official institution and PDF
+  ["-P8t0F7Uq9o7YAMDYTnv", "2026-12-28"], // Sheikhpura Vikas Mitra: official district notice and PDF
   ["-P8yKCu2v-HsnJbhljxu", "2026-12-28"], // CAPF SI LDCE
   ["-P9D7_FPXecqvf3nnxwb", "2026-12-28"], // RITES Site Engineer
   ["-P8t30VrTeNCk0ZNGUjh", "2026-12-28"], // RRC SECR Sports Quota
@@ -268,6 +269,14 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://aau.in/",
     careerPageUrl: "https://aau.in/careers-list",
     notificationPdfUrl: "https://aau.in/sites/default/files/walkin_revised_ra_srf_agri_assi_career_dec_2026_0.pdf"
+  }],
+  // Sheikhpura Vikas Mitra: official district recruitment page and exact district-hosted Kosara Panchayat notice.
+  ["-P8t0F7Uq9o7YAMDYTnv", {
+    title: "Collectorate Sheikhpura Vikas Mitra Recruitment 2026-27 – Apply Offline for Kosara Panchayat",
+    officialJobUrl: "https://sheikhpura.nic.in/",
+    careerPageUrl: "https://sheikhpura.nic.in/notice_category/recruitment/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s30bb4aec1710521c12ee76289d9440817/uploads/2026/11/17960211614653.pdf",
+    applyUrl: "https://sheikhpura.nic.in/notice_category/recruitment/"
   }]
 ]);
 function lastDate(job, id = "") {
