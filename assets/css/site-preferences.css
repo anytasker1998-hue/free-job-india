@@ -230,3 +230,178 @@ html.fji-eye-care .job-site-header .last-date,
 html.fji-eye-care .overview-item strong.last-date{
  color:#7e211b!important;background:#fbe8df!important;border-color:#c58b43!important;
 }
+
+
+/* Final contrast correction: the mode controller applies classes to <html>,
+   while some legacy page rules expected them on <body>. Keep brand and footer
+   readable in Light, Dark and Eye Protection modes on every shared page. */
+html.fji-dark-mode #fjiBrandLogoArea .fji-logo-wordmark,
+html.theme-dark #fjiBrandLogoArea .fji-logo-wordmark,
+html.fji-dark-mode .brand .fji-logo-wordmark,
+html.theme-dark .brand .fji-logo-wordmark,
+html.fji-dark-mode .job-site-header .job-brand-link,
+html.theme-dark .job-site-header .job-brand-link,
+html.fji-dark-mode .job-site-header .job-brand-link span,
+html.theme-dark .job-site-header .job-brand-link span{
+  color:#fff3c4!important;
+  -webkit-text-fill-color:#fff3c4!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 2px #101318,0 0 8px rgba(255,193,7,.22)!important;
+}
+html.fji-eye-care #fjiBrandLogoArea .fji-logo-wordmark,
+html.fji-eye-care .brand .fji-logo-wordmark,
+html.fji-eye-care .job-site-header .job-brand-link,
+html.fji-eye-care .job-site-header .job-brand-link span{
+  color:#4a321d!important;
+  -webkit-text-fill-color:#4a321d!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:0 1px 0 #fff9e9!important;
+}
+
+/* Footer: explicitly style every content layer, not just the outer element.
+   This fixes low-contrast headings and links in Eye Protection mode and keeps
+   all contact, team, location, follow/social and policy links visible. */
+html.fji-dark-mode footer,
+html.theme-dark footer{
+  background:#151a22!important;
+  color:#edf0f4!important;
+  border-top-color:#d9852c!important;
+}
+html.fji-dark-mode footer .footer-inner,
+html.theme-dark footer .footer-inner{
+  background:#151a22!important;
+  color:#edf0f4!important;
+}
+html.fji-dark-mode footer h1,
+html.fji-dark-mode footer h2,
+html.fji-dark-mode footer h3,
+html.fji-dark-mode footer h4,
+html.theme-dark footer h1,
+html.theme-dark footer h2,
+html.theme-dark footer h3,
+html.theme-dark footer h4{
+  color:#ffe0a8!important;
+  -webkit-text-fill-color:#ffe0a8!important;
+}
+html.fji-dark-mode footer p,
+html.fji-dark-mode footer li,
+html.fji-dark-mode footer strong,
+html.fji-dark-mode footer small,
+html.theme-dark footer p,
+html.theme-dark footer li,
+html.theme-dark footer strong,
+html.theme-dark footer small{
+  color:#e4eaf2!important;
+}
+html.fji-dark-mode footer a,
+html.theme-dark footer a{
+  color:#b9d7ff!important;
+  text-decoration-color:rgba(185,215,255,.65)!important;
+}
+html.fji-dark-mode footer a:hover,
+html.fji-dark-mode footer a:focus-visible,
+html.theme-dark footer a:hover,
+html.theme-dark footer a:focus-visible{
+  color:#fff!important;
+  text-decoration:underline!important;
+}
+html.fji-dark-mode footer .footer-bottom,
+html.theme-dark footer .footer-bottom{
+  background:#0b2d57!important;
+  color:#f5f7fa!important;
+  border-top-color:#526176!important;
+}
+html.fji-dark-mode footer .footer-bottom p,
+html.theme-dark footer .footer-bottom p{color:#f5f7fa!important}
+html.fji-dark-mode footer .fji-footer-brandline,
+html.theme-dark footer .fji-footer-brandline{
+  background:#263b32!important;
+  border-color:#66866f!important;
+}
+html.fji-dark-mode footer .fji-footer-brandline strong,
+html.theme-dark footer .fji-footer-brandline strong{
+  color:#b9f0cb!important;
+  -webkit-text-fill-color:#b9f0cb!important;
+}
+
+html.fji-eye-care footer{
+  background:#eee4cf!important;
+  color:#302b20!important;
+  border-top:3px solid #b77935!important;
+}
+html.fji-eye-care footer .footer-inner{
+  background:#fff9e9!important;
+  color:#302b20!important;
+}
+html.fji-eye-care footer h1,
+html.fji-eye-care footer h2,
+html.fji-eye-care footer h3,
+html.fji-eye-care footer h4{
+  color:#50351d!important;
+  -webkit-text-fill-color:#50351d!important;
+  border-color:#c58b43!important;
+}
+html.fji-eye-care footer p,
+html.fji-eye-care footer li,
+html.fji-eye-care footer strong,
+html.fji-eye-care footer small{
+  color:#302b20!important;
+  -webkit-text-fill-color:#302b20!important;
+}
+html.fji-eye-care footer a{
+  color:#174b78!important;
+  -webkit-text-fill-color:#174b78!important;
+  font-weight:700!important;
+  text-decoration:underline!important;
+  text-decoration-color:#9a6a32!important;
+}
+html.fji-eye-care footer a:hover,
+html.fji-eye-care footer a:focus-visible{
+  color:#0b3154!important;
+  -webkit-text-fill-color:#0b3154!important;
+  background:#f5e5c8!important;
+  outline:3px solid #c58b43!important;
+  outline-offset:2px!important;
+}
+html.fji-eye-care footer .footer-bottom{
+  background:#e5d8bd!important;
+  color:#302b20!important;
+  border-top-color:#c5ad84!important;
+}
+html.fji-eye-care footer .footer-bottom p{
+  color:#302b20!important;
+  -webkit-text-fill-color:#302b20!important;
+}
+html.fji-eye-care footer .fji-footer-brandline{
+  background:#fff2dc!important;
+  border-color:#c58b43!important;
+}
+html.fji-eye-care footer .fji-footer-brandline strong{
+  color:#4a321d!important;
+  -webkit-text-fill-color:#4a321d!important;
+}
+html.fji-eye-care footer .fji-mini-mark{border-color:#9a6a32!important}
+
+html.fji-dark-mode footer a,
+html.theme-dark footer a,
+html.fji-eye-care footer a{
+  display:inline-block;
+  min-height:28px;
+  line-height:1.5;
+}
+@media(max-width:600px){
+  html.fji-dark-mode footer .footer-inner,
+  html.theme-dark footer .footer-inner,
+  html.fji-eye-care footer .footer-inner{
+    gap:16px!important;
+    padding:20px 14px!important;
+  }
+  html.fji-dark-mode footer a,
+  html.theme-dark footer a,
+  html.fji-eye-care footer a{
+    padding:2px 0!important;
+    overflow-wrap:anywhere!important;
+  }
+}
