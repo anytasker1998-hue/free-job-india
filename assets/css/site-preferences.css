@@ -76,3 +76,54 @@ html.fji-eye-care main,html.fji-eye-care section,html.fji-eye-care article,html.
 html.fji-eye-care a{color:#174b78!important}
 html.fji-eye-care:after{content:"";position:fixed;inset:0;z-index:2147481000;pointer-events:none;background:rgba(255,190,90,.08)}
 @media(max-width:600px){#fji-page-preferences{right:6px;top:6px;gap:4px}#fji-page-preferences button{padding:7px 8px;font-size:11px;min-height:40px}}
+
+
+/* Accessible, consistent heading hierarchy across the whole site and all display modes. */
+:root{
+ --fji-heading-1:#17365d;--fji-heading-2:#174b87;--fji-heading-3:#176b50;
+ --fji-heading-4:#6b4a91;--fji-heading-5:#8a4b16;--fji-heading-6:#475467;
+}
+body h1,body h2,body h3,body h4,body h5,body h6,
+body .detail-heading,body .resource-pattern-directory>h3{
+ color:var(--fji-heading-2);
+ text-wrap:pretty;
+}
+body h1{color:var(--fji-heading-1);font-weight:800;line-height:1.25}
+body h2{color:var(--fji-heading-2);font-weight:800;line-height:1.3}
+body h3,body .detail-heading{color:var(--fji-heading-3);font-weight:750;line-height:1.35}
+body h4{color:var(--fji-heading-4);font-weight:700}
+body h5{color:var(--fji-heading-5);font-weight:700}
+body h6{color:var(--fji-heading-6);font-weight:700}
+body h2{padding-bottom:6px;border-bottom:2px solid #ff9933}
+body h3{border-left:3px solid #138808;padding-left:9px}
+body h4,body h5,body h6{border-left:2px solid #d9852c;padding-left:8px}
+html.fji-dark-mode,html.theme-dark{
+ --fji-heading-1:#ffd08a;--fji-heading-2:#a9ccff;--fji-heading-3:#8fe0b0;
+ --fji-heading-4:#d8b8ff;--fji-heading-5:#ffc18a;--fji-heading-6:#d5deea;
+}
+html.fji-dark-mode body h1,html.fji-dark-mode body h2,html.fji-dark-mode body h3,
+html.fji-dark-mode body h4,html.fji-dark-mode body h5,html.fji-dark-mode body h6,
+html.theme-dark body h1,html.theme-dark body h2,html.theme-dark body h3,
+html.theme-dark body h4,html.theme-dark body h5,html.theme-dark body h6,
+html.fji-dark-mode body .detail-heading,html.theme-dark body .detail-heading{
+ color:var(--fji-heading-2)!important;
+}
+html.fji-dark-mode body h1,html.theme-dark body h1{color:var(--fji-heading-1)!important}
+html.fji-dark-mode body h3,html.theme-dark body h3,
+html.fji-dark-mode body .detail-heading,html.theme-dark body .detail-heading{color:var(--fji-heading-3)!important}
+html.fji-dark-mode body h4,html.theme-dark body h4{color:var(--fji-heading-4)!important}
+html.fji-dark-mode body h5,html.theme-dark body h5{color:var(--fji-heading-5)!important}
+html.fji-dark-mode body h6,html.theme-dark body h6{color:var(--fji-heading-6)!important}
+html.fji-dark-mode body h2,html.theme-dark body h2{border-bottom-color:#d9852c}
+html.fji-dark-mode body h3,html.theme-dark body h3{border-left-color:#63bd83}
+html.fji-eye-care{
+ --fji-heading-1:#50351d;--fji-heading-2:#244d70;--fji-heading-3:#315d43;
+ --fji-heading-4:#654879;--fji-heading-5:#80501f;--fji-heading-6:#514a3d;
+}
+html.fji-eye-care body h1{color:var(--fji-heading-1)!important}
+html.fji-eye-care body h2{color:var(--fji-heading-2)!important;border-bottom-color:#c58b43}
+html.fji-eye-care body h3,html.fji-eye-care body .detail-heading{color:var(--fji-heading-3)!important;border-left-color:#7a9b68}
+html.fji-eye-care body h4{color:var(--fji-heading-4)!important}
+html.fji-eye-care body h5{color:var(--fji-heading-5)!important}
+html.fji-eye-care body h6{color:var(--fji-heading-6)!important}
+@media(prefers-reduced-motion:reduce){body h1,body h2,body h3,body h4,body h5,body h6{scroll-behavior:auto}}
