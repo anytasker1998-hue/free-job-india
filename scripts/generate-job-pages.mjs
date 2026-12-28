@@ -96,6 +96,22 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P9boTM0gmjxd64fKZTN", {
     officialJobUrl: "https://rect.crpf.gov.in/",
     notificationPdfUrl: "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf"
+  }],
+  // JKSSB revised Warder application notice dated 23 Dec 2026; official board PDF.
+  ["-P9knFaLFLgGDZYCJmNy", {
+    officialJobUrl: "https://jkssb.nic.in/",
+    careerPageUrl: "https://jkssb.nic.in/Advertisement.html",
+    notificationPdfUrl: "https://jkssb.nic.in/Pdf/Online_Applications_Warder_23122026.pdf"
+  }],
+  // JKSSB official recruitment portal for the Junior Assistant / JSA notice.
+  ["-P9km6Tvc8WpS7vRAV0F", {
+    officialJobUrl: "https://jkssb.nic.in/",
+    careerPageUrl: "https://jkssb.nic.in/Advertisement.html"
+  }],
+  // OSSC official commission portal lists CTSRE-2026 Advertisement No. 4717.
+  ["-P9kfdAP37-YGB88mbWk", {
+    officialJobUrl: "https://ossc.gov.in/",
+    careerPageUrl: "https://ossc.gov.in/"
   }]
 ]);
 function lastDate(job, id = "") {
