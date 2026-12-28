@@ -379,16 +379,26 @@ function formatDetails(value) {
   }).join("");
 }
 
+function upgradeKnownOfficialHttps(url) {
+  // JERC Jammu & Kashmir serves its official recruitment portal over HTTPS.
+  // Upgrade legacy HTTP records so Apply and official recruitment links avoid insecure URLs.
+  if (url.protocol === "http:" && url.hostname.toLowerCase() === "jercjkl.jk.gov.in") {
+    url.protocol = "https:";
+  }
+  return url.href;
+}
 function safeApply(value) {
   try {
     const u = new URL(String(value ?? ""));
-    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password ? u.href : "";
+    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password
+      ? upgradeKnownOfficialHttps(u) : "";
   } catch { return ""; }
 }
 function safeOfficialLink(value) {
   try {
     const u = new URL(String(value ?? ""));
-    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password ? u.href : "";
+    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password
+      ? upgradeKnownOfficialHttps(u) : "";
   } catch { return ""; }
 }
 function officialLinkHost(value) {
@@ -404,6 +414,10 @@ function pageFor(id, job, duplicateOf = "") {
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
   let detailsRaw = String(overrides.details ?? job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  // The JERC-JKL source record also mentions its legacy HTTP URL in the instructions text.
+  if (id === "-P9kxjvrB-bYQwd0WNlG") {
+    detailsRaw = detailsRaw.replace(/http:\/\/jercjkl\.jk\.gov\.in/gi, "https://jercjkl.jk.gov.in");
+  }
   if (id === "-P8tjhYgFr4mSSV-tq5q") {
     detailsRaw = detailsRaw.replace(
       /engaging 120 Secondary Stage Resource Persons \(SRPs\) across all blocks of Kalahandi district\./,
