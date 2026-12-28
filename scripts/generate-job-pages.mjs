@@ -414,6 +414,10 @@ function pageFor(id, job, duplicateOf = "") {
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
   let detailsRaw = String(overrides.details ?? job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  // The JERC-JKL source record also mentions its legacy HTTP URL in the instructions text.
+  if (id === "-P9kxjvrB-bYQwd0WNlG") {
+    detailsRaw = detailsRaw.replace(/http:\/\/jercjkl\.jk\.gov\.in/gi, "https://jercjkl.jk.gov.in");
+  }
   if (id === "-P8tjhYgFr4mSSV-tq5q") {
     detailsRaw = detailsRaw.replace(
       /engaging 120 Secondary Stage Resource Persons \(SRPs\) across all blocks of Kalahandi district\./,
