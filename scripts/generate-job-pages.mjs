@@ -160,6 +160,16 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P7gNj2vBc_fX0ui_RoX", {
     officialJobUrl: "https://careers.bhel.in/",
     careerPageUrl: "https://careers.bhel.in/"
+  }],
+  // WCD Kabirdham Sakhi One Stop Centre: district recruitment register and exact district-hosted notice.
+  ["-P8t5WoLPiRKqaTLmC4x", {
+    officialJobUrl: "https://kawardha.gov.in/en/notice_category/recruitment/",
+    careerPageUrl: "https://kawardha.gov.in/en/notice_category/recruitment/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s328dd2c7955ce926456240b2ff0100bde/uploads/2026/12/17969761304145.pdf"
+  }],
+  // Northern Railway official RRC portal; no matching 2026-27 Sports Quota notice PDF independently verified.
+  ["-P7W6AfWr_5bNxfPYU9b", {
+    officialJobUrl: "https://rrcnr.org/"
   }]
 ]);
 function lastDate(job, id = "") {
