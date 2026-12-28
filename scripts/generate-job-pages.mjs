@@ -217,10 +217,11 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://rectt.bsf.gov.in/",
     notificationPdfUrl: "https://rectt.bsf.gov.in/static/pdf/6c5388f1-8561-43f0-ac41-ae51432b3b8b.pdf?rel=2026-11-12"
   }],
-  // RITES official recruitment website; no unverified circular PDF is attached.
+  // RITES official notification for VC Nos. YP/26-R5/25 and YP/32-R4/25 (Site Engineer / Section Engineer QA/QC), hosted on rites.com.
   ["-P9D7_FPXecqvf3nnxwb", {
     officialJobUrl: "https://www.rites.com/",
-    careerPageUrl: "https://www.rites.com/Career"
+    careerPageUrl: "https://www.rites.com/Career",
+    notificationPdfUrl: "https://www.rites.com/Upload/Career/Final_Advertiesment_%284%29_pdf-2026-Dec-16-15-48-50.pdf"
   }],
   // South East Central Railway official zone website; third-party PDF mirror deliberately omitted.
   ["-P8t30VrTeNCk0ZNGUjh", {
