@@ -80,6 +80,22 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   }],
   ["-P8t1VcaAiJwcL1lITOx", {
     title: "BPSC Assistant Government Questioned Document Examiner Recruitment 2026-27 – Apply Online for 06 Posts"
+  }],
+  // Verified against the recruiting authority's live notice page and matching PDF on 28 Dec 2026.
+  ["-P9mRW7nOAgLaZZ27NeA", {
+    officialJobUrl: "https://simet.in/",
+    careerPageUrl: "https://simet.in/notification-for-the-post-of-confidential-assisstant-at-trivandrum/",
+    notificationPdfUrl: "https://simet.in/storage/2026/12/IKERPSU0000548236_1798112030121-1.pdf"
+  }],
+  // Official RRC-WR 2026-27 Apprentice notification, No. RRC/WR/02/2026 dated 23 Dec 2026.
+  ["-P9kHhVP_dXSPOWunh2O", {
+    officialJobUrl: "https://www.rrc-wr.com/",
+    notificationPdfUrl: "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"
+  }],
+  // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
+  ["-P9boTM0gmjxd64fKZTN", {
+    officialJobUrl: "https://rect.crpf.gov.in/",
+    notificationPdfUrl: "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf"
   }]
 ]);
 function lastDate(job, id = "") {
@@ -221,9 +237,9 @@ function pageFor(id, job, duplicateOf = "") {
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(job.applyUrl || job.apply);
-  const officialJobUrl = safeOfficialLink(job.officialJobUrl);
-  const careerPageUrl = safeOfficialLink(job.careerPageUrl);
-  const notificationPdfUrl = safeOfficialLink(job.notificationPdfUrl);
+  const officialJobUrl = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
+  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
+  const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl || job.notificationPdfUrl);
   const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
