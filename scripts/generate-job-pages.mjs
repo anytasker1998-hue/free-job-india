@@ -560,7 +560,7 @@ function pageFor(id, job, duplicateOf = "") {
     };
   }
   if (apply) schema.directApply = true;
-  // JobPosting markup is emitted only when its posting date and application deadline are valid.
+  // JobPosting markup needs a valid posting date; validThrough is added only when a closing date is known.
   // Google requires validThrough when a closing date is known; omit it when expiry is unknown or the job does not expire.
   const schemaAllowed = !!(title && org && location && detailsRaw && posted && !expired && !duplicateOf);
   const siteHeader = `
