@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const siteBase = (process.env.SITE_BASE_URL || "https://anytasker1998-hue.github.io/free-job-india/").replace(/\/$/, "") + "/";
 const ignored = new Set([".git", "node_modules", ".github"]);
 let scanned = 0, updated = 0, skipped = 0;
 
