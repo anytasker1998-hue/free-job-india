@@ -102,7 +102,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9DEIYhQnAE6aD-6hyn", "2026-12-28"], // NFSU Bhubaneswar
   ["-P9D6RjpP82VqG90yM9y", "2026-12-28"], // IIIT Sonepat Senior Consultant / OSD
   ["-P9D-T0aCYT4H2MOwxKW", "2026-12-28"], // DLSA Narnaul PLV
-  ["-P8ypnVF6fGFME6eLSY3", "2026-12-28"]  // GRID-INDIA Graduate Apprentices,
+  ["-P8ypnVF6fGFME6eLSY3", "2026-12-28"], // GRID-INDIA Graduate Apprentices
   ["-P9kxjvrB-bYQwd0WNlG", "2026-12-28"], // JERC-JKL Independent Member: exact official vacancy PDF
   ["-P9Cr3-kUNiPMHaNdun-", "2026-12-28"], // HPRCA Fireman official portal
   ["-P8t50XOek43msK_lMbj", "2026-12-28"], // Mandi Samiti Sakti official recruitment portal
