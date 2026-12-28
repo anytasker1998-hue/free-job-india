@@ -259,6 +259,19 @@ for (const dir of dirs) {
   }
 }
 
+// The JERC-JKL approved record contains a legacy HTTP root URL; generated public links
+// must use the same official HTTPS host as the recruitment/vacancy page.
+const jercPagePath = path.join(JOBS_DIR, "-P9kxjvrB-bYQwd0WNlG", "index.html");
+try {
+  const jercHtml = await readFile(jercPagePath, "utf8");
+  check(!/http:\/\/jercjkl\.jk\.gov\.in/i.test(jercHtml),
+    "JERC-JKL generated page must not publish insecure HTTP recruitment links.");
+  check(/https:\/\/jercjkl\.jk\.gov\.in/i.test(jercHtml),
+    "JERC-JKL generated page must retain its official HTTPS recruitment link.");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+
 const latest = JSON.parse(await readFile(path.join(ROOT, "latest-jobs.json"), "utf8"));
 check(Array.isArray(latest.jobs), "latest-jobs.json must contain a jobs array.");
 const latestIds = new Set();
