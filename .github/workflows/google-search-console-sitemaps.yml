@@ -1,0 +1,38 @@
+name: Submit Google Search Console sitemaps
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/submit-google-sitemaps.mjs'
+      - '.github/workflows/google-search-console-sitemaps.yml'
+  workflow_dispatch:
+  schedule:
+    # Daily automatic sitemap submission and status check.
+    - cron: "41 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-search-console-sitemaps
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Check sitemap submitter syntax
+        run: node --check scripts/submit-google-sitemaps.mjs
+      - name: Submit and verify all three Search Console sitemaps
+        if: github.event_name != 'pull_request'
+        env:
+          GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SEARCH_CONSOLE_SITE_URL: ${{ vars.GOOGLE_SEARCH_CONSOLE_SITE_URL }}
+        run: node scripts/submit-google-sitemaps.mjs
