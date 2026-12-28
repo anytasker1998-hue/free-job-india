@@ -150,7 +150,7 @@ for (const dir of dirs) {
     const pageTitle = html.match(/<title>([^<]*)<\/title>/i)?.[1] || "";
     const titleWithoutBrand = pageTitle.replace(/&amp;/g, "&").replace(/\s+\|\s+Free Job India$/i, "").trim();
     check(pageTitle.length > 0, id + ": SEO title is missing.");
-    check(!/(?:[–—-]|\b(?:for|to|of|and|or|with|in|on|at|by|from|the|a|an|as|via))$/i.test(titleWithoutBrand),
+    check(!/(?:[–—-]|\s+(?:for|to|of|and|or|with|in|on|at|by|from|the|a|an|as|via))$/i.test(titleWithoutBrand),
       id + ": SEO title ends with an incomplete phrase.");
     const metaDescription = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
     check(metaDescription.length > 0, id + ": meta description is missing.");
