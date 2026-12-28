@@ -127,3 +127,62 @@ html.fji-eye-care body h4{color:var(--fji-heading-4)!important}
 html.fji-eye-care body h5{color:var(--fji-heading-5)!important}
 html.fji-eye-care body h6{color:var(--fji-heading-6)!important}
 @media(prefers-reduced-motion:reduce){body h1,body h2,body h3,body h4,body h5,body h6{scroll-behavior:auto}}
+
+
+/* High-visibility brand masthead and important action/status elements in every display mode. */
+.brand,.brand-logo-area{isolation:isolate}
+.fji-logo-wordmark{
+ color:#17365d!important;-webkit-text-fill-color:#17365d!important;
+ font-weight:900!important;letter-spacing:.035em!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.85),0 2px 5px rgba(23,54,93,.12)!important;
+}
+.brand h1,.home-hero h1{font-weight:900!important;letter-spacing:.01em}
+.home-hero h1{color:#17365d!important;text-shadow:0 1px 0 #fff}
+.brand p{font-weight:700!important}
+.job{box-shadow:0 3px 12px rgba(23,54,93,.08)}
+.job h3,.job .detail-heading{font-weight:800!important}
+.job-deadline,.deadline,.last-date,.closing-soon,.urgent,.important-alert{
+ color:#a51d16!important;font-weight:800!important
+}
+.job-deadline,.urgent,.important-alert{background:#fff0ed;border:1px solid #f2aaa2;border-left:4px solid #c62828;border-radius:6px;padding:7px 9px}
+.job .apply,.apply,.official-apply,.official-link{
+ background:#087a3b!important;color:#fff!important;font-weight:800!important;
+ border:1px solid #06632f!important;box-shadow:0 2px 5px rgba(0,0,0,.14)
+}
+.notice,.important-note,.alert-box{border-left-width:5px!important;font-weight:600}
+.free-tag,.badge,.status-badge{font-weight:800!important}
+html.fji-dark-mode .fji-logo-wordmark,html.theme-dark .fji-logo-wordmark{
+ color:#fff3c4!important;-webkit-text-fill-color:#fff3c4!important;
+ text-shadow:0 0 1px #fff,0 2px 8px rgba(255,193,7,.28)!important
+}
+html.fji-dark-mode .brand,html.theme-dark .brand{
+ background:#151a22!important;border-bottom:1px solid #526176!important
+}
+html.fji-dark-mode .brand h1,html.theme-dark .brand h1,
+html.fji-dark-mode .home-hero h1,html.theme-dark .home-hero h1{
+ color:#ffd58a!important;text-shadow:0 1px 0 #101318!important
+}
+html.fji-dark-mode .brand p,html.theme-dark .brand p{color:#f1f5fa!important}
+html.fji-dark-mode .job-deadline,html.theme-dark .job-deadline,
+html.fji-dark-mode .deadline,html.theme-dark .deadline,
+html.fji-dark-mode .last-date,html.theme-dark .last-date,
+html.fji-dark-mode .closing-soon,html.theme-dark .closing-soon,
+html.fji-dark-mode .urgent,html.theme-dark .urgent,
+html.fji-dark-mode .important-alert,html.theme-dark .important-alert{
+ color:#ffd0cc!important;background:#482522!important;border-color:#c65c52!important
+}
+html.fji-eye-care .fji-logo-wordmark{
+ color:#4a321d!important;-webkit-text-fill-color:#4a321d!important;
+ text-shadow:0 1px 0 #fff9e9!important
+}
+html.fji-eye-care .brand,html.fji-eye-care .brand h1,
+html.fji-eye-care .home-hero h1{background-color:#fff9e9!important;color:#50351d!important}
+html.fji-eye-care .job-deadline,html.fji-eye-care .deadline,
+html.fji-eye-care .last-date,html.fji-eye-care .closing-soon,
+html.fji-eye-care .urgent,html.fji-eye-care .important-alert{
+ color:#7e211b!important;background:#fbe8df!important;border-color:#c58b43!important
+}
+@media(max-width:600px){
+ .fji-logo-wordmark{font-size:clamp(18px,5vw,23px)!important;line-height:1.12!important}
+ .job-deadline,.urgent,.important-alert{font-size:13px!important}
+}
