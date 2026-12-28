@@ -135,6 +135,8 @@ jobs:
         run: node --check scripts/fix-main-page-analytics-and-footer.mjs
       - name: Repair analytics and policy footers on non-resource main pages
         run: node scripts/fix-main-page-analytics-and-footer.mjs
+      - name: Synchronize main-pages sitemap index lastmod
+        run: node scripts/sync-main-sitemap-lastmod.mjs
       - name: Validate generated SEO output before publishing
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
