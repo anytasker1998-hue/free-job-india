@@ -90,11 +90,13 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   // Official RRC-WR 2026-27 Apprentice notification, No. RRC/WR/02/2026 dated 23 Dec 2026.
   ["-P9kHhVP_dXSPOWunh2O", {
     officialJobUrl: "https://www.rrc-wr.com/",
+    careerPageUrl: "https://www.rrc-wr.com/",
     notificationPdfUrl: "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"
   }],
   // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
   ["-P9boTM0gmjxd64fKZTN", {
     officialJobUrl: "https://rect.crpf.gov.in/",
+    careerPageUrl: "https://rect.crpf.gov.in/",
     notificationPdfUrl: "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf"
   }],
   // JKSSB revised Warder application notice dated 23 Dec 2026; official board PDF.
@@ -112,6 +114,12 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P9kfdAP37-YGB88mbWk", {
     officialJobUrl: "https://ossc.gov.in/",
     careerPageUrl: "https://ossc.gov.in/"
+  }],
+  // BSF Pilot notice: use the official recruitment portal; suppress the unrelated legacy DGR PDF.
+  ["-P9XqT5KW0bSESXfE7qo", {
+    officialJobUrl: "https://rectt.bsf.gov.in/",
+    careerPageUrl: "https://rectt.bsf.gov.in/",
+    notificationPdfUrl: ""
   }]
 ]);
 function lastDate(job, id = "") {
@@ -255,7 +263,7 @@ function pageFor(id, job, duplicateOf = "") {
   const apply = safeApply(job.applyUrl || job.apply);
   const officialJobUrl = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
-  const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl || job.notificationPdfUrl);
+  const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
   const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
