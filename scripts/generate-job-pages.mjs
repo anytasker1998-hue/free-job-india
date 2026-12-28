@@ -91,6 +91,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links
   ["-P9Cla7CvfyDAx2cxQpg", "2026-12-28"], // Anand Agricultural University: corrected official institution and PDF
   ["-P8t0F7Uq9o7YAMDYTnv", "2026-12-28"], // Sheikhpura Vikas Mitra: official district notice and PDF
+  ["-P8ssiMsKgcLaacchub4", "2026-12-28"], // BIADA 92 posts: corrected official portal and notice PDF
   ["-P8yKCu2v-HsnJbhljxu", "2026-12-28"], // CAPF SI LDCE
   ["-P9D7_FPXecqvf3nnxwb", "2026-12-28"], // RITES Site Engineer
   ["-P8t30VrTeNCk0ZNGUjh", "2026-12-28"], // RRC SECR Sports Quota
@@ -277,6 +278,13 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://sheikhpura.nic.in/notice_category/recruitment/",
     notificationPdfUrl: "https://cdn.s3waas.gov.in/s30bb4aec1710521c12ee76289d9440817/uploads/2026/11/17960211614653.pdf",
     applyUrl: "https://sheikhpura.nic.in/notice_category/recruitment/"
+  }],
+  // BIADA 92-post recruitment: replace the outdated 2023 IDABIHAR page with the live BIADA portal and exact Dec 2026 notice PDF.
+  ["-P8ssiMsKgcLaacchub4", {
+    officialJobUrl: "https://biada1.bihar.gov.in/Recruitment.aspx",
+    careerPageUrl: "https://biada1.bihar.gov.in/Recruitment.aspx",
+    notificationPdfUrl: "https://biada1.bihar.gov.in/UploadFile/LatestNews/2026/Dec/09-Dec-2026/IMG_c740dc4e-4cf1-4d54-831e-3c78c0174d4e.pdf",
+    applyUrl: "https://biada1.bihar.gov.in/Recruitment.aspx"
   }]
 ]);
 function lastDate(job, id = "") {
