@@ -229,7 +229,8 @@ for (const dir of dirs) {
       check(data.jobLocation && data.jobLocation["@type"] === "Place" && data.jobLocation.address, id + ": jobLocation.address is required.");
       check(data.jobLocation?.address?.addressCountry === "IN", id + ": jobLocation.addressCountry must be IN.");
       check(typeof data.datePosted === "string" && !Number.isNaN(Date.parse(data.datePosted)), id + ": datePosted must be a valid date.");
-      check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
+      // validThrough is required only when a closing date is known; omit it when expiry is unknown or the job does not expire.
+      if (data.validThrough !== undefined) check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && String(data.hiringOrganization.name || "").trim(), id + ": hiringOrganization is required.");
       check(data.jobLocation && data.jobLocation.address && data.jobLocation.address.addressCountry === "IN", id + ": jobLocation must include an Indian address.");
       if (data.baseSalary) {
