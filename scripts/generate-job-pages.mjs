@@ -490,7 +490,7 @@ function pageFor(id, job, duplicateOf = "") {
   const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
   // Render the current official notice centre instead of the retired andssw1.and.nic.in URL.
-  const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\\.and\\.nic\\.in/i.test(officialJobUrlSource)
+  const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
     ? "https://aniims.andamannicobar.gov.in/notices.html"
     : officialJobUrlSource;
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
