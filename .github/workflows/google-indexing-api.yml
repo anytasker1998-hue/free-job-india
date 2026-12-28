@@ -53,7 +53,20 @@ jobs:
 
   notify:
     needs: test
-    if: github.event_name != 'pull_request' && github.event_name != 'push' && (github.event_name == 'deployment_status' ? (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages') : github.ref == 'refs/heads/main')
+    if: >
+      github.event_name != 'pull_request' &&
+      github.event_name != 'push' &&
+      (
+        (
+          github.event_name == 'deployment_status' &&
+          github.event.deployment_status.state == 'success' &&
+          github.event.deployment.environment == 'github-pages'
+        ) ||
+        (
+          github.event_name != 'deployment_status' &&
+          github.ref == 'refs/heads/main'
+        )
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
