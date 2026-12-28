@@ -120,6 +120,46 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
     officialJobUrl: "https://rectt.bsf.gov.in/",
     careerPageUrl: "https://rectt.bsf.gov.in/",
     notificationPdfUrl: ""
+  }],
+  // RRC Eastern Railway Act Apprentices 2026-27: official notice and application site.
+  ["-P9DgBYZTMdhNiwi5Ktt", {
+    officialJobUrl: "https://www.rrcer.org/",
+    careerPageUrl: "https://www.rrcer.org/",
+    notificationPdfUrl: "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf"
+  }],
+  // IIM Sambalpur Non-Teaching Recruitment 2026: official recruitment details and 30-page notice.
+  ["-P9DDB3-aAHFhB3gdWP1", {
+    officialJobUrl: "https://iimsambalpur.ac.in/",
+    careerPageUrl: "https://application.iimsambalpur.ac.in/careers/non-teaching-staff-recruitment-2026",
+    notificationPdfUrl: "https://bi.iimsambalpur.ac.in/uploads/documents/20261218055755_08dedc48fae70446.pdf"
+  }],
+  // RITES Group General Manager / General Manager (Civil) deputation circular, VC 25/26 (D).
+  ["-P8sVqp4Cj9Pz9CsSLTv", {
+    officialJobUrl: "https://www.rites.com/",
+    notificationPdfUrl: "https://www.rites.com/Upload/Career/GGM-GM-_Civil_pdf-2026-Dec-03-16-12-26.pdf"
+  }],
+  // Armed Forces Tribunal official vacancies register for the Chandigarh Bench recruitment.
+  ["-P9D2HCnGak3Poc7vdsp", {
+    officialJobUrl: "https://aft.gov.in/",
+    careerPageUrl: "https://aft.gov.in/other-updates/Vacancies"
+  }],
+  // BSF official recruitment portal for the departmental CAPF SI LDCE notice.
+  ["-P8yKCu2v-HsnJbhljxu", {
+    officialJobUrl: "https://bsf.gov.in/",
+    careerPageUrl: "https://rectt.bsf.gov.in/"
+  }],
+  // RITES official recruitment website; no unverified circular PDF is attached.
+  ["-P9D7_FPXecqvf3nnxwb", {
+    officialJobUrl: "https://www.rites.com/"
+  }],
+  // South East Central Railway official zone website; third-party PDF mirror deliberately omitted.
+  ["-P8t30VrTeNCk0ZNGUjh", {
+    officialJobUrl: "https://secr.indianrailways.gov.in/"
+  }],
+  // BHEL's official recruitment portal; the 2027 application deadline is 28 Dec 2026.
+  ["-P7gNj2vBc_fX0ui_RoX", {
+    officialJobUrl: "https://careers.bhel.in/",
+    careerPageUrl: "https://careers.bhel.in/"
   }]
 ]);
 function lastDate(job, id = "") {
