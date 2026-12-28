@@ -490,7 +490,7 @@ async function backfillOfficialLinkSearch(env) {
     ...Object.entries(approved).map(([id, job]) => ({ id, job, collection: "approvedJobs" }))
   ].filter(({ job }) => {
     if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
-    const missingLinks = !job.applyUrl || !job.officialJobUrl || !job.careerPageUrl;
+    const missingLinks = !job.applyUrl || !job.officialJobUrl || !job.careerPageUrl || !job.notificationPdfUrl;
     if (!missingLinks) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
