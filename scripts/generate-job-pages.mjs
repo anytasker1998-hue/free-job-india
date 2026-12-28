@@ -170,6 +170,18 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   // Northern Railway official RRC portal; no matching 2026-27 Sports Quota notice PDF independently verified.
   ["-P7W6AfWr_5bNxfPYU9b", {
     officialJobUrl: "https://rrcnr.org/"
+  }],
+  // WAPCOS 184 technical manpower vacancies: official recruitment portal and exact advertisement PDF.
+  ["-P9D0uwkCay0RFWK8bFO", {
+    officialJobUrl: "https://www.wapcos.co.in/",
+    careerPageUrl: "https://rep.wapcos.co.in/careers/WAPCOS/HR/TPI%20%26%20RDSS/TECH/2026//",
+    notificationPdfUrl: "https://rep.wapcos.co.in/careers/documents/a88b6e35-897f-4511-b860-34613a91891f/download/"
+  }],
+  // NFSU Bhubaneswar JSO, Senior Scientific Assistant and Laboratory Assistant: exact university notice PDF.
+  ["-P9DEIYhQnAE6aD-6hyn", {
+    officialJobUrl: "https://nfsu.ac.in/",
+    careerPageUrl: "https://nfsu.ac.in/Contractual_Recruitment",
+    notificationPdfUrl: "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/NFSUB_JSO_LA_SSA_Advertisement.pdf"
   }]
 ]);
 function lastDate(job, id = "") {
