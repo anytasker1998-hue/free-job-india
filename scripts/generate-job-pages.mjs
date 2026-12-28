@@ -88,6 +88,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9DgBYZTMdhNiwi5Ktt", "2026-12-28"], // RRC Eastern Railway Apprentice
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
+  ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links
   ["-P8yKCu2v-HsnJbhljxu", "2026-12-28"], // CAPF SI LDCE
   ["-P9D7_FPXecqvf3nnxwb", "2026-12-28"], // RITES Site Engineer
   ["-P8t30VrTeNCk0ZNGUjh", "2026-12-28"], // RRC SECR Sports Quota
@@ -106,7 +107,38 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
     location: "Gurugram, Haryana (posting may be anywhere in India or abroad)"
   }],
   ["-P8t1VcaAiJwcL1lITOx", {
-    title: "BPSC Assistant Government Questioned Document Examiner Recruitment 2026-27 – Apply Online for 06 Posts"
+    title: "BPSC Assistant Government Examiner of Questioned Documents (AGEQD) Recruitment 2026-27 – 06 Posts",
+    officialJobUrl: "https://bpsc.bihar.gov.in/",
+    careerPageUrl: "https://bpsc.bihar.gov.in/advertisement/",
+    notificationPdfUrl: "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-222026-Assistant-Govt.-Sandigdha-lekhya-Parikshak_BPSC-20261127-5vos9t.pdf",
+    applyUrl: "https://bpsconline.bihar.gov.in/",
+    qualification: "Postgraduate degree in Chemistry, Physics, Mathematics or Forensic Science, or an equivalent qualification accepted under BPSC Advertisement No. 22/2026.",
+    details: `OVERVIEW & VACANCY DETAILS
+Bihar Public Service Commission (BPSC), Patna, issued Advertisement No. 22/2026 dated 27 November 2026 for 06 posts of Assistant Government Examiner of Questioned Documents (AGEQD) under the Home (Police) Department, Government of Bihar.
+
+VACANCIES & PAY
+- Total vacancies: 06 (UR 02, EWS 01, SC 01, EBC 01 and BC 01).
+- Pay scale: Pay Level-8.
+
+EDUCATIONAL QUALIFICATION
+- Postgraduate degree in Chemistry, Physics, Mathematics or Forensic Science from a recognised university, or an equivalent qualification as defined in the official advertisement.
+
+AGE LIMIT (AS ON 01-08-2026)
+- Minimum age: 21 years.
+- Maximum age: 37 years for unreserved men; 40 years for unreserved women and BC/EBC men and women; 42 years for SC/ST men and women.
+- Additional relaxations and eligibility conditions are governed by the official notification.
+
+IMPORTANT DATES
+- Online application starts: 15 December 2026.
+- Fee payment deadline: 13 January 2027.
+- Final online application deadline: 14 January 2027.
+
+APPLICATION FEE & SELECTION
+- Application fee: ₹100. Candidates not providing Aadhaar number must pay an additional ₹200 biometric fee.
+- Selection: academic qualification marks up to 80 plus interview marks up to 20.
+
+HOW TO APPLY
+Apply online through the official BPSC application portal at https://bpsconline.bihar.gov.in/. Read the complete official Advertisement No. 22/2026 for the detailed eligibility, equivalent qualification routes, reservation rules, required certificates and instructions.`
   }],
   // Verified against the recruiting authority's live notice page and matching PDF on 28 Dec 2026.
   ["-P9mRW7nOAgLaZZ27NeA", {
@@ -168,7 +200,8 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
   // Armed Forces Tribunal official vacancies register for the Chandigarh Bench recruitment.
   ["-P9D2HCnGak3Poc7vdsp", {
     officialJobUrl: "https://aft.gov.in/",
-    careerPageUrl: "https://aft.gov.in/other-updates/Vacancies"
+    careerPageUrl: "https://aft.gov.in/other-updates/Vacancies",
+    notificationPdfUrl: "https://aft.gov.in/public/upload_document/1795670671.pdf"
   }],
   // BSF official recruitment portal for the departmental CAPF SI LDCE notice.
   ["-P8yKCu2v-HsnJbhljxu", {
@@ -285,7 +318,7 @@ function pageFor(id, job, duplicateOf = "") {
   }
   const org = clean(job.org);
   const location = clean(overrides.location || job.location);
-  let detailsRaw = String(job.details ?? "").replace(/\r\n?/g, "\n").trim();
+  let detailsRaw = String(overrides.details ?? job.details ?? "").replace(/\r\n?/g, "\n").trim();
   if (id === "-P8tjhYgFr4mSSV-tq5q") {
     detailsRaw = detailsRaw.replace(
       /engaging 120 Secondary Stage Resource Persons \(SRPs\) across all blocks of Kalahandi district\./,
@@ -378,7 +411,7 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
-  const qualification = clean(job.qualification || job.qualificationHi);
+  const qualification = clean(overrides.qualification || job.qualification || job.qualificationHi);
   const employmentType = clean(job.employmentType || job.employment_type);
   // Keep snippets readable: truncate only at whole-word boundaries and never
   // leave a trailing ellipsis or a half word in the search description.
