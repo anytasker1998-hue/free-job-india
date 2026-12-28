@@ -177,10 +177,10 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://jkssb.nic.in/",
     careerPageUrl: "https://jkssb.nic.in/Advertisement.html"
   }],
-  // OSSC official commission portal lists CTSRE-2026 Advertisement No. 4717.
+  // OSSC official notifications listing exposes CTSRE-2026 Advertisement No. 4717.
   ["-P9kfdAP37-YGB88mbWk", {
-    officialJobUrl: "https://ossc.gov.in/",
-    careerPageUrl: "https://ossc.gov.in/"
+    officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+    careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
   // BSF Pilot notice: use the official recruitment portal; suppress the unrelated legacy DGR PDF.
   ["-P9XqT5KW0bSESXfE7qo", {
@@ -227,10 +227,12 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://secr.indianrailways.gov.in/",
     careerPageUrl: "https://secr.indianrailways.gov.in/offerings/custom/recruitment/view/427"
   }],
-  // BHEL's official recruitment portal; the 2027 application deadline is 28 Dec 2026.
+  // BHEL official recruitment portal and official Engineer/Executive Trainee advertisement PDF.
+  // Supervisor Trainee advertisement is also listed on the same official careers portal.
   ["-P7gNj2vBc_fX0ui_RoX", {
     officialJobUrl: "https://careers.bhel.in/",
-    careerPageUrl: "https://careers.bhel.in/"
+    careerPageUrl: "https://careers.bhel.in/et_st_2027/",
+    notificationPdfUrl: "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf"
   }],
   // WCD Kabirdham Sakhi One Stop Centre: district recruitment register and exact district-hosted notice.
   ["-P8t5WoLPiRKqaTLmC4x", {
@@ -238,10 +240,11 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://kawardha.gov.in/en/notice_category/recruitment/",
     notificationPdfUrl: "https://cdn.s3waas.gov.in/s328dd2c7955ce926456240b2ff0100bde/uploads/2026/12/17969761304145.pdf"
   }],
-  // Northern Railway official RRC portal; no matching 2026-27 Sports Quota notice PDF independently verified.
+  // Northern Railway official RRC portal and Sports Quota 2026-27 notice PDF hosted on rrcnr.org.
   ["-P7W6AfWr_5bNxfPYU9b", {
     officialJobUrl: "https://rrcnr.org/",
     careerPageUrl: "https://sq.rrcnr.org/",
+    notificationPdfUrl: "https://www.rrcnr.org/downloads/Sports_QuotaNotification_2026.pdf",
     applyUrl: "https://sq.rrcnr.org/"
   }],
   // WAPCOS 184 technical manpower vacancies: official recruitment portal and exact advertisement PDF.
@@ -302,15 +305,15 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://jercjkl.jk.gov.in/vacancies.html",
     notificationPdfUrl: "https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/11/202611231758560871.pdf"
   }],
-  // OSSC Nursing Tutor: official commission portal and advertisement listing.
+  // OSSC Nursing Tutor: official commission notification listing, which lists Advt. No. 4668/OSSC.
   ["-P9bmi65FiR7iwAh5fwv", {
-    officialJobUrl: "https://ossc.gov.in/",
-    careerPageUrl: "https://ossc.gov.in/"
+    officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+    careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
-  // OSSC CGLRE-2026: official commission portal and advertisement listing.
+  // OSSC CGLRE-2026: official commission notification listing, which lists Advt. No. 4674/OSSC.
   ["-P9bknxQ7O-D0llo0Y3Y", {
-    officialJobUrl: "https://ossc.gov.in/",
-    careerPageUrl: "https://ossc.gov.in/"
+    officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+    careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
   // HPRCA Sub Fire Officer / Fireman recruitment: official state selection commission portal.
   ["-P9Cr3-kUNiPMHaNdun-", {
@@ -330,10 +333,10 @@ Apply online through the official BPSC application portal at https://bpsconline.
     notificationPdfUrl: "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2026/12/17962049322282.pdf",
     applyUrl: "https://munger.nic.in/notice_category/recruitment/"
   }],
-  // OSSC CHSL Specialist: official commission portal and advertisement listing.
+  // OSSC CHSL Specialist: official commission notification listing.
   ["-P7VmJfnph6pVqfXQEM8", {
-    officialJobUrl: "https://ossc.gov.in/",
-    careerPageUrl: "https://ossc.gov.in/"
+    officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+    careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
 ]);
 function lastDate(job, id = "") {
