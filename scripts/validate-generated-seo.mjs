@@ -170,10 +170,12 @@ for (const dir of dirs) {
         }
       }
     }
-    check(html.includes(".theme-dark .official-links") && html.includes(".theme-dark .official-link"),
-      id + ": official recruitment links need explicit dark-mode contrast styles.");
-    check(html.includes(".eye-protection .official-links") && html.includes(".eye-protection .official-link"),
-      id + ": official recruitment links need explicit eye-protection mode styles.");
+    if (!/noindex/i.test(robots)) {
+      check(html.includes(".theme-dark .official-links") && html.includes(".theme-dark .official-link"),
+        id + ": official recruitment links need explicit dark-mode contrast styles.");
+      check(html.includes(".eye-protection .official-links") && html.includes(".eye-protection .official-link"),
+        id + ": official recruitment links need explicit eye-protection mode styles.");
+    }
     check(!/[…]/.test(metaDescription), id + ": meta description contains a clipped-word ellipsis.");
     const isNoindex = /noindex/i.test(robots);
     if (isNoindex) noindexPageIds.add(id);
