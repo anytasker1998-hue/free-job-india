@@ -89,6 +89,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
   ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links
+  ["-P9Cla7CvfyDAx2cxQpg", "2026-12-28"], // Anand Agricultural University: corrected official institution and PDF
   ["-P8yKCu2v-HsnJbhljxu", "2026-12-28"], // CAPF SI LDCE
   ["-P9D7_FPXecqvf3nnxwb", "2026-12-28"], // RITES Site Engineer
   ["-P8t30VrTeNCk0ZNGUjh", "2026-12-28"], // RRC SECR Sports Quota
@@ -261,6 +262,12 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-P8ypnVF6fGFME6eLSY3", {
     officialJobUrl: "https://grid-india.in/",
     notificationPdfUrl: "https://webcdn.grid-india.in/files/grdw/2026/12/Advt%20Apprentice%202026-27%20-%20FINAL_196.pdf"
+  }],
+  // Anand Agricultural University (Gujarat), not Assam Agricultural University: exact careers page and revised walk-in PDF.
+  ["-P9Cla7CvfyDAx2cxQpg", {
+    officialJobUrl: "https://aau.in/",
+    careerPageUrl: "https://aau.in/careers-list",
+    notificationPdfUrl: "https://aau.in/sites/default/files/walkin_revised_ra_srf_agri_assi_career_dec_2026_0.pdf"
   }]
 ]);
 function lastDate(job, id = "") {
