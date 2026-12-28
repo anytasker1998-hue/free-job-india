@@ -184,6 +184,18 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
     careerPageUrl: "https://nfsu.ac.in/Contractual_Recruitment",
     notificationPdfUrl: "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/NFSUB_JSO_LA_SSA_Advertisement.pdf",
     applyUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdiBoPgBPGoUfwPzyd3n8uHmqnKjhm6DNc9p9fxqxBXJmXjmw/viewform"
+  }],
+  // IIIT Sonepat Senior Consultant / OSD: replace aggregator career URL with institute's official jobs page and exact PDF.
+  ["-P9D6RjpP82VqG90yM9y", {
+    officialJobUrl: "https://iiitsonepat.ac.in/",
+    careerPageUrl: "https://iiitsonepat.ac.in/jobs",
+    notificationPdfUrl: "https://iiitsonepat.ac.in/uploads/6704dac6c73891b8753875995df4e09d.pdf"
+  }],
+  // DLSA Narnaul PLV: replace incorrect Jhajjar aggregator URLs with the official Narnaul District Court notice and PDF.
+  ["-P9D-T0aCYT4H2MOwxKW", {
+    officialJobUrl: "https://narnaul.dcourts.gov.in/",
+    careerPageUrl: "https://narnaul.dcourts.gov.in/notice/notice-inviting-applications-for-selection-of-50-posts-of-plv-under-the-national-legal-services-authority-scheme-for-para-legal-volunteers-at-district-leqal-services-authority-narna/",
+    notificationPdfUrl: "https://cdnbbsr.s3waas.gov.in/s3ec03706608cfdbcc1886bb7eea5513f9/uploads/2026/12/2026121862.pdf"
   }]
 ]);
 function lastDate(job, id = "") {
