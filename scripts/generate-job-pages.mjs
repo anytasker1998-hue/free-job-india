@@ -340,10 +340,13 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
     careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
-  // Suppress mismatched legacy PDFs; keep the verified official recruitment pages.
+  // Suppress mismatched legacy PDFs; keep verified official recruitment/application pages.
   ["-P9DAT39nBjbinFIO1EN", { notificationPdfUrl: "" }], // Old Civil Hospital Ambala: stored PDF is from 2024.
   ["-P9D2oGh911ME57pzBK6", { notificationPdfUrl: "" }], // DCPU Panchkula: stored PDF is a Delhi WCD notice.
-  ["-P9kkquJEWX6--sl24CH", { notificationPdfUrl: "" }]  // CSIR-CIMFR: stored PDF is an unrelated technician advertisement.
+  ["-P9kkquJEWX6--sl24CH", { notificationPdfUrl: "" }], // CSIR-CIMFR: stored PDF is an unrelated technician advertisement.
+  ["-P9D5udcqB35iia9ouR1", { notificationPdfUrl: "https://iica.nic.in/Images/Vacancy-2026/Consultant-Procurement-Assistant.pdf" }], // IICA Procurement Assistant: exact current official circular, 12 Dec 2026.
+  ["-P9D5SUbEWNWWrxIdXer", { notificationPdfUrl: "https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-18.12.2026.pdf" }], // IICA Research Associate: exact current official circular, 18 Dec 2026.
+  ["-P9CkVaXCutKKeLHBuF3", { notificationPdfUrl: "" }] // AIIMS Rajkot: stored PDF is an older R-3/2026 walk-in notice, not current R-4/2026 98-post notice.
 ]);
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
