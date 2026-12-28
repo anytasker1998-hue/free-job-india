@@ -694,7 +694,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Qualification</span><strong>${esc(qualification||'See official notification')}</strong></div>
 <div class="overview-item"><span>Department / Sector</span><strong>${esc(clean(job.category||job.categoryHi)||'Not specified')}</strong></div>
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
-<div class="overview-item"><span>Last Date</span><strong>${esc(job.lastDateStatus === "awaited" || String(job.lastDate || "").trim().toUpperCase() === "TBA" ? "To be announced (Detailed notification awaited)" : (last || "Check notification"))}</strong></div>
+<div class="overview-item"><span>Last Date</span><strong class="last-date">${esc(job.lastDateStatus === "awaited" || String(job.lastDate || "").trim().toUpperCase() === "TBA" ? "To be announced (Detailed notification awaited)" : (last || "Check notification"))}</strong></div>
 </div></section>
 ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 

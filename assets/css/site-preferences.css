@@ -186,3 +186,47 @@ html.fji-eye-care .urgent,html.fji-eye-care .important-alert{
  .fji-logo-wordmark{font-size:clamp(18px,5vw,23px)!important;line-height:1.12!important}
  .job-deadline,.urgent,.important-alert{font-size:13px!important}
 }
+
+
+/* Generated job-detail masthead and deadline visibility across all three display modes. */
+.job-site-header .job-brand-link,
+.job-site-header .job-brand-link span{
+ color:#17365d!important;-webkit-text-fill-color:#17365d!important;
+ font-weight:900!important;letter-spacing:.025em!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.9),0 2px 5px rgba(23,54,93,.14)!important;
+}
+.job-site-header .job-brand-header>p{font-weight:700!important}
+.job-site-header .last-date,.overview-item strong.last-date{
+ display:block;color:#a51d16!important;font-weight:900!important;
+ background:#fff0ed;border:1px solid #f2aaa2;border-left:4px solid #c62828;
+ border-radius:6px;padding:7px 9px;margin-top:3px;
+}
+html.fji-dark-mode .job-site-header .job-brand-link,
+html.fji-dark-mode .job-site-header .job-brand-link span,
+html.theme-dark .job-site-header .job-brand-link,
+html.theme-dark .job-site-header .job-brand-link span{
+ color:#fff3c4!important;-webkit-text-fill-color:#fff3c4!important;
+ text-shadow:0 0 1px #fff,0 2px 8px rgba(255,193,7,.28)!important;
+}
+html.fji-dark-mode .job-site-header .job-brand-header,
+html.theme-dark .job-site-header .job-brand-header{background:#151a22!important;border-color:#526176!important}
+html.fji-dark-mode .job-site-header .job-brand-header>p,
+html.theme-dark .job-site-header .job-brand-header>p{color:#f1f5fa!important}
+html.fji-dark-mode .job-site-header .last-date,
+html.theme-dark .job-site-header .last-date,
+html.fji-dark-mode .overview-item strong.last-date,
+html.theme-dark .overview-item strong.last-date{
+ color:#ffd0cc!important;background:#482522!important;border-color:#c65c52!important;
+}
+html.fji-eye-care .job-site-header,
+html.fji-eye-care .job-site-header .job-brand-header{background:#fff9e9!important;border-color:#d9cfb5!important}
+html.fji-eye-care .job-site-header .job-brand-link,
+html.fji-eye-care .job-site-header .job-brand-link span{
+ color:#4a321d!important;-webkit-text-fill-color:#4a321d!important;
+ text-shadow:0 1px 0 #fff9e9!important;
+}
+html.fji-eye-care .job-site-header .job-brand-header>p{color:#50351d!important}
+html.fji-eye-care .job-site-header .last-date,
+html.fji-eye-care .overview-item strong.last-date{
+ color:#7e211b!important;background:#fbe8df!important;border-color:#c58b43!important;
+}
