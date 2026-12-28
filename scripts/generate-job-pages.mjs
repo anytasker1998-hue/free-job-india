@@ -241,7 +241,8 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // Northern Railway official RRC portal; no matching 2026-27 Sports Quota notice PDF independently verified.
   ["-P7W6AfWr_5bNxfPYU9b", {
     officialJobUrl: "https://rrcnr.org/",
-    careerPageUrl: "https://rrcnr.org/"
+    careerPageUrl: "https://sq.rrcnr.org/",
+    applyUrl: "https://sq.rrcnr.org/"
   }],
   // WAPCOS 184 technical manpower vacancies: official recruitment portal and exact advertisement PDF.
   ["-P9D0uwkCay0RFWK8bFO", {
