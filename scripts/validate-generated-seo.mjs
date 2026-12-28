@@ -89,6 +89,20 @@ for (const childUrl of sitemapIndexUrls) {
 }
 check(sitemapIndexSet.has(SITE + "jobs-sitemap.xml"), "sitemap.xml does not reference jobs-sitemap.xml.");
 check(sitemapIndexSet.has(SITE + "main-pages-sitemap.xml"), "sitemap.xml does not reference main-pages-sitemap.xml.");
+
+const mainPagesIndexEntries = [...sitemapIndexText.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/sitemap>/g)]
+  .filter(match => match[1].trim() === SITE + "main-pages-sitemap.xml");
+check(mainPagesIndexEntries.length === 1, "sitemap.xml must contain exactly one main-pages-sitemap.xml entry.");
+const mainPagesIndexLastmod = mainPagesIndexEntries[0]?.[2].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "";
+check(Boolean(mainPagesIndexLastmod) && !Number.isNaN(Date.parse(mainPagesIndexLastmod)),
+  "sitemap.xml main-pages-sitemap.xml entry must have a valid lastmod timestamp.");
+const mainPagesText = await readFile(path.join(ROOT, "main-pages-sitemap.xml"), "utf8");
+const mainPageLastmods = [...mainPagesText.matchAll(/<url>\s*[\s\S]*?<lastmod>([^<]+)<\/lastmod>[\s\S]*?<\/url>/g)]
+  .map(match => Date.parse(match[1]))
+  .filter(Number.isFinite);
+const newestMainPageLastmod = Math.max(0, ...mainPageLastmods);
+check(newestMainPageLastmod > 0 && Date.parse(mainPagesIndexLastmod) >= newestMainPageLastmod,
+  "sitemap.xml main-pages-sitemap.xml lastmod is older than a URL lastmod inside main-pages-sitemap.xml.");
 const jobsIndexEntries = [...sitemapIndexText.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>([\s\S]*?)<\/sitemap>/g)]
   .filter(match => match[1].trim() === SITE + "jobs-sitemap.xml");
 check(jobsIndexEntries.length === 1, "sitemap.xml must contain exactly one jobs-sitemap.xml entry.");
