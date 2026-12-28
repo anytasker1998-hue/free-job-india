@@ -379,16 +379,26 @@ function formatDetails(value) {
   }).join("");
 }
 
+function upgradeKnownOfficialHttps(url) {
+  // JERC Jammu & Kashmir serves its official recruitment portal over HTTPS.
+  // Upgrade legacy HTTP records so Apply and official recruitment links avoid insecure URLs.
+  if (url.protocol === "http:" && url.hostname.toLowerCase() === "jercjkl.jk.gov.in") {
+    url.protocol = "https:";
+  }
+  return url.href;
+}
 function safeApply(value) {
   try {
     const u = new URL(String(value ?? ""));
-    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password ? u.href : "";
+    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password
+      ? upgradeKnownOfficialHttps(u) : "";
   } catch { return ""; }
 }
 function safeOfficialLink(value) {
   try {
     const u = new URL(String(value ?? ""));
-    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password ? u.href : "";
+    return ["http:", "https:"].includes(u.protocol) && !!u.hostname && !u.username && !u.password
+      ? upgradeKnownOfficialHttps(u) : "";
   } catch { return ""; }
 }
 function officialLinkHost(value) {
