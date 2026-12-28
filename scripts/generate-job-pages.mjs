@@ -340,6 +340,10 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
     careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
   }],
+  // Suppress mismatched legacy PDFs; keep the verified official recruitment pages.
+  ["-P9DAT39nBjbinFIO1EN", { notificationPdfUrl: "" }], // Old Civil Hospital Ambala: stored PDF is from 2024.
+  ["-P9D2oGh911ME57pzBK6", { notificationPdfUrl: "" }], // DCPU Panchkula: stored PDF is a Delhi WCD notice.
+  ["-P9kkquJEWX6--sl24CH", { notificationPdfUrl: "" }]  // CSIR-CIMFR: stored PDF is an unrelated technician advertisement.
 ]);
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
