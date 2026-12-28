@@ -39,6 +39,8 @@ on:
       - '.github/workflows/generate-job-pages.yml'
       - 'assets/free-job-india-logo.svg'
       - 'assets/free-job-india-social-card.svg'
+      - 'assets/css/site-preferences.css'
+      - 'scripts/apply-global-display-preferences.mjs'
   schedule:
     # Independent GitHub fallback every ten minutes if the Cloudflare dispatch is delayed or unavailable.
     - cron: "*/10 * * * *"
