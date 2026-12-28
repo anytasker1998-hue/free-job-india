@@ -73,6 +73,33 @@ const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
   ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"], // ANIIMS Senior Resident / Demonstrator
   ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"]  // Munger PDS Shop Licences: official district notice
 ]);
+// These active job pages received verified official-link/application updates on 28 Dec 2026.
+// Bump only their sitemap lastmod values so the new-only Indexing API workflow sends one
+// URL_UPDATED notification for each changed page instead of re-notifying all sitemap URLs.
+const OFFICIAL_LASTMOD_OVERRIDES = new Map([
+  ["-P8sVqp4Cj9Pz9CsSLTv", "2026-12-28"], // RITES Group GM / GM Civil
+  ["-P9mRW7nOAgLaZZ27NeA", "2026-12-28"], // SI-MET Confidential Assistant
+  ["-P9kHhVP_dXSPOWunh2O", "2026-12-28"], // RRC Western Railway Apprentice
+  ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
+  ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
+  ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
+  ["-P9kfdAP37-YGB88mbWk", "2026-12-28"], // OSSC CTSRE
+  ["-P9XqT5KW0bSESXfE7qo", "2026-12-28"], // BSF Deputy Commandant Pilot
+  ["-P9DgBYZTMdhNiwi5Ktt", "2026-12-28"], // RRC Eastern Railway Apprentice
+  ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
+  ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
+  ["-P8yKCu2v-HsnJbhljxu", "2026-12-28"], // CAPF SI LDCE
+  ["-P9D7_FPXecqvf3nnxwb", "2026-12-28"], // RITES Site Engineer
+  ["-P8t30VrTeNCk0ZNGUjh", "2026-12-28"], // RRC SECR Sports Quota
+  ["-P7gNj2vBc_fX0ui_RoX", "2026-12-28"], // BHEL Trainees
+  ["-P8t5WoLPiRKqaTLmC4x", "2026-12-28"], // WCD Kabirdham
+  ["-P7W6AfWr_5bNxfPYU9b", "2026-12-28"], // RRC Northern Railway Sports Quota
+  ["-P9D0uwkCay0RFWK8bFO", "2026-12-28"], // WAPCOS 184 technical manpower
+  ["-P9DEIYhQnAE6aD-6hyn", "2026-12-28"], // NFSU Bhubaneswar
+  ["-P9D6RjpP82VqG90yM9y", "2026-12-28"], // IIIT Sonepat Senior Consultant / OSD
+  ["-P9D-T0aCYT4H2MOwxKW", "2026-12-28"], // DLSA Narnaul PLV
+  ["-P8ypnVF6fGFME6eLSY3", "2026-12-28"]  // GRID-INDIA Graduate Apprentices
+]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
     title: "RITES Group General Manager / General Manager (Civil) Deputation 2026 – Gurugram / All India",
@@ -736,12 +763,13 @@ for (const [id, job] of entries) {
   // Keep canonical job detail pages discoverable as archive pages after the application deadline too. Expired pages omit JobPosting schema and the Apply button; duplicate pages remain noindex.
   // Expiry changes the rendered page (closed status, no Apply button, no JobPosting schema).
   // Reflect that actual page change in sitemap lastmod on the day it expires.
+  const explicitLastmod = validIsoDate(OFFICIAL_LASTMOD_OVERRIDES.get(id));
   const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
   const lastmod = page.expired
     ? indiaToday
-    : Number.isFinite(lastmodValue) && lastmodValue > 0
+    : explicitLastmod || (Number.isFinite(lastmodValue) && lastmodValue > 0
       ? new Date(lastmodValue).toISOString().slice(0,10)
-      : "";
+      : "");
   if (page.expired) expiredIds.add(id);
   if (!duplicateOfById.has(id) && !page.expired) urls.push({ url: page.url, lastmod });
 }
