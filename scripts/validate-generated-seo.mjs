@@ -150,6 +150,30 @@ for (const dir of dirs) {
     const metaDescription = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
     check(metaDescription.length > 0, id + ": meta description is missing.");
     check(metaDescription.length <= 160, id + ": meta description exceeds 160 characters.");
+    const officialSection = html.match(/<section class="official-links">([\s\S]*?)<\/section>/i)?.[1] || "";
+    if (officialSection) {
+      const officialAnchors = [...officialSection.matchAll(/<a class="official-link[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi)];
+      const officialHrefs = officialAnchors.map(match => match[1]);
+      check(new Set(officialHrefs).size === officialHrefs.length, id + ": official-links section contains duplicate destination URLs.");
+      for (const match of officialAnchors) {
+        try {
+          const parsed = new URL(match[1]);
+          check(["http:", "https:"].includes(parsed.protocol) && !parsed.username && !parsed.password,
+            id + ": official recruitment link must use a safe HTTP(S) URL.");
+          check(/target="_blank"/i.test(match[2]) && /rel="noopener noreferrer"/i.test(match[2]),
+            id + ": external official recruitment links must use target=_blank and rel=noopener noreferrer.");
+          const displayedHost = match[3].match(/<small class="official-link-host">(?:Source website|PDF source): ([^<]+)<\/small>/i)?.[1] || "";
+          check(displayedHost === parsed.hostname.replace(/^www\./i, ""),
+            id + ": displayed official-link host must match its destination hostname.");
+        } catch {
+          check(false, id + ": official recruitment link contains an invalid URL.");
+        }
+      }
+    }
+    check(html.includes(".theme-dark .official-links") && html.includes(".theme-dark .official-link"),
+      id + ": official recruitment links need explicit dark-mode contrast styles.");
+    check(html.includes(".eye-protection .official-links") && html.includes(".eye-protection .official-link"),
+      id + ": official recruitment links need explicit eye-protection mode styles.");
     check(!/[…]/.test(metaDescription), id + ": meta description contains a clipped-word ellipsis.");
     const isNoindex = /noindex/i.test(robots);
     if (isNoindex) noindexPageIds.add(id);
