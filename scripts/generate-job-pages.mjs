@@ -214,7 +214,8 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // BSF official recruitment portal for the departmental CAPF SI LDCE notice.
   ["-P8yKCu2v-HsnJbhljxu", {
     officialJobUrl: "https://bsf.gov.in/",
-    careerPageUrl: "https://rectt.bsf.gov.in/"
+    careerPageUrl: "https://rectt.bsf.gov.in/",
+    notificationPdfUrl: "https://rectt.bsf.gov.in/static/pdf/6c5388f1-8561-43f0-ac41-ae51432b3b8b.pdf?rel=2026-11-12"
   }],
   // RITES official recruitment website; no unverified circular PDF is attached.
   ["-P9D7_FPXecqvf3nnxwb", {
@@ -318,7 +319,8 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // Mandi Samiti Sakti: official Chhattisgarh Agriculture recruitment portal.
   ["-P8t50XOek43msK_lMbj", {
     officialJobUrl: "https://agriportal.cg.nic.in/PortEn/Recruitmant.aspx",
-    careerPageUrl: "https://agriportal.cg.nic.in/PortEn/Recruitmant.aspx"
+    careerPageUrl: "https://agriportal.cg.nic.in/PortEn/Recruitmant.aspx",
+    notificationPdfUrl: "https://agriportal.cg.nic.in/MANDI/%E0%A4%A8%E0%A4%B5%E0%A5%80%E0%A4%A8%E0%A4%A4%E0%A4%AE%20%E0%A4%98%E0%A4%9F%E0%A4%A8%E0%A4%BELatestUpcomming%20Events/202612/docHi20261211111820.pdf"
   }],
   // Munger PDS dealer licence notice: exact district-hosted PDF and recruitment notices page.
   ["-P8sw0gyPk--QUkz8QV6", {
