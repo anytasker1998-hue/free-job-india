@@ -38,10 +38,22 @@ jobs:
           node-version: "24"
       - name: Test indexing retry queue
         run: node --test scripts/tests/indexing-retry-queue.test.mjs
+      - name: Log GitHub Pages deployment event metadata
+        if: github.event_name == 'deployment_status'
+        env:
+          DEPLOYMENT_STATE: ${{ github.event.deployment_status.state }}
+          DEPLOYMENT_ENVIRONMENT: ${{ github.event.deployment.environment }}
+          DEPLOYMENT_REF: ${{ github.event.deployment.ref }}
+          DEPLOYMENT_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          echo "deployment_state=$DEPLOYMENT_STATE"
+          echo "deployment_environment=$DEPLOYMENT_ENVIRONMENT"
+          echo "deployment_ref=$DEPLOYMENT_REF"
+          echo "deployment_sha=$DEPLOYMENT_SHA"
 
   notify:
     needs: test
-    if: github.event_name != 'pull_request' && github.event_name != 'push' && github.ref == 'refs/heads/main' && (github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages'))
+    if: github.event_name != 'pull_request' && github.event_name != 'push' && (github.event_name == 'deployment_status' ? (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages') : github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
