@@ -346,7 +346,36 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-P9kkquJEWX6--sl24CH", { notificationPdfUrl: "" }], // CSIR-CIMFR: stored PDF is an unrelated technician advertisement.
   ["-P9D5udcqB35iia9ouR1", { notificationPdfUrl: "https://iica.nic.in/Images/Vacancy-2026/Consultant-Procurement-Assistant.pdf" }], // IICA Procurement Assistant: exact current official circular, 12 Dec 2026.
   ["-P9D5SUbEWNWWrxIdXer", { notificationPdfUrl: "https://iica.nic.in/Images/Vacancy-2026/Vacancy-Circular-18.12.2026.pdf" }], // IICA Research Associate: exact current official circular, 18 Dec 2026.
-  ["-P9CkVaXCutKKeLHBuF3", { notificationPdfUrl: "" }] // AIIMS Rajkot: stored PDF is an older R-3/2026 walk-in notice, not current R-4/2026 98-post notice.
+  ["-P9CkVaXCutKKeLHBuF3", { notificationPdfUrl: "" }], // AIIMS Rajkot: stored PDF is an older R-3/2026 walk-in notice, not current R-4/2026 98-post notice.
+  // IIMA NSECBS Postdoctoral Fellows: replace the older September draft with the current December 2026 official notice.
+  ["-P9CmSOdC3La_TbOTwYe", {
+    officialJobUrl: "https://www.iima.ac.in",
+    careerPageUrl: "https://www.iima.ac.in",
+    notificationPdfUrl: "https://www.iima.ac.in/sites/default/files/2026-12/PDF_NSECBS-IIMA.pdf"
+  }],
+  // MHU Karnal Advt. 06/2026: replace the mismatched Advt. 05/2026 PDF with the current official notice.
+  ["-P9D3h71A9sz7gFQHu_B", {
+    officialJobUrl: "https://www.mhu.ac.in",
+    careerPageUrl: "https://www.mhu.ac.in",
+    notificationPdfUrl: "https://mhu.ac.in/downloads/nimages/Adv_06-2026.pdf"
+  }],
+  // Kachchh District Magistrate: link to the exact notice page and its actual PDF, not the HTML page in the PDF field.
+  ["-P9ClB4syKZGFWeU2IGx", {
+    officialJobUrl: "https://kachchh.nic.in/notice/additional-public-prosecutor-advertisement-2026/",
+    careerPageUrl: "https://kachchh.nic.in/notice/additional-public-prosecutor-advertisement-2026/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s32dace78f80bc92e6d7493423d729448e/uploads/2026/12/17976637041579.pdf"
+  }],
+  // Narayanpur Janpad Panchayat Orchha: link to the official district notice and the actual linked PDF file.
+  ["-P8t2VEmkTmFrC9FzDXw", {
+    officialJobUrl: "https://narayanpur.gov.in/en/notice/office-of-the-janpad-panchayat-orchha-district-narayanpur-chhattisgarh-advertisement-for-the-recruitment-of-33-gram-rozgar-sahayak-village-employment-assistant-posts-in-rural-areas/",
+    careerPageUrl: "https://narayanpur.gov.in/en/notice_category/recruitment/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s32afe4567e1bf64d32a5527244d104cea/uploads/2026/12/17973130018313.pdf"
+  }],
+  // BOBCAPS Business Development Manager: the official careers page lists this exact opening and its current deadline.
+  ["-P85vs-N1BrDQ6RS6vkd", {
+    officialJobUrl: "https://www.bobcaps.in/careers",
+    careerPageUrl: "https://www.bobcaps.in/careers"
+  }]
 ]);
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
