@@ -510,9 +510,15 @@ function pageFor(id, job, duplicateOf = "") {
   // leave a trailing ellipsis or a half word in the search description.
   const shorten = (value, limit) => {
     const text = clean(value);
-    if (text.length <= limit) return text;
-    const clipped = text.slice(0, limit + 1).replace(/\s+\S*$/, "").trimEnd();
-    return clipped || text.slice(0, limit).trimEnd();
+    const clipped = text.length <= limit
+      ? text
+      : (text.slice(0, limit + 1).replace(/\s+\S*$/, "").trimEnd() || text.slice(0, limit).trimEnd());
+    // Avoid search snippets and title tags ending in dangling prepositions,
+    // conjunctions or separators after a whole-word truncation.
+    return clipped
+      .replace(/[\s–—-]+$/, "")
+      .replace(/\s+(?:for|to|of|and|or|with|in|on|at|by|from|the|a|an|as|via)$/i, "")
+      .trimEnd();
   };
   const descParts = [
     (expired ? "Archived: " : "Apply: ") + shorten(title, 50),
