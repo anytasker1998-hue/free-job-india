@@ -102,7 +102,12 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9DEIYhQnAE6aD-6hyn", "2026-12-28"], // NFSU Bhubaneswar
   ["-P9D6RjpP82VqG90yM9y", "2026-12-28"], // IIIT Sonepat Senior Consultant / OSD
   ["-P9D-T0aCYT4H2MOwxKW", "2026-12-28"], // DLSA Narnaul PLV
-  ["-P8ypnVF6fGFME6eLSY3", "2026-12-28"]  // GRID-INDIA Graduate Apprentices
+  ["-P8ypnVF6fGFME6eLSY3", "2026-12-28"]  // GRID-INDIA Graduate Apprentices,
+  ["-P9kxjvrB-bYQwd0WNlG", "2026-12-28"], // JERC-JKL Independent Member: exact official vacancy PDF
+  ["-P9Cr3-kUNiPMHaNdun-", "2026-12-28"], // HPRCA Fireman official portal
+  ["-P8t50XOek43msK_lMbj", "2026-12-28"], // Mandi Samiti Sakti official recruitment portal
+  ["-P8sw0gyPk--QUkz8QV6", "2026-12-28"], // Munger PDS: exact official district notice PDF
+  ["-P7VmJfnph6pVqfXQEM8", "2026-12-28"]  // OSSC CHSL Specialist official portal
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
@@ -213,11 +218,13 @@ Apply online through the official BPSC application portal at https://bpsconline.
   }],
   // RITES official recruitment website; no unverified circular PDF is attached.
   ["-P9D7_FPXecqvf3nnxwb", {
-    officialJobUrl: "https://www.rites.com/"
+    officialJobUrl: "https://www.rites.com/",
+    careerPageUrl: "https://www.rites.com/Career"
   }],
   // South East Central Railway official zone website; third-party PDF mirror deliberately omitted.
   ["-P8t30VrTeNCk0ZNGUjh", {
-    officialJobUrl: "https://secr.indianrailways.gov.in/"
+    officialJobUrl: "https://secr.indianrailways.gov.in/",
+    careerPageUrl: "https://secr.indianrailways.gov.in/offerings/custom/recruitment/view/427"
   }],
   // BHEL's official recruitment portal; the 2027 application deadline is 28 Dec 2026.
   ["-P7gNj2vBc_fX0ui_RoX", {
@@ -232,7 +239,8 @@ Apply online through the official BPSC application portal at https://bpsconline.
   }],
   // Northern Railway official RRC portal; no matching 2026-27 Sports Quota notice PDF independently verified.
   ["-P7W6AfWr_5bNxfPYU9b", {
-    officialJobUrl: "https://rrcnr.org/"
+    officialJobUrl: "https://rrcnr.org/",
+    careerPageUrl: "https://rrcnr.org/"
   }],
   // WAPCOS 184 technical manpower vacancies: official recruitment portal and exact advertisement PDF.
   ["-P9D0uwkCay0RFWK8bFO", {
@@ -285,7 +293,45 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://biada1.bihar.gov.in/Recruitment.aspx",
     notificationPdfUrl: "https://biada1.bihar.gov.in/UploadFile/LatestNews/2026/Dec/09-Dec-2026/IMG_c740dc4e-4cf1-4d54-831e-3c78c0174d4e.pdf",
     applyUrl: "https://biada1.bihar.gov.in/Recruitment.aspx"
-  }]
+  }],
+  // JERC-JKL Independent Member: exact official vacancy PDF hosted on the JERC notice CDN.
+  ["-P9kxjvrB-bYQwd0WNlG", {
+    officialJobUrl: "https://jercjkl.jk.gov.in/vacancies.html",
+    careerPageUrl: "https://jercjkl.jk.gov.in/vacancies.html",
+    notificationPdfUrl: "https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2026/11/202611231758560871.pdf"
+  }],
+  // OSSC Nursing Tutor: official commission portal and advertisement listing.
+  ["-P9bmi65FiR7iwAh5fwv", {
+    officialJobUrl: "https://ossc.gov.in/",
+    careerPageUrl: "https://ossc.gov.in/"
+  }],
+  // OSSC CGLRE-2026: official commission portal and advertisement listing.
+  ["-P9bknxQ7O-D0llo0Y3Y", {
+    officialJobUrl: "https://ossc.gov.in/",
+    careerPageUrl: "https://ossc.gov.in/"
+  }],
+  // HPRCA Sub Fire Officer / Fireman recruitment: official state selection commission portal.
+  ["-P9Cr3-kUNiPMHaNdun-", {
+    officialJobUrl: "https://hprca.hp.gov.in/",
+    careerPageUrl: "https://hprca.hp.gov.in/"
+  }],
+  // Mandi Samiti Sakti: official Chhattisgarh Agriculture recruitment portal.
+  ["-P8t50XOek43msK_lMbj", {
+    officialJobUrl: "https://agriportal.cg.nic.in/PortEn/Recruitmant.aspx",
+    careerPageUrl: "https://agriportal.cg.nic.in/PortEn/Recruitmant.aspx"
+  }],
+  // Munger PDS dealer licence notice: exact district-hosted PDF and recruitment notices page.
+  ["-P8sw0gyPk--QUkz8QV6", {
+    officialJobUrl: "https://munger.nic.in/notice_category/recruitment/",
+    careerPageUrl: "https://munger.nic.in/notice_category/recruitment/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s3e0c641195b27425bb056ac56f8953d24/uploads/2026/12/17962049322282.pdf",
+    applyUrl: "https://munger.nic.in/notice_category/recruitment/"
+  }],
+  // OSSC CHSL Specialist: official commission portal and advertisement listing.
+  ["-P7VmJfnph6pVqfXQEM8", {
+    officialJobUrl: "https://ossc.gov.in/",
+    careerPageUrl: "https://ossc.gov.in/"
+  }],
 ]);
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
