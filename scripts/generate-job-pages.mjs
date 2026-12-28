@@ -196,6 +196,11 @@ const OFFICIAL_JOB_OVERRIDES = new Map([
     officialJobUrl: "https://narnaul.dcourts.gov.in/",
     careerPageUrl: "https://narnaul.dcourts.gov.in/notice/notice-inviting-applications-for-selection-of-50-posts-of-plv-under-the-national-legal-services-authority-scheme-for-para-legal-volunteers-at-district-leqal-services-authority-narna/",
     notificationPdfUrl: "https://cdnbbsr.s3waas.gov.in/s3ec03706608cfdbcc1886bb7eea5513f9/uploads/2026/12/2026121862.pdf"
+  }],
+  // GRID-INDIA is distinct from POWERGRID. Replace the unrelated POWERGRID link with GRID-INDIA's own site and official CDN-hosted 2026-27 apprenticeship notice.
+  ["-P8ypnVF6fGFME6eLSY3", {
+    officialJobUrl: "https://grid-india.in/",
+    notificationPdfUrl: "https://webcdn.grid-india.in/files/grdw/2026/12/Advt%20Apprentice%202026-27%20-%20FINAL_196.pdf"
   }]
 ]);
 function lastDate(job, id = "") {
