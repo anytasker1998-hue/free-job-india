@@ -491,6 +491,8 @@ function pageFor(id, job, duplicateOf = "") {
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
   const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
   const distinctCareerPageUrl = careerPageUrl && careerPageUrl !== officialJobUrl ? careerPageUrl : "";
+  // Keep each destination unique in the official-links card group; a PDF URL can sometimes equal a portal URL.
+  const distinctNotificationPdfUrl = notificationPdfUrl && notificationPdfUrl !== officialJobUrl && notificationPdfUrl !== distinctCareerPageUrl ? notificationPdfUrl : '';
   const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
@@ -559,7 +561,8 @@ function pageFor(id, job, duplicateOf = "") {
   }
   if (apply) schema.directApply = true;
   // JobPosting markup is emitted only when its posting date and application deadline are valid.
-  const schemaAllowed = !!(title && org && location && detailsRaw && posted && last && !expired && !duplicateOf);
+  // Google requires validThrough when a closing date is known; omit it when expiry is unknown or the job does not expire.
+  const schemaAllowed = !!(title && org && location && detailsRaw && posted && !expired && !duplicateOf);
   const siteHeader = `
 <div class="job-site-header">
   <div class="job-flag-strip" aria-hidden="true"></div>
@@ -708,10 +711,10 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 
 
-${officialJobUrl||distinctCareerPageUrl||notificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
+${officialJobUrl||distinctCareerPageUrl||distinctNotificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
 (officialJobUrl?'<a class="official-link job-apply-link" href="'+esc(officialJobUrl)+'" aria-label="Open official recruitment website at '+esc(officialLinkHost(officialJobUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Website / Career Page</strong><span>संस्था की आधिकारिक भर्ती वेबसाइट ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialJobUrl))+'</small></a>':'')+
 (distinctCareerPageUrl?'<a class="official-link job-apply-link" href="'+esc(distinctCareerPageUrl)+'" aria-label="Open official notification page at '+esc(officialLinkHost(careerPageUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notice / Notification</strong><span>भर्ती की आधिकारिक सूचना ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(careerPageUrl))+'</small></a>':'')+
-(notificationPdfUrl?'<a class="official-link job-apply-link" href="'+esc(notificationPdfUrl)+'" aria-label="Open official notification PDF at '+esc(officialLinkHost(notificationPdfUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span><small class="official-link-host">PDF source: '+esc(officialLinkHost(notificationPdfUrl))+'</small></a>':'')+
+(distinctNotificationPdfUrl?'<a class="official-link job-apply-link" href="'+esc(distinctNotificationPdfUrl)+'" aria-label="Open official notification PDF at '+esc(officialLinkHost(distinctNotificationPdfUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span><small class="official-link-host">PDF source: '+esc(officialLinkHost(distinctNotificationPdfUrl))+'</small></a>':'')+
 '</div><p class="apply-note">Links open the recruiting authority website. Check the official notice before applying.</p></section>':''}
 <section class="description"><h2>Detailed Recruitment Information</h2><div class="details">${paragraphs}</div></section>
 ${expired?'<p class="notice">इस भर्ती की अंतिम तिथि समाप्त हो चुकी है। आवेदन से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।</p>':''}
