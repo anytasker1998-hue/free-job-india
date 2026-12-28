@@ -223,10 +223,11 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://www.rites.com/Career",
     notificationPdfUrl: "https://www.rites.com/Upload/Career/Final_Advertiesment_%284%29_pdf-2026-Dec-16-15-48-50.pdf"
   }],
-  // South East Central Railway official zone website; third-party PDF mirror deliberately omitted.
+  // South East Central Railway official zone website. The older generic Sports Quota page
+  // at /view/427 does not contain the current 2026-27 notice, so do not label it as this notice.
+  // No first-party PDF URL has been verified; the third-party mirror is deliberately omitted.
   ["-P8t30VrTeNCk0ZNGUjh", {
-    officialJobUrl: "https://secr.indianrailways.gov.in/",
-    careerPageUrl: "https://secr.indianrailways.gov.in/offerings/custom/recruitment/view/427"
+    officialJobUrl: "https://secr.indianrailways.gov.in/"
   }],
   // BHEL official recruitment portal and official Engineer/Executive Trainee advertisement PDF.
   // Supervisor Trainee advertisement is also listed on the same official careers portal.
