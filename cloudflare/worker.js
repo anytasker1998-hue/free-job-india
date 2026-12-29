@@ -520,13 +520,29 @@ async function backfillOfficialLinkSearch(env) {
     console.log("Automatic official-link backfill:", item.collection, item.id);
     const suggestions = item.job.officialLinkSuggestions || {};
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
-      const verifiedLinks = verifiedOfficialLinkAssignments(suggestions.candidates, item.job.title, item.job.org);
-      const saved = await saveOfficialLinkSuggestions(env, item.id, suggestions, verifiedLinks);
-      console.log("Verified saved suggestions applied:", JSON.stringify({
-        collection: saved.collection,
-        jobId: item.id,
-        publishedFields: saved.publishedFields
-      }));
+      const verifiedLinks = verifiedOfficialLinkAssignments(
+        suggestions.candidates,
+        item.job.title,
+        item.job.org,
+        [item.job.officialWebsiteUrl, item.job.officialJobUrl, item.job.careerPageUrl]
+      );
+      const hasUnfilledVerifiedField = Object.keys(verifiedLinks).some(field => !item.job[field]);
+      if (hasUnfilledVerifiedField) {
+        // Refresh the cooldown after applying saved suggestions. Otherwise an old
+        // searchedAt timestamp would keep the same weak-result jobs at the queue head.
+        const refreshedSuggestions = { ...suggestions, searchedAt: now };
+        const saved = await saveOfficialLinkSuggestions(env, item.id, refreshedSuggestions, verifiedLinks);
+        console.log("Verified saved suggestions applied:", JSON.stringify({
+          collection: saved.collection,
+          jobId: item.id,
+          publishedFields: saved.publishedFields
+        }));
+      } else if (Number(suggestions.searchedAt || 0) < now - 6 * 60 * 60 * 1000) {
+        // No verified URL was available from the saved result set: perform a fresh
+        // search after the cooldown instead of re-processing the same suggestions.
+        await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+        if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
+      }
     } else {
       await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
       if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));

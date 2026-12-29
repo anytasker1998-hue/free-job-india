@@ -11,7 +11,7 @@ assert.ok(source.includes("Array.isArray(result.data?.web)"), "Firecrawl v2 web 
 assert.ok(source.includes("const searchQueries = [") && source.includes("if (rows.length >= 8) break;"), "Official-link discovery must try a broader fallback query when the exact search returns too few results.");
 assert.ok(source.includes('suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000'), "Jobs with no search results must be eligible for another automatic attempt after six hours.");
 assert.ok(source.includes('suggestions.provider === "firecrawl_v2"'), "Legacy no-results searches must be eligible for automatic retry after the Firecrawl response parser fix.");
-assert.match(source, /const missingLinks = !job\.applyUrl \|\| !job\.officialWebsiteUrl \|\| !job\.officialJobUrl \|\| !job\.careerPageUrl;/, "Automatic official-link backfill must also select jobs missing a notification PDF.");
+assert.match(source, /const missingLinks = !job\.applyUrl \|\| !job\.officialWebsiteUrl \|\| !job\.officialJobUrl \|\| !job\.careerPageUrl;/, "Automatic official-link backfill must require the four core links but keep notification PDF optional.");
 assert.ok(source.includes('console.log("Official link search saved:", JSON.stringify({'), "Successful official-link searches must log after Firebase saves succeed.");
 // Official-link auto-publication may trust an existing official URL for this same
 // job's exact hostname (including acronym domains), but still requires title evidence.
@@ -39,6 +39,10 @@ assert.ok(source.includes("searchedAt < now - 6 * 60 * 60 * 1000"),
 
 assert.ok(source.includes("return Object.keys(verified).some(field => !job[field]) || searchedAt < now - 6 * 60 * 60 * 1000;"),
   "Backfill must select jobs with verified empty fields and retry incomplete searches after six hours.");
+assert.ok(source.includes("const refreshedSuggestions = { ...suggestions, searchedAt: now };"),
+  "Applying saved suggestions must refresh searchedAt so the same jobs do not remain at the head of every cron batch.");
+assert.ok(source.includes("else if (Number(suggestions.searchedAt || 0) < now - 6 * 60 * 60 * 1000)"),
+  "Saved weak-result suggestions must trigger a fresh search after the six-hour cooldown.");
 
 
 
