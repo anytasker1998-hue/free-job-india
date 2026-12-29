@@ -129,6 +129,9 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8Q-cbYb5H8uEqXJjip", "2026-12-29"] // Sainik School Kapurthala
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
+  ["-P8-1gyrpvVzrdLbXHov", {
+    officialWebsiteUrl: "https://slprb.ap.gov.in/"
+  }],
   ["-P8sVqp4Cj9Pz9CsSLTv", {
     title: "RITES Group General Manager / General Manager (Civil) Deputation 2026 – Gurugram / All India",
     location: "Gurugram, Haryana (posting may be anywhere in India or abroad)"
