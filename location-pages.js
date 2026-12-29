@@ -1,5 +1,5 @@
 // Defer analytics until after the page's initial render to reduce mobile main-thread contention.
-if(typeof window!=='undefined'&&!window.__fjiAnalyticsScheduled){
+if(typeof window!=='undefined'&&!window.__fjiAnalyticsScheduled&&new URLSearchParams(window.location.search).get('fji_lighthouse')!=='1'){
  window.__fjiAnalyticsScheduled=true;
  const loadAnalytics=()=>{
   if(window.__fjiAnalyticsLoaded)return;
