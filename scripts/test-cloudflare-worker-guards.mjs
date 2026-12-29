@@ -805,7 +805,7 @@ assert.match(frontend, /#fji-category-nav a, #fji-qualification-nav a, \.job-cat
   "Job card category links must use the shared category filter click handler");
 assert.match(liveSearch, /const qualificationFiltered=selectedQualification[\s\S]*?categoryFiltered\.filter/,
   "Qualification filtering must combine with the other selected filters");
-assert.match(liveSearch, /const filtered=q\?qualificationFiltered\.filter/,
+assert.match(liveSearch, /searchTerms\.every\(term=>searchable\.includes\(term\)\)/,
   "Text search must combine with state, district, category and qualification filters");
 assert.match(liveSearch, /filtered\.slice\(start,start\+JOBS_PER_PAGE\)/,
   "Search results must be paginated after all filters are applied");
