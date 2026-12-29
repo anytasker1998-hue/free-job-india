@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { sitemapUrlsForSite } from "./submit-google-sitemaps.mjs";
+import { normalizeSiteUrl, sitemapUrlsForSite } from "./submit-google-sitemaps.mjs";
+
+assert.equal(normalizeSiteUrl("https://freejobindia.online"), "https://freejobindia.online/");
+assert.equal(normalizeSiteUrl("https://example.org/jobs-site?old=1#top"), "https://example.org/jobs-site/");
 
 assert.deepEqual(
   sitemapUrlsForSite("https://anytasker1998-hue.github.io/free-job-india/"),
