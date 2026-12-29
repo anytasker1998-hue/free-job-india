@@ -537,7 +537,8 @@ async function backfillOfficialLinkSearch(env) {
     const missingLinks = !job.applyUrl || !job.officialWebsiteUrl || !job.officialJobUrl || !job.careerPageUrl;
     const correction = OFFICIAL_LINK_CORRECTIONS[id];
     const correctionNeeded = !!correction && job[correction.field] === correction.from;
-    if (!missingLinks && !correctionNeeded) return false;
+    if (correctionNeeded) return true;
+    if (!missingLinks) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
