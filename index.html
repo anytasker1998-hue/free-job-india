@@ -1115,13 +1115,34 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
           <label><span>Last Date to Apply</span><input id="lastDate" type="date"></label>
           <label class="full"><input id="lastDateAwaited" type="checkbox"> Last Date अभी घोषित नहीं हुई है / To be announced (Detailed notification awaited)</label>
           <small class="full small">आधिकारिक अंतिम तारीख उपलब्ध न हो तो यह विकल्प चुनें। अनुमान से तारीख न डालें।</small>
-          <label class="full"><span data-i18n="details">Total Posts, Qualification, Age Limit, Dates आदि</span><textarea id="details" rows="10" data-i18n-placeholder="details" placeholder="Recruitment Overview: ... Total Vacancies: ... Important Dates: ... Qualification: ... Age Limit: ... Application Fee: ... Selection Process: ... How to Apply: ..." required maxlength="10000"></textarea></label><small class="full small">पूरी official जानकारी यहाँ paste करें। Heading और bullet points लिखेंगे तो Job Detail में वे अलग-अलग sections में दिखेंगे; एक ही line में paste करने पर भी वेबसाइट common headings को अलग करने की कोशिश करेगी।</small>
+          <details class="full job-more recruitment-facts">
+            <summary>Complete A-to-Z recruitment facts (recommended) / भर्ती की पूरी जानकारी जोड़ें</summary>
+            <p class="small">नीचे उपलब्ध जानकारी official notification से भरें। जो जानकारी नोटिस में नहीं है उसे खाली छोड़ें; अनुमान न लगाएँ। ये fields आपके मुख्य Job Details में अपने headings के साथ जुड़ेंगे।</p>
+            <label><span>Advertisement / Notification Number</span><input id="advertisementNo" maxlength="100" placeholder="e.g. Advt. No. 02/2026"></label>
+            <label><span>Total Posts / Vacancies</span><input id="totalPosts" maxlength="80" placeholder="e.g. 125 (or post-wise total)"></label>
+            <label class="full"><span>Post-wise / Category-wise Vacancy Breakdown</span><textarea id="postWiseVacancies" rows="3" maxlength="1200" placeholder="Post name, UR, OBC, SC, ST, EWS, PwBD and other category-wise counts"></textarea></label>
+            <label class="full"><span>Detailed Educational Qualification / Subject / Trade</span><textarea id="qualificationDetails" rows="3" maxlength="1500" placeholder="Required degree, subject, marks, recognized institution, trade, licence or certificate"></textarea></label>
+            <label><span>Age Limit & Relaxation</span><input id="ageLimit" maxlength="300" placeholder="Minimum / maximum age and category relaxations"></label>
+            <label><span>Age Calculated As On (cut-off date)</span><input id="ageCutoffDate" maxlength="80" placeholder="e.g. 01-01-2027"></label>
+            <label><span>Application Start Date</span><input id="applicationStartDate" type="date"></label>
+            <label><span>Fee Payment Last Date (if different)</span><input id="feePaymentLastDate" type="date"></label>
+            <label><span>Application Fee & Payment Rules</span><input id="applicationFee" maxlength="400" placeholder="Category-wise fee, exemptions, payment mode"></label>
+            <label><span>Employment Type / Job Nature</span><input id="employmentTypeDetail" maxlength="160" placeholder="Permanent / Contract / Deputation / Apprentice"></label>
+            <label><span>Contract Period / Training Duration</span><input id="jobDuration" maxlength="160" placeholder="Only if stated in the notice"></label>
+            <label class="full"><span>Experience / Other Eligibility Conditions</span><textarea id="experienceRequired" rows="3" maxlength="1000" placeholder="Required experience, nationality, domicile, physical standards, licence, language or other conditions"></textarea></label>
+            <label class="full"><span>Selection Process / Merit Criteria</span><textarea id="selectionProcess" rows="3" maxlength="1200" placeholder="CBT, written exam, interview, skill test, physical test, document verification, medical test and merit rules"></textarea></label>
+            <label class="full"><span>Exam Pattern / Syllabus / Skill Test</span><textarea id="examPattern" rows="3" maxlength="1200" placeholder="Subjects, marks, duration, negative marking, practical or trade test"></textarea></label>
+            <label class="full"><span>Documents Required</span><textarea id="documentsRequired" rows="3" maxlength="1000" placeholder="Photo, signature, certificates, category / domicile proof, experience and ID proof"></textarea></label>
+            <label class="full"><span>How to Apply / Application Instructions</span><textarea id="howToApply" rows="3" maxlength="1200" placeholder="Official portal, registration, form, upload, fee and final submission steps"></textarea></label>
+            <label class="full"><span>Other Important Information / Official Notes</span><textarea id="otherImportantInfo" rows="3" maxlength="1200" placeholder="Reservation rules, posting, probation, important warnings and corrigendum notes"></textarea></label>
+          </details>
+          <label class="full"><span data-i18n="details">Recruitment Summary & Complete Job Description</span><textarea id="details" rows="10" data-i18n-placeholder="details" placeholder="Write a clear recruitment overview and any additional official details. The A-to-Z fields above will be added below as separate sections." required maxlength="9000"></textarea></label><small class="full small">Main details के साथ ऊपर के A-to-Z fields भी भरें। Job page पर total posts, qualification, age limit, dates, fee, selection, documents और apply instructions अलग-अलग headings में दिखेंगे।</small>
           <details class="full job-more"><summary>हिंदी जानकारी भरें (वैकल्पिक) / Add Hindi details (optional)</summary>
             <label class="full"><span>नौकरी का नाम हिंदी में / Job Title in Hindi</span><input id="titleHi" maxlength="120"></label>
             <label class="full"><span>संस्था का नाम हिंदी में / Organization in Hindi</span><input id="orgHi" maxlength="160"></label>
             <label><span>स्थान हिंदी में / Location in Hindi</span><input id="locationHi" maxlength="120"></label>
             <label><span>वेतन हिंदी में / Salary in Hindi</span><input id="salaryHi" maxlength="100"></label>
-            <label class="full"><span>पूरी जानकारी हिंदी में / Full Details in Hindi</span><textarea id="detailsHi" rows="10" maxlength="10000"></textarea></label>
+            <label class="full"><span>पूरी जानकारी हिंदी में / Full Details in Hindi</span><textarea id="detailsHi" rows="10" maxlength="6000"></textarea></label>
           </details>
 <div class="full"><div id="fjiTurnstile" aria-label="Security verification"></div><p class="small">पोस्ट भेजने से पहले सुरक्षा जाँच पूरी करें। / Complete the security check before submitting.</p></div>
           <div class="full form-actions"><button type="submit" data-i18n="submitjob">नौकरी पोस्ट करें</button><span class="small" data-i18n="approvalNote">पोस्ट जाँच के बाद ही प्रकाशित होगी।</span></div>
@@ -2714,8 +2735,30 @@ $('postForm').addEventListener('submit',async e=>{
  if(String($('companyWebsite')?.value||'').trim()){$('postMsg').textContent='Submission rejected. Please try again.';return;}
  if(Date.now()-postFormOpenedAt<3000){$('postMsg').textContent='कृपया फॉर्म ध्यान से भरें और कुछ सेकंड बाद Submit करें।';return;}
  const dateAwaited=!!$('lastDateAwaited')?.checked;
+ const readDetailField=id=>String($(id)?.value||'').trim();
+ const displayDate=value=>{if(!value)return '';const [year,month,day]=value.split('-');return day+'-'+month+'-'+year;};
+ const structuredSections=[
+  ['ADVERTISEMENT / NOTIFICATION NUMBER',readDetailField('advertisementNo')],
+  ['TOTAL POSTS / VACANCIES',readDetailField('totalPosts')],
+  ['POST-WISE / CATEGORY-WISE VACANCY BREAKDOWN',readDetailField('postWiseVacancies')],
+  ['DETAILED EDUCATIONAL QUALIFICATION',readDetailField('qualificationDetails')],
+  ['AGE LIMIT & RELAXATION',readDetailField('ageLimit')+(readDetailField('ageCutoffDate')?' (Age calculated as on: '+readDetailField('ageCutoffDate')+')':'')],
+  ['APPLICATION START DATE',displayDate(readDetailField('applicationStartDate'))],
+  ['FEE PAYMENT LAST DATE',displayDate(readDetailField('feePaymentLastDate'))],
+  ['APPLICATION FEE & PAYMENT RULES',readDetailField('applicationFee')],
+  ['EMPLOYMENT TYPE / JOB NATURE',readDetailField('employmentTypeDetail')],
+  ['CONTRACT PERIOD / TRAINING DURATION',readDetailField('jobDuration')],
+  ['EXPERIENCE / OTHER ELIGIBILITY CONDITIONS',readDetailField('experienceRequired')],
+  ['SELECTION PROCESS / MERIT CRITERIA',readDetailField('selectionProcess')],
+  ['EXAM PATTERN / SYLLABUS / SKILL TEST',readDetailField('examPattern')],
+  ['DOCUMENTS REQUIRED',readDetailField('documentsRequired')],
+  ['HOW TO APPLY / APPLICATION INSTRUCTIONS',readDetailField('howToApply')],
+  ['OTHER IMPORTANT INFORMATION / OFFICIAL NOTES',readDetailField('otherImportantInfo')]
+ ].filter(([,value])=>value).map(([heading,value])=>heading+String.fromCharCode(10)+value);
+ const composedDetails=[$('details').value.trim(),...structuredSections].filter(Boolean).join(String.fromCharCode(10)+String.fromCharCode(10));
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
+  if(composedDetails.length>16000)missing.push(['details','Combined job details must be 16,000 characters or fewer']);
  if(!dateAwaited&&!String($('lastDate')?.value||'').trim())missing.push(['lastDate','Last Date']);
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const officialLinks={officialWebsiteUrl:String($('officialWebsiteUrl')?.value||'').trim(),officialJobUrl:String($('officialJobUrl')?.value||'').trim(),careerPageUrl:String($('careerPageUrl')?.value||'').trim(),notificationPdfUrl:String($('notificationPdfUrl')?.value||'').trim()};
@@ -2741,7 +2784,7 @@ $('postForm').addEventListener('submit',async e=>{
     titleHi:$('titleHi').value.trim(),orgHi:$('orgHi').value.trim(),
     locationHi:$('locationHi').value.trim(),salaryHi:$('salaryHi').value.trim(),
     detailsHi:$('detailsHi').value.trim(),
-    apply:applyValue,applyUrl:applyValue,...officialLinks,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',details:$('details').value.trim(),
+    apply:applyValue,applyUrl:applyValue,...officialLinks,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',details:composedDetails,
      turnstileToken:window.fjiTurnstileToken,
     companyWebsite:$('companyWebsite')?.value||'',formOpenedAt:postFormOpenedAt
    })
