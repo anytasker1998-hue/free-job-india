@@ -637,7 +637,18 @@ try {
    const awaitedDate = await worker.fetch(makeRequest({ payload: validPayload({ lastDate: 'TBA', lastDateStatus: 'awaited' }) }), { FIREBASE_SERVICE_ACCOUNT_JSON: 'not-used', TURNSTILE_SECRET: 'not-used' });
    assert.equal(awaitedDate.status, 403); // Date validation passed; the request is then rejected for its missing Turnstile token.
 
-   // Invalid future-shaped calendar date and too-fast form submissions are rejected before external calls.
+   // India-local dates must be assembled from date parts, never locale-dependent display strings.
+assert.ok(source.includes("formatToParts(new Date())") && source.includes('indiaDate.year + "-" + indiaDate.month + "-" + indiaDate.day'),
+  "Worker must compare YYYY-MM-DD India dates independent of runtime locale.");
+assert.ok(frontendHtml.includes("formatToParts(new Date())") && frontendHtml.includes("return date.year+'-'+date.month+'-'+date.day;"),
+  "Public form must use the same locale-independent YYYY-MM-DD India date key.");
+const validFutureDate = await worker.fetch(
+  makeRequest({ payload: validPayload({ lastDate: "2027-01-20" }) }),
+  { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
+);
+assert.equal(validFutureDate.status, 403); // Date validation passed; missing Turnstile token is rejected next.
+
+// Invalid future-shaped calendar date and too-fast form submissions are rejected before external calls.
    const invalidDate = await worker.fetch(
     makeRequest({ payload: validPayload({ lastDate: "2027-02-31" }) }),
     { FIREBASE_SERVICE_ACCOUNT_JSON: "not-used", TURNSTILE_SECRET: "not-used" }
