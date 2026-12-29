@@ -122,7 +122,11 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8tl94Kkhz5juNJAgtW", "2026-12-29"], // Orissa High Court Law Reporter,
   ["-P8tjhYgFr4mSSV-tq5q", "2026-12-29"], // Samagra Shiksha Kalahandi SRP,
   ["-P8sFFz1s_VX2neho065", "2026-12-29"], // A&N Police ITI Apprentice,
-  ["-P7qarEzj-XcgWwKTM3j", "2026-12-29"], // SVNIRTAR recruitment,
+  ["-P7qarEzj-XcgWwKTM3j", "2026-12-29"], // SVNIRTAR recruitment
+  ["-P9CumAlV3tEeUgyvEbH", "2026-12-29"], // CSKHPKV Vice-Chancellor
+  ["-P8srO6rlUhFvXXy5GRK", "2026-12-29"], // SMHA Assam Member nominations
+  ["-P8t4ave509JlJlWYVCr", "2026-12-29"], // Mahasamund Forest Produce Cooperative Manager
+  ["-P8Q-cbYb5H8uEqXJjip", "2026-12-29"] // Sainik School Kapurthala
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
@@ -431,7 +435,23 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-P7qarEzj-XcgWwKTM3j", {
     officialJobUrl: "https://www.svnirtar.nic.in/document-category/recruitment/",
     careerPageUrl: "https://www.svnirtar.nic.in/document-category/recruitment/"
-  }] // SVNIRTAR recruitment
+  }], // SVNIRTAR recruitment
+  ["-P9CumAlV3tEeUgyvEbH", {
+    officialJobUrl: "https://www.hillagric.ac.in/",
+    careerPageUrl: "https://www.hillagric.ac.in/"
+  }], // CSKHPKV Vice-Chancellor
+  ["-P8srO6rlUhFvXXy5GRK", {
+    officialJobUrl: "https://smha.assam.gov.in/",
+    careerPageUrl: "https://smha.assam.gov.in/"
+  }], // SMHA Assam Member nominations
+  ["-P8t4ave509JlJlWYVCr", {
+    officialJobUrl: "https://mahasamund.gov.in/en/notice/publication-of-an-advertisement-for-the-recruitment-of-a-manager-a-vacant-position-at-the-primary-minor-forest-produce-cooperative-societies-in-tendukona-and-bhithidih/",
+    careerPageUrl: "https://mahasamund.gov.in/en/notice_category/recruitment/"
+  }], // Mahasamund Forest Produce Cooperative Manager
+  ["-P8Q-cbYb5H8uEqXJjip", {
+    officialJobUrl: "https://www.sskapurthala.com/",
+    careerPageUrl: "https://www.sskapurthala.com/"
+  }] // Sainik School Kapurthala
 ]);
 
 function lastDate(job, id = "") {
