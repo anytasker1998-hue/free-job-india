@@ -16,6 +16,8 @@ on:
       - "scripts/switch-site-base-url.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
+      - "scripts/test-official-link-labels.mjs"
+      - "scripts/test-official-link-labels.mjs"
       - "scripts/test-lighthouse-analytics-optout.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
@@ -60,6 +62,8 @@ jobs:
         run: node --check scripts/audit-page-metadata.mjs
       - name: Test Lighthouse analytics opt-out and post-deploy timing
         run: node scripts/test-lighthouse-analytics-optout.mjs
+      - name: Test distinct official job link labels
+        run: node scripts/test-official-link-labels.mjs
       - name: Check official external-link audit script syntax
         run: node --check scripts/audit-official-external-links.mjs
       - name: Audit all HTML pages
