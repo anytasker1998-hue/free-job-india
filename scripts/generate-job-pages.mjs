@@ -622,6 +622,9 @@ function pageFor(id, job, duplicateOf = "") {
   const details = clean(detailsRaw);
   const salary = clean(job.salary);
   const apply = safeApply(overrides.applyUrl || job.applyUrl || job.apply);
+  const last = lastDate(job, id);
+  const expired = !!last && last < indiaToday;
+  const applyVisible = !expired && !!apply;
   const officialWebsiteUrl = safeOfficialLink(overrides.officialWebsiteUrl || job.officialWebsiteUrl);
   const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
@@ -634,17 +637,15 @@ function pageFor(id, job, duplicateOf = "") {
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
   const distinctOfficialWebsiteUrl = officialWebsiteUrl &&
-    !sameOfficialDestination(officialWebsiteUrl, apply) ? officialWebsiteUrl : "";
+    !sameOfficialDestination(officialWebsiteUrl, applyVisible ? apply : "") ? officialWebsiteUrl : "";
   const distinctOfficialJobUrl = officialJobUrl &&
-    ![apply, distinctOfficialWebsiteUrl].some(url => sameOfficialDestination(officialJobUrl, url)) ? officialJobUrl : "";
+    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl].some(url => sameOfficialDestination(officialJobUrl, url)) ? officialJobUrl : "";
   const distinctCareerPageUrl = careerPageUrl &&
-    ![apply, distinctOfficialWebsiteUrl, distinctOfficialJobUrl].some(url => sameOfficialDestination(careerPageUrl, url)) ? careerPageUrl : "";
+    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl, distinctOfficialJobUrl].some(url => sameOfficialDestination(careerPageUrl, url)) ? careerPageUrl : "";
   const distinctNotificationPdfUrl = notificationPdfUrl &&
-    ![apply, distinctOfficialWebsiteUrl, distinctOfficialJobUrl, distinctCareerPageUrl].some(url => sameOfficialDestination(notificationPdfUrl, url)) ? notificationPdfUrl : "";
-  const last = lastDate(job, id);
+    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl, distinctOfficialJobUrl, distinctCareerPageUrl].some(url => sameOfficialDestination(notificationPdfUrl, url)) ? notificationPdfUrl : "";
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
-  const expired = !!last && last < indiaToday;
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(overrides.qualification || job.qualification || job.qualificationHi);
