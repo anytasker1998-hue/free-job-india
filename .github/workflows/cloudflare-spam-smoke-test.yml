@@ -63,3 +63,5 @@ jobs:
               { ...base, turnstileToken: "invalid-smoke-test-token" }, 403);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
+
+# Re-run this repository validation against the current main branch.
