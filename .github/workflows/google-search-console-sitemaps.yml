@@ -30,6 +30,8 @@ jobs:
           node-version: "24"
       - name: Check sitemap submitter syntax
         run: node --check scripts/submit-google-sitemaps.mjs
+      - name: Test domain-aware sitemap URL generation
+        run: node scripts/test-submit-google-sitemaps.mjs
       - name: Submit and verify all three Search Console sitemaps
         if: github.event_name != 'pull_request'
         env:
