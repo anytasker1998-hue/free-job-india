@@ -33,6 +33,8 @@ on:
       - "scripts/test-cloudflare-worker-guards.mjs"
       - "scripts/test-cloudflare-rate-limit.mjs"
       - "scripts/test-cloudflare-duplicate-guard.mjs"
+      - "scripts/rewrite-sitemap-site-url.mjs"
+      - "scripts/test-rewrite-sitemap-site-url.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
