@@ -25,6 +25,8 @@ on:
     paths:
       - "cloudflare/worker.js"
       - "index.html"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-job-detail-completeness.mjs"
       - "about.html"
       - "contact.html"
       - "cookies.html"
