@@ -43,7 +43,7 @@ async function request(url, method, userAgent) {
     method,
     redirect: "follow",
     headers: { "user-agent": userAgent, accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-    signal: AbortSignal.timeout(5000)
+    signal: AbortSignal.timeout(3000)
   });
 }
 
@@ -51,7 +51,7 @@ async function probe(url, userAgent) {
   let response = await request(url, "HEAD", userAgent);
   // Some government/NIC hosts reject HEAD while serving the same page to browsers.
   // Confirm 403/404/410/405/501 responses with a lightweight GET before classifying.
-  if ([403, 404, 405, 410, 501].includes(response.status)) {
+  if ([405, 501].includes(response.status)) {
     try { await response.body?.cancel(); } catch {}
     response = await request(url, "GET", userAgent);
     try { await response.body?.cancel(); } catch {}
@@ -69,7 +69,7 @@ async function check(url) {
       response = await probe(url, BROWSER_UA);
     }
 
-    if ([403, 408, 425, 429, 500, 502, 503, 504].includes(response.status)) {
+    if ([408, 425, 429, 500, 502, 503, 504].includes(response.status)) {
       response = await probe(url, BROWSER_UA);
     }
 
@@ -101,7 +101,7 @@ async function worker() {
     await check(list[index]);
   }
 }
-await Promise.all(Array.from({ length: 12 }, () => worker()));
+await Promise.all(Array.from({ length: 24 }, () => worker()));
 console.log("# Official government external-link audit");
 console.log("- District pages scanned: " + pageCount);
 console.log("- Unique HTTPS .gov.in/.nic.in URLs: " + list.length);
