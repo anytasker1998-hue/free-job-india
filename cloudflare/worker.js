@@ -323,12 +323,12 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
   const patch = { officialLinkSuggestions: suggestions };
   // Existing career/notice URLs are trusted anchors when a recruiting body uses
   // an acronym domain; never use the apply URL as an official-domain anchor.
-  const trustedOfficialUrls = [record.officialJobUrl, record.careerPageUrl].filter(Boolean);
+  const trustedOfficialUrls = [record.officialWebsiteUrl, record.officialJobUrl, record.careerPageUrl].filter(Boolean);
   const verifiedAssignments = suggestions && Array.isArray(suggestions.candidates)
     ? verifiedOfficialLinkAssignments(suggestions.candidates, record.title, record.org, trustedOfficialUrls)
     : verifiedLinks;
   // Never replace a URL that an Admin has already entered.
-  for (const field of ["applyUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+  for (const field of ["applyUrl", "officialWebsiteUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
     if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field];
   }
   const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
@@ -373,10 +373,12 @@ function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficial
   const assignments = {};
   const choose = kind => verified.find(candidate => candidate.kind === kind);
   const apply = choose("apply");
+  const website = choose("website");
   const career = choose("career");
   const notice = choose("notice");
   const pdf = choose("pdf");
   if (apply) assignments.applyUrl = apply.url;
+  if (website) assignments.officialWebsiteUrl = website.url;
   if (career) assignments.officialJobUrl = career.url;
   if (notice) assignments.careerPageUrl = notice.url;
   if (pdf) assignments.notificationPdfUrl = pdf.url;
@@ -429,7 +431,9 @@ async function discoverOfficialLinks(env, jobId, title, org) {
           ? "apply"
           : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
             ? "career"
-            : "notice";
+            : /^\/(?:$|(?:index|home)(?:\.html?)?\/?$)/i.test(parsed.pathname)
+              ? "website"
+              : "notice";
       candidates.push({ kind, url: parsed.href, title: titleText, description });
       if (candidates.length >= 8) break;
     }
@@ -490,12 +494,12 @@ async function backfillOfficialLinkSearch(env) {
     ...Object.entries(approved).map(([id, job]) => ({ id, job, collection: "approvedJobs" }))
   ].filter(({ job }) => {
     if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
-    const missingLinks = !job.applyUrl || !job.officialJobUrl || !job.careerPageUrl || !job.notificationPdfUrl;
+    const missingLinks = !job.applyUrl || !job.officialWebsiteUrl || !job.officialJobUrl || !job.careerPageUrl;
     if (!missingLinks) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
-      const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org, [job.officialJobUrl, job.careerPageUrl]);
+      const verified = verifiedOfficialLinkAssignments(suggestions.candidates, job.title, job.org, [job.officialWebsiteUrl, job.officialJobUrl, job.careerPageUrl]);
       // Retry incomplete searches after six hours so one weak result set cannot
       // permanently block the remaining jobs from the oldest-first queue.
       return Object.keys(verified).some(field => !job[field]) || searchedAt < now - 6 * 60 * 60 * 1000;
@@ -720,6 +724,7 @@ export default {
       const dateAwaited = payload.lastDateStatus === 'awaited' && String(payload.lastDate || '').trim().toUpperCase() === 'TBA';
        const lastDate = dateAwaited ? 'TBA' : clean(payload.lastDate, 10);
        const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
+      const officialWebsiteUrl = clean(payload.officialWebsiteUrl, 1000);
       const officialJobUrl = clean(payload.officialJobUrl, 1000);
       const careerPageUrl = clean(payload.careerPageUrl, 1000);
       const notificationPdfUrl = clean(payload.notificationPdfUrl, 1000);
@@ -746,7 +751,7 @@ export default {
         return json({ ok: false, error: "Please review the form and try again." }, 400, origin);
       }
 
-      for (const [label, value] of [["application", applyUrl], ["official job notice", officialJobUrl], ["career page", careerPageUrl], ["notification PDF", notificationPdfUrl]]) {
+      for (const [label, value] of [["application", applyUrl], ["official website", officialWebsiteUrl], ["official career page", officialJobUrl], ["official job notice", careerPageUrl], ["notification PDF", notificationPdfUrl]]) {
         if (!value) continue;
         let parsed;
         try { parsed = new URL(value); } catch {
@@ -841,6 +846,7 @@ export default {
         detailsHi: clean(payload.detailsHi, 10000),
         apply: applyUrl,
         applyUrl,
+        officialWebsiteUrl,
         officialJobUrl,
         careerPageUrl,
         notificationPdfUrl,
