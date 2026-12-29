@@ -465,7 +465,8 @@ assert.match(postSubmitHandler, /fetch\(['"]https:\/\/[^'"]+\/submit-job['"]/,
 assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,
   "Qualification must remain optional when an official notice does not state it");
 assert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,
-  "Post Job form must clearly label qualification as optional");\nassert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
+  "Post Job form must clearly label qualification as optional");
+assert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
   "Public Post Job form must send its Turnstile token to the Worker");
 assert.match(postSubmitHandler, /window\.fjiResetTurnstile\?\.\(\)/,
   "Turnstile challenge must reset after each submission attempt");
