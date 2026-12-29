@@ -732,7 +732,7 @@ export default {
         day: "2-digit"
       }).format(new Date());
 
-      if (!title || !org || !location || !qualification ||
+      if (!title || !org || !location ||
           !details || (!dateAwaited && (!validDate(lastDate) || lastDate < todayIndia))) {
         return json({ ok: false, error: "Please complete all required fields and enter a valid future last date." }, 400, origin);
       }
