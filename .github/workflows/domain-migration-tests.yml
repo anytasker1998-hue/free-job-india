@@ -28,3 +28,5 @@ jobs:
         run: node --check scripts/switch-site-base-url.mjs
       - name: Test custom-domain path and Worker origin migration
         run: node scripts/test-site-base-url-migration.mjs
+
+# Re-run this repository validation against the current main branch.
