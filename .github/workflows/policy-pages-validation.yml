@@ -39,3 +39,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate policy pages
         run: python3 scripts/validate-policy-pages.py
+
+# Re-run this repository validation against the current main branch.
