@@ -16,9 +16,13 @@ assert.match(about, /get\('fji_lighthouse'\) !== '1'[\s\S]*?gtag\('config'/,
   "About-page GA4 must be disabled for synthetic Lighthouse runs.");
 assert.match(locations, /get\('fji_lighthouse'\)!=='1'/,
   "Location-page GA4 must be disabled for synthetic Lighthouse runs.");
-assert.match(workflow, /workflow_run:[\s\S]*?workflows: \["pages build and deployment"\]/,
-  "Lighthouse must run after GitHub Pages deployment.");
-assert.match(workflow, /mobile-lighthouse:[\s\S]*?if: .*workflow_run.*workflow_dispatch.*schedule/,
+assert.match(workflow, /deployment_status:/,
+  "Lighthouse must listen for GitHub Pages deployment status events.");
+assert.match(workflow, /deployment\.state == 'success'[\s\S]*?github-pages/,
+  "Lighthouse must run only after a successful GitHub Pages deployment.");
+assert.match(workflow, /mobile-lighthouse:[\s\S]*?if: [\s\S]*?deployment_status[\s\S]*?workflow_dispatch[\s\S]*?schedule/,
   "Lighthouse must not run on pre-deployment pushes or pull requests.");
+assert.match(workflow, /github\.event\.deployment\.sha/,
+  "Lighthouse must inspect the exact deployed commit.");
 
 console.log("PASS: Lighthouse audits run after deployment and do not pollute GA4.");
