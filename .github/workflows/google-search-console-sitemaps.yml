@@ -1,9 +1,16 @@
 name: Submit Google Search Console sitemaps
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/submit-google-sitemaps.mjs'
+      - 'scripts/test-submit-google-sitemaps.mjs'
+      - '.github/workflows/google-search-console-sitemaps.yml'
   pull_request:
     paths:
       - 'scripts/submit-google-sitemaps.mjs'
+      - 'scripts/test-submit-google-sitemaps.mjs'
       - '.github/workflows/google-search-console-sitemaps.yml'
   workflow_dispatch:
   schedule:
@@ -33,7 +40,7 @@ jobs:
       - name: Test domain-aware sitemap URL generation
         run: node scripts/test-submit-google-sitemaps.mjs
       - name: Submit and verify all three Search Console sitemaps
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
           GOOGLE_SEARCH_CONSOLE_SITE_URL: ${{ vars.GOOGLE_SEARCH_CONSOLE_SITE_URL }}
