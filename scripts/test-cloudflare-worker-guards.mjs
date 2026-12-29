@@ -49,6 +49,8 @@ assert.ok(source.includes("const conflictingHostState = INDIAN_STATE_SLUGS.find(
 assert.ok(source.includes('"https://www.slprbassam.in/"') && source.includes('"https://slprb.ap.gov.in/"') &&
   source.includes("Applied verified official-link correction:"),
   "The known Andhra Pradesh versus Assam official website mismatch must be corrected only for the exact bad value.");
+assert.ok(source.includes("].filter(({ id, job }) => {") && source.includes("const correction = OFFICIAL_LINK_CORRECTIONS[id];"),
+  "Known official-link corrections must be selected using each job ID in the backfill filter.");
 assert.ok((source.match(/discoverOfficialLinks\(env, item\.id, clean\(item\.job\.title, 120\), clean\(item\.job\.org, 160\), \{ accessToken, collection: item\.collection \}\)/g) || []).length === 2,
   "Every backfill discovery call must pass its cached token and known collection.");
 assert.ok(source.includes("context?.collection && context?.accessToken") && source.includes("context = null"),

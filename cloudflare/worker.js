@@ -532,7 +532,7 @@ async function backfillOfficialLinkSearch(env) {
   const jobs = [
     ...Object.entries(pending).map(([id, job]) => ({ id, job, collection: "pendingJobs" })),
     ...Object.entries(approved).map(([id, job]) => ({ id, job, collection: "approvedJobs" }))
-  ].filter(({ job }) => {
+  ].filter(({ id, job }) => {
     if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
     const missingLinks = !job.applyUrl || !job.officialWebsiteUrl || !job.officialJobUrl || !job.careerPageUrl;
     const correction = OFFICIAL_LINK_CORRECTIONS[id];
