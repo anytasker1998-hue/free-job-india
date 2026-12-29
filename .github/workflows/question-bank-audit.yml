@@ -28,3 +28,5 @@ jobs:
           node-version: "24"
       - name: Validate all question banks
         run: node scripts/test-question-bank.mjs
+
+# Re-run this repository validation against the current main branch.
