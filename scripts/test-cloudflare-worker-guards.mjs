@@ -41,6 +41,10 @@ assert.ok(source.includes("return Object.keys(verified).some(field => !job[field
   "Backfill must select jobs with verified empty fields and retry incomplete searches after six hours.");
 assert.ok(source.includes("const refreshedSuggestions = { ...suggestions, searchedAt: now };"),
   "Applying saved suggestions must refresh searchedAt so the same jobs do not remain at the head of every cron batch.");
+assert.ok(source.includes("const batch = jobs.slice(0, 10);"),
+  "Automatic official-link backfill must stay within the Cloudflare subrequest budget.");
+assert.ok(source.includes("context?.collection && context?.accessToken") && source.includes("context = null"),
+  "Backfill saves must use the known collection and cached token to avoid probing both Firebase collections for every job.");
 assert.ok(source.includes("else if (Number(suggestions.searchedAt || 0) < now - 6 * 60 * 60 * 1000)"),
   "Saved weak-result suggestions must trigger a fresh search after the six-hour cooldown.");
 
