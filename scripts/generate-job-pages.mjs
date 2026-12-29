@@ -113,7 +113,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
   ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
   ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"], // BOBCAPS Business Development Manager: verified careers listing
-  ["-P9vYvimPgjz9AKT_Cjd", "2026-12-29"] // SAMEER Scientist B/C: verified official recruitment links
+  ["-P9vYvimPgjz9AKT_Cjd", "2026-12-29"], // SAMEER Scientist B/C: verified official recruitment links
   ["-P9Df2KM4HZO87ufFh_U", "2026-12-29"] // Indian Navy 10+2 B.Tech,
   ["-P9D95J_MnWG0p5gLyxw", "2026-12-29"] // RITES GGM/GM Civil,
   ["-P9Cxi9vYBUBgQ0dRytw", "2026-12-29"] // ECHS Shimla,
@@ -395,7 +395,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://sameer.gov.in/",
     careerPageUrl: "https://sameer.gov.in/recruitment_training",
     applyUrl: "https://recruitment.sameer.gov.in/"
-  }]
+  }],
   ["-P9Df2KM4HZO87ufFh_U", {
     officialJobUrl: "https://www.joinindiannavy.gov.in/",
     careerPageUrl: "https://www.joinindiannavy.gov.in/"
