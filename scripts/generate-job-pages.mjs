@@ -514,6 +514,18 @@ function officialLinkHost(value) {
   try { return new URL(value).hostname.replace(/^www\./i, ""); }
   catch { return ""; }
 }
+function officialDestinationKey(value) {
+  try {
+    const url = new URL(String(value ?? ""));
+    const host = url.hostname.toLowerCase().replace(/^www\./i, "");
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    return host + path + url.search;
+  } catch { return ""; }
+}
+function sameOfficialDestination(a, b) {
+  const left = officialDestinationKey(a);
+  return !!left && left === officialDestinationKey(b);
+}
 function pageFor(id, job, duplicateOf = "") {
   const overrides = OFFICIAL_JOB_OVERRIDES.get(id) || {};
   let title = clean(overrides.title || job.title) || "Job Details";
@@ -619,9 +631,16 @@ function pageFor(id, job, duplicateOf = "") {
     : officialJobUrlSource;
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
   const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
-  const distinctCareerPageUrl = careerPageUrl && careerPageUrl !== officialJobUrl ? careerPageUrl : "";
-  // Keep each destination unique in the official-links card group; a PDF URL can sometimes equal a portal URL.
-  const distinctNotificationPdfUrl = notificationPdfUrl && notificationPdfUrl !== officialJobUrl && notificationPdfUrl !== distinctCareerPageUrl ? notificationPdfUrl : '';
+  // Prefer the most general website label when two fields resolve to the same
+  // destination, then keep only distinct career, notice and PDF destinations.
+  const distinctOfficialWebsiteUrl = officialWebsiteUrl &&
+    !sameOfficialDestination(officialWebsiteUrl, apply) ? officialWebsiteUrl : "";
+  const distinctOfficialJobUrl = officialJobUrl &&
+    ![apply, distinctOfficialWebsiteUrl].some(url => sameOfficialDestination(officialJobUrl, url)) ? officialJobUrl : "";
+  const distinctCareerPageUrl = careerPageUrl &&
+    ![apply, distinctOfficialWebsiteUrl, distinctOfficialJobUrl].some(url => sameOfficialDestination(careerPageUrl, url)) ? careerPageUrl : "";
+  const distinctNotificationPdfUrl = notificationPdfUrl &&
+    ![apply, distinctOfficialWebsiteUrl, distinctOfficialJobUrl, distinctCareerPageUrl].some(url => sameOfficialDestination(notificationPdfUrl, url)) ? notificationPdfUrl : "";
   const last = lastDate(job, id);
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
@@ -846,9 +865,9 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online – Official Website ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 
 
-${officialWebsiteUrl||officialJobUrl||distinctCareerPageUrl||distinctNotificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
-(officialWebsiteUrl&&officialWebsiteUrl!==officialJobUrl?'<a class="official-link job-apply-link" href="'+esc(officialWebsiteUrl)+'" aria-label="Open official website at '+esc(officialLinkHost(officialWebsiteUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Website</strong><span>Recruiting authority official website ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialWebsiteUrl))+'</small></a>':'')+
-(officialJobUrl?'<a class="official-link job-apply-link" href="'+esc(officialJobUrl)+'" aria-label="Open official recruitment website at '+esc(officialLinkHost(officialJobUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Career Page</strong><span>संस्था का आधिकारिक करियर पेज ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialJobUrl))+'</small></a>':'')+
+${distinctOfficialWebsiteUrl||distinctOfficialJobUrl||distinctCareerPageUrl||distinctNotificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
+(distinctOfficialWebsiteUrl?'<a class="official-link job-apply-link" href="'+esc(distinctOfficialWebsiteUrl)+'" aria-label="Open official website at '+esc(officialLinkHost(officialWebsiteUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Website</strong><span>Recruiting authority official website ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialWebsiteUrl))+'</small></a>':'')+
+(distinctOfficialJobUrl?'<a class="official-link job-apply-link" href="'+esc(distinctOfficialJobUrl)+'" aria-label="Open official recruitment website at '+esc(officialLinkHost(officialJobUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Career Page</strong><span>संस्था का आधिकारिक करियर पेज ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialJobUrl))+'</small></a>':'')+
 (distinctCareerPageUrl?'<a class="official-link job-apply-link" href="'+esc(distinctCareerPageUrl)+'" aria-label="Open official notification page at '+esc(officialLinkHost(careerPageUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notice / Notification</strong><span>भर्ती की आधिकारिक सूचना ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(careerPageUrl))+'</small></a>':'')+
 (distinctNotificationPdfUrl?'<a class="official-link job-apply-link" href="'+esc(distinctNotificationPdfUrl)+'" aria-label="Open official notification PDF at '+esc(officialLinkHost(distinctNotificationPdfUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span><small class="official-link-host">PDF source: '+esc(officialLinkHost(distinctNotificationPdfUrl))+'</small></a>':'')+
 '</div><p class="apply-note">Links open the recruiting authority website. Check the official notice before applying.</p></section>':''}
