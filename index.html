@@ -1110,7 +1110,7 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="1000"></label>
           <label class="full"><span>Official Website URL (optional)</span><input id="officialWebsiteUrl" type="url" placeholder="https://official-website.gov.in/" maxlength="1000"></label>
           <label class="full"><span>Official Career Page URL (optional)</span><input id="officialJobUrl" type="url" placeholder="https://official-website.gov.in/careers" maxlength="1000"></label>
-          <label class="full"><span>Official Notice / Notification URL (optional)</span><input id="careerPageUrl" type="url" placeholder="https://official-website.gov.in/recruitment/notice" maxlength="1000"></label>
+          <label class="full"><span>Official Job Notice URL (optional)</span><input id="careerPageUrl" type="url" placeholder="https://official-website.gov.in/recruitment/notice" maxlength="1000"></label>
           <label class="full"><span>Official Notification PDF URL (optional)</span><input id="notificationPdfUrl" type="url" placeholder="https://official-website.gov.in/files/notification.pdf" maxlength="1000"></label>
           <label><span>Last Date to Apply</span><input id="lastDate" type="date"></label>
           <label class="full"><input id="lastDateAwaited" type="checkbox"> Last Date अभी घोषित नहीं हुई है / To be announced (Detailed notification awaited)</label>
@@ -1358,7 +1358,7 @@ const staticLanguageText = {
   "पूरी भर्ती जानकारी":"Detailed Recruitment Information",
   "इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।":"The application deadline has passed. Check the official website before applying.",
   "स्थायी लिंक":"Permanent Link",
-  "आधिकारिक वेबसाइट पर आवेदन करें":"Apply Online – Official Website",
+  "आधिकारिक वेबसाइट पर आवेदन करें":"Apply Online",
   "आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें":"Read the official notification before applying.",
   "स्थायी लिंक":"Permanent Link",
   "मुख्य मेन्यू":"Main Menu",
@@ -1533,7 +1533,7 @@ const staticLanguageText = {
   "Detailed Recruitment Information":"पूरी भर्ती जानकारी",
   "The application deadline has passed. Check the official website before applying.":"इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें.",
   "Permanent Link":"स्थायी लिंक",
-  "Apply Online – Official Website":"आधिकारिक वेबसाइट पर आवेदन करें",
+  "Apply Online":"आधिकारिक वेबसाइट पर आवेदन करें",
   "Read the official notification before applying.":"आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें।",
   "Main Menu":"मुख्य मेन्यू"
  }
@@ -2228,7 +2228,7 @@ function showJobDetail(id,j){
  <div class="job-overview-item"><span>${lang==='hi'?'वेतन':'Salary'}</span><strong>${escapeHtml(salary||'As per notification')}</strong></div>
  <div class="job-overview-item"><span>${lang==='hi'?'अंतिम तिथि':'Last Date'}</span><strong>${escapeHtml(displayJobLastDate(j,lang))}</strong></div>
  </div></section>
- ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" data-job-id="${escapeHtml(id)}" data-job-title="${escapeHtml(title)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online – Official Website'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
+ ${!expired&&applyUrl?`<div class="job-detail-applybar"><a class="action apply" href="${escapeHtml(applyUrl)}" data-job-id="${escapeHtml(id)}" data-job-title="${escapeHtml(title)}" target="_blank" rel="noopener noreferrer">${lang==='hi'?'आधिकारिक वेबसाइट पर आवेदन करें':'Apply Online'} ↗</a><span>${lang==='hi'?'आवेदन से पहले आधिकारिक नोटिफिकेशन पढ़ें':'Read the official notification before applying.'}</span></div>`:''}
  ${officialLinksSection}
  <section class="job-description-section"><h2>${lang==='hi'?'पूरी भर्ती जानकारी':'Detailed Recruitment Information'}</h2><div class="details formatted-details">${formatJobDetails(details)}</div></section>
  ${expired?`<p class="notice">${lang==='hi'?'इस भर्ती की आवेदन अंतिम तिथि समाप्त हो चुकी है। आवेदन करने से पहले आधिकारिक वेबसाइट पर स्थिति जाँचें।':'The application deadline has passed. Check the official website before applying.'}</p>`:''}

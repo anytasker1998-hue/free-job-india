@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const generator = readFileSync(new URL("../scripts/generate-job-pages.mjs", import.meta.url), "utf8");
+const admin = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+assert.match(generator, /Apply Online ↗/);
+assert.doesNotMatch(generator, /Apply Online – Official Website/);
+assert.match(generator, /<strong>Official Website<\/strong>/);
+assert.match(generator, /<strong>Official Career Page<\/strong>/);
+assert.match(generator, /<strong>Official Job Notice<\/strong>/);
+assert.match(generator, /<strong>Official Notification PDF<\/strong>/);
+assert.doesNotMatch(generator, /Official Notice \/ Notification/);
+assert.match(admin, /Official Job Notice URL \(optional\)/);
+assert.doesNotMatch(admin, /Apply Online – Official Website/);
+
+console.log("PASS: Apply, Website, Career Page, Job Notice and PDF labels are distinct.");
