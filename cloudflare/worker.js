@@ -558,7 +558,7 @@ async function backfillOfficialLinkSearch(env) {
         if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
       }
     } else {
-      await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+      await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160), { accessToken, collection: item.collection });
       if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
     }
   }
