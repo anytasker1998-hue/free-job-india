@@ -39,7 +39,8 @@ The production website is published by **GitHub Pages**. Firebase is used for th
    - Do not change Realtime Database Security Rules.
 10. **Cloudflare form protection**:
     - Add the chosen hostname(s) to the existing Turnstile widget's Hostname Management.
-    - The Cloudflare Worker Origin allowlist must also recognize the new website origin. This requires explicit owner permission before any Worker change; do not deploy an origin change without approval.
+    - The migration script updates the Worker source's origin allowlist in the repository. Deploy the updated Worker only after explicit owner approval; do not assume the GitHub Pages workflow deploys Cloudflare Worker code.
+    - Add the chosen hostname(s) to the existing Turnstile widget's Hostname Management.
     - Re-test Post Job → Turnstile → pending submission → Admin approval on the new hostname.
 11. **GA4 and AdSense**:
     - Keep the existing GA4 measurement ID; verify page_view, `job_apply_click` and `job_post_submission_success` on the new hostname.
