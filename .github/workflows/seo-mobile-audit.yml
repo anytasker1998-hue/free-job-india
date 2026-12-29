@@ -87,6 +87,7 @@ jobs:
       github.event_name == 'schedule'
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
