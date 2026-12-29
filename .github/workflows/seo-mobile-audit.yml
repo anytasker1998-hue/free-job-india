@@ -61,6 +61,7 @@ jobs:
       - name: Audit location-page content depth (read-only)
         run: node scripts/audit-location-content.mjs
       - name: Check official district source links (live HTTP audit)
+        if: github.event_name != 'pull_request'
         run: node scripts/audit-official-external-links.mjs
       - name: Audit district duplicate content and internal links (read-only)
         run: node scripts/audit-district-quality.mjs
