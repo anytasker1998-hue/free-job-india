@@ -5,6 +5,8 @@ on:
     paths:
       - "cloudflare/worker.js"
       - "index.html"
+      - "scripts/generate-job-pages.mjs"
+      - "scripts/test-job-detail-completeness.mjs"
       - "about.html"
       - "contact.html"
       - "cookies.html"
@@ -65,6 +67,8 @@ jobs:
           node-version: "24"
       - name: Test Job Post frontend JavaScript syntax
         run: node scripts/test-job-post-form-syntax.mjs
+      - name: Test complete A-to-Z recruitment details
+        run: node scripts/test-job-detail-completeness.mjs
       - name: Test Cloudflare Worker request guards and public policy pages
         run: node scripts/test-cloudflare-worker-guards.mjs
       - name: Test unlimited distinct submissions and duplicate protection
