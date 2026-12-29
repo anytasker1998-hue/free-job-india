@@ -1968,7 +1968,7 @@ function sameOfficialDestination(a,b){
  if(!a||!b)return false;
  try{
   const left=new URL(String(a)),right=new URL(String(b));
-  const key=url=>url.hostname.toLowerCase().replace(/^www\\./,'')+(url.pathname.replace(/\\/+$/,'')||'/')+url.search;
+  const key=url=>url.hostname.toLowerCase().replace(/^www\./,'')+(url.pathname.replace(/\/+$/,'')||'/')+url.search;
   return key(left)===key(right);
  }catch{return false;}
 }
