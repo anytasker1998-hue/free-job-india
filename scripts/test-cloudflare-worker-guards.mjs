@@ -312,6 +312,10 @@ assert.equal((pendingAdminBlock.match(new RegExp(adminGuard.source, "g")) || [])
 assert.match(pendingAdminBlock,
   /update\(ref\(db\),\{\['approvedJobs\/'\+id\]:\{[\s\S]*?\['pendingJobs\/'\+id\]:null\}\)/,
   "Approval must atomically move a job from pendingJobs to approvedJobs");
+assert.match(frontend, /function isDateAwaited\(j\)[\s\S]*?TO BE ANNOUNCED[\s\S]*?DETAILED NOTIFICATION AWAITED/,
+  "Admin date normalization must recognize common To Be Announced values without inventing a date");
+assert.match(pendingAdminBlock, /const dateAwaited=isDateAwaited\(edited\)/,
+  "Pending Admin edits must accept full To Be Announced wording as well as TBA");
 assert.match(pendingAdminBlock, /remove\(ref\(db,'pendingJobs\/'\+id\)\)/,
   "Pending delete must target only the selected pending record");
 assert.match(approvedAdminBlock, /remove\(ref\(db,'approvedJobs\/'\+id\)\)/,

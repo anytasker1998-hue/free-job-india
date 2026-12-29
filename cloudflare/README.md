@@ -29,7 +29,7 @@ Authenticated admin SEO refresh trigger:
 The trigger verifies the Firebase ID token with Firebase Authentication and checks the configured admin UID before calling GitHub Actions. It returns HTTP 202 only when GitHub accepts the workflow dispatch. If the GitHub token secret is missing or invalid, the already-published job remains live and the five-minute scheduled generator remains the fallback.
 
 The browser sends JSON fields:
-- Required: `title`, `org`, `location`, `lastDate` (YYYY-MM-DD), `details`, `formOpenedAt`, `turnstileToken`.
+- Required: `title`, `org`, `location`, `lastDate` (YYYY-MM-DD or `TBA` when the recruiting authority has not announced it), `details`, `formOpenedAt`, `turnstileToken`. For `TBA`, send `lastDateStatus: "awaited"`; never invent a date.
 - Optional: `qualification` (leave blank when the official notice does not state it), `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
 - Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
