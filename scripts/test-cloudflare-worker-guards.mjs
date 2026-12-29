@@ -341,17 +341,19 @@ assert.match(frontend,
 console.log("PASS: Admin maintenance writes are UID-gated");
 console.log("PASS: Pending and Approved admin listeners are stopped for non-admin sessions");
 
-// The always-on public live-jobs listener must read approvedJobs only.
-const publicJobsListenerStart = frontend.indexOf("onValue(query(ref(db,'approvedJobs')");
-const publicJobsListenerEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", publicJobsListenerStart);
-assert.ok(publicJobsListenerStart >= 0 && publicJobsListenerEnd > publicJobsListenerStart,
-  "Public approved jobs listener must exist before Admin-only handlers");
-const publicJobsListener = frontend.slice(publicJobsListenerStart, publicJobsListenerEnd);
-assert.match(publicJobsListener, /onValue\(query\(ref\(db,'approvedJobs'\)/,
-  "Public live jobs listener must read approvedJobs");
-assert.doesNotMatch(publicJobsListener, /pendingJobs/,
-  "Public live jobs listener must not read private pendingJobs");
-console.log("PASS: public live-jobs listener reads approvedJobs only");
+// Public job refresh must use the sanitized Worker feed; Firebase RTDB remains Admin-only.
+const publicJobsRefreshStart = frontend.indexOf("async function refreshPublicApprovedJobs()");
+const publicJobsRefreshEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", publicJobsRefreshStart);
+assert.ok(publicJobsRefreshStart >= 0 && publicJobsRefreshEnd > publicJobsRefreshStart,
+  "Public Worker job refresh must exist before Admin-only handlers");
+const publicJobsRefresh = frontend.slice(publicJobsRefreshStart, publicJobsRefreshEnd);
+assert.match(publicJobsRefresh, /fetchApprovedJobsFromWorker\(\)/,
+  "Public live jobs must use the sanitized Worker feed");
+assert.doesNotMatch(frontend, /onValue\(query\(ref\(db,'approvedJobs'/,
+  "Public pages must not attach a Firebase RTDB approvedJobs listener");
+assert.match(frontend, /stopApprovedAdminListener=onValue\(ref\(db,'approvedJobs'/,
+  "Authenticated Admin must retain its approvedJobs listener");
+console.log("PASS: public jobs use Worker feed; Firebase approvedJobs listener remains Admin-only");
 
 // Automatically collected exam notices must stay constrained to official hosts
 // and be escaped before insertion into the public page.
@@ -484,7 +486,7 @@ console.log("PASS: public submissions cannot publish directly to approvedJobs");
 // Frontend submission must route through the protected Worker and include
 // the browser-issued one-time Turnstile token; no direct public DB write.
 const postSubmitStart = frontend.indexOf("$('postForm').addEventListener('submit'");
-const postSubmitEnd = frontend.indexOf("onValue(query(ref(db,'approvedJobs')", postSubmitStart);
+const postSubmitEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", postSubmitStart);
 const postSubmitHandler = frontend.slice(postSubmitStart, postSubmitEnd);
 assert.ok(postSubmitStart >= 0 && postSubmitEnd > postSubmitStart,
   "Public Post Job submit handler must exist");
@@ -704,19 +706,16 @@ assert.equal(validFutureDate.status, 403); // Date validation passed; missing Tu
   console.log("PASS: form submitted too quickly rejected");
   console.log("PASS: no external requests or Firebase writes on rejected requests");
 
-// Firebase App Check must initialize before any Firebase service is created.
-const appCheckInit = frontend.indexOf("initializeAppCheck(app,{");
-const databaseInit = frontend.indexOf("getDatabase(app)");
-const authInit = frontend.indexOf("getAuth(app)");
-assert.ok(frontend.includes("initializeAppCheck") &&
-  frontend.includes("ReCaptchaEnterpriseProvider"),
-  "Firebase App Check SDK and Enterprise provider must be initialized");
-assert.ok(appCheckInit >= 0 && databaseInit > appCheckInit && authInit > appCheckInit,
-  "App Check must initialize before Database and Authentication services");
-assert.match(frontend.slice(appCheckInit, databaseInit),
-  /isTokenAutoRefreshEnabled:true/,
-  "App Check token auto-refresh must remain enabled");
-console.log("PASS: Firebase App Check initializes before Database/Auth with token auto-refresh");
+// Firebase App Check is initialized lazily for authenticated Admin operations only.
+assert.match(frontend, /function ensureAppCheck\(\)\{[\s\S]*?initializeAppCheck\(app,/,
+  "Firebase App Check must be available through a lazy initializer");
+assert.match(frontend, /isTokenAutoRefreshEnabled:true/,
+  "App Check token auto-refresh must remain enabled for Admin sessions");
+assert.doesNotMatch(frontend, /const appCheck=initializeAppCheck\(app,/,
+  "Public visitors must not initialize App Check at page load");
+assert.match(frontend, /if\(isAdmin\)\{\s*ensureAppCheck\(\);/,
+  "App Check must initialize before authenticated Admin RTDB listeners");
+console.log("PASS: Firebase App Check initializes lazily for Admin only with token auto-refresh");
 
 // Pending job reads must remain inside the authenticated Admin-only branch.
 const authListenerStart = frontend.indexOf("onAuthStateChanged(auth,user=>{");
@@ -726,7 +725,7 @@ assert.ok(authListenerStart >= 0 && authListenerEnd > authListenerStart,
   "Firebase auth-state listener must exist");
 assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?refreshPendingJobsAdmin\(\)/,
   "Pending jobs must be loaded only within the Admin branch");
-assert.match(frontend, /async function readPendingJobsForAdmin\(\)[\s\S]*?user\.getIdToken\(\)[\s\S]*?getToken\(appCheck\)[\s\S]*?X-Firebase-AppCheck/,
+assert.match(frontend, /async function readPendingJobsForAdmin\(\)[\s\S]*?user\.getIdToken\(\)[\s\S]*?getToken\(ensureAppCheck\(\)\)[\s\S]*?X-Firebase-AppCheck/,
   "Admin pending reads must use both Firebase Auth and App Check tokens");
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
   "Pending listener cleanup and cached pending data clearing must remain for non-Admin sessions");

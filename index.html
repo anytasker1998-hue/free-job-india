@@ -1737,7 +1737,11 @@ measurementId:'G-9BD370Z2PW'
 };
 const ADMIN_UID='uMG9e7MljNauuHN7Ue9OeuVJgPJ3';
 const app=initializeApp(firebaseConfig);
-const appCheck=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6Ldgxj8uAAAAAJlLuxIwayU8kIuE37-ZmayR57o9'),isTokenAutoRefreshEnabled:true});
+let appCheck=null;
+function ensureAppCheck(){
+ if(!appCheck)appCheck=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6Ldgxj8uAAAAAJlLuxIwayU8kIuE37-ZmayR57o9'),isTokenAutoRefreshEnabled:true});
+ return appCheck;
+}
 const db=getDatabase(app),auth=getAuth(app);
 // Read admin-only Pending Jobs through the authenticated RTDB REST endpoint.
 // This avoids the failing modular-SDK read path while preserving Firebase Auth + App Check.
@@ -1749,7 +1753,7 @@ async function readPendingJobsForAdmin(){
  catch(error){throw new Error('Firebase Admin sign-in token नहीं मिल सका: '+(error?.message||String(error)));}
  let appCheckToken;
  try{
-  const appCheckResult=await getToken(appCheck);
+  const appCheckResult=await getToken(ensureAppCheck());
   appCheckToken=appCheckResult?.token;
  }catch(error){
   console.error('Free Job India App Check token error:',error);
@@ -2455,23 +2459,28 @@ function renderPagedJobs(items){
 async function loadAdjacentJobsPage(direction){
  const boundary=direction==='older'?livePageItems[livePageItems.length-1]:livePageItems[0];
  if(!boundary)return;
- const [boundaryId,boundaryJob]=boundary,stamp=jobCreatedAt(boundaryJob);
+ const [boundaryId]=boundary;
  $('liveJobsPagination').querySelectorAll('button').forEach(b=>b.disabled=true);
  try{
-  const pageQuery=direction==='older'
-   ?query(ref(db,'approvedJobs'),orderByChild('createdAt'),endAt(stamp,boundaryId),limitToLast(JOBS_PER_PAGE+2))
-   :query(ref(db,'approvedJobs'),orderByChild('createdAt'),startAt(stamp,boundaryId),limitToFirst(JOBS_PER_PAGE+2));
-  const snap=await get(pageQuery);
-  let entries=snapshotEntries(snap).filter(([id])=>id!==boundaryId);
-  if(!entries.length){renderPagedJobs(livePageItems);return;}
+  const data=await loadAllApprovedJobs();
+  const entries=Object.entries(data).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+  const boundaryIndex=entries.findIndex(([id])=>id===boundaryId);
+  if(boundaryIndex<0)throw new Error('Current page boundary is not present in the approved-jobs feed.');
+  let nextEntries;
   if(direction==='older'){
-   hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
-   entries=entries.slice(-JOBS_PER_PAGE).reverse();
+   nextEntries=entries.slice(boundaryIndex+1,boundaryIndex+1+JOBS_PER_PAGE);
+   if(!nextEntries.length){renderPagedJobs(livePageItems);return;}
+   hasOlderJobsPage=entries.length>boundaryIndex+1+JOBS_PER_PAGE;
+   livePageNumber++;
   }else{
-   entries=entries.slice(0,JOBS_PER_PAGE).reverse();
-   hasOlderJobsPage=true;
+   const start=Math.max(0,boundaryIndex-JOBS_PER_PAGE);
+   nextEntries=entries.slice(start,boundaryIndex);
+   if(!nextEntries.length){renderPagedJobs(livePageItems);return;}
+   hasOlderJobsPage=entries.length>start+nextEntries.length;
+   livePageNumber--;
   }
-  livePageItems=entries;livePageNumber+=direction==='older'?1:-1;renderPagedJobs(livePageItems);
+  livePageItems=nextEntries;
+  renderPagedJobs(livePageItems);
  }catch(err){$('liveJobsPagination').innerHTML='<span>Jobs load error: '+escapeHtml(err.message)+'</span>';}
 }
 function snapshotEntries(snap){return Object.entries(snap.val()||{});}
@@ -2503,12 +2512,7 @@ async function loadAllApprovedJobs(){
    // Merge the newest realtime first-page records so just-approved jobs remain searchable while the periodic snapshot rebuilds.
    fullJobsCache={...snapshotJobs,...Object.fromEntries(livePageItems||[])};
   }catch(snapshotError){
-   try{
-    const snap=await get(ref(db,'approvedJobs'));
-    fullJobsCache=snap.val()||{};
-   }catch(firebaseError){
-    fullJobsCache=await fetchApprovedJobsFromWorker();
-   }
+   fullJobsCache=await fetchApprovedJobsFromWorker();
   }
   fullJobsCacheAt=Date.now();
   return fullJobsCache;
@@ -2528,20 +2532,17 @@ async function resetToLatestJobs(forceRefresh=false){
  if(latestJobsRefreshPromise)return latestJobsRefreshPromise;
  latestJobsRefreshPromise=(async()=>{
   try{
-   const snap=await get(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)));
-   const entries=snapshotEntries(snap).reverse();
+   const data=await fetchApprovedJobsFromWorker();
+   fullJobsCache=data;fullJobsCacheAt=Date.now();
+   const entries=Object.entries(data).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
    hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
-   livePageItems=entries.slice(0,JOBS_PER_PAGE);latestJobsCacheAt=Date.now();renderPagedJobs(livePageItems);
-  }catch(err){
-   try{
-    const data=await fetchApprovedJobsFromWorker();
-    fullJobsCache=data;fullJobsCacheAt=Date.now();
-    renderLive(data);
-   }catch(workerError){
-    $('liveJobs').textContent='Jobs load error: '+workerError.message;
-    $('liveJobsPagination').innerHTML='<button type="button" id="retryJobsLoad">Retry loading jobs</button>';
-    $('retryJobsLoad')?.addEventListener('click',()=>resetToLatestJobs(true));
-   }
+   livePageItems=entries.slice(0,JOBS_PER_PAGE);
+   latestJobsCacheAt=Date.now();
+   renderPagedJobs(livePageItems);
+  }catch(workerError){
+   $('liveJobs').textContent='Jobs load error: '+workerError.message;
+   $('liveJobsPagination').innerHTML='<button type="button" id="retryJobsLoad">Retry loading jobs</button>';
+   $('retryJobsLoad')?.addEventListener('click',()=>resetToLatestJobs(true));
   }
   finally{latestJobsRefreshPromise=null;}
  })();
@@ -2770,27 +2771,37 @@ function applyStaticLatestJobs(payload){
   renderPagedJobs(livePageItems);
  }
 }
-window.addEventListener('fji-static-jobs-ready',()=>applyStaticLatestJobs(window.__fjiStaticJobsBootstrap));
-if(window.__fjiStaticJobsBootstrap)applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
-onValue(query(ref(db,'approvedJobs'),orderByChild('createdAt'),limitToLast(JOBS_PER_PAGE+1)),snap=>{
- fullJobsCache=null;
- const entries=snapshotEntries(snap).reverse();
- const id=new URLSearchParams(location.search).get('job');
- if(id){openRequestedJob(Object.fromEntries(entries));return;}
- if(liveMode==='paged'&&livePageNumber===1){
-  hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
-  livePageItems=entries.slice(0,JOBS_PER_PAGE);
-  renderPagedJobs(livePageItems);
- }
-},async err=>{
- try{
-  const data=await fetchApprovedJobsFromWorker();
-  fullJobsCache=data;fullJobsCacheAt=Date.now();
-  if(liveMode==='paged'&&livePageNumber===1)renderLive(data);
- }catch(workerError){
-  if(!livePageItems.length)$('liveJobs').textContent='Jobs load error: '+workerError.message;
- }
+let publicJobsRefreshPromise=null;
+async function refreshPublicApprovedJobs(){
+ if(publicJobsRefreshPromise)return publicJobsRefreshPromise;
+ publicJobsRefreshPromise=(async()=>{
+  try{
+   const data=await fetchApprovedJobsFromWorker();
+   fullJobsCache=data;fullJobsCacheAt=Date.now();
+   const entries=Object.entries(data).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+   const id=new URLSearchParams(location.search).get('job');
+   if(id){openRequestedJob(data);return;}
+   if(liveMode==='paged'&&livePageNumber===1){
+    hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+    livePageItems=entries.slice(0,JOBS_PER_PAGE);
+    latestJobsCacheAt=Date.now();
+    renderPagedJobs(livePageItems);
+   }
+  }catch(error){
+   if(!livePageItems.length)$('liveJobs').textContent='Jobs load error: '+error.message;
+  }
+ })();
+ try{return await publicJobsRefreshPromise;}
+ finally{publicJobsRefreshPromise=null;}
+}
+window.addEventListener('fji-static-jobs-ready',()=>{
+ applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
+ refreshPublicApprovedJobs();
 });
+if(window.__fjiStaticJobsBootstrap){
+ applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
+ refreshPublicApprovedJobs();
+}
 
 $('adminLoginForm').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -2993,6 +3004,7 @@ onAuthStateChanged(auth,user=>{
   signOut(auth).catch(error=>{$('loginMsg').textContent='Unauthorized account Logout नहीं हो पाया: '+error.message;});
  }
  if(isAdmin){
+  ensureAppCheck();
   $('adminStatus').textContent='Admin Login: '+user.email;
   if(!pendingListenerStarted){
    pendingListenerStarted=true;
