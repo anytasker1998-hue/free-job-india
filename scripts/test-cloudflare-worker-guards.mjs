@@ -1079,6 +1079,16 @@ assert.match(frontend, /<div class="top-controls" role="group" aria-label="Displ
   "Display and language controls must have an accessible group label");
 console.log("PASS: keyboard skip link, visible focus, reduced-motion support and mobile touch targets");
 
+assert.match(frontend, /<form id="homeSearchForm" class="home-search" role="search">[\s\S]*?<input id="homeSearch" type="search"/,
+  "Homepage job search must use an accessible search form and search input");
+assert.match(frontend, /homeSearchForm'\)\.addEventListener\('submit'/,
+  "Search button and Enter key must submit the job search form");
+assert.match(frontend, /searchTerms\.every\(term=>searchable\.includes\(term\)\)/,
+  "Job search must match all normalized query words across job fields and IDs");
+assert.match(frontend, /normalize\('NFKC'\)/,
+  "Job search must normalize Unicode and punctuation before matching");
+
+
 const generatedJobPageStart = seoGenerator.indexOf("const html = `");
 const generatedJobPageEnd = seoGenerator.indexOf("\n  return { url, html", generatedJobPageStart);
 const generatedJobPageMarkup = seoGenerator.slice(generatedJobPageStart, generatedJobPageEnd);
