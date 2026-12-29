@@ -18,10 +18,10 @@ for (const id of fields) {
 }
 assert.ok(html.includes("const structuredSections=["), "Job post submit handler must compose structured facts into the complete description.");
 assert.ok(html.includes("details:composedDetails,"), "The composed full description must be sent to the Worker.");
-assert.ok(html.includes("composedDetails.length>16000"), "The browser must enforce the server's maximum combined description length.");
-assert.ok(html.includes("maxlength=\"9000\"") && html.includes('id="detailsHi" rows="10" maxlength="6000"'),
+assert.ok(html.includes("composedDetails.length>15000"), "The browser must enforce the server's maximum combined description length.");
+assert.ok(html.includes("maxlength=\"9000\"") && html.includes('id="detailsHi" rows="10" maxlength="5000"'),
   "English and Hindi descriptions must stay within the request-size budget.");
-assert.ok(worker.includes("const details = clean(payload.details, 16000);"),
+assert.ok(worker.includes("const details = clean(payload.details, 15000);"),
   "The Worker must preserve the expanded A-to-Z description length.");
 const headings = [
   "ADVERTISEMENT / NOTIFICATION NUMBER", "TOTAL POSTS / VACANCIES",
