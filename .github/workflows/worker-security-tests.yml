@@ -42,3 +42,5 @@ jobs:
         run: node scripts/test-public-job-feed.mjs
       - name: Test custom-domain migration and Worker origin allowlist
         run: node scripts/test-site-base-url-migration.mjs
+
+# Re-run this repository validation against the current main branch.
