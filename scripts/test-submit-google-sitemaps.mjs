@@ -3,10 +3,8 @@ import { readFileSync } from "node:fs";
 import { normalizeSiteUrl, sitemapUrlsForSite } from "./submit-google-sitemaps.mjs";
 
 const workflow = readFileSync(new URL("../.github/workflows/google-search-console-sitemaps.yml", import.meta.url), "utf8");
-assert.match(workflow, /if: github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch'/,
-  "Search Console sitemap submission must run only on schedule or explicit manual dispatch.");
-assert.doesNotMatch(workflow, /github\.event_name == 'push'/,
-  "A normal code push must run sitemap URL tests without submitting sitemaps.");
+assert.match(workflow, /if: github\.event_name == 'schedule' \|\| github\.event_name == 'workflow_dispatch' \|\| \(github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\)/,
+  "Search Console sitemap submission must run on schedule, explicit manual dispatch, or a main-branch push.");
 
 assert.equal(normalizeSiteUrl("https://freejobindia.online"), "https://freejobindia.online/");
 assert.equal(normalizeSiteUrl("https://example.org/jobs-site?old=1#top"), "https://example.org/jobs-site/");
