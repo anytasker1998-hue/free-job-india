@@ -42,3 +42,5 @@ jobs:
         run: node scripts/test-ct-question-balance.mjs
       - name: Run mock-test timer, resume, scoring and history regression checks
         run: node scripts/test-mock-test-engine.mjs
+
+# Re-run this repository validation against the current main branch.
