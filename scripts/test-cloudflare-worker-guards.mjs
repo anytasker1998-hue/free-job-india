@@ -486,7 +486,7 @@ console.log("PASS: public submissions cannot publish directly to approvedJobs");
 // Frontend submission must route through the protected Worker and include
 // the browser-issued one-time Turnstile token; no direct public DB write.
 const postSubmitStart = frontend.indexOf("$('postForm').addEventListener('submit'");
-const postSubmitEnd = frontend.indexOf("onValue(query(ref(db,'approvedJobs')", postSubmitStart);
+const postSubmitEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", postSubmitStart);
 const postSubmitHandler = frontend.slice(postSubmitStart, postSubmitEnd);
 assert.ok(postSubmitStart >= 0 && postSubmitEnd > postSubmitStart,
   "Public Post Job submit handler must exist");
