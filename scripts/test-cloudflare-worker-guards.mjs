@@ -464,7 +464,7 @@ assert.match(postSubmitHandler, /fetch\(['"]https:\/\/[^'"]+\/submit-job['"]/,
   "Public Post Job form must submit through the protected Worker endpoint");
 assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,
   "Qualification must remain optional when an official notice does not state it");
-assert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,
+assert.match(frontendHtml, /Qualification <span>\(optional\)<\/span>/,
   "Post Job form must clearly label qualification as optional");
 assert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
   "Public Post Job form must send its Turnstile token to the Worker");
