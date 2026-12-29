@@ -33,6 +33,9 @@ on:
       - "location-pages.js"
       - ".lighthouserc.json"
       - ".github/workflows/seo-mobile-audit.yml"
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   schedule:
     - cron: "41 3 * * 1"
 
@@ -41,6 +44,7 @@ permissions:
 
 jobs:
   metadata:
+    if: github.event_name != 'workflow_run'
     name: Audit titles, descriptions and canonicals
     runs-on: ubuntu-latest
     steps:
@@ -67,6 +71,7 @@ jobs:
         run: node scripts/audit-district-quality.mjs
 
   mobile-lighthouse:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
     runs-on: ubuntu-latest
     steps:
