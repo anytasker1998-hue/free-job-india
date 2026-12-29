@@ -706,19 +706,16 @@ assert.equal(validFutureDate.status, 403); // Date validation passed; missing Tu
   console.log("PASS: form submitted too quickly rejected");
   console.log("PASS: no external requests or Firebase writes on rejected requests");
 
-// Firebase App Check must initialize before any Firebase service is created.
-const appCheckInit = frontend.indexOf("initializeAppCheck(app,{");
-const databaseInit = frontend.indexOf("getDatabase(app)");
-const authInit = frontend.indexOf("getAuth(app)");
-assert.ok(frontend.includes("initializeAppCheck") &&
-  frontend.includes("ReCaptchaEnterpriseProvider"),
-  "Firebase App Check SDK and Enterprise provider must be initialized");
-assert.ok(appCheckInit >= 0 && databaseInit > appCheckInit && authInit > appCheckInit,
-  "App Check must initialize before Database and Authentication services");
-assert.match(frontend.slice(appCheckInit, databaseInit),
-  /isTokenAutoRefreshEnabled:true/,
-  "App Check token auto-refresh must remain enabled");
-console.log("PASS: Firebase App Check initializes before Database/Auth with token auto-refresh");
+// Firebase App Check is initialized lazily for authenticated Admin operations only.
+assert.match(frontend, /function ensureAppCheck\(\)\{[\s\S]*?initializeAppCheck\(app,/,
+  "Firebase App Check must be available through a lazy initializer");
+assert.match(frontend, /isTokenAutoRefreshEnabled:true/,
+  "App Check token auto-refresh must remain enabled for Admin sessions");
+assert.doesNotMatch(frontend, /const appCheck=initializeAppCheck\(app,/,
+  "Public visitors must not initialize App Check at page load");
+assert.match(frontend, /if\(isAdmin\)\{\s*ensureAppCheck\(\);/,
+  "App Check must initialize before authenticated Admin RTDB listeners");
+console.log("PASS: Firebase App Check initializes lazily for Admin only with token auto-refresh");
 
 // Pending job reads must remain inside the authenticated Admin-only branch.
 const authListenerStart = frontend.indexOf("onAuthStateChanged(auth,user=>{");
