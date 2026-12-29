@@ -824,7 +824,7 @@ export default {
       const org = clean(payload.org, 160);
       const location = clean(payload.location, 120);
       const qualification = clean(payload.qualification, 500);
-      const details = clean(payload.details, 10000);
+      const details = clean(payload.details, 15000);
       const dateAwaited = payload.lastDateStatus === 'awaited' && String(payload.lastDate || '').trim().toUpperCase() === 'TBA';
        const lastDate = dateAwaited ? 'TBA' : clean(payload.lastDate, 10);
        const applyUrl = clean(payload.applyUrl || payload.apply, 1000);
