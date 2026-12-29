@@ -36,6 +36,10 @@ assert.ok(source.includes("/apply|application|online.?form|registration|register
 
 assert.ok(source.includes("if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field]"),
   "Automatic official-link publishing must never overwrite an Admin-entered URL.");
+assert.ok(source.includes("const publishedFields = linkFields.filter(field => Object.prototype.hasOwnProperty.call(patch, field));") &&
+  source.includes("if (publishedFields.length) patch.updatedAt = Date.now();") &&
+  source.includes("return { collection: target, publishedFields };"),
+  "Verified public-link changes must update Firebase updatedAt without changing it for suggestion-only saves.");
 assert.ok(source.includes("verifiedPublishedCount: saved.publishedFields.length"),
   "Official-link telemetry must report how many verified fields were published.");
 assert.ok(source.includes("searchedAt < now - 6 * 60 * 60 * 1000"),
