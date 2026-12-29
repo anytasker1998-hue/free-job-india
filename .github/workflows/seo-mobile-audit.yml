@@ -49,6 +49,7 @@ jobs:
     if: github.event_name != 'deployment_status'
     name: Audit titles, descriptions and canonicals
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -72,6 +73,7 @@ jobs:
         run: node scripts/audit-location-content.mjs
       - name: Check official district source links (live HTTP audit)
         if: github.event_name != 'pull_request'
+        timeout-minutes: 10
         run: node scripts/audit-official-external-links.mjs
       - name: Audit district duplicate content and internal links (read-only)
         run: node scripts/audit-district-quality.mjs
