@@ -795,8 +795,14 @@ assert.match(liveSearch, /const selectedQualification=new URLSearchParams\(locat
   "Live search must read the selected qualification filter from the URL");
 assert.match(liveSearch, /items=items\.filter\(\(\[id,j\]\)=>\{[\s\S]*?nationalLocation/,
   "State filtering must include nationwide vacancies as well as matching state locations");
-assert.match(liveSearch, /const categoryFiltered=categoryPattern\?items\.filter/,
-  "Category filtering must be applied after location filters");
+assert.match(liveSearch, /const categoryFiltered=selectedCategory\?items\.filter/,
+  "Category filtering must be applied after location filters and support exact category names");
+assert.match(liveSearch, /return explicitMatch\|\|!!\(categoryPattern&&categoryPattern\.test\(searchable\)\)\|\|categoryText===normalizedSelected;/,
+  "Category filtering must match both mapped category aliases and exact stored category values");
+assert.match(frontend, /class="job-category-filter" href="\?fjiCategory=/,
+  "Each live job card category label must link to its category filter");
+assert.match(frontend, /#fji-category-nav a, #fji-qualification-nav a, \.job-category-filter/,
+  "Job card category links must use the shared category filter click handler");
 assert.match(liveSearch, /const qualificationFiltered=selectedQualification[\s\S]*?categoryFiltered\.filter/,
   "Qualification filtering must combine with the other selected filters");
 assert.match(liveSearch, /const filtered=q\?qualificationFiltered\.filter/,
