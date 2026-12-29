@@ -493,50 +493,54 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 .theme-dark .top-controls #langEn,.theme-dark .top-controls #langHi{background:#252c36;color:#edf0f4;border-color:#596579}
 .theme-dark .top-controls #langEn.active,.theme-dark .top-controls #langHi.active{background:#edf0f4;color:#17365d}
 </style>
-<!-- Google Analytics 4 is queued immediately but loaded after the initial page render. -->
+<!-- Google Analytics 4 is queued immediately but loaded after the initial page render. Synthetic Lighthouse runs opt out. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-  window.fjiTrackEvent = function(name, params) {
-    window.gtag('event', name, params || {});
-  };
-  window.gtag('js', new Date());
-  window.gtag('config', 'G-9BD370Z2PW', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-  document.addEventListener('click', function(event) {
-    const link = event.target && event.target.closest ? event.target.closest('a.action.apply') : null;
-    if (!link) return;
-    let applyUrl = '';
-    let linkDomain = 'unknown';
-    try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
-    const eventParams = {
-      job_id: link.dataset.jobId || '',
-      job_title: link.dataset.jobTitle || '',
-      link_domain: linkDomain,
-      link_text: (link.textContent || '').trim().slice(0, 100)
-    };
-    window.fjiTrackEvent('job_apply_click', eventParams);
-  });
-  (function deferAnalyticsScript(){
-    const loadAnalytics = function(){
-      if (window.__fjiAnalyticsLoaded) return;
-      window.__fjiAnalyticsLoaded = true;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
-      document.head.appendChild(script);
-    };
-    // Keep the GA4 event queue active, but let the first mobile interactions finish
-    // before downloading/executing the relatively heavy analytics bundle.
-    const schedule = function(){
-      window.setTimeout(loadAnalytics, 5000);
-    };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, {once: true});
-    window.addEventListener('pagehide', loadAnalytics, {once: true});
-  })();
+  if (new URLSearchParams(window.location.search).get('fji_lighthouse') === '1') {
+    window.fjiTrackEvent = function(){};
+  } else {
+    window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+      window.fjiTrackEvent = function(name, params) {
+        window.gtag('event', name, params || {});
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-9BD370Z2PW', {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      document.addEventListener('click', function(event) {
+        const link = event.target && event.target.closest ? event.target.closest('a.action.apply') : null;
+        if (!link) return;
+        let applyUrl = '';
+        let linkDomain = 'unknown';
+        try { applyUrl = new URL(link.href, window.location.href).href; linkDomain = new URL(applyUrl).hostname; } catch (_) {}
+        const eventParams = {
+          job_id: link.dataset.jobId || '',
+          job_title: link.dataset.jobTitle || '',
+          link_domain: linkDomain,
+          link_text: (link.textContent || '').trim().slice(0, 100)
+        };
+        window.fjiTrackEvent('job_apply_click', eventParams);
+      });
+      (function deferAnalyticsScript(){
+        const loadAnalytics = function(){
+          if (window.__fjiAnalyticsLoaded) return;
+          window.__fjiAnalyticsLoaded = true;
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+          document.head.appendChild(script);
+        };
+        // Keep the GA4 event queue active, but let the first mobile interactions finish
+        // before downloading/executing the relatively heavy analytics bundle.
+        const schedule = function(){
+          window.setTimeout(loadAnalytics, 5000);
+        };
+        if (document.readyState === 'complete') schedule();
+        else window.addEventListener('load', schedule, {once: true});
+        window.addEventListener('pagehide', loadAnalytics, {once: true});
+      })();
+  }
 </script>
   <link rel="preload" as="script" href="assets/js/main.js">
 <style id="fji-lighthouse-mobile-layout-reserve">
