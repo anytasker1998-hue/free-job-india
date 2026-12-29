@@ -29,8 +29,8 @@ Authenticated admin SEO refresh trigger:
 The trigger verifies the Firebase ID token with Firebase Authentication and checks the configured admin UID before calling GitHub Actions. It returns HTTP 202 only when GitHub accepts the workflow dispatch. If the GitHub token secret is missing or invalid, the already-published job remains live and the five-minute scheduled generator remains the fallback.
 
 The browser sends JSON fields:
-- Required: `title`, `org`, `location`, `qualification`, `lastDate` (YYYY-MM-DD), `details`, `formOpenedAt`, `turnstileToken`.
-- Optional: `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
+- Required: `title`, `org`, `location`, `lastDate` (YYYY-MM-DD), `details`, `formOpenedAt`, `turnstileToken`.
+- Optional: `qualification` (leave blank when the official notice does not state it), `salary`, `category`, `apply` or `applyUrl`, `titleHi`, `orgHi`, `locationHi`, `salaryHi`, `detailsHi`.
 - Honeypot: `companyWebsite` (or `website`); it must remain empty.
 
 The Worker rejects invalid fields, unsafe apply URLs, filled honeypots, missing/failed Turnstile tokens, incorrect Turnstile action/hostname, malformed JSON, and forms opened less than three seconds or more than 24 hours earlier. It enforces a 30 KB request-body cap against the actual streamed bytes (even when `Content-Length` is absent), not only the optional header. Each IP address may submit up to 200 distinct valid jobs per India calendar day; the 201st is rejected until the next India calendar day. An identical job is checked globally against both `pendingJobs` and `approvedJobs`, regardless of visitor IP. A Firebase ETag reservation prevents simultaneous requests from racing through the check; the temporary reservation is conditionally released after the submission attempt. The existing same-IP two-minute repeat guard remains as an additional abuse-control layer. The Worker stores one-way hashes of the IP and job fingerprint, not the raw IP address or full job text in this guard record.
