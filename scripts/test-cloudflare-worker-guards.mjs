@@ -438,7 +438,8 @@ console.log("PASS: public Worker data endpoint exposes approvedJobs only and rej
 // fields and must never publish directly into approvedJobs.
 const recordMatch = source.match(/const record = \{([\s\S]*?)\n      \};/);
 assert.ok(recordMatch, "Worker pending job record must exist");
-assert.match(source, /if \(!title \|\| !org \|\| !location \|\s*!details/,\n  "Worker must not require qualification when the official notice omits it");
+assert.match(source, /if \(!title \|\| !org \|\| !location \|\s*!details/,
+  "Worker must not require qualification when the official notice omits it");
 for (const field of [
   "title", "org", "location", "salary", "qualification", "category",
   "titleHi", "orgHi", "locationHi", "salaryHi", "detailsHi",
@@ -461,8 +462,10 @@ assert.ok(postSubmitStart >= 0 && postSubmitEnd > postSubmitStart,
   "Public Post Job submit handler must exist");
 assert.match(postSubmitHandler, /fetch\(['"]https:\/\/[^'"]+\/submit-job['"]/,
   "Public Post Job form must submit through the protected Worker endpoint");
-assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,\n  "Qualification must remain optional when an official notice does not state it");
-assert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,\n  "Post Job form must clearly label qualification as optional");\nassert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
+assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,
+  "Qualification must remain optional when an official notice does not state it");
+assert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,
+  "Post Job form must clearly label qualification as optional");\nassert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
   "Public Post Job form must send its Turnstile token to the Worker");
 assert.match(postSubmitHandler, /window\.fjiResetTurnstile\?\.\(\)/,
   "Turnstile challenge must reset after each submission attempt");
