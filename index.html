@@ -1124,8 +1124,15 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
             <label class="full"><span>Detailed Educational Qualification / Subject / Trade</span><textarea id="qualificationDetails" rows="3" maxlength="1500" placeholder="Required degree, subject, marks, recognized institution, trade, licence or certificate"></textarea></label>
             <label><span>Age Limit & Relaxation</span><input id="ageLimit" maxlength="300" placeholder="Minimum / maximum age and category relaxations"></label>
             <label><span>Age Calculated As On (cut-off date)</span><input id="ageCutoffDate" maxlength="80" placeholder="e.g. 01-01-2027"></label>
+            <label><span>Notification Release Date</span><input id="notificationDate" type="date"></label>
             <label><span>Application Start Date</span><input id="applicationStartDate" type="date"></label>
             <label><span>Fee Payment Last Date (if different)</span><input id="feePaymentLastDate" type="date"></label>
+            <label><span>Application Mode</span><select id="applicationMode"><option value="">Select if stated</option><option value="Online">Online</option><option value="Offline">Offline</option><option value="Online and Offline">Online and Offline</option></select></label>
+            <label><span>Exam / CBT Date or Schedule</span><input id="examDate" maxlength="300" placeholder="Date / phase-wise schedule, if announced"></label>
+            <label><span>Admit Card Release Date</span><input id="admitCardDate" maxlength="160" placeholder="If announced"></label>
+            <label><span>Interview / Skill Test / DV Date</span><input id="interviewSkillTestDate" maxlength="300" placeholder="If announced"></label>
+            <label class="full"><span>Reservation / Domicile / Category Rules</span><textarea id="reservationDomicileRules" rows="3" maxlength="1000" placeholder="Reservation, state domicile, category certificate and horizontal reservation rules"></textarea></label>
+            <label class="full"><span>Posting / Transfer / Work Location Details</span><textarea id="postingTransferDetails" rows="3" maxlength="800" placeholder="Posting district/state, all-India transfer, field duty or location conditions"></textarea></label>
             <label><span>Application Fee & Payment Rules</span><input id="applicationFee" maxlength="400" placeholder="Category-wise fee, exemptions, payment mode"></label>
             <label><span>Employment Type / Job Nature</span><input id="employmentTypeDetail" maxlength="160" placeholder="Permanent / Contract / Deputation / Apprentice"></label>
             <label><span>Contract Period / Training Duration</span><input id="jobDuration" maxlength="160" placeholder="Only if stated in the notice"></label>
@@ -2743,8 +2750,15 @@ $('postForm').addEventListener('submit',async e=>{
   ['POST-WISE / CATEGORY-WISE VACANCY BREAKDOWN',readDetailField('postWiseVacancies')],
   ['DETAILED EDUCATIONAL QUALIFICATION',readDetailField('qualificationDetails')],
   ['AGE LIMIT & RELAXATION',readDetailField('ageLimit')+(readDetailField('ageCutoffDate')?' (Age calculated as on: '+readDetailField('ageCutoffDate')+')':'')],
+  ['NOTIFICATION RELEASE DATE',displayDate(readDetailField('notificationDate'))],
   ['APPLICATION START DATE',displayDate(readDetailField('applicationStartDate'))],
   ['FEE PAYMENT LAST DATE',displayDate(readDetailField('feePaymentLastDate'))],
+  ['APPLICATION MODE',readDetailField('applicationMode')],
+  ['EXAM / CBT DATE OR SCHEDULE',readDetailField('examDate')],
+  ['ADMIT CARD RELEASE DATE',readDetailField('admitCardDate')],
+  ['INTERVIEW / SKILL TEST / DOCUMENT VERIFICATION DATE',readDetailField('interviewSkillTestDate')],
+  ['RESERVATION / DOMICILE / CATEGORY RULES',readDetailField('reservationDomicileRules')],
+  ['POSTING / TRANSFER / WORK LOCATION DETAILS',readDetailField('postingTransferDetails')],
   ['APPLICATION FEE & PAYMENT RULES',readDetailField('applicationFee')],
   ['EMPLOYMENT TYPE / JOB NATURE',readDetailField('employmentTypeDetail')],
   ['CONTRACT PERIOD / TRAINING DURATION',readDetailField('jobDuration')],

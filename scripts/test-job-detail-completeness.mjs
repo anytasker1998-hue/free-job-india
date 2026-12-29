@@ -8,7 +8,8 @@ const generator = read("scripts/generate-job-pages.mjs");
 
 const fields = [
   "advertisementNo", "totalPosts", "postWiseVacancies", "qualificationDetails",
-  "ageLimit", "ageCutoffDate", "applicationStartDate", "feePaymentLastDate",
+  "ageLimit", "ageCutoffDate", "notificationDate", "applicationStartDate", "feePaymentLastDate",
+  "applicationMode", "examDate", "admitCardDate", "interviewSkillTestDate", "reservationDomicileRules", "postingTransferDetails",
   "applicationFee", "employmentTypeDetail", "jobDuration", "experienceRequired",
   "selectionProcess", "examPattern", "documentsRequired", "howToApply",
   "otherImportantInfo"
@@ -26,7 +27,10 @@ assert.ok(worker.includes("const details = clean(payload.details, 15000);"),
 const headings = [
   "ADVERTISEMENT / NOTIFICATION NUMBER", "TOTAL POSTS / VACANCIES",
   "POST-WISE / CATEGORY-WISE VACANCY BREAKDOWN", "DETAILED EDUCATIONAL QUALIFICATION",
-  "AGE LIMIT & RELAXATION", "APPLICATION START DATE", "FEE PAYMENT LAST DATE",
+  "AGE LIMIT & RELAXATION", "NOTIFICATION RELEASE DATE", "APPLICATION START DATE", "FEE PAYMENT LAST DATE",
+  "APPLICATION MODE", "EXAM / CBT DATE OR SCHEDULE", "ADMIT CARD RELEASE DATE",
+  "INTERVIEW / SKILL TEST / DOCUMENT VERIFICATION DATE", "RESERVATION / DOMICILE / CATEGORY RULES",
+  "POSTING / TRANSFER / WORK LOCATION DETAILS",
   "APPLICATION FEE & PAYMENT RULES", "EMPLOYMENT TYPE / JOB NATURE",
   "CONTRACT PERIOD / TRAINING DURATION", "EXPERIENCE / OTHER ELIGIBILITY CONDITIONS",
   "SELECTION PROCESS / MERIT CRITERIA", "EXAM PATTERN / SYLLABUS / SKILL TEST",
