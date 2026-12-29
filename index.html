@@ -618,6 +618,7 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
 .job-compact-meta{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;line-height:1.4;color:var(--muted)}
 .job-compact-meta span{overflow-wrap:anywhere}
 .job-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:3px}
+.job-category-filter{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--link);text-decoration:none;font-size:12px;font-weight:700}.job-category-filter:hover,.job-category-filter:focus-visible{background:var(--panel);text-decoration:underline}
 .job-card-actions .action{font-size:11px;padding:7px 10px;margin:0}
 .job-card-actions .job-more-link{background:#eaf1f8;color:#17365d;border:1px solid #cbd8e6}
 .job-card-actions .apply{background:var(--green);color:#fff}
@@ -1974,10 +1975,10 @@ function applyIncomingJobFilters(){
  }
 }
 document.addEventListener('click',e=>{
- const link=e.target.closest('#fji-category-nav a, #fji-qualification-nav a');
+ const link=e.target.closest('#fji-category-nav a, #fji-qualification-nav a, .job-category-filter');
  if(!link)return;
  e.preventDefault();
- const isCategory=!!link.closest('#fji-category-nav');
+ const isCategory=!!link.closest('#fji-category-nav')||link.classList.contains('job-category-filter');
  const param=isCategory?'fjiCategory':'fjiQualification';
  const target=new URL(link.href,location.href);
  const value=target.searchParams.get(param);
@@ -2106,7 +2107,7 @@ function jobCard(j,id,admin=false,useStaticUrl=false){
   <div class="job-compact-meta">
    ${location?`<span>📍 ${escapeHtml(location)}</span>`:''}
    ${j.qualification?`<span>🎓 ${escapeHtml(/^any$/i.test(String(j.qualification))?label('All qualifications','सभी योग्यताएँ'):localizedJobMeta(j.qualification,lang,'qualification'))}</span>`:''}
-   ${j.category?`<span>🏷️ ${escapeHtml(localizedJobMeta(j.category,lang,'category'))}</span>`:''}
+   ${j.category?`<a class="job-category-filter" href="?fjiCategory=${encodeURIComponent(j.category)}" aria-label="${escapeHtml(label('Show jobs in category','इस श्रेणी की नौकरियाँ दिखाएँ'))}: ${escapeHtml(localizedJobMeta(j.category,lang,'category'))}">🏷️ ${escapeHtml(localizedJobMeta(j.category,lang,'category'))}</a>`:''}
    ${salary?`<span>💰 ${escapeHtml(salary)}</span>`:''}
    ${last||isDateAwaited(j)?`<span>🗓️ ${label('Last date','अंतिम तिथि')}: ${escapeHtml(lastDisplay)}</span>`:''}
   </div>
@@ -2416,7 +2417,7 @@ if(requestedDistrict){
  const fields=([id,raw])=>{const j=normalizeJob(raw);return [j.title,j.org,j.location,j.salary,j.details,j.titleHi,j.orgHi,j.locationHi,j.salaryHi,j.detailsHi,j.category,j.categoryHi,j.qualification,j.qualificationHi,j.state,j.stateName,j.stateCode,j.district,j.districtName,j.lastDate,j.apply,j.applyUrl].join(' ');};
  const categoryPattern=categoryRules[selectedCategory];
  // Category matching uses title, organisation and explicit category, not unrelated text deep in a description.
- const categoryFiltered=categoryPattern?items.filter(entry=>{
+ const categoryFiltered=selectedCategory?items.filter(entry=>{
   const j=normalizeJob(entry[1]);
   const categoryText=String(j.category||j.categoryHi||'').toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
   const aliases={
@@ -2432,7 +2433,8 @@ if(requestedDistrict){
   const key=selectedCategory.toLowerCase(),chosen=aliases[key]||[key];
   const explicitMatch=chosen.includes(categoryText);
   const searchable=[j.title,j.titleHi,j.org,j.orgHi,j.category,j.categoryHi].filter(Boolean).join(' ');
-  return explicitMatch||categoryPattern.test(searchable);
+  const normalizedSelected=selectedCategory.toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  return explicitMatch||!!(categoryPattern&&categoryPattern.test(searchable))||categoryText===normalizedSelected;
  }):items;
  const selectedQualification=new URLSearchParams(location.search).get('fjiQualification')||'';
  const qualificationRules={
