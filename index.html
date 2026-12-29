@@ -1142,7 +1142,7 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
             <label class="full"><span>संस्था का नाम हिंदी में / Organization in Hindi</span><input id="orgHi" maxlength="160"></label>
             <label><span>स्थान हिंदी में / Location in Hindi</span><input id="locationHi" maxlength="120"></label>
             <label><span>वेतन हिंदी में / Salary in Hindi</span><input id="salaryHi" maxlength="100"></label>
-            <label class="full"><span>पूरी जानकारी हिंदी में / Full Details in Hindi</span><textarea id="detailsHi" rows="10" maxlength="6000"></textarea></label>
+            <label class="full"><span>पूरी जानकारी हिंदी में / Full Details in Hindi</span><textarea id="detailsHi" rows="10" maxlength="5000"></textarea></label>
           </details>
 <div class="full"><div id="fjiTurnstile" aria-label="Security verification"></div><p class="small">पोस्ट भेजने से पहले सुरक्षा जाँच पूरी करें। / Complete the security check before submitting.</p></div>
           <div class="full form-actions"><button type="submit" data-i18n="submitjob">नौकरी पोस्ट करें</button><span class="small" data-i18n="approvalNote">पोस्ट जाँच के बाद ही प्रकाशित होगी।</span></div>
@@ -2758,7 +2758,7 @@ $('postForm').addEventListener('submit',async e=>{
  const composedDetails=[$('details').value.trim(),...structuredSections].filter(Boolean).join(String.fromCharCode(10)+String.fromCharCode(10));
  const requiredFields=[['title','Job Title'],['org','Organization'],['location','Location'],['details','Job Details']];
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
-  if(composedDetails.length>16000)missing.push(['details','Combined job details must be 16,000 characters or fewer']);
+  if(composedDetails.length>15000)missing.push(['details','Combined job details must be 15,000 characters or fewer']);
  if(!dateAwaited&&!String($('lastDate')?.value||'').trim())missing.push(['lastDate','Last Date']);
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
  const officialLinks={officialWebsiteUrl:String($('officialWebsiteUrl')?.value||'').trim(),officialJobUrl:String($('officialJobUrl')?.value||'').trim(),careerPageUrl:String($('careerPageUrl')?.value||'').trim(),notificationPdfUrl:String($('notificationPdfUrl')?.value||'').trim()};
