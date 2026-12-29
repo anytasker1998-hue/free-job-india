@@ -382,12 +382,12 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://www.bobcaps.in/careers",
     careerPageUrl: "https://www.bobcaps.in/careers"
   }]
-]);
   ["-P9vYvimPgjz9AKT_Cjd", {
     officialJobUrl: "https://sameer.gov.in/",
     careerPageUrl: "https://sameer.gov.in/recruitment_training",
     applyUrl: "https://recruitment.sameer.gov.in/"
-  }],
+  }]
+]);
 
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
