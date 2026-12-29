@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: "24"
+      - name: Test domain migration, including Worker origin allowlist
+        run: node scripts/test-site-base-url-migration.mjs
       - name: Rewrite canonical, sitemap, internal and social URLs
         env:
           SITE_BASE_URL: ${{ inputs.site_base_url }}
