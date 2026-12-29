@@ -160,6 +160,10 @@ for (const dir of dirs) {
       check(!/andssw1\.and\.nic\.in/i.test(officialSection), id + ": retired ANIIMS recruitment host must not be published.");
       check(officialSection.includes("https://aniims.andamannicobar.gov.in/notices.html"), id + ": current ANIIMS official recruitment notice centre must be linked.");
     }
+    if (id === "-P8-1gyrpvVzrdLbXHov") {
+      check(!/slprbassam\.in/i.test(officialSection), id + ": Assam SLPRB must not be linked for an Andhra Pradesh recruitment.");
+      check(officialSection.includes("https://slprb.ap.gov.in/"), id + ": the Andhra Pradesh official recruitment website must remain visible even when the application deadline has passed.");
+    }
     if (officialSection) {
       const officialAnchors = [...officialSection.matchAll(/<a class="official-link[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi)];
       const officialHrefs = officialAnchors.map(match => match[1]);
