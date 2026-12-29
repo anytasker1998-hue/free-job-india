@@ -11,6 +11,10 @@ const SITE = configuredSite.origin + (configuredSite.pathname.endsWith("/") ? co
 const JOBS_DIR = path.join(ROOT, "jobs");
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
+const generatorSource = await readFile(path.join(ROOT, "scripts/generate-job-pages.mjs"), "utf8");
+check(generatorSource.includes("const dynamicLastmod =") &&
+  generatorSource.includes("[explicitLastmod, dynamicLastmod].filter(Boolean).sort().pop()"),
+  "Job sitemap lastmod must use the newest of the explicit override and Firebase updatedAt.");
 const decode = value => { try { return decodeURIComponent(value); } catch { return value; } };
 
 const dirs = (await readdir(JOBS_DIR, { withFileTypes: true })).filter(x => x.isDirectory());

@@ -372,16 +372,21 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
     ? verifiedOfficialLinkAssignments(suggestions.candidates, record.title, record.org, trustedOfficialUrls)
     : verifiedLinks;
   // Never replace a URL that an Admin has already entered.
-  for (const field of ["applyUrl", "officialWebsiteUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"]) {
+  const linkFields = ["applyUrl", "officialWebsiteUrl", "officialJobUrl", "careerPageUrl", "notificationPdfUrl"];
+  for (const field of linkFields) {
     if (!record[field] && verifiedAssignments[field]) patch[field] = verifiedAssignments[field];
   }
+  const publishedFields = linkFields.filter(field => Object.prototype.hasOwnProperty.call(patch, field));
+  // Sitemap lastmod follows Firebase updatedAt, so verified public link changes
+  // must update the record timestamp. Suggestion-only saves do not change it.
+  if (publishedFields.length) patch.updatedAt = Date.now();
   const write = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
     method: "PATCH",
     headers: { "Authorization": "Bearer " + accessToken, "Content-Type": "application/json" },
     body: JSON.stringify(patch)
   });
   if (!write.ok) throw new Error("Could not save official-link results");
-  return { collection: target, publishedFields: Object.keys(patch).filter(key => key !== "officialLinkSuggestions") };
+  return { collection: target, publishedFields };
 }
 
 // A search result is eligible for automatic publication only when its hostname
