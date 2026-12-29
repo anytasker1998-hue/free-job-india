@@ -306,20 +306,34 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 
 // Save suggestions on whichever record currently owns this job. A job may be
 // approved while the background search is running; never recreate an orphan pending node.
-async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLinks = {}) {
-  const accessToken = await googleAccessToken(env);
+async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLinks = {}, context = null) {
+  const accessToken = context?.accessToken || await googleAccessToken(env);
   const encodedId = encodeURIComponent(jobId);
-  const [pendingResponse, approvedResponse] = await Promise.all([
-    fetch(DB_URL + "/pendingJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } }),
-    fetch(DB_URL + "/approvedJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } })
-  ]);
-  if (!pendingResponse.ok || !approvedResponse.ok) throw new Error("Could not locate the job record");
-  const pending = await pendingResponse.json();
-  const approved = await approvedResponse.json();
-  const target = approved && typeof approved === "object" ? "approvedJobs" :
-    pending && typeof pending === "object" ? "pendingJobs" : "";
-  const record = target === "approvedJobs" ? approved : pending;
-  if (!target) throw new Error("Job record no longer exists");
+  let target = "";
+  let record = null;
+  if (context?.collection && context?.accessToken) {
+    // Backfill already knows the collection, so read only this record instead
+    // of probing both collections for every job.
+    target = context.collection;
+    if (!["approvedJobs", "pendingJobs"].includes(target)) throw new Error("Invalid known job collection");
+    const currentResponse = await fetch(DB_URL + "/" + target + "/" + encodedId + ".json", {
+      headers: { "Authorization": "Bearer " + accessToken }
+    });
+    if (!currentResponse.ok) throw new Error("Could not load the job record");
+    record = await currentResponse.json();
+  } else {
+    const [pendingResponse, approvedResponse] = await Promise.all([
+      fetch(DB_URL + "/pendingJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } }),
+      fetch(DB_URL + "/approvedJobs/" + encodedId + ".json", { headers: { "Authorization": "Bearer " + accessToken } })
+    ]);
+    if (!pendingResponse.ok || !approvedResponse.ok) throw new Error("Could not locate the job record");
+    const pending = await pendingResponse.json();
+    const approved = await approvedResponse.json();
+    target = approved && typeof approved === "object" ? "approvedJobs" :
+      pending && typeof pending === "object" ? "pendingJobs" : "";
+    record = target === "approvedJobs" ? approved : pending;
+  }
+  if (!target || !record || typeof record !== "object") throw new Error("Job record no longer exists");
   const patch = { officialLinkSuggestions: suggestions };
   // Existing career/notice URLs are trusted anchors when a recruiting body uses
   // an acronym domain; never use the apply URL as an official-domain anchor.
@@ -387,7 +401,7 @@ function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficial
 
 // Search results are retained for Admin review; only candidates that pass the
 // strict organization-domain and job-title checks are copied into Official fields.
-async function discoverOfficialLinks(env, jobId, title, org) {
+async function discoverOfficialLinks(env, jobId, title, org, context = null) {
   const searchedAt = Date.now();
   try {
     const searchQueries = [
@@ -444,7 +458,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
       searchedAt,
       provider: "firecrawl_v2",
       candidates
-    }, verifiedLinks);
+    }, verifiedLinks, context);
     console.log("Official link search saved:", JSON.stringify({
       collection: saved.collection,
       status,
@@ -463,7 +477,7 @@ async function discoverOfficialLinks(env, jobId, title, org) {
         searchedAt,
         provider: "firecrawl_v2",
         candidates: []
-      });
+      }, {}, context);
       console.log("Official link search status saved:", JSON.stringify({
         collection: savedTo,
         status: "unavailable",
@@ -510,7 +524,7 @@ async function backfillOfficialLinkSearch(env) {
     return true;
   }).sort((a, b) => Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs") || Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
 
-  const batch = jobs.slice(0, 12);
+  const batch = jobs.slice(0, 10);
   console.log("Automatic official-link backfill queue:", JSON.stringify({
     eligibleJobs: jobs.length,
     batchSize: batch.length
@@ -531,7 +545,7 @@ async function backfillOfficialLinkSearch(env) {
         // Refresh the cooldown after applying saved suggestions. Otherwise an old
         // searchedAt timestamp would keep the same weak-result jobs at the queue head.
         const refreshedSuggestions = { ...suggestions, searchedAt: now };
-        const saved = await saveOfficialLinkSuggestions(env, item.id, refreshedSuggestions, verifiedLinks);
+        const saved = await saveOfficialLinkSuggestions(env, item.id, refreshedSuggestions, verifiedLinks, { accessToken, collection: item.collection });
         console.log("Verified saved suggestions applied:", JSON.stringify({
           collection: saved.collection,
           jobId: item.id,
@@ -540,11 +554,11 @@ async function backfillOfficialLinkSearch(env) {
       } else if (Number(suggestions.searchedAt || 0) < now - 6 * 60 * 60 * 1000) {
         // No verified URL was available from the saved result set: perform a fresh
         // search after the cooldown instead of re-processing the same suggestions.
-        await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+        await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160), { accessToken, collection: item.collection });
         if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
       }
     } else {
-      await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160));
+      await discoverOfficialLinks(env, item.id, clean(item.job.title, 120), clean(item.job.org, 160), { accessToken, collection: item.collection });
       if (index < batch.length - 1) await new Promise(resolve => setTimeout(resolve, 12000));
     }
   }
