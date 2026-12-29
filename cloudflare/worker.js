@@ -725,12 +725,16 @@ export default {
       const notificationPdfUrl = clean(payload.notificationPdfUrl, 1000);
       const formOpenedAt = Number(payload.formOpenedAt || 0);
 
-      const todayIndia = new Intl.DateTimeFormat("en-CA", {
+      const indiaDateParts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Kolkata",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      }).format(new Date());
+      }).formatToParts(new Date());
+      const indiaDate = Object.fromEntries(indiaDateParts
+        .filter(part => part.type !== "literal")
+        .map(part => [part.type, part.value]));
+      const todayIndia = indiaDate.year + "-" + indiaDate.month + "-" + indiaDate.day;
 
       if (!title || !org || !location ||
           !details || (!dateAwaited && (!validDate(lastDate) || lastDate < todayIndia))) {
