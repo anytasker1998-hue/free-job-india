@@ -438,7 +438,7 @@ console.log("PASS: public Worker data endpoint exposes approvedJobs only and rej
 // fields and must never publish directly into approvedJobs.
 const recordMatch = source.match(/const record = \{([\s\S]*?)\n      \};/);
 assert.ok(recordMatch, "Worker pending job record must exist");
-assert.match(source, /if \(!title \|\| !org \|\| !location \|\s*!details/,
+assert.match(source, /if \(!title \|\| !org \|\| !location \|\|\s*!details/,
   "Worker must not require qualification when the official notice omits it");
 for (const field of [
   "title", "org", "location", "salary", "qualification", "category",
