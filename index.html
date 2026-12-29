@@ -2041,7 +2041,7 @@ function findDuplicateJob(candidate,records,excludeId){
  }
  return null;
 }
-function isDateAwaited(j){return !!(j&&(j.lastDateStatus==='awaited'||String(j.lastDate||'').trim().toUpperCase()==='TBA'));}
+function isDateAwaited(j){const value=String(j&&j.lastDate||'').trim().toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();return !!(j&&(j.lastDateStatus==='awaited'||['TBA','TO BE ANNOUNCED','TO BE ANNOUNCED DETAILED NOTIFICATION AWAITED','DETAILED NOTIFICATION AWAITED','NOT ANNOUNCED','AWAITED'].includes(value)));}
 function dateAwaitedLabel(lang){return lang==='hi'?'घोषित होना बाकी (विस्तृत अधिसूचना प्रतीक्षित)':'To be announced (Detailed notification awaited)';}
 function displayJobLastDate(j,lang){return isDateAwaited(j)?dateAwaitedLabel(lang):getJobLastDate(j)||(lang==='hi'?'अधिसूचना देखें':'Check notification');}
 function normalizeJob(j){const x={...(j||{})},u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);x.lastDate=isDateAwaited(x)?'TBA':(validIsoDate(x.lastDate)||getJobLastDate(x)||'');return x;}
@@ -2630,7 +2630,7 @@ function renderApprovedJobsAdmin(data){
     const value=prompt(label,String(j[key]||suggested||''));if(value===null)return;edited[key]=value.trim();
    }
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
-    const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),apply=getApplyUrl({apply:rawApply});
+    const dateAwaited=isDateAwaited(edited),normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),apply=getApplyUrl({apply:rawApply});
     if(!edited.title||!edited.org||!edited.location||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!apply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    btn.disabled=true;
    try{
