@@ -113,7 +113,16 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
   ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
   ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"], // BOBCAPS Business Development Manager: verified careers listing
-  ["-P9vYvimPgjz9AKT_Cjd", "2026-12-29"] // SAMEER Scientist B/C: verified official recruitment links
+  ["-P9vYvimPgjz9AKT_Cjd", "2026-12-29"], // SAMEER Scientist B/C: verified official recruitment links
+  ["-P9Df2KM4HZO87ufFh_U", "2026-12-29"], // Indian Navy 10+2 B.Tech,
+  ["-P9D95J_MnWG0p5gLyxw", "2026-12-29"], // RITES GGM/GM Civil,
+  ["-P9Cxi9vYBUBgQ0dRytw", "2026-12-29"], // ECHS Shimla,
+  ["-P8t12cCyUCmvtOJLX0f", "2026-12-29"], // BPSC Associate Professor,
+  ["-P8t-mb1VHdCUoETwLnw", "2026-12-29"], // BPSC Exploration and Excavation Officer,
+  ["-P8tl94Kkhz5juNJAgtW", "2026-12-29"], // Orissa High Court Law Reporter,
+  ["-P8tjhYgFr4mSSV-tq5q", "2026-12-29"], // Samagra Shiksha Kalahandi SRP,
+  ["-P8sFFz1s_VX2neho065", "2026-12-29"], // A&N Police ITI Apprentice,
+  ["-P7qarEzj-XcgWwKTM3j", "2026-12-29"], // SVNIRTAR recruitment,
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
@@ -386,7 +395,43 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://sameer.gov.in/",
     careerPageUrl: "https://sameer.gov.in/recruitment_training",
     applyUrl: "https://recruitment.sameer.gov.in/"
-  }]
+  }],
+  ["-P9Df2KM4HZO87ufFh_U", {
+    officialJobUrl: "https://www.joinindiannavy.gov.in/",
+    careerPageUrl: "https://www.joinindiannavy.gov.in/"
+  }], // Indian Navy 10+2 B.Tech
+  ["-P9D95J_MnWG0p5gLyxw", {
+    officialJobUrl: "https://rites.com/Career",
+    careerPageUrl: "https://rites.com/Career"
+  }], // RITES GGM/GM Civil
+  ["-P9Cxi9vYBUBgQ0dRytw", {
+    officialJobUrl: "https://www.echs.gov.in/",
+    careerPageUrl: "https://www.echs.gov.in/"
+  }], // ECHS Shimla
+  ["-P8t12cCyUCmvtOJLX0f", {
+    officialJobUrl: "https://bpsc.bihar.gov.in/",
+    careerPageUrl: "https://bpsc.bihar.gov.in/advertisement/"
+  }], // BPSC Associate Professor
+  ["-P8t-mb1VHdCUoETwLnw", {
+    officialJobUrl: "https://bpsc.bihar.gov.in/",
+    careerPageUrl: "https://bpsc.bihar.gov.in/advertisement/"
+  }], // BPSC Exploration and Excavation Officer
+  ["-P8tl94Kkhz5juNJAgtW", {
+    officialJobUrl: "https://www.orissahighcourt.nic.in/",
+    careerPageUrl: "https://www.orissahighcourt.nic.in/recruitment-corner/"
+  }], // Orissa High Court Law Reporter
+  ["-P8tjhYgFr4mSSV-tq5q", {
+    officialJobUrl: "https://kalahandi.odisha.gov.in/en/notice/recruitment",
+    careerPageUrl: "https://kalahandi.odisha.gov.in/en/notice/recruitment"
+  }], // Samagra Shiksha Kalahandi SRP
+  ["-P8sFFz1s_VX2neho065", {
+    officialJobUrl: "https://police.andamannicobar.gov.in/",
+    careerPageUrl: "https://police.andamannicobar.gov.in/"
+  }], // A&N Police ITI Apprentice
+  ["-P7qarEzj-XcgWwKTM3j", {
+    officialJobUrl: "https://www.svnirtar.nic.in/document-category/recruitment/",
+    careerPageUrl: "https://www.svnirtar.nic.in/document-category/recruitment/"
+  }] // SVNIRTAR recruitment
 ]);
 
 function lastDate(job, id = "") {
