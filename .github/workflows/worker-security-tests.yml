@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'cloudflare/worker.js'
+      - 'index.html'
+      - 'scripts/test-public-job-feed.mjs'
       - 'scripts/test-cloudflare-worker-guards.mjs'
       - 'index.html'
       - 'scripts/switch-site-base-url.mjs'
@@ -36,5 +38,7 @@ jobs:
           node-version: "24"
       - name: Run Worker security guard tests
         run: node scripts/test-cloudflare-worker-guards.mjs
+      - name: Test public job feed and lazy Admin App Check
+        run: node scripts/test-public-job-feed.mjs
       - name: Test custom-domain migration and Worker origin allowlist
         run: node scripts/test-site-base-url-migration.mjs
