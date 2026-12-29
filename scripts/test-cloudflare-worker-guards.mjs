@@ -728,7 +728,7 @@ assert.ok(authListenerStart >= 0 && authListenerEnd > authListenerStart,
   "Firebase auth-state listener must exist");
 assert.match(authListener, /if\(isAdmin\)\{[\s\S]*?refreshPendingJobsAdmin\(\)/,
   "Pending jobs must be loaded only within the Admin branch");
-assert.match(frontend, /async function readPendingJobsForAdmin\(\)[\s\S]*?user\.getIdToken\(\)[\s\S]*?getToken\(appCheck\)[\s\S]*?X-Firebase-AppCheck/,
+assert.match(frontend, /async function readPendingJobsForAdmin\(\)[\s\S]*?user\.getIdToken\(\)[\s\S]*?getToken\(ensureAppCheck\(\)\)[\s\S]*?X-Firebase-AppCheck/,
   "Admin pending reads must use both Firebase Auth and App Check tokens");
 assert.match(authListener, /else\{[\s\S]*?stopPendingListener\(\)[\s\S]*?window\.__pendingJobsCache=null;/,
   "Pending listener cleanup and cached pending data clearing must remain for non-Admin sessions");
