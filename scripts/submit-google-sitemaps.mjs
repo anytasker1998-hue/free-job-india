@@ -2,9 +2,19 @@ import { createSign } from "node:crypto";
 
 const SITE_URL = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "https://anytasker1998-hue.github.io/free-job-india/";
 
-export function sitemapUrlsForSite(siteUrl = SITE_URL) {
+export function normalizeSiteUrl(siteUrl = SITE_URL) {
   const parsed = new URL(String(siteUrl));
-  const base = parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
+  if (!["https:", "http:"].includes(parsed.protocol)) {
+    throw new Error("Search Console site URL must use HTTP or HTTPS.");
+  }
+  parsed.search = "";
+  parsed.hash = "";
+  if (!parsed.pathname.endsWith("/")) parsed.pathname += "/";
+  return parsed.href;
+}
+
+export function sitemapUrlsForSite(siteUrl = SITE_URL) {
+  const base = normalizeSiteUrl(siteUrl);
   return ["sitemap.xml", "main-pages-sitemap.xml", "jobs-sitemap.xml"]
     .map(name => new URL(name, base).href);
 }
@@ -82,6 +92,7 @@ export async function runSitemapSubmitter({
   sitemaps = sitemapUrlsForSite(siteUrl),
   fetchImpl = fetch
 } = {}) {
+  siteUrl = normalizeSiteUrl(siteUrl);
   if (!serviceAccountJson) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
   let serviceAccount;
   try { serviceAccount = JSON.parse(serviceAccountJson); }
