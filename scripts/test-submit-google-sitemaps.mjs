@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { normalizeSiteUrl, sitemapUrlsForSite } from "./submit-google-sitemaps.mjs";
 
 const workflow = readFileSync(new URL("../.github/workflows/google-search-console-sitemaps.yml", import.meta.url), "utf8");
