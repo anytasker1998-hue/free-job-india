@@ -341,17 +341,19 @@ assert.match(frontend,
 console.log("PASS: Admin maintenance writes are UID-gated");
 console.log("PASS: Pending and Approved admin listeners are stopped for non-admin sessions");
 
-// The always-on public live-jobs listener must read approvedJobs only.
-const publicJobsListenerStart = frontend.indexOf("onValue(query(ref(db,'approvedJobs')");
-const publicJobsListenerEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", publicJobsListenerStart);
-assert.ok(publicJobsListenerStart >= 0 && publicJobsListenerEnd > publicJobsListenerStart,
-  "Public approved jobs listener must exist before Admin-only handlers");
-const publicJobsListener = frontend.slice(publicJobsListenerStart, publicJobsListenerEnd);
-assert.match(publicJobsListener, /onValue\(query\(ref\(db,'approvedJobs'\)/,
-  "Public live jobs listener must read approvedJobs");
-assert.doesNotMatch(publicJobsListener, /pendingJobs/,
-  "Public live jobs listener must not read private pendingJobs");
-console.log("PASS: public live-jobs listener reads approvedJobs only");
+// Public job refresh must use the sanitized Worker feed; Firebase RTDB remains Admin-only.
+const publicJobsRefreshStart = frontend.indexOf("async function refreshPublicApprovedJobs()");
+const publicJobsRefreshEnd = frontend.indexOf("$('adminLoginForm').addEventListener('submit'", publicJobsRefreshStart);
+assert.ok(publicJobsRefreshStart >= 0 && publicJobsRefreshEnd > publicJobsRefreshStart,
+  "Public Worker job refresh must exist before Admin-only handlers");
+const publicJobsRefresh = frontend.slice(publicJobsRefreshStart, publicJobsRefreshEnd);
+assert.match(publicJobsRefresh, /fetchApprovedJobsFromWorker\(\)/,
+  "Public live jobs must use the sanitized Worker feed");
+assert.doesNotMatch(frontend, /onValue\(query\(ref\(db,'approvedJobs'/,
+  "Public pages must not attach a Firebase RTDB approvedJobs listener");
+assert.match(frontend, /stopApprovedAdminListener=onValue\(ref\(db,'approvedJobs'/,
+  "Authenticated Admin must retain its approvedJobs listener");
+console.log("PASS: public jobs use Worker feed; Firebase approvedJobs listener remains Admin-only");
 
 // Automatically collected exam notices must stay constrained to official hosts
 // and be escaped before insertion into the public page.
