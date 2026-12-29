@@ -104,3 +104,5 @@ jobs:
 # Re-run audit after homepage main.js defer optimization (2026-12-23).
 
 # Re-run metadata, official-link label and district quality checks on the current main branch.
+
+# Pre-domain readiness validation trigger: keep this audit available before custom-domain migration.
