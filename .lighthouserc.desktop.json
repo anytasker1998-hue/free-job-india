@@ -1,0 +1,33 @@
+{
+  "ci": {
+    "collect": {
+      "url": [
+        "https://anytasker1998-hue.github.io/free-job-india/?fji_lighthouse=1",
+        "https://anytasker1998-hue.github.io/free-job-india/about.html?fji_lighthouse=1",
+        "https://anytasker1998-hue.github.io/free-job-india/odisha/?fji_lighthouse=1",
+        "https://anytasker1998-hue.github.io/free-job-india/odisha/khordha/?fji_lighthouse=1",
+        "https://anytasker1998-hue.github.io/free-job-india/career-guides.html?fji_lighthouse=1"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "formFactor": "desktop",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1365,
+          "height": 900,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "throttlingMethod": "simulate",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "cpuSlowdownMultiplier": 1
+        }
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}
