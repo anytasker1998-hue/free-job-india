@@ -16,6 +16,7 @@ on:
       - "scripts/switch-site-base-url.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
+      - "scripts/test-lighthouse-analytics-optout.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
     branches: [main]
@@ -32,7 +33,11 @@ on:
       - "scripts/fix-main-page-analytics-and-footer.mjs"
       - "location-pages.js"
       - ".lighthouserc.json"
+      - "scripts/test-lighthouse-analytics-optout.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   schedule:
     - cron: "41 3 * * 1"
 
@@ -41,6 +46,7 @@ permissions:
 
 jobs:
   metadata:
+    if: github.event_name != 'workflow_run'
     name: Audit titles, descriptions and canonicals
     runs-on: ubuntu-latest
     steps:
@@ -54,6 +60,8 @@ jobs:
         run: node --check scripts/fix-main-page-analytics-and-footer.mjs
       - name: Check page metadata audit script syntax
         run: node --check scripts/audit-page-metadata.mjs
+      - name: Test Lighthouse analytics opt-out and post-deploy timing
+        run: node scripts/test-lighthouse-analytics-optout.mjs
       - name: Check official external-link audit script syntax
         run: node --check scripts/audit-official-external-links.mjs
       - name: Audit all HTML pages
@@ -67,10 +75,13 @@ jobs:
         run: node scripts/audit-district-quality.mjs
 
   mobile-lighthouse:
+    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Check location-page script syntax
         run: node --check location-pages.js
       - name: Run Lighthouse on key website pages
