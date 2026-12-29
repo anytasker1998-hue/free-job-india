@@ -1,11 +1,23 @@
 import { createSign } from "node:crypto";
 
 const SITE_URL = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "https://anytasker1998-hue.github.io/free-job-india/";
-const SITEMAPS = [
-  "https://anytasker1998-hue.github.io/free-job-india/sitemap.xml",
-  "https://anytasker1998-hue.github.io/free-job-india/main-pages-sitemap.xml",
-  "https://anytasker1998-hue.github.io/free-job-india/jobs-sitemap.xml"
-];
+
+export function normalizeSiteUrl(siteUrl = SITE_URL) {
+  const parsed = new URL(String(siteUrl));
+  if (!["https:", "http:"].includes(parsed.protocol)) {
+    throw new Error("Search Console site URL must use HTTP or HTTPS.");
+  }
+  parsed.search = "";
+  parsed.hash = "";
+  if (!parsed.pathname.endsWith("/")) parsed.pathname += "/";
+  return parsed.href;
+}
+
+export function sitemapUrlsForSite(siteUrl = SITE_URL) {
+  const base = normalizeSiteUrl(siteUrl);
+  return ["sitemap.xml", "main-pages-sitemap.xml", "jobs-sitemap.xml"]
+    .map(name => new URL(name, base).href);
+}
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API_ROOT = "https://www.googleapis.com/webmasters/v3";
 
@@ -77,9 +89,10 @@ async function readSitemapStatus({ siteUrl, sitemapUrl, accessToken, fetchImpl =
 export async function runSitemapSubmitter({
   serviceAccountJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON,
   siteUrl = SITE_URL,
-  sitemaps = SITEMAPS,
+  sitemaps = sitemapUrlsForSite(siteUrl),
   fetchImpl = fetch
 } = {}) {
+  siteUrl = normalizeSiteUrl(siteUrl);
   if (!serviceAccountJson) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
   let serviceAccount;
   try { serviceAccount = JSON.parse(serviceAccountJson); }
