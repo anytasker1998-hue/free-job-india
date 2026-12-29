@@ -50,3 +50,8 @@ A GitHub Pages job-information website backed by Firebase Authentication and Rea
 GitHub Pages publishes the default branch. After a commit, allow time for deployment and verify the homepage, public job listing, Worker submission flow, admin login/approval, mobile layout and job detail links.
 
 The rate-limit unit tests use an isolated mock database. They do not replace a live end-to-end test of browser → Turnstile → Worker → Firebase `pendingJobs`. A test submission should be clearly labelled and removed if it is not intended for publication.
+## Homepage job search
+
+- The homepage search form supports button submission and Enter-key submission.
+- Search terms are normalized for Unicode and punctuation, then matched across job title, organisation, qualification, location, and Job ID. Multi-word searches require every entered term to match the searchable job record.
+- Search state is kept in the `q` URL parameter so a filtered result can be refreshed or shared.
