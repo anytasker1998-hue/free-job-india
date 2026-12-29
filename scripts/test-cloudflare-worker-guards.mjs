@@ -7,6 +7,10 @@ import { dirname, resolve, relative as relativePath } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const source = readFileSync(resolve(root, "cloudflare/worker.js"), "utf8");
+assert.match(source, /function publicApprovedJobs\(jobs\)[\s\S]*?delete publicJob\.officialLinkSuggestions;[\s\S]*?publicJobs\[id\] = publicJob;/,
+  "Public approved-jobs responses must omit Admin-only official-link search suggestions.");
+assert.ok(source.includes("return json(publicApprovedJobs(jobs), 200, origin);"),
+  "The public approved-jobs endpoint must sanitize records before returning them.");
 assert.ok(source.includes("Array.isArray(result.data?.web)"), "Firecrawl v2 web search results must be read from data.web.");
 assert.ok(source.includes("const searchQueries = [") && source.includes("if (rows.length >= 8) break;"), "Official-link discovery must try a broader fallback query when the exact search returns too few results.");
 assert.ok(source.includes('suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000'), "Jobs with no search results must be eligible for another automatic attempt after six hours.");
