@@ -47,6 +47,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: generate-seo-job-pages
@@ -146,8 +147,14 @@ jobs:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
         run: node scripts/validate-generated-seo.mjs
       - name: Commit generated pages
+        id: commit-generated-pages
         run: |
           if [[ -n "$(git status --porcelain)" ]]; then
+            sitemap_changed=false
+            if [[ -n "$(git status --porcelain -- sitemap.xml jobs-sitemap.xml main-pages-sitemap.xml)" ]]; then
+              sitemap_changed=true
+            fi
+            echo "sitemap_changed=$sitemap_changed" >> "$GITHUB_OUTPUT"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add jobs jobs-sitemap.xml latest-jobs.json approved-jobs-snapshot.json approved-job-manifest.json assets/free-job-india-icon-192.png assets/free-job-india-icon-512.png assets/free-job-india-social-card.png
@@ -156,5 +163,11 @@ jobs:
             git pull --rebase origin main
             git push
           else
+            echo "sitemap_changed=false" >> "$GITHUB_OUTPUT"
             echo "No generated page changes."
           fi
+      - name: Submit changed sitemaps to Search Console
+        if: steps.commit-generated-pages.outputs.sitemap_changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run google-search-console-sitemaps.yml --ref main
