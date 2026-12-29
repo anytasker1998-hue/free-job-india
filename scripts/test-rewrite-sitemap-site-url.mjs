@@ -8,16 +8,13 @@ const root = await mkdtemp(path.join(os.tmpdir(), "fji-domain-migration-"));
 const oldBase = "https://anytasker1998-hue.github.io/free-job-india/";
 const newBase = "https://freejobindia.online/";
 try {
-  await writeFile(path.join(root, "sitemap.xml"),
-    \`<?xml version="1.0"?><sitemapindex><sitemap><loc>\${oldBase}odisha-sitemap.xml</loc></sitemap><sitemap><loc>\${oldBase}jobs-sitemap.xml</loc></sitemap><sitemap><loc>\${oldBase}main-pages-sitemap.xml</loc></sitemap></sitemapindex>\`);
-  await writeFile(path.join(root, "odisha-sitemap.xml"),
-    \`<?xml version="1.0"?><urlset><url><loc>\${oldBase}odisha/</loc></url></urlset>\`);
-  await writeFile(path.join(root, "jobs-sitemap.xml"),
-    \`<?xml version="1.0"?><urlset><url><loc>\${oldBase}jobs/job-1/</loc></url></urlset>\`);
-  await writeFile(path.join(root, "main-pages-sitemap.xml"),
-    \`<?xml version="1.0"?><urlset><url><loc>\${oldBase}</loc></url></urlset>\`);
+  const rootXml = '<?xml version="1.0"?><sitemapindex><sitemap><loc>' + oldBase + 'odisha-sitemap.xml</loc></sitemap><sitemap><loc>' + oldBase + 'jobs-sitemap.xml</loc></sitemap><sitemap><loc>' + oldBase + 'main-pages-sitemap.xml</loc></sitemap></sitemapindex>';
+  await writeFile(path.join(root, "sitemap.xml"), rootXml);
+  await writeFile(path.join(root, "odisha-sitemap.xml"), '<?xml version="1.0"?><urlset><url><loc>' + oldBase + 'odisha/</loc></url></urlset>');
+  await writeFile(path.join(root, "jobs-sitemap.xml"), '<?xml version="1.0"?><urlset><url><loc>' + oldBase + 'jobs/job-1/</loc></url></urlset>');
+  await writeFile(path.join(root, "main-pages-sitemap.xml"), '<?xml version="1.0"?><urlset><url><loc>' + oldBase + '</loc></url></urlset>');
   await writeFile(path.join(root, "robots.txt"),
-    \`User-agent: *\nAllow: /\nSitemap: \${oldBase}sitemap.xml\nSitemap: \${oldBase}jobs-sitemap.xml\n\`);
+    "User-agent: *\nAllow: /\nSitemap: " + oldBase + "sitemap.xml\nSitemap: " + oldBase + "jobs-sitemap.xml\n");
 
   const result = await rewriteSitemapUrls(root, oldBase, newBase);
   assert.equal(result.sitemapFiles.length, 4);
