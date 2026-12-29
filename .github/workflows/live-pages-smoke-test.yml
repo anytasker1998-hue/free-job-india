@@ -125,3 +125,5 @@ jobs:
 # Keep the deployment smoke check explicitly visible in the main-branch audit trail.
 
 # Recheck live endpoints after the latest published question-bank correction.
+
+# Trigger a full live-site smoke test after the homepage search deployment verification update.
