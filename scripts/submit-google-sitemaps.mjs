@@ -1,11 +1,13 @@
 import { createSign } from "node:crypto";
 
 const SITE_URL = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "https://anytasker1998-hue.github.io/free-job-india/";
-const SITEMAPS = [
-  "https://anytasker1998-hue.github.io/free-job-india/sitemap.xml",
-  "https://anytasker1998-hue.github.io/free-job-india/main-pages-sitemap.xml",
-  "https://anytasker1998-hue.github.io/free-job-india/jobs-sitemap.xml"
-];
+
+export function sitemapUrlsForSite(siteUrl = SITE_URL) {
+  const parsed = new URL(String(siteUrl));
+  const base = parsed.href.endsWith("/") ? parsed.href : parsed.href + "/";
+  return ["sitemap.xml", "main-pages-sitemap.xml", "jobs-sitemap.xml"]
+    .map(name => new URL(name, base).href);
+}
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API_ROOT = "https://www.googleapis.com/webmasters/v3";
 
@@ -77,7 +79,7 @@ async function readSitemapStatus({ siteUrl, sitemapUrl, accessToken, fetchImpl =
 export async function runSitemapSubmitter({
   serviceAccountJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON,
   siteUrl = SITE_URL,
-  sitemaps = SITEMAPS,
+  sitemaps = sitemapUrlsForSite(siteUrl),
   fetchImpl = fetch
 } = {}) {
   if (!serviceAccountJson) throw new Error("Missing GitHub Actions secret GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON.");
