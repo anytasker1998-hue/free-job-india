@@ -1104,6 +1104,7 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
           </section>
           <label class="full"><span>Job Sector / नौकरी का क्षेत्र</span><select id="jobCategory" style="width:100%;padding:10px;border:1px solid #ccd4df;border-radius:6px;background:#fff"><option value="">Select sector (optional)</option><option value="Government">All India Govt</option><option value="State Government">State Government</option><option value="Bank">Bank</option><option value="Teaching">Teaching</option><option value="Engineering">Engineering</option><option value="Railway">Railway</option><option value="Police Defence">Police / Defence</option><option value="Private">Private Jobs</option><option value="Healthcare">Healthcare & Medical</option><option value="IT Software">IT & Software</option><option value="Finance Insurance">Finance & Insurance</option><option value="Sales Marketing">Sales & Marketing</option><option value="Agriculture Allied">Agriculture & Allied</option><option value="Manufacturing Production">Manufacturing & Production</option><option value="Hospitality Tourism">Hospitality & Tourism</option><option value="Logistics Transport">Logistics & Transport</option><option value="Research Development">Research & Development</option><option value="Legal Law">Legal & Law</option><option value="Media Communication">Media & Communication</option><option value="Social Work NGO">Social Work & NGO</option><option value="Apprenticeship Internship">Apprenticeship & Internship</option><option value="PSU">PSU & Government Undertakings</option><option value="Skilled Trades">Skilled Trades & Technician</option><option value="Customer Service BPO">Customer Service & BPO</option><option value="Construction Infrastructure">Construction & Infrastructure</option><option value="Retail Ecommerce">Retail & E-commerce</option><option value="Environment Forestry">Environment & Forestry</option><option value="Other">Other</option></select></label>
           <label class="full"><span data-i18n="applylink">Official Apply Link (optional)</span><input id="apply" type="url" data-i18n-placeholder="applylink" placeholder="https://official-website.gov.in/..." maxlength="1000"></label>
+          <label class="full"><span>Official Website URL (optional)</span><input id="officialWebsiteUrl" type="url" placeholder="https://official-website.gov.in/" maxlength="1000"></label>
           <label class="full"><span>Official Career Page URL (optional)</span><input id="officialJobUrl" type="url" placeholder="https://official-website.gov.in/careers" maxlength="1000"></label>
           <label class="full"><span>Official Notice / Notification URL (optional)</span><input id="careerPageUrl" type="url" placeholder="https://official-website.gov.in/recruitment/notice" maxlength="1000"></label>
           <label class="full"><span>Official Notification PDF URL (optional)</span><input id="notificationPdfUrl" type="url" placeholder="https://official-website.gov.in/files/notification.pdf" maxlength="1000"></label>
@@ -2199,11 +2200,13 @@ function showJobDetail(id,j){
  });
  const descriptionText=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | '));const description=descriptionText.length>155?descriptionText.slice(0,155).replace(/\s+\S*$/,'').trimEnd():descriptionText;
  const lang=isHindiSelected()?'hi':'en';
+ const officialWebsiteUrl=getApplyUrl({apply:j.officialWebsiteUrl});
  const officialCareerUrl=getApplyUrl({apply:j.officialJobUrl});
  const officialNoticeUrl=getApplyUrl({apply:j.careerPageUrl});
  const officialPdfUrl=getApplyUrl({apply:j.notificationPdfUrl});
  const officialLinksHtml=[];
- if(officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialCareerUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक वेबसाइट / करियर पेज':'Official Website / Career Page')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page')+'</span><small>'+escapeHtml(new URL(officialCareerUrl).hostname)+'</small></a>');
+ if(officialWebsiteUrl&&officialWebsiteUrl!==officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialWebsiteUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक वेबसाइट':'Official Website')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website')+'</span><small>'+escapeHtml(new URL(officialWebsiteUrl).hostname)+'</small></a>');
+ if(officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialCareerUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page')+'</span><small>'+escapeHtml(new URL(officialCareerUrl).hostname)+'</small></a>');
  if(officialNoticeUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialNoticeUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification')+' ↗</strong><span>'+(lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice')+'</span><small>'+escapeHtml(new URL(officialNoticeUrl).hostname)+'</small></a>');
  if(officialPdfUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialPdfUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF')+' ↗</strong><span>'+(lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF')+'</span><small>'+escapeHtml(new URL(officialPdfUrl).hostname)+'</small></a>');
  const officialLinksSection=officialLinksHtml.length?'<section class="job-detail-official-links"><h2>'+(lang==='hi'?'आधिकारिक भर्ती लिंक':'Official Recruitment Links')+' / आधिकारिक लिंक</h2><div class="job-detail-official-link-grid">'+officialLinksHtml.join('')+'</div></section>':'';
@@ -2580,7 +2583,7 @@ function renderApprovedJobsAdmin(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.approvedEdit,raw=data[id];if(!raw)return;
-   const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Notice / Notification URL'],['notificationPdfUrl','Official Notification PDF URL']];
+   const j=normalizeJob(raw),fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialWebsiteUrl','Official Website URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Job Notice URL'],['notificationPdfUrl','Official Notification PDF URL']];
    const edited={...j,apply:getApplyUrl(j)};
    const linkCandidates=Array.isArray(raw.officialLinkSuggestions?.candidates)?raw.officialLinkSuggestions.candidates:[];
    const firstSuggestion=kind=>linkCandidates.find(item=>item&&item.kind===kind&&item.url)?.url||'';
@@ -2590,7 +2593,7 @@ function renderApprovedJobsAdmin(data){
     alert('Automatic link search unavailable रहा। Search Official Links button से दोबारा कोशिश करें।');
    }
    for(const [key,label] of fields){
-    const suggested=key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
+    const suggested=key==='officialWebsiteUrl'?firstSuggestion('website'):key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
     const value=prompt(label,String(j[key]||suggested||''));if(value===null)return;edited[key]=value.trim();
    }
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
@@ -2598,7 +2601,7 @@ function renderApprovedJobsAdmin(data){
     if(!edited.title||!edited.org||!edited.location||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!apply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    btn.disabled=true;
    try{
-     const officialLinks={officialJobUrl:edited.officialJobUrl||'',careerPageUrl:edited.careerPageUrl||'',notificationPdfUrl:edited.notificationPdfUrl||''};
+     const officialLinks={officialWebsiteUrl:edited.officialWebsiteUrl||'',officialJobUrl:edited.officialJobUrl||'',careerPageUrl:edited.careerPageUrl||'',notificationPdfUrl:edited.notificationPdfUrl||''};
      if(!Object.values(officialLinks).every(value=>{if(!value)return true;try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!!u.hostname&&!u.username&&!u.password;}catch(_){return false;}})){alert('Official links में सही HTTP/HTTPS URL दें।');return;}
      await update(ref(db,'approvedJobs/'+id),{title:edited.title,org:edited.org,location:edited.location,qualification:edited.qualification,category:edited.category,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',details:edited.details,apply,applyUrl:apply,...officialLinks,status:'approved'});
     const seoTriggered=await triggerSeoRefresh();
@@ -2625,7 +2628,7 @@ function renderPending(data){
   btn.onclick=async()=>{
    if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){alert('Admin login जरूरी है।');return;}
    const id=btn.dataset.edit,j=normalizeJob(data[id]);if(!j)return;
-   const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Notice / Notification URL'],['notificationPdfUrl','Official Notification PDF URL']];
+   const fields=[['title','Job Title'],['org','Organization'],['location','State and District / Location'],['qualification','Qualification'],['category','Category'],['lastDate','Last Date (YYYY-MM-DD)'],['details','Job Details'],['apply','Official Apply URL'],['officialWebsiteUrl','Official Website URL'],['officialJobUrl','Official Career Page URL'],['careerPageUrl','Official Job Notice URL'],['notificationPdfUrl','Official Notification PDF URL']];
    const edited={...j,apply:getApplyUrl(j)};
    const linkCandidates=Array.isArray(j.officialLinkSuggestions?.candidates)?j.officialLinkSuggestions.candidates:[];
    const firstSuggestion=kind=>linkCandidates.find(item=>item&&item.kind===kind&&item.url)?.url||'';
@@ -2637,7 +2640,7 @@ function renderPending(data){
    }
    for(const pair of fields){
     const key=pair[0],label=pair[1];
-    const suggested=key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
+    const suggested=key==='officialWebsiteUrl'?firstSuggestion('website'):key==='officialJobUrl'?firstSuggestion('career'):key==='careerPageUrl'?firstSuggestion('notice'):key==='notificationPdfUrl'?firstSuggestion('pdf'):'';
     const value=prompt(label,String(j[key]||suggested||''));
     if(value===null)return;
     edited[key]=value.trim();
@@ -2646,7 +2649,7 @@ function renderPending(data){
     const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),safeApply=getApplyUrl({apply:rawApply});
     if(!edited.title||!edited.org||!edited.location||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!safeApply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    try{
-     const officialLinks={officialJobUrl:edited.officialJobUrl||'',careerPageUrl:edited.careerPageUrl||'',notificationPdfUrl:edited.notificationPdfUrl||''};
+     const officialLinks={officialWebsiteUrl:edited.officialWebsiteUrl||'',officialJobUrl:edited.officialJobUrl||'',careerPageUrl:edited.careerPageUrl||'',notificationPdfUrl:edited.notificationPdfUrl||''};
      if(!Object.values(officialLinks).every(value=>{if(!value)return true;try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!!u.hostname&&!u.username&&!u.password;}catch(_){return false;}})){alert('Official links में सही HTTP/HTTPS URL दें।');return;}
      await update(ref(db,'pendingJobs/'+id),{...edited,...officialLinks,apply:safeApply,applyUrl:safeApply,lastDate:normalizedDate,lastDateStatus:dateAwaited?'awaited':'known',status:'pending'});
     alert('Pending post update हो गई।');
@@ -2710,7 +2713,7 @@ $('postForm').addEventListener('submit',async e=>{
  const missing=requiredFields.filter(pair=>!String($(pair[0])?.value||'').trim());
  if(!dateAwaited&&!String($('lastDate')?.value||'').trim())missing.push(['lastDate','Last Date']);
  const applyValue=String($('apply')?.value||'').trim(),dateValue=String($('lastDate')?.value||'').trim();
- const officialLinks={officialJobUrl:String($('officialJobUrl')?.value||'').trim(),careerPageUrl:String($('careerPageUrl')?.value||'').trim(),notificationPdfUrl:String($('notificationPdfUrl')?.value||'').trim()};
+ const officialLinks={officialWebsiteUrl:String($('officialWebsiteUrl')?.value||'').trim(),officialJobUrl:String($('officialJobUrl')?.value||'').trim(),careerPageUrl:String($('careerPageUrl')?.value||'').trim(),notificationPdfUrl:String($('notificationPdfUrl')?.value||'').trim()};
  const validOfficialLinks=Object.values(officialLinks).every(value=>{if(!value)return true;try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)&&!!u.hostname&&!u.username&&!u.password;}catch(_){return false;}});
  const normalizedDate=dateAwaited?'TBA':validIsoDate(dateValue);
  let validApplyUrl=!applyValue;
