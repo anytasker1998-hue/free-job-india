@@ -7,6 +7,8 @@ on:
       - 'cloudflare/worker.js'
       - 'scripts/test-cloudflare-worker-guards.mjs'
       - 'index.html'
+      - 'scripts/switch-site-base-url.mjs'
+      - 'scripts/test-site-base-url-migration.mjs'
       - '.github/workflows/worker-security-tests.yml'
   pull_request:
     paths:
@@ -34,3 +36,5 @@ jobs:
           node-version: "24"
       - name: Run Worker security guard tests
         run: node scripts/test-cloudflare-worker-guards.mjs
+      - name: Test custom-domain migration and Worker origin allowlist
+        run: node scripts/test-site-base-url-migration.mjs
