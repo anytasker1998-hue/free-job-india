@@ -43,6 +43,12 @@ assert.ok(source.includes("const refreshedSuggestions = { ...suggestions, search
   "Applying saved suggestions must refresh searchedAt so the same jobs do not remain at the head of every cron batch.");
 assert.ok(source.includes("const batch = jobs.slice(0, 10);"),
   "Automatic official-link backfill must stay within the Cloudflare subrequest budget.");
+assert.ok(source.includes("const conflictingHostState = INDIAN_STATE_SLUGS.find(state => hostCompact.includes(state) && !contextCompact.includes(state));") &&
+  source.includes("if (conflictingHostState) return false;"),
+  "Official-link verification must reject domains belonging to a different Indian state.");
+assert.ok(source.includes('"https://www.slprbassam.in/"') && source.includes('"https://slprb.ap.gov.in/"') &&
+  source.includes("Applied verified official-link correction:"),
+  "The known Andhra Pradesh versus Assam official website mismatch must be corrected only for the exact bad value.");
 assert.ok((source.match(/discoverOfficialLinks\(env, item\.id, clean\(item\.job\.title, 120\), clean\(item\.job\.org, 160\), \{ accessToken, collection: item\.collection \}\)/g) || []).length === 2,
   "Every backfill discovery call must pass its cached token and known collection.");
 assert.ok(source.includes("context?.collection && context?.accessToken") && source.includes("context = null"),

@@ -306,6 +306,16 @@ async function rejectRecentDuplicate(env, accessToken, ip, fingerprint) {
 
 // Save suggestions on whichever record currently owns this job. A job may be
 // approved while the background search is running; never recreate an orphan pending node.
+const OFFICIAL_LINK_CORRECTIONS = Object.freeze({
+  // Firecrawl matched the shared SLPRB acronym but returned the Assam board for
+  // an Andhra Pradesh recruitment. Correct only this exact known bad value.
+  "-P8-1gyrpvVzrdLbXHov": {
+    field: "officialWebsiteUrl",
+    from: "https://www.slprbassam.in/",
+    to: "https://slprb.ap.gov.in/"
+  }
+});
+
 async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLinks = {}, context = null) {
   const accessToken = context?.accessToken || await googleAccessToken(env);
   const encodedId = encodeURIComponent(jobId);
@@ -335,6 +345,10 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
   }
   if (!target || !record || typeof record !== "object") throw new Error("Job record no longer exists");
   const patch = { officialLinkSuggestions: suggestions };
+  const knownCorrection = OFFICIAL_LINK_CORRECTIONS[jobId];
+  if (knownCorrection && record[knownCorrection.field] === knownCorrection.from) {
+    patch[knownCorrection.field] = knownCorrection.to;
+  }
   // Existing career/notice URLs are trusted anchors when a recruiting body uses
   // an acronym domain; never use the apply URL as an official-domain anchor.
   const trustedOfficialUrls = [record.officialWebsiteUrl, record.officialJobUrl, record.careerPageUrl].filter(Boolean);
@@ -359,6 +373,14 @@ async function saveOfficialLinkSuggestions(env, jobId, suggestions, verifiedLink
 // government/education domain) AND its indexed title/snippet matches the job title.
 // Third-party job portals and generic search results remain Admin suggestions.
 function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficialUrls = []) {
+  const INDIAN_STATE_SLUGS = [
+    "andhrapradesh", "arunachalpradesh", "assam", "bihar", "chhattisgarh", "goa",
+    "gujarat", "haryana", "himachalpradesh", "jharkhand", "karnataka", "kerala",
+    "madhyapradesh", "maharashtra", "manipur", "meghalaya", "mizoram", "nagaland",
+    "odisha", "orissa", "punjab", "rajasthan", "sikkim", "tamilnadu", "telangana",
+    "tripura", "uttarpradesh", "uttarakhand", "westbengal", "andamanandnicobar",
+    "chandigarh", "delhi", "jammuandkashmir", "ladakh", "lakshadweep", "puducherry"
+  ];
   const words = value => String(value || "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/)
     .filter(word => word.length >= 4 && !/^(limited|ltd|private|pvt|company|corporation|department|government|india|recruitment|notification|official|authority|board|commission|university|institute|national|state)$/.test(word));
@@ -378,6 +400,10 @@ function verifiedOfficialLinkAssignments(candidates, title, org, trustedOfficial
   const verified = candidates.filter(candidate => {
     let host = "";
     try { host = new URL(candidate.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return false; }
+    const hostCompact = host.replace(/[^a-z0-9]/g, "");
+    const contextCompact = (String(org || "") + " " + String(title || "")).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const conflictingHostState = INDIAN_STATE_SLUGS.find(state => hostCompact.includes(state) && !contextCompact.includes(state));
+    if (conflictingHostState) return false;
     const hostMatchesOrg = orgWords.some(word => host.includes(word));
     if (!hostMatchesOrg && !isOfficialDomain(host) && !trustedHosts.has(host)) return false;
     const evidence = (candidate.title + " " + candidate.description).toLowerCase();
@@ -509,7 +535,9 @@ async function backfillOfficialLinkSearch(env) {
   ].filter(({ job }) => {
     if (!job || typeof job !== "object" || !clean(job.title, 120) || !clean(job.org, 160)) return false;
     const missingLinks = !job.applyUrl || !job.officialWebsiteUrl || !job.officialJobUrl || !job.careerPageUrl;
-    if (!missingLinks) return false;
+    const correction = OFFICIAL_LINK_CORRECTIONS[id];
+    const correctionNeeded = !!correction && job[correction.field] === correction.from;
+    if (!missingLinks && !correctionNeeded) return false;
     const suggestions = job.officialLinkSuggestions || {};
     const searchedAt = Number(suggestions.searchedAt || 0);
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
@@ -522,7 +550,15 @@ async function backfillOfficialLinkSearch(env) {
     if (suggestions.status === "unavailable" && searchedAt > now - 6 * 60 * 60 * 1000) return false;
     if (suggestions.status === "searching" && searchedAt > now - 30 * 60 * 1000) return false;
     return true;
-  }).sort((a, b) => Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs") || Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0));
+  }).sort((a, b) => {
+    const correctionNeeded = item => {
+      const correction = OFFICIAL_LINK_CORRECTIONS[item.id];
+      return !!correction && item.job[correction.field] === correction.from;
+    };
+    return Number(correctionNeeded(b)) - Number(correctionNeeded(a)) ||
+      Number(b.collection === "approvedJobs") - Number(a.collection === "approvedJobs") ||
+      Number(a.job.createdAt || 0) - Number(b.job.createdAt || 0);
+  });
 
   const batch = jobs.slice(0, 10);
   console.log("Automatic official-link backfill queue:", JSON.stringify({
@@ -531,6 +567,22 @@ async function backfillOfficialLinkSearch(env) {
   }));
   for (let index = 0; index < batch.length; index++) {
     const item = batch[index];
+    const correction = OFFICIAL_LINK_CORRECTIONS[item.id];
+    if (correction && item.job[correction.field] === correction.from) {
+      const saved = await saveOfficialLinkSuggestions(
+        env,
+        item.id,
+        item.job.officialLinkSuggestions || { status: "manual_correction", searchedAt: now, provider: "manual_override", candidates: [] },
+        {},
+        { accessToken, collection: item.collection }
+      );
+      console.log("Applied verified official-link correction:", JSON.stringify({
+        collection: saved.collection,
+        jobId: item.id,
+        correctedField: correction.field
+      }));
+      continue;
+    }
     console.log("Automatic official-link backfill:", item.collection, item.id);
     const suggestions = item.job.officialLinkSuggestions || {};
     if (suggestions.status === "found" && Array.isArray(suggestions.candidates) && suggestions.candidates.length) {
