@@ -20,4 +20,7 @@ for (const match of scripts) {
 }
 assert.ok(checked > 0, "Expected at least one inline JavaScript block");
 assert.ok(html.includes("officialLinksSection") && html.includes('class="job-detail-official-links"'), "Homepage job-detail view must render official career, notice and optional PDF links.");
+assert.ok(html.includes("function sameOfficialDestination(a,b)") &&
+  html.includes("distinctOfficialCareerUrl") && html.includes("distinctOfficialNoticeUrl") && html.includes("distinctOfficialPdfUrl"),
+  "Homepage job-detail view must suppress duplicate official-link destinations, including www and trailing-slash variants.");
 console.log("PASS: all " + checked + " inline JavaScript blocks, including Job Post submit handler, parse successfully");
