@@ -112,7 +112,8 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9D3h71A9sz7gFQHu_B", "2026-12-28"], // MHU Karnal: current Advt. 06/2026 PDF
   ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
   ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
-  ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"]  // BOBCAPS Business Development Manager: verified careers listing
+  ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"], // BOBCAPS Business Development Manager: verified careers listing
+  ["-P9vYvimPgjz9AKT_Cjd", "2026-12-29"] // SAMEER Scientist B/C: verified official recruitment links
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", {
@@ -382,6 +383,12 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://www.bobcaps.in/careers"
   }]
 ]);
+  ["-P9vYvimPgjz9AKT_Cjd", {
+    officialJobUrl: "https://sameer.gov.in/",
+    careerPageUrl: "https://sameer.gov.in/recruitment_training",
+    applyUrl: "https://recruitment.sameer.gov.in/"
+  }],
+
 function lastDate(job, id = "") {
   return OFFICIAL_LAST_DATE_OVERRIDES.get(id) || getJobLastDate(job);
 }
