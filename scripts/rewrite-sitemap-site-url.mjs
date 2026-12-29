@@ -7,9 +7,7 @@ function normalizeBase(value, label) {
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.search || parsed.hash) {
     throw new Error(label + " must be a valid HTTPS base URL without credentials, query, or hash.");
   }
-  if (parsed.pathname !== "/" && !parsed.pathname.endsWith("/")) {
-    throw new Error(label + " must end with a slash.");
-  }
+  if (!parsed.pathname.endsWith("/")) throw new Error(label + " must end with a slash.");
   return parsed.href;
 }
 
@@ -19,12 +17,12 @@ export async function rewriteSitemapUrls(root, fromValue, toValue) {
   if (fromBase === toBase) throw new Error("Source and destination site URLs must be different.");
 
   const names = (await readdir(root, { withFileTypes: true }))
-    .filter(entry => entry.isFile() && (entry.name === "sitemap.xml" || /^[a-z0-9-]+-sitemap\\.xml$/.test(entry.name)))
+    .filter(entry => entry.isFile() && (entry.name === "sitemap.xml" || /^[a-z0-9-]+-sitemap\.xml$/.test(entry.name)))
     .map(entry => entry.name)
     .sort();
-  if (!names.includes("sitemap.xml")) throw new Error("Root sitemap.xml is missing.");
-  if (!names.includes("jobs-sitemap.xml")) throw new Error("jobs-sitemap.xml is missing.");
-  if (!names.includes("main-pages-sitemap.xml")) throw new Error("main-pages-sitemap.xml is missing.");
+  for (const required of ["sitemap.xml", "jobs-sitemap.xml", "main-pages-sitemap.xml"]) {
+    if (!names.includes(required)) throw new Error(required + " is missing.");
+  }
 
   let rewrittenLocs = 0;
   for (const name of names) {
@@ -35,7 +33,7 @@ export async function rewriteSitemapUrls(root, fromValue, toValue) {
     }
     const updated = original.replaceAll(fromBase, toBase);
     if (updated.includes(fromBase)) throw new Error("Old site URL remains in " + name + ".");
-    const locs = [...updated.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1].trim());
+    const locs = [...updated.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim());
     if (!locs.length) throw new Error(name + " contains no loc URLs.");
     for (const loc of locs) {
       if (!loc.startsWith(toBase)) throw new Error(name + " contains a URL outside the destination site: " + loc);
@@ -46,14 +44,14 @@ export async function rewriteSitemapUrls(root, fromValue, toValue) {
 
   const robotsPath = path.join(root, "robots.txt");
   const robots = await readFile(robotsPath, "utf8");
-  const sitemapLines = robots.split(/\\r?\\n/).filter(line => /^\\s*Sitemap:/i.test(line));
+  const sitemapLines = robots.split(/\r?\n/).filter(line => /^\s*Sitemap:/i.test(line));
   if (!sitemapLines.length) throw new Error("robots.txt has no Sitemap declarations.");
-  const updatedRobots = robots.replace(/^([ \\t]*Sitemap:[ \\t]*)\\S+/gim, (line, prefix, url) => {
+  const updatedRobots = robots.replace(/^([ \t]*Sitemap:[ \t]*)(\S+)/gim, (line, prefix, url) => {
     if (!url.startsWith(fromBase)) throw new Error("robots.txt contains an unexpected sitemap URL: " + url);
     return prefix + toBase + url.slice(fromBase.length);
   });
   if (updatedRobots.includes(fromBase)) throw new Error("Old site URL remains in robots.txt.");
-  const rewrittenLines = updatedRobots.split(/\\r?\\n/).filter(line => /^\\s*Sitemap:/i.test(line));
+  const rewrittenLines = updatedRobots.split(/\r?\n/).filter(line => /^\s*Sitemap:/i.test(line));
   if (rewrittenLines.length !== sitemapLines.length) throw new Error("Sitemap declaration count changed unexpectedly.");
   await writeFile(robotsPath, updatedRobots, "utf8");
   return { fromBase, toBase, sitemapFiles: names, rewrittenLocs, sitemapDeclarations: rewrittenLines.length };
