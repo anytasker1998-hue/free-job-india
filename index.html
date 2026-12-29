@@ -2679,7 +2679,7 @@ function renderPending(data){
     edited[key]=value.trim();
    }
    edited.qualification=String(edited.qualification||'').split(',').map(x=>x.trim()).filter(Boolean).join(', ');
-    const dateAwaited=String(edited.lastDate||'').trim().toUpperCase()==='TBA',normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),safeApply=getApplyUrl({apply:rawApply});
+    const dateAwaited=isDateAwaited(edited),normalizedDate=dateAwaited?'TBA':validIsoDate(edited.lastDate),rawApply=String(edited.apply||'').trim(),safeApply=getApplyUrl({apply:rawApply});
     if(!edited.title||!edited.org||!edited.location||!normalizedDate||(!dateAwaited&&normalizedDate<indiaToday())||!edited.details||(rawApply&&!safeApply)){alert('Save नहीं हुआ: Last Date में YYYY-MM-DD या TBA लिखें। Apply Link दिया है तो सही HTTP/HTTPS URL होना चाहिए।');return;}
    try{
      const officialLinks={officialWebsiteUrl:edited.officialWebsiteUrl||'',officialJobUrl:edited.officialJobUrl||'',careerPageUrl:edited.careerPageUrl||'',notificationPdfUrl:edited.notificationPdfUrl||''};
