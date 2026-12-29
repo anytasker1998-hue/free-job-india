@@ -460,7 +460,8 @@ assert.ok(postSubmitStart >= 0 && postSubmitEnd > postSubmitStart,
   "Public Post Job submit handler must exist");
 assert.match(postSubmitHandler, /fetch\(['"]https:\/\/[^'"]+\/submit-job['"]/,
   "Public Post Job form must submit through the protected Worker endpoint");
-assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,\n  "Qualification must remain optional when an official notice does not state it");\nassert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,\n  "Post Job form must clearly label qualification as optional");\nassert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
+assert.doesNotMatch(postSubmitHandler, /if\(!getSelectedQualifications\(\)\.length\)/,\n  "Qualification must remain optional when an official notice does not state it");
+assert.match(frontendHtml, /Qualification \(if mentioned in official notice — optional\)/,\n  "Post Job form must clearly label qualification as optional");\nassert.match(postSubmitHandler, /turnstileToken:\s*window\.fjiTurnstileToken/,
   "Public Post Job form must send its Turnstile token to the Worker");
 assert.match(postSubmitHandler, /window\.fjiResetTurnstile\?\.\(\)/,
   "Turnstile challenge must reset after each submission attempt");
