@@ -30,7 +30,7 @@ try {
   assert.ok(!robots.includes(oldBase));
 
   await assert.rejects(rewriteSitemapUrls(root, oldBase, "http://freejobindia.online/"), /valid HTTPS base URL/);
-  await assert.rejects(rewriteSitemapUrls(root, oldBase, "https://freejobindia.online"), /must end with a slash/);
+  await assert.rejects(rewriteSitemapUrls(root, oldBase, "https://freejobindia.online/subpath"), /must end with a slash/);
   await assert.rejects(rewriteSitemapUrls(root, oldBase, oldBase), /must be different/);
   console.log("PASS: all sitemap URLs and robots declarations migrate to the custom domain");
   console.log("PASS: HTTP, malformed base URL, and no-op migration inputs are rejected");
