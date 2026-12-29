@@ -2470,8 +2470,13 @@ if(requestedDistrict){
   if(wanted.some(a=>a&&(' '+normalized+' ').includes(' '+a+' ')))return true;
   return qualificationPattern?qualificationPattern.test(source):false;
  }):categoryFiltered;
-const q=String($('homeSearch')?.value||'').trim().toLowerCase();
- const filtered=q?qualificationFiltered.filter(entry=>fields(entry).toLowerCase().includes(q)):qualificationFiltered;
+const q=String($('homeSearch')?.value||'').normalize('NFKC').trim().toLocaleLowerCase();
+ const normalizeSearchText=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[’‘]/g,"'").replace(/[–—−]/g,'-').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+ const searchTerms=normalizeSearchText(q).split(' ').filter(Boolean);
+ const filtered=searchTerms.length?qualificationFiltered.filter(entry=>{
+  const searchable=normalizeSearchText(fields(entry)+' '+entry[0]);
+  return searchTerms.every(term=>searchable.includes(term));
+ }):qualificationFiltered;
  const totalPages=Math.max(1,Math.ceil(filtered.length/JOBS_PER_PAGE));
  liveJobsPage=Math.min(Math.max(1,liveJobsPage),totalPages);
  const start=(liveJobsPage-1)*JOBS_PER_PAGE,pageItems=filtered.slice(start,start+JOBS_PER_PAGE);
