@@ -19,6 +19,7 @@ on:
   workflow_dispatch:
   schedule:
     # Daily automatic sitemap submission and status check.
+    # Main-branch sitemap updates also trigger immediate submission.
     - cron: "41 2 * * *"
 
 permissions:
