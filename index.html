@@ -1964,6 +1964,14 @@ function escapeHtml(s=''){
 }
 function validIsoDate(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return '';const [y,m,d]=String(v).split('-').map(Number),x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d?String(v):'';}
 function getApplyUrl(j){const v=String(j&&(j.applyUrl||j.apply)||'').trim();if(!v)return '';try{const u=new URL(v);return (u.protocol==='https:'||u.protocol==='http:')&&!!u.hostname&&!u.username&&!u.password?v:'';}catch{return '';}}
+function sameOfficialDestination(a,b){
+ if(!a||!b)return false;
+ try{
+  const left=new URL(String(a)),right=new URL(String(b));
+  const key=url=>url.hostname.toLowerCase().replace(/^www\\./,'')+(url.pathname.replace(/\\/+$/,'')||'/')+url.search;
+  return key(left)===key(right);
+ }catch{return false;}
+}
 function inferQualification(j){
  if(j.qualification||j.qualificationHi)return String(j.qualification||j.qualificationHi);
  const t=[j.details,j.detailsHi].filter(Boolean).join(' ');
@@ -2204,11 +2212,15 @@ function showJobDetail(id,j){
  const officialCareerUrl=getApplyUrl({apply:j.officialJobUrl});
  const officialNoticeUrl=getApplyUrl({apply:j.careerPageUrl});
  const officialPdfUrl=getApplyUrl({apply:j.notificationPdfUrl});
+ const distinctOfficialWebsiteUrl=officialWebsiteUrl;
+ const distinctOfficialCareerUrl=officialCareerUrl&&!sameOfficialDestination(officialCareerUrl,distinctOfficialWebsiteUrl)?officialCareerUrl:'';
+ const distinctOfficialNoticeUrl=officialNoticeUrl&&![distinctOfficialWebsiteUrl,distinctOfficialCareerUrl].some(url=>sameOfficialDestination(officialNoticeUrl,url))?officialNoticeUrl:'';
+ const distinctOfficialPdfUrl=officialPdfUrl&&![distinctOfficialWebsiteUrl,distinctOfficialCareerUrl,distinctOfficialNoticeUrl].some(url=>sameOfficialDestination(officialPdfUrl,url))?officialPdfUrl:'';
  const officialLinksHtml=[];
- if(officialWebsiteUrl&&officialWebsiteUrl!==officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialWebsiteUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक वेबसाइट':'Official Website')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website')+'</span><small>'+escapeHtml(new URL(officialWebsiteUrl).hostname)+'</small></a>');
- if(officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialCareerUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page')+'</span><small>'+escapeHtml(new URL(officialCareerUrl).hostname)+'</small></a>');
- if(officialNoticeUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialNoticeUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification')+' ↗</strong><span>'+(lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice')+'</span><small>'+escapeHtml(new URL(officialNoticeUrl).hostname)+'</small></a>');
- if(officialPdfUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialPdfUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF')+' ↗</strong><span>'+(lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF')+'</span><small>'+escapeHtml(new URL(officialPdfUrl).hostname)+'</small></a>');
+ if(distinctOfficialWebsiteUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(distinctOfficialWebsiteUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक वेबसाइट':'Official Website')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website')+'</span><small>'+escapeHtml(new URL(distinctOfficialWebsiteUrl).hostname)+'</small></a>');
+ if(distinctOfficialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(distinctOfficialCareerUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page')+'</span><small>'+escapeHtml(new URL(distinctOfficialCareerUrl).hostname)+'</small></a>');
+ if(distinctOfficialNoticeUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(distinctOfficialNoticeUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification')+' ↗</strong><span>'+(lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice')+'</span><small>'+escapeHtml(new URL(distinctOfficialNoticeUrl).hostname)+'</small></a>');
+ if(distinctOfficialPdfUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(distinctOfficialPdfUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF')+' ↗</strong><span>'+(lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF')+'</span><small>'+escapeHtml(new URL(distinctOfficialPdfUrl).hostname)+'</small></a>');
  const officialLinksSection=officialLinksHtml.length?'<section class="job-detail-official-links"><h2>'+(lang==='hi'?'आधिकारिक भर्ती लिंक':'Official Recruitment Links')+' / आधिकारिक लिंक</h2><div class="job-detail-official-link-grid">'+officialLinksHtml.join('')+'</div></section>':'';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
