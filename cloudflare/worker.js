@@ -27,6 +27,22 @@ function json(data, status, origin) {
   });
 }
 
+function publicApprovedJobs(jobs) {
+  if (!jobs || typeof jobs !== "object" || Array.isArray(jobs)) return {};
+  const publicJobs = {};
+  for (const [id, job] of Object.entries(jobs)) {
+    if (!job || typeof job !== "object" || Array.isArray(job)) {
+      publicJobs[id] = job;
+      continue;
+    }
+    const publicJob = { ...job };
+    // Search candidates are internal Admin review material, never public job data.
+    delete publicJob.officialLinkSuggestions;
+    publicJobs[id] = publicJob;
+  }
+  return publicJobs;
+}
+
 function b64url(bytesOrText) {
   const bytes = typeof bytesOrText === "string"
     ? new TextEncoder().encode(bytesOrText)
@@ -761,7 +777,7 @@ export default {
           return json({ ok: false, error: "Could not load approved jobs" }, 502, origin);
         }
         const jobs = await response.json();
-        return json(jobs && typeof jobs === "object" ? jobs : {}, 200, origin);
+        return json(publicApprovedJobs(jobs), 200, origin);
       } catch {
         return json({ ok: false, error: "Approved jobs could not be loaded" }, 502, origin);
       }
