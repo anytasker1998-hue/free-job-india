@@ -1043,11 +1043,13 @@ for (const [id, job] of entries) {
   // Reflect that actual page change in sitemap lastmod on the day it expires.
   const explicitLastmod = validIsoDate(OFFICIAL_LASTMOD_OVERRIDES.get(id));
   const lastmodValue = Number(job.updatedAt) || Number(job.createdAt);
-  const lastmod = page.expired
-    ? indiaToday
-    : explicitLastmod || (Number.isFinite(lastmodValue) && lastmodValue > 0
-      ? new Date(lastmodValue).toISOString().slice(0,10)
-      : "");
+  const dynamicLastmod = Number.isFinite(lastmodValue) && lastmodValue > 0
+    ? new Date(lastmodValue).toISOString().slice(0,10)
+    : "";
+  // Keep the newest real update: a later automatic official-link correction
+  // must supersede an older hand-maintained sitemap lastmod override.
+  const latestLastmod = [explicitLastmod, dynamicLastmod].filter(Boolean).sort().pop() || "";
+  const lastmod = page.expired ? indiaToday : latestLastmod;
   if (page.expired) expiredIds.add(id);
   if (!duplicateOfById.has(id) && !page.expired) urls.push({ url: page.url, lastmod });
 }
