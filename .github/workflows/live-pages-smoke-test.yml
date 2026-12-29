@@ -123,3 +123,5 @@ jobs:
 
 # Re-run live HTTP checks on workflow-file changes as well as successful Pages deployments.
 # Keep the deployment smoke check explicitly visible in the main-branch audit trail.
+
+# Recheck live endpoints after the latest published question-bank correction.
