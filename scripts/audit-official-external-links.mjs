@@ -43,7 +43,7 @@ async function request(url, method, userAgent) {
     method,
     redirect: "follow",
     headers: { "user-agent": userAgent, accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" },
-    signal: AbortSignal.timeout(10000)
+    signal: AbortSignal.timeout(5000)
   });
 }
 
@@ -101,7 +101,7 @@ async function worker() {
     await check(list[index]);
   }
 }
-await Promise.all(Array.from({ length: 6 }, () => worker()));
+await Promise.all(Array.from({ length: 12 }, () => worker()));
 console.log("# Official government external-link audit");
 console.log("- District pages scanned: " + pageCount);
 console.log("- Unique HTTPS .gov.in/.nic.in URLs: " + list.length);
