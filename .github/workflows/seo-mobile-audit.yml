@@ -104,6 +104,7 @@ jobs:
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: .lighthouserc.desktop.json
+          artifactName: desktop-lighthouse-results
           uploadArtifacts: true
           temporaryPublicStorage: true
 
