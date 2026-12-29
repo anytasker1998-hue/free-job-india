@@ -21,7 +21,10 @@ The production website is published by **GitHub Pages**. Firebase is used for th
    - `www` hostname: add a CNAME to `anytasker1998-hue.github.io` (do not include the repository path).
    - Remove conflicting apex A/AAAA or hostname CNAME records. Wait for DNS propagation.
 5. After GitHub reports the domain configured and HTTPS is available, open **Actions → Switch site to custom domain → Run workflow** on `main`. Set `site_base_url` to the exact canonical root, for example `https://example.com/`. Do not include a path, query or hash.
-6. If using the generator's configurable setting, add/update the repository Actions variable `SITE_BASE_URL` to the same HTTPS root URL. If unset, the migration workflow also rewrites the default fallback in the source files.
+6. Add/update these repository Actions variables to the same canonical HTTPS root URL (for example `https://freejobindia.online/`):
+   - `SITE_BASE_URL` — used by job-page generation and metadata validation.
+   - `GOOGLE_SEARCH_CONSOLE_SITE_URL` — used by the sitemap submission workflow. If this remains set to the old GitHub Pages URL, the submitter will continue targeting the old Search Console property.
+   If `SITE_BASE_URL` is unset, the migration workflow rewrites the source-code fallback, but set both variables explicitly to avoid mixed-host deployments.
 7. Verify the migration commit and successful Pages deployment. Check:
    - Homepage, a state page, a district page and a job detail page.
    - One canonical URL per page, all canonical URLs on the chosen hostname.
@@ -39,7 +42,8 @@ The production website is published by **GitHub Pages**. Firebase is used for th
    - Do not change Realtime Database Security Rules.
 10. **Cloudflare form protection**:
     - Add the chosen hostname(s) to the existing Turnstile widget's Hostname Management.
-    - The Cloudflare Worker Origin allowlist must also recognize the new website origin. This requires explicit owner permission before any Worker change; do not deploy an origin change without approval.
+    - The migration script updates the Worker source's origin allowlist in the repository. Deploy the updated Worker only after explicit owner approval; do not assume the GitHub Pages workflow deploys Cloudflare Worker code.
+    - Add the chosen hostname(s) to the existing Turnstile widget's Hostname Management.
     - Re-test Post Job → Turnstile → pending submission → Admin approval on the new hostname.
 11. **GA4 and AdSense**:
     - Keep the existing GA4 measurement ID; verify page_view, `job_apply_click` and `job_post_submission_success` on the new hostname.

@@ -3,6 +3,7 @@ import path from "node:path";
 
 const OLD_BASE = "https://anytasker1998-hue.github.io/free-job-india/";
 const OLD_BASE_NO_SLASH = OLD_BASE.slice(0, -1);
+const OLD_ORIGIN = new URL(OLD_BASE).origin;
 const requested = process.env.SITE_BASE_URL;
 if (!requested) throw new Error("Set SITE_BASE_URL, for example https://freejobindia.com/.");
 
@@ -30,12 +31,15 @@ function walk(dir) {
     const before = content;
     const baseMatches = content.split(OLD_BASE).length - 1;
     const bareMatches = content.split(OLD_BASE_NO_SLASH).length - 1;
+    const originMatches = content.split(OLD_ORIGIN).length - 1;
     const rootRelativeMatches = (content.match(/"\/free-job-india\//g) || []).length + (content.match(/'\/free-job-india\//g) || []).length;
     content = content.split(OLD_BASE).join(newBase);
     content = content.split(OLD_BASE_NO_SLASH).join(newBase.slice(0, -1));
+    // Worker CORS uses an origin-only allowlist, without the GitHub Pages project path.
+    content = content.split(OLD_ORIGIN).join(parsed.origin);
     content = content.replace(/"\/free-job-india\//g, '"/').replace(/'\/free-job-india\//g, "'/");
     content = content.replace('const BASE_PATH = "/free-job-india/";', 'const BASE_PATH = "/";');
-    replacements += baseMatches + bareMatches + rootRelativeMatches;
+    replacements += baseMatches + bareMatches + originMatches + rootRelativeMatches;
     if (content !== before) {
       fs.writeFileSync(file, content);
       changed++;
@@ -53,7 +57,7 @@ function verify(dir) {
     }
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     const content = fs.readFileSync(path.join(dir, entry.name), "utf8");
-    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || /"\/free-job-india\//.test(content) || /'\/free-job-india\//.test(content) || content.includes('const BASE_PATH = "/free-job-india/";')) remaining++;
+    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || content.includes(OLD_ORIGIN) || /"\/free-job-india\//.test(content) || /'\/free-job-india\//.test(content) || content.includes('const BASE_PATH = "/free-job-india/";')) remaining++;
   }
 }
 verify(root);
