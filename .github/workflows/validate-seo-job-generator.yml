@@ -44,3 +44,5 @@ jobs:
         run: node scripts/generate-job-pages.mjs
       - name: Validate generated job pages, JobPosting JSON-LD, sitemap and latest jobs
         run: node scripts/validate-generated-seo.mjs
+
+# Re-run this repository validation against the current main branch.
