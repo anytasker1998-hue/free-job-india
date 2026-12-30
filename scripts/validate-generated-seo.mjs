@@ -250,6 +250,11 @@ for (const dir of dirs) {
       if (data.validThrough !== undefined) check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && String(data.hiringOrganization.name || "").trim(), id + ": hiringOrganization is required.");
       check(data.jobLocation && data.jobLocation.address && data.jobLocation.address.addressCountry === "IN", id + ": jobLocation must include an Indian address.");
+      if (data.educationRequirements !== undefined) {
+        check(data.educationRequirements && typeof data.educationRequirements === "object" &&
+          data.educationRequirements["@type"] === "EducationalOccupationalCredential",
+          id + ": educationRequirements must be a validated EducationalOccupationalCredential, not unstructured free text.");
+      }
       if (data.baseSalary) {
         check(data.baseSalary["@type"] === "MonetaryAmount" && data.baseSalary.currency === "INR", id + ": baseSalary must use INR MonetaryAmount.");
         check(data.baseSalary.value && data.baseSalary.value["@type"] === "QuantitativeValue" && Number.isFinite(Number(data.baseSalary.value.value)) && Number(data.baseSalary.value.value) > 0, id + ": baseSalary value must be a positive numeric QuantitativeValue.");
