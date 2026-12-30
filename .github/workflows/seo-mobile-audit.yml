@@ -99,7 +99,8 @@ jobs:
         github.event.deployment.environment == 'github-pages'
       ) ||
       github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'schedule'
+      github.event_name == 'schedule' ||
+      github.event_name == 'push'
     name: Mobile Lighthouse (Core Web Vitals diagnostics)
     runs-on: ubuntu-latest
     timeout-minutes: 20
