@@ -36,7 +36,7 @@ node scripts/verify-google-search-console-owner.mjs create-file
 
 The command asks Google's Site Verification API for a FILE token and creates the matching `.html` file in the repository root. Commit and push **only that generated HTML verification file** to the `main` branch so GitHub Pages publishes it at the top level of this URL-prefix property:
 
-`https://anytasker1998-hue.github.io/free-job-india/`
+`https://freejobindia.online/`
 
 Wait until the exact file URL opens publicly and shows the verification text. Then run the verification command in the same terminal session.
 

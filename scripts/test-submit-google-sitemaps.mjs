@@ -10,11 +10,11 @@ assert.equal(normalizeSiteUrl("https://freejobindia.online"), "https://freejobin
 assert.equal(normalizeSiteUrl("https://example.org/jobs-site?old=1#top"), "https://example.org/jobs-site/");
 
 assert.deepEqual(
-  sitemapUrlsForSite("https://anytasker1998-hue.github.io/free-job-india/"),
+  sitemapUrlsForSite("https://freejobindia.online/"),
   [
-    "https://anytasker1998-hue.github.io/free-job-india/sitemap.xml",
-    "https://anytasker1998-hue.github.io/free-job-india/main-pages-sitemap.xml",
-    "https://anytasker1998-hue.github.io/free-job-india/jobs-sitemap.xml"
+    "https://freejobindia.online/sitemap.xml",
+    "https://freejobindia.online/main-pages-sitemap.xml",
+    "https://freejobindia.online/jobs-sitemap.xml"
   ]
 );
 

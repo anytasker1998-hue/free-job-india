@@ -114,7 +114,7 @@ if (fs.existsSync(aliasFile)) {
   let html = fs.readFileSync(aliasFile, 'utf8');
   html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex,follow">');
   if (!/<meta\b[^>]*name=["']robots["']/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>');
-  const canonical = 'https://anytasker1998-hue.github.io/free-job-india/uttar-pradesh/bhadohi/';
+  const canonical = 'https://freejobindia.online/uttar-pradesh/bhadohi/';
   if (/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) {
     html = html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + canonical + '">');
   } else {

@@ -1,6 +1,6 @@
 # Free Job India — Custom Domain Migration Runbook
 
-Current production base URL: `https://anytasker1998-hue.github.io/free-job-india/`
+Current production base URL: `https://freejobindia.online/`
 
 The production website is published by **GitHub Pages**. Firebase is used for the Realtime Database and related authentication/App Check services; this site is not currently served from Firebase Hosting. A custom domain therefore belongs on GitHub Pages. Do not create a Firebase Hosting custom domain unless hosting is intentionally moved there.
 

@@ -9,6 +9,6 @@ Disallow: /private/
 Disallow: /*?job=
 Disallow: /*&job=
 
-Sitemap: https://anytasker1998-hue.github.io/free-job-india/sitemap.xml
-Sitemap: https://anytasker1998-hue.github.io/free-job-india/jobs-sitemap.xml
-Sitemap: https://anytasker1998-hue.github.io/free-job-india/main-pages-sitemap.xml
+Sitemap: https://freejobindia.online/sitemap.xml
+Sitemap: https://freejobindia.online/jobs-sitemap.xml
+Sitemap: https://freejobindia.online/main-pages-sitemap.xml

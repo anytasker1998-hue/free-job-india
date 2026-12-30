@@ -1,7 +1,7 @@
 // Build crawlable static pages from the public Firebase approvedJobs node.
 // Sync the latest main branch in the workflow before generation to avoid stale-output push conflicts.
 // If Firebase cannot be read, fail before changing the generated output.
-const DEFAULT_SITE_BASE_URL = "https://anytasker1998-hue.github.io/free-job-india/";
+const DEFAULT_SITE_BASE_URL = "https://freejobindia.online/";
 const configuredSite = new URL(process.env.SITE_BASE_URL || DEFAULT_SITE_BASE_URL);
 if (configuredSite.protocol !== "https:" || configuredSite.search || configuredSite.hash) {
   throw new Error("SITE_BASE_URL must be an HTTPS site base URL without query or hash.");

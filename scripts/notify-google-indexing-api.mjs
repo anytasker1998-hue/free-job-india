@@ -6,7 +6,7 @@ import {
   removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, MAX_DAILY_NOTIFICATIONS, getDueRetryUrls
 } from "./indexing-retry-queue.mjs";
 
-const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
+const SITE_PREFIX = "https://freejobindia.online/";
 const SITEMAP_URL = new URL("jobs-sitemap.xml", SITE_PREFIX).href;
 const PUBLISH_URL = "https://indexing.googleapis.com/v3/urlNotifications:publish";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";

@@ -1,6 +1,6 @@
 import { createSign } from "node:crypto";
 
-const SITE_URL = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "https://anytasker1998-hue.github.io/free-job-india/";
+const SITE_URL = process.env.GOOGLE_SEARCH_CONSOLE_SITE_URL || "https://freejobindia.online/";
 
 export function normalizeSiteUrl(siteUrl = SITE_URL) {
   const parsed = new URL(String(siteUrl));

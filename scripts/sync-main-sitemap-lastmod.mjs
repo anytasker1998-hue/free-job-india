@@ -1,6 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const SITE = "https://anytasker1998-hue.github.io/free-job-india/";
+const SITE = "https://freejobindia.online/";
 const indexPath = "sitemap.xml";
 const childPath = "main-pages-sitemap.xml";
 const index = await readFile(indexPath, "utf8");

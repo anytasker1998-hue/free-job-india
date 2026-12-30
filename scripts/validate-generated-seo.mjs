@@ -2,7 +2,7 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const DEFAULT_SITE_BASE_URL = "https://anytasker1998-hue.github.io/free-job-india/";
+const DEFAULT_SITE_BASE_URL = "https://freejobindia.online/";
 const configuredSite = new URL(process.env.SITE_BASE_URL || DEFAULT_SITE_BASE_URL);
 if (configuredSite.protocol !== "https:" || configuredSite.search || configuredSite.hash) {
   throw new Error("SITE_BASE_URL must be an HTTPS site base URL without query or hash.");
@@ -30,11 +30,11 @@ const notFoundText = await readFile(path.join(ROOT, "404.html"), "utf8");
 const legacyJobRouteMatcher = /^(.*\/)jobs\/([^/]+)\/?$/;
 check(notFoundText.includes(String.raw`location.pathname.match(/^(.*\/)jobs\/([^/]+)\/?$/)`),
   "404 page must contain a valid legacy /jobs/<id>/ redirect matcher.");
-for (const route of ["/free-job-india/jobs/job_123/", "/free-job-india/jobs/job-456"]) {
+for (const route of ["/jobs/job_123/", "/jobs/job-456"]) {
   const match = route.match(legacyJobRouteMatcher);
   check(Boolean(match && match[2]), "404 legacy job redirect matcher failed for " + route + ".");
 }
-check(!legacyJobRouteMatcher.test("/free-job-india/contact.html"),
+check(!legacyJobRouteMatcher.test("/contact.html"),
   "404 legacy job redirect matcher must not redirect ordinary missing pages.");
 
 const homepageText = await readFile(path.join(ROOT, "index.html"), "utf8");

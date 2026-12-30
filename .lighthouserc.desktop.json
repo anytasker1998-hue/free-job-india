@@ -2,11 +2,11 @@
   "ci": {
     "collect": {
       "url": [
-        "https://anytasker1998-hue.github.io/free-job-india/?fji_lighthouse=1",
-        "https://anytasker1998-hue.github.io/free-job-india/about.html?fji_lighthouse=1",
-        "https://anytasker1998-hue.github.io/free-job-india/odisha/?fji_lighthouse=1",
-        "https://anytasker1998-hue.github.io/free-job-india/odisha/khordha/?fji_lighthouse=1",
-        "https://anytasker1998-hue.github.io/free-job-india/career-guides.html?fji_lighthouse=1"
+        "https://freejobindia.online/?fji_lighthouse=1",
+        "https://freejobindia.online/about.html?fji_lighthouse=1",
+        "https://freejobindia.online/odisha/?fji_lighthouse=1",
+        "https://freejobindia.online/odisha/khordha/?fji_lighthouse=1",
+        "https://freejobindia.online/career-guides.html?fji_lighthouse=1"
       ],
       "numberOfRuns": 1,
       "settings": {

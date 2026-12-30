@@ -15,13 +15,13 @@ try {
   writeFileSync(join(tempRoot, "scripts/switch-site-base-url.mjs"), migrationSource);
   writeFileSync(
     join(tempRoot, "cloudflare/worker.js"),
-    'const SITE_ORIGIN = "https://anytasker1998-hue.github.io";\n' +
-      'const SITE_URL = "https://anytasker1998-hue.github.io/free-job-india/";\n'
+    'const SITE_ORIGIN = "https://freejobindia.online";\n' +
+      'const SITE_URL = "https://freejobindia.online/";\n'
   );
   writeFileSync(
     join(tempRoot, "index.html"),
-    '<link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/">\n' +
-      '<a href="/free-job-india/">Home</a>\n'
+    '<link rel="canonical" href="https://freejobindia.online/">\n' +
+      '<a href="/">Home</a>\n'
   );
 
   const output = execFileSync(

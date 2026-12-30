@@ -2,7 +2,7 @@ import { createSign } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 
-const SITE_PREFIX = "https://anytasker1998-hue.github.io/free-job-india/";
+const SITE_PREFIX = "https://freejobindia.online/";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SITE_VERIFICATION_API = "https://www.googleapis.com/siteVerification/v1";
 const SCOPE = "https://www.googleapis.com/auth/siteverification";

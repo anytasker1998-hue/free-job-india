@@ -5,7 +5,7 @@ import {
   updateRetryQueue, removeFromRetryQueue, isTransientStatus, isDailyQuotaExceeded, recordProcessedUrl, getDueRetryUrls
 } from "../indexing-retry-queue.mjs";
 
-const prefix = "https://anytasker1998-hue.github.io/free-job-india/";
+const prefix = "https://freejobindia.online/";
 test("extracts only job URLs within the site", () => {
   const xml = "<loc>" + prefix + "jobs/a/</loc><loc>https://example.com/jobs/b</loc>";
   assert.deepEqual(extractJobUrls(xml, prefix), [prefix + "jobs/a/"]);

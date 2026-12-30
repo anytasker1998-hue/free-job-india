@@ -108,7 +108,7 @@ await Promise.all(sources.map(async source => {
       try {
         response = await fetch(source.url, {
           headers: {
-            "user-agent": "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1; +https://anytasker1998-hue.github.io/free-job-india/)",
+            "user-agent": "Mozilla/5.0 (compatible; FreeJobIndia-OfficialNoticeMonitor/1.1; +https://freejobindia.online/)",
             "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "accept-language": "en-IN,en;q=0.9"
           },

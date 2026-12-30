@@ -178,9 +178,9 @@ const sitemapLocations = sitemapIndex.split("<loc>").slice(1).map(part => part.s
 assert.ok(sitemapLocations.length > 0, "Sitemap index must contain child sitemap locations");
 for (const location of sitemapLocations) {
   const url = new URL(location);
-  assert.equal(url.origin, "https://anytasker1998-hue.github.io",
+  assert.equal(url.origin, "https://freejobindia.online",
     "Child sitemap URLs must use the canonical GitHub Pages origin");
-  const prefix = "/free-job-india/";
+  const prefix = "/";
   const relativePath = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : "";
   assert.ok(relativePath && !relativePath.includes(".."), "Child sitemap path must stay inside the site");
   assert.ok(existsSync(resolve(root, relativePath)), `Sitemap child file is missing: ${relativePath}`);
@@ -201,11 +201,11 @@ assert.ok(jobLocations.length > 0, "Generated job sitemap must contain canonical
 const sitemapJobPaths = new Set();
 for (const location of jobLocations) {
   const url = new URL(location);
-  assert.equal(url.origin, "https://anytasker1998-hue.github.io",
+  assert.equal(url.origin, "https://freejobindia.online",
     "Job sitemap URLs must use the canonical GitHub Pages origin");
-  const prefix = "/free-job-india/jobs/";
+  const prefix = "/jobs/";
   assert.ok(url.pathname.startsWith(prefix), "Job sitemap URL must stay under /jobs/");
-  const relative = url.pathname.slice("/free-job-india/".length);
+  const relative = url.pathname.slice("/".length);
   const pagePath = resolve(root, relative, "index.html");
   assert.ok(existsSync(pagePath), `Job sitemap page is missing: ${relative}`);
   const page = readFileSync(pagePath, "utf8");
@@ -508,7 +508,7 @@ assert.doesNotMatch(postSubmitHandler, /(?:set|push)\(ref\(db,\s*['"]pendingJobs
   "Public Post Job form must not write directly to Firebase pendingJobs");
 console.log("PASS: frontend submissions use Worker + Turnstile, never direct pendingJobs writes");
 
-const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
+const SITE_ORIGIN = "https://freejobindia.online";
 const WORKER_URL = "https://worker.example.workers.dev";
 const originalFetch = globalThis.fetch;
 let outboundFetches = 0;
@@ -1041,7 +1041,7 @@ for (const [file, requiredText] of [
   ["cookies.html", "Cookie Policy"]
 ]) {
   const page = readFileSync(resolve(root, file), "utf8");
-  const canonical = 'https://anytasker1998-hue.github.io/free-job-india/' + file;
+  const canonical = 'https://freejobindia.online/' + file;
   assert.ok(page.includes('<link rel="canonical" href="' + canonical + '">'),
     file + " must declare its own canonical URL");
   assert.match(page, /<meta name="description" content="[^"]{30,}">/i,
@@ -1049,7 +1049,7 @@ for (const [file, requiredText] of [
   assert.match(page, /<main[ >]/i, file + " must contain a main content landmark");
   assert.ok(page.toLowerCase().includes(requiredText.toLowerCase()),
     file + " must retain its core trust/policy information");
-  assert.ok(page.includes('href="https://anytasker1998-hue.github.io/free-job-india/'),
+  assert.ok(page.includes('href="https://freejobindia.online/'),
     file + " must link back to the canonical website");
 }
 for (const file of ["about.html", "contact.html", "privacy-policy.html", "disclaimer.html", "terms.html", "cookies.html"]) {

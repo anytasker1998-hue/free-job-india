@@ -2,7 +2,7 @@ import { readdir, readFile, appendFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const BASE_PATH = "/free-job-india/";
+const BASE_PATH = "/";
 const ignored = new Set([".git", "node_modules", "dist", "coverage", "jobs", "india"]);
 const pages = [];
 
