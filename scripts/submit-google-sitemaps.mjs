@@ -100,6 +100,7 @@ export async function runSitemapSubmitter({
   if (!serviceAccount.client_email || !serviceAccount.private_key) {
     throw new Error("Service-account JSON must contain client_email and private_key.");
   }
+  console.log("Search Console service account to add as an Owner:", serviceAccount.client_email);
 
   for (const sitemapUrl of sitemaps) {
     const check = await fetchImpl(sitemapUrl, { headers: { accept: "application/xml,text/xml" } });
