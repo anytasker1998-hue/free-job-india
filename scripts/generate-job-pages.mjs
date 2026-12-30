@@ -463,7 +463,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://www.iimamritsar.ac.in/quick-links/careers"
   }], // IIM Amritsar careers listing
   ["-PA-bYzel1HZTL6YjRg4", {
-    careerPageUrl: "https://www.pspcl.in/recruitment/Media-mirror"
+    careerPageUrl: "https://www.pspcl.in/otherlinks/CRA-319-2026.aspx"
   }], // PSPCL CRA 319/2026 recruitment listing
   ["-PA-YDL7yPFV3uspNK_3", {
     officialWebsiteUrl: "https://www.jkssb.nic.in/",
