@@ -15,6 +15,7 @@ on:
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
+  deployment_status:
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * *" # Daily live-site check at 08:47 India time
@@ -24,7 +25,11 @@ permissions:
 
 jobs:
   smoke:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: >
+      github.event_name == 'push' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
