@@ -456,12 +456,12 @@ const worker = workerFactory();
 
 // Public SEO data endpoint must expose approved jobs only and reject foreign origins.
 const approvedEndpointStart = source.indexOf('if (request.method === "GET" && url.pathname === "/approved-jobs")');
-const approvedEndpointEnd = source.indexOf('if (origin !== SITE_ORIGIN)', approvedEndpointStart);
+const approvedEndpointEnd = source.indexOf('if (!isAllowedOrigin(origin))', approvedEndpointStart);
 const approvedEndpoint = source.slice(approvedEndpointStart, approvedEndpointEnd);
 assert.ok(approvedEndpointStart >= 0 && approvedEndpointEnd > approvedEndpointStart,
   "Approved jobs GET endpoint must exist");
-assert.match(approvedEndpoint, /origin && origin !== SITE_ORIGIN[\s\S]*?403/,
-  "Approved jobs endpoint must reject foreign browser origins");
+assert.match(approvedEndpoint, /origin && !isAllowedOrigin\(origin\)[\s\S]*?403/,
+  "Approved jobs endpoint must reject foreign browser origins while accepting configured site origins");
 assert.match(approvedEndpoint, /fetch\(DB_URL \+ "\/approvedJobs\.json"/,
   "Approved jobs endpoint must read only the approvedJobs database path");
 assert.doesNotMatch(approvedEndpoint, /pendingJobs/,
