@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://anytasker1998-hue.github.io/free-job-india/"
+BASE = "https://freejobindia.online/"
 PAGES = (
     "about.html", "contact.html", "cookies.html",
     "disclaimer.html", "privacy-policy.html", "terms.html",
