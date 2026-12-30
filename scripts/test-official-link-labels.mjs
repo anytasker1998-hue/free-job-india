@@ -14,4 +14,7 @@ assert.doesNotMatch(generator, /Official Notice \/ Notification/);
 assert.match(admin, /Official Job Notice URL \(optional\)/);
 assert.doesNotMatch(admin, /Apply Online – Official Website/);
 
+assert.match(generator, /function safeOfficialPdfLink/);
+assert.match(generator, /const notificationPdfUrl = safeOfficialPdfLink/);
+assert.match(generator, /pdf\$\/i.test\(pathname\)/);
 console.log("PASS: Apply, Website, Career Page, Job Notice and PDF labels are distinct.");
