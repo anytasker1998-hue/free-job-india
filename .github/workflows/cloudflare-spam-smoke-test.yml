@@ -56,12 +56,12 @@ jobs:
           }
           (async () => {
             await check("Wrong Origin", "https://evil.example", base, 403);
-            await check("Honeypot filled", "https://anytasker1998-hue.github.io",
+            await check("Honeypot filled", "https://freejobindia.online",
               { ...base, companyWebsite: "spam.example" }, 400);
             const { formOpenedAt, ...missingTimestamp } = base;
-            await check("Missing form timestamp", "https://anytasker1998-hue.github.io",
+            await check("Missing form timestamp", "https://freejobindia.online",
               missingTimestamp, 400);
-            await check("Invalid Turnstile token", "https://anytasker1998-hue.github.io",
+            await check("Invalid Turnstile token", "https://freejobindia.online",
               { ...base, turnstileToken: "invalid-smoke-test-token" }, 403);
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
