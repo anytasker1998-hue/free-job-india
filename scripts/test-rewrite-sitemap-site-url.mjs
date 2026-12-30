@@ -5,7 +5,7 @@ import path from "node:path";
 import { rewriteSitemapUrls } from "./rewrite-sitemap-site-url.mjs";
 
 const root = await mkdtemp(path.join(os.tmpdir(), "fji-domain-migration-"));
-const oldBase = "https://freejobindia.online/";
+const oldBase = "https://anytasker1998-hue.github.io/free-job-india/";
 const newBase = "https://freejobindia.online/";
 try {
   const rootXml = '<?xml version="1.0"?><sitemapindex><sitemap><loc>' + oldBase + 'odisha-sitemap.xml</loc></sitemap><sitemap><loc>' + oldBase + 'jobs-sitemap.xml</loc></sitemap><sitemap><loc>' + oldBase + 'main-pages-sitemap.xml</loc></sitemap></sitemapindex>';
