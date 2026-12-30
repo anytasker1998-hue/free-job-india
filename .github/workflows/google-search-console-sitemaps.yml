@@ -1,16 +1,6 @@
 name: Submit Google Search Console sitemaps
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/submit-google-sitemaps.mjs'
-      - 'scripts/test-submit-google-sitemaps.mjs'
-      - '.github/workflows/google-search-console-sitemaps.yml'
-      - 'sitemap.xml'
-      - 'jobs-sitemap.xml'
-      - 'main-pages-sitemap.xml'
-      - 'robots.txt'
   pull_request:
     paths:
       - 'scripts/submit-google-sitemaps.mjs'
@@ -20,7 +10,7 @@ on:
   deployment_status:
   schedule:
     # Daily automatic sitemap submission and status check.
-    # Main-branch sitemap updates also trigger immediate submission.
+    # Sitemap submission runs after successful Pages deployment or manual dispatch.
     - cron: "41 2 * * *"
 
 permissions:
