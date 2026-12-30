@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const OLD_BASE = "https://freejobindia.online/";
+const OLD_BASE = "https://anytasker1998-hue.github.io/free-job-india/";
 const OLD_BASE_NO_SLASH = OLD_BASE.slice(0, -1);
 const OLD_ORIGIN = new URL(OLD_BASE).origin;
 const requested = process.env.SITE_BASE_URL;
@@ -14,6 +14,10 @@ if (parsed.pathname !== "/" || parsed.search || parsed.hash) {
 }
 const newBase = parsed.origin + "/";
 const root = process.cwd();
+const protectedFiles = new Set([
+  path.join(root, "scripts/switch-site-base-url.mjs"),
+  path.join(root, "scripts/test-site-base-url-migration.mjs")
+]);
 const ignored = new Set([".git", ".github", "node_modules", ".next", "dist", "coverage"]);
 const textExtensions = new Set([".html", ".js", ".mjs", ".css", ".xml", ".txt", ".json", ".yml", ".yaml", ".md", ".webmanifest"]);
 let scanned = 0, changed = 0, replacements = 0;
@@ -26,6 +30,7 @@ function walk(dir) {
     }
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
     const file = path.join(dir, entry.name);
+    if (protectedFiles.has(file)) continue;
     let content = fs.readFileSync(file, "utf8");
     scanned++;
     const before = content;
@@ -38,7 +43,7 @@ function walk(dir) {
     // Worker CORS uses an origin-only allowlist, without the GitHub Pages project path.
     content = content.split(OLD_ORIGIN).join(parsed.origin);
     content = content.replace(/"\/free-job-india\//g, '"/').replace(/'\/free-job-india\//g, "'/");
-    content = content.replace('const BASE_PATH = "/";', 'const BASE_PATH = "/";');
+    content = content.replace('const BASE_PATH = "/free-job-india/";', 'const BASE_PATH = "/";');
     replacements += baseMatches + bareMatches + originMatches + rootRelativeMatches;
     if (content !== before) {
       fs.writeFileSync(file, content);
@@ -56,8 +61,10 @@ function verify(dir) {
       continue;
     }
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
-    const content = fs.readFileSync(path.join(dir, entry.name), "utf8");
-    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || content.includes(OLD_ORIGIN) || /"\/free-job-india\//.test(content) || /'\/free-job-india\//.test(content) || content.includes('const BASE_PATH = "/";')) remaining++;
+    const file = path.join(dir, entry.name);
+    if (protectedFiles.has(file)) continue;
+    const content = fs.readFileSync(file, "utf8");
+    if (content.includes(OLD_BASE) || content.includes(OLD_BASE_NO_SLASH) || content.includes(OLD_ORIGIN) || /"\/free-job-india\//.test(content) || /'\/free-job-india\//.test(content) || content.includes('const BASE_PATH = "/free-job-india/";')) remaining++;
   }
 }
 verify(root);
