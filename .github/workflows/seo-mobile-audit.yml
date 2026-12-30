@@ -7,6 +7,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "scripts/generate-job-pages.mjs"
       - "scripts/audit-location-content.mjs"
       - "scripts/audit-district-quality.mjs"
       - "scripts/audit-official-external-links.mjs"
@@ -25,6 +26,7 @@ on:
     paths:
       - "**/*.html"
       - "scripts/audit-page-metadata.mjs"
+      - "scripts/generate-job-pages.mjs"
       - "scripts/audit-location-content.mjs"
       - "scripts/audit-district-quality.mjs"
       - "scripts/audit-official-external-links.mjs"
