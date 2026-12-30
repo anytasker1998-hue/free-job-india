@@ -9,6 +9,9 @@ on:
       - 'sitemap.xml'
       - 'jobs-sitemap.xml'
       - 'main-pages-sitemap.xml'
+      - 'assets/free-job-india-logo.svg'
+      - 'assets/css/site-preferences.css'
+      - 'scripts/generate-job-pages.mjs'
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
@@ -23,9 +26,9 @@ jobs:
   smoke:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Check live website and legal pages
+      - name: Check live website, logo asset and legal pages
         shell: bash
         run: |
           set -euo pipefail
@@ -40,9 +43,18 @@ jobs:
           check_200 "/"
           check_200 "/odisha/"
           check_200 "/odisha/khordha/"
-          # Resolve a currently published job URL from the live sitemap instead of
-          # pinning a job ID that may later expire or be archived.
-          # Verify every currently published job URL, not just one sample.
+          # Verify the shared logo file itself is served as a valid SVG with embedded artwork.
+          curl -fsSL --max-time 20 "$BASE/assets/free-job-india-logo.svg" -o /tmp/fji-logo.svg
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          svg = Path("/tmp/fji-logo.svg").read_text(encoding="utf-8")
+          assert "<svg" in svg and "viewBox=" in svg, "Logo SVG root/viewBox missing"
+          assert re.search(r'<image\b[^>]*href="data:image/(?:jpeg|png);base64,[A-Za-z0-9+/=]+"', svg), "Embedded logo artwork missing"
+          print("PASS shared Free Job India logo asset: valid SVG wrapper and embedded artwork")
+          PY
+          # Resolve every currently published job URL from the live sitemap.
+          # Verify HTTP success AND that each page renders the same shared logo asset.
           python3 - <<'PY'
           import concurrent.futures
           import urllib.error
@@ -61,19 +73,21 @@ jobs:
               request = urllib.request.Request(url, headers={"User-Agent": "FreeJobIndia-Live-Smoke-Test/1.0"})
               try:
                   with urllib.request.urlopen(request, timeout=20) as response:
-                      return url, response.status
+                      body = response.read().decode("utf-8", errors="replace")
+                      has_logo = "free-job-india-logo.svg" in body
+                      return url, response.status, has_logo
               except urllib.error.HTTPError as error:
-                  return url, error.code
+                  return url, error.code, False
               except Exception as error:
-                  return url, str(error)
+                  return url, str(error), False
 
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               results = list(pool.map(check, urls))
-          failures = [(url, status) for url, status in results if status != 200]
-          for url, status in results:
-              print(f"{status} {url}")
-          print(f"Checked {len(results)} published job URLs; failures: {len(failures)}")
-          assert not failures, f"Published job URLs failed: {failures}"
+          failures = [(url, status, has_logo) for url, status, has_logo in results if status != 200 or not has_logo]
+          for url, status, has_logo in results:
+              print(f"{status} logo={'yes' if has_logo else 'NO'} {url}")
+          print(f"Checked {len(results)} published job URLs; failures (HTTP or logo): {len(failures)}")
+          assert not failures, f"Published job URL/logo failures: {failures}"
           PY
           check_200 "/jobs/"
           check_200 "/about.html"
@@ -95,6 +109,7 @@ jobs:
           BASE="https://freejobindia.online"
           curl -fsSL --max-time 20 "$BASE/" -o /tmp/fji-homepage.html
           grep -F '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html
+          grep -F 'assets/free-job-india-logo.svg' /tmp/fji-homepage.html
 
       - name: Validate live sitemap XML and canonical host
         shell: bash
@@ -110,7 +125,7 @@ jobs:
               locs = [x.text or "" for x in root.findall(".//sm:loc", ns)]
               assert locs, f"{name}: no loc entries"
               assert len(locs) == len(set(locs)), f"{name}: duplicate loc entries"
-              assert all(url.startswith(base) for url in locs), f"{name}: URL outside canonical base"
+              assert all(url.startswith(base) for url in locs), f"{name}: URL outside current base"
               print(f"PASS {name}: {len(locs)} unique URLs; all under current base")
           PY
 
@@ -123,13 +138,4 @@ jobs:
           echo "$STATUS $URL"
           test "$STATUS" = "404"
 
-# Resolve a current job URL from the sitemap so archived jobs do not break smoke tests.
-
-# Re-run live HTTP checks on workflow-file changes as well as successful Pages deployments.
-# Keep the deployment smoke check explicitly visible in the main-branch audit trail.
-
-# Recheck live endpoints after the latest published question-bank correction.
-
-# Trigger a full live-site smoke test after the homepage search deployment verification update.
-
-# Verify the custom-domain deployment and every published job URL after migration.
+# The live audit covers every published job URL and verifies that the shared logo asset is present.
