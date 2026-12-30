@@ -5,7 +5,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Google AdSense site verification / publisher: 8942216085542562 -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562" crossorigin="anonymous"></script>
+<script>
+/* Defer AdSense until after the initial page load so it does not compete with first paint. */
+(function () {
+  var loaded = false;
+  function loadAdSense() {
+    if (loaded) return;
+    loaded = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  }
+  function scheduleAdSense() {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadAdSense, { timeout: 4000 });
+    } else {
+      window.setTimeout(loadAdSense, 2500);
+    }
+  }
+  if (document.readyState === 'complete') {
+    window.setTimeout(scheduleAdSense, 1500);
+  } else {
+    window.addEventListener('load', function () {
+      window.setTimeout(scheduleAdSense, 1500);
+    }, { once: true });
+  }
+})();
+</script>
 <meta name="description" id="metaDescription" content="Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#17365d">
