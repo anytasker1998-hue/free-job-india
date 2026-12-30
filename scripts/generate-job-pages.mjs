@@ -515,7 +515,7 @@ function safeOfficialPdfLink(value) {
   if (!safe) return "";
   try {
     const pathname = decodeURIComponent(new URL(safe).pathname);
-    return /\\.pdf$/i.test(pathname) ? safe : "";
+    return /\.pdf$/i.test(pathname) ? safe : "";
   } catch { return ""; }
 }
 function officialLinkHost(value) {
