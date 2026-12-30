@@ -1,4 +1,4 @@
-const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
+const SITE_ORIGIN = "https://freejobindia.online";
 const ALLOWED_SITE_ORIGINS = new Set([
   SITE_ORIGIN,
   "https://freejobindia.online",
@@ -712,7 +712,7 @@ export default {
           "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Referer": SITE_ORIGIN + "/free-job-india/" },
+            headers: { "Content-Type": "application/json", "Referer": origin + "/" },
             body: JSON.stringify({ idToken })
           }
         );
@@ -740,7 +740,7 @@ export default {
       try {
         const identityResponse = await fetch(
           "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_API_KEY,
-          { method: "POST", headers: { "Content-Type": "application/json", "Referer": SITE_ORIGIN + "/free-job-india/" }, body: JSON.stringify({ idToken }) }
+          { method: "POST", headers: { "Content-Type": "application/json", "Referer": origin + "/" }, body: JSON.stringify({ idToken }) }
         );
         if (!identityResponse.ok) return json({ ok: false, error: "Admin session could not be verified" }, 401, origin);
         const identity = await identityResponse.json();
@@ -904,7 +904,7 @@ export default {
       if (
         turnstileResult.success !== true ||
         turnstileResult.action !== "job_submission" ||
-        turnstileResult.hostname !== "anytasker1998-hue.github.io"
+        !new Set(["freejobindia.online", "www.freejobindia.online", "anytasker1998-hue.github.io"]).has(turnstileResult.hostname)
       ) {
         return json({ ok: false, error: "Security verification failed. Please try again." }, 403, origin);
       }
