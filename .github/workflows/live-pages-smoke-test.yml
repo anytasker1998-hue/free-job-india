@@ -139,3 +139,4 @@ jobs:
           test "$STATUS" = "404"
 
 # The live audit covers every published job URL and verifies that the shared logo asset is present.
+# Triggered verification refresh: 2026-12-30.
