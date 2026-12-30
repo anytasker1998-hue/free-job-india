@@ -43,11 +43,6 @@
     }
     return questionBanksPromise;
   }
- const themeBtn=document.getElementById('themeToggle'),eyeBtn=document.getElementById('eyeProtectionToggle');
- if(window.fjiSetDisplayMode){
-  const mode=(()=>{try{return localStorage.getItem('fji-display-mode')||(localStorage.getItem('fji-eye-protection')==='on'?'eye':localStorage.getItem('fji-theme')==='dark'?'dark':'light')}catch(e){return 'light'}})();
-  window.fjiSetDisplayMode(mode,false);
- }
 
  let questions=[];
  let sharedPracticeQuestions=[];
