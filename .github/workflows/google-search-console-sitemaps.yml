@@ -17,6 +17,7 @@ on:
       - 'scripts/test-submit-google-sitemaps.mjs'
       - '.github/workflows/google-search-console-sitemaps.yml'
   workflow_dispatch:
+  deployment_status:
   schedule:
     # Daily automatic sitemap submission and status check.
     # Main-branch sitemap updates also trigger immediate submission.
@@ -31,6 +32,7 @@ concurrency:
 
 jobs:
   submit:
+    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -48,5 +50,5 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
         env:
           GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT_JSON }}
-          GOOGLE_SEARCH_CONSOLE_SITE_URL: ${{ vars.GOOGLE_SEARCH_CONSOLE_SITE_URL }}
+          GOOGLE_SEARCH_CONSOLE_SITE_URL: https://freejobindia.online/
         run: node scripts/submit-google-sitemaps.mjs
