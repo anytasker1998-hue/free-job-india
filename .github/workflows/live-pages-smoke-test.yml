@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/live-pages-smoke-test.yml'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'jobs-sitemap.xml'
+      - 'main-pages-sitemap.xml'
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
@@ -127,3 +131,5 @@ jobs:
 # Recheck live endpoints after the latest published question-bank correction.
 
 # Trigger a full live-site smoke test after the homepage search deployment verification update.
+
+# Verify the custom-domain deployment and every published job URL after migration.
