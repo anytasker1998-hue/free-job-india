@@ -708,7 +708,7 @@ function pageFor(id, job, duplicateOf = "") {
     // Avoid search snippets and title tags ending in dangling prepositions,
     // conjunctions or separators after a whole-word truncation.
     return clipped
-      .replace(/[\s–—-]+$/, "")
+      .replace(/[\s&/|,:;–—-]+$/, "")
       .replace(/\s+(?:for|to|of|and|or|with|in|on|at|by|from|the|a|an|as|via)$/i, "")
       .trimEnd();
   };
