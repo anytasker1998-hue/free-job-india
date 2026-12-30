@@ -649,7 +649,19 @@ function pageFor(id, job, duplicateOf = "") {
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(overrides.qualification || job.qualification || job.qualificationHi);
-  const employmentType = clean(job.employmentType || job.employment_type);
+  const employmentTypeRaw = clean(job.employmentType || job.employment_type).toLowerCase();
+  // Schema.org/Google accepts only its documented JobPosting employment enum values.
+  // Keep unknown source wording visible elsewhere, but omit it from structured data.
+  const employmentTypeAliases = new Map([
+    ["full time", "FULL_TIME"], ["full-time", "FULL_TIME"], ["full_time", "FULL_TIME"],
+    ["part time", "PART_TIME"], ["part-time", "PART_TIME"], ["part_time", "PART_TIME"],
+    ["contract", "CONTRACTOR"], ["contractual", "CONTRACTOR"], ["contractor", "CONTRACTOR"],
+    ["temporary", "TEMPORARY"], ["intern", "INTERN"], ["internship", "INTERN"],
+    ["volunteer", "VOLUNTEER"], ["per diem", "PER_DIEM"], ["other", "OTHER"]
+  ]);
+  const employmentType = ["FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"].includes(employmentTypeRaw.toUpperCase())
+    ? employmentTypeRaw.toUpperCase()
+    : (employmentTypeAliases.get(employmentTypeRaw) || "");
   // Keep snippets readable: truncate only at whole-word boundaries and never
   // leave a trailing ellipsis or a half word in the search description.
   const shorten = (value, limit) => {
