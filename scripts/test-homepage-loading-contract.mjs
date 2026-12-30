@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+function requireMatch(pattern, message) {
+  assert.match(html, pattern, message);
+}
+
+// Keep the fast first paint path intact: the static approved-jobs snapshot
+// must be rendered before the optional Worker refresh is scheduled.
+requireMatch(/function applyStaticLatestJobs\(payload\)/, 'Static approved-jobs bootstrap function is missing.');
+requireMatch(/window\.__fjiStaticJobsCache\s*=\s*cache/, 'Static jobs cache is not populated.');
+requireMatch(/window\.addEventListener\('fji-static-jobs-ready'/, 'Static jobs ready event listener is missing.');
+requireMatch(/if\(window\.__fjiStaticJobsBootstrap\)\s*\{\s*applyStaticLatestJobs\(window\.__fjiStaticJobsBootstrap\)/, 'Existing static snapshot is not applied immediately when already available.');
+
+// The network refresh must remain background/idle work and retain a fallback
+// for browsers without requestIdleCallback.
+requireMatch(/function schedulePublicApprovedJobsRefresh\(\)/, 'Background jobs refresh scheduler is missing.');
+requireMatch(/window\.requestIdleCallback\(run,\{timeout:5000\}\)/, 'Worker refresh is no longer scheduled during idle time.');
+requireMatch(/window\.setTimeout\(run,2500\)/, 'Worker refresh fallback timer is missing.');
+requireMatch(/if\(publicJobsRefreshPromise\)return publicJobsRefreshPromise/, 'Concurrent public jobs refreshes are not deduplicated.');
+
+// Guardrails for the coupled admin/security module: performance work must not
+// silently remove authentication, App Check, or the admin-only pending read.
+requireMatch(/initializeAppCheck\(app,\{provider:new ReCaptchaEnterpriseProvider\(/, 'Firebase App Check initialization is missing.');
+requireMatch(/getToken\(ensureAppCheck\(\)\)/, 'App Check token retrieval for protected requests is missing.');
+requireMatch(/getAuth\(app\)/, 'Firebase Authentication initialization is missing.');
+requireMatch(/signInWithEmailAndPassword\(auth,/, 'Admin sign-in handler is missing.');
+requireMatch(/user\.uid!==ADMIN_UID/, 'Admin UID authorization check for pending jobs is missing.');
+requireMatch(/pendingJobs\.json\?auth=/, 'Authenticated pending-jobs REST read is missing.');
+
+console.log('PASS homepage loading contract: static jobs first, idle Worker refresh, deduplicated refresh, Firebase Auth and App Check guardrails.');
