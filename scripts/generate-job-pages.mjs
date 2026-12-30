@@ -454,7 +454,34 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-P8Q-cbYb5H8uEqXJjip", {
     officialJobUrl: "https://www.sskapurthala.com/",
     careerPageUrl: "https://www.sskapurthala.com/"
-  }] // Sainik School Kapurthala
+  }], // Sainik School Kapurthala
+  // Latest active-job link completeness: use first-party authority pages only; PDF links remain optional.
+  ["-PA-fDVHo4FCMrCgbgfb", {
+    careerPageUrl: "https://punjab.nalsa.gov.in/notice/advertisement-for-05-posts-of-chairpersons-permanent-lok-adalats-for-public-utility-services-in-the-state-of-punjab/"
+  }], // PSLSA Chairperson notice
+  ["-PA-eVajOM50Mxvv10E7", {
+    careerPageUrl: "https://www.iimamritsar.ac.in/quick-links/careers"
+  }], // IIM Amritsar careers listing
+  ["-PA-bYzel1HZTL6YjRg4", {
+    careerPageUrl: "https://www.pspcl.in/recruitment/Media-mirror"
+  }], // PSPCL CRA 319/2026 recruitment listing
+  ["-PA-YDL7yPFV3uspNK_3", {
+    officialWebsiteUrl: "https://www.jkssb.nic.in/",
+    careerPageUrl: "https://www.jkssb.nic.in/Whatsnew.html"
+  }], // JKSSB Constable official board and notices
+  ["-PA-Vv1o3bgvcnMjmLd0", {
+    officialWebsiteUrl: "https://www.apsgopalpur.in/"
+  }], // Army Public School Gopalpur
+  ["-PA-6GCM_lL_Yt4FsTQP", {
+    officialWebsiteUrl: "https://www.nalcoindia.com/",
+    officialJobUrl: "https://nalcoindia.com/career/careers/"
+  }], // NALCO careers
+  ["-P9viMR8T-7dxCIXoB8X", {
+    officialWebsiteUrl: "https://www.iiti.ac.in/"
+  }], // IIT Indore, project hub
+  ["-P9vhYKokO-St7yFjW_o", {
+    officialWebsiteUrl: "https://dmibhopal.mp.gov.in/"
+  }] // DMI Bhopal
 ]);
 
 function lastDate(job, id = "") {
