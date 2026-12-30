@@ -34,4 +34,17 @@ requireMatch(/pendingJobs\.json\?auth=/, 'Authenticated pending-jobs REST read i
 assert.ok(html.includes('window.requestIdleCallback(loadAdSense, { timeout: 10000 })'), 'AdSense must wait for browser idle after its delayed start.');
 assert.ok(html.includes('window.setTimeout(scheduleAdSense, 6000)'), 'AdSense must remain delayed after page load.');
 
+ 
+// Preserve the original brand asset and apply saved display preferences before
+// first paint, including dark mode and eye-care mode on homepage and job pages.
+const preferences = readFileSync(new URL('../assets/js/site-preferences.js', import.meta.url), 'utf8');
+requireMatch(/<link rel="preload" as="image" href="assets\/free-job-india-logo\.svg" fetchpriority="high">/, 'Original Free Job India logo must remain prioritized.');
+requireMatch(/<script src="assets\/js\/site-preferences\.js"><\/script>/, 'Shared display preferences must load in the document head.');
+assert.match(preferences, /const modes=\['light','dark','eye'\]/, 'Light, dark and eye-care display modes must remain available.');
+assert.match(preferences, /applyMode\(readMode\(\),false\)/, 'Saved display mode must be restored before DOMContentLoaded.');
+assert.match(preferences, /root\.classList\.toggle\('theme-dark',mode==='dark'\)/, 'Dark mode class must remain applied.');
+assert.match(preferences, /root\.classList\.toggle\('eye-protection',mode==='eye'\)/, 'Eye-care overlay class must remain applied.');
+assert.match(preferences, /aria-pressed/, 'Display controls must expose their active state accessibly.');
+
+
 console.log('PASS homepage loading contract: static jobs first, idle Worker refresh, deduplicated refresh, Firebase Auth and App Check guardrails.');
