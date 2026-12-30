@@ -20,6 +20,7 @@ on:
       - "scripts/test-official-link-labels.mjs"
       - "scripts/test-official-link-labels.mjs"
       - "scripts/test-lighthouse-analytics-optout.mjs"
+      - "scripts/test-homepage-loading-contract.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
     branches: [main]
@@ -65,6 +66,8 @@ jobs:
         run: node --check scripts/audit-page-metadata.mjs
       - name: Test Lighthouse analytics opt-out and post-deploy timing
         run: node scripts/test-lighthouse-analytics-optout.mjs
+      - name: Test homepage loading and Firebase security contract
+        run: node scripts/test-homepage-loading-contract.mjs
       - name: Test distinct official job link labels
         run: node scripts/test-official-link-labels.mjs
       - name: Check official external-link audit script syntax
