@@ -38,7 +38,7 @@ jobs:
         run: node scripts/switch-site-base-url.mjs
       - name: Write GitHub Pages custom-domain CNAME
         env:
-          SITE_BASE_URL: ${{ inputs.site_base_url }}
+          SITE_BASE_URL: ${{ inputs.site_base_url || 'https://freejobindia.online/' }}
         run: node -e "const fs=require('node:fs');const u=new URL(process.env.SITE_BASE_URL);fs.writeFileSync('CNAME',u.hostname+'\n')"
       - name: Validate metadata and generated job SEO
         run: |
