@@ -170,7 +170,7 @@ assert.match(seoWorkflow, /git add jobs jobs-sitemap\.xml latest-jobs\.json appr
   "SEO workflow must commit the generated approved-jobs snapshot so static filters can load it");
 const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 const sitemapIndex = readFileSync(resolve(root, "sitemap.xml"), "utf8");
-assert.match(robots, /^Sitemap: https:\/\/anytasker1998-hue\.github\.io\/free-job-india\/sitemap\.xml$/m,
+assert.match(robots, /^Sitemap: https:\/\/freejobindia\.online\/sitemap\.xml$/m,
   "robots.txt must advertise the canonical XML sitemap index");
 assert.ok(sitemapIndex.includes("<sitemapindex") && sitemapIndex.includes("</sitemapindex>"),
   "Root sitemap must be a sitemap index");
