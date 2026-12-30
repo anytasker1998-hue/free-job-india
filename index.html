@@ -20,16 +20,18 @@
   }
   function scheduleAdSense() {
     if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadAdSense, { timeout: 4000 });
+      window.requestIdleCallback(loadAdSense, { timeout: 10000 });
     } else {
-      window.setTimeout(loadAdSense, 2500);
+      window.setTimeout(loadAdSense, 6000);
     }
   }
+  // Keep ads enabled, but give the first render and early interactions more room
+  // before starting the third-party advertising bundle on slower mobile devices.
   if (document.readyState === 'complete') {
-    window.setTimeout(scheduleAdSense, 1500);
+    window.setTimeout(scheduleAdSense, 6000);
   } else {
     window.addEventListener('load', function () {
-      window.setTimeout(scheduleAdSense, 1500);
+      window.setTimeout(scheduleAdSense, 6000);
     }, { once: true });
   }
 })();
