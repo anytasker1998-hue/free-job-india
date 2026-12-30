@@ -1,4 +1,12 @@
 const SITE_ORIGIN = "https://anytasker1998-hue.github.io";
+const ALLOWED_SITE_ORIGINS = new Set([
+  SITE_ORIGIN,
+  "https://freejobindia.online",
+  "https://www.freejobindia.online"
+]);
+function isAllowedOrigin(origin) {
+  return ALLOWED_SITE_ORIGINS.has(origin);
+}
 const DB_URL = "https://free-job-india-e8971-default-rtdb.firebaseio.com";
 const FIREBASE_WEB_API_KEY = "AIzaSyAy4xmG4l3A-6Scmb2HplUtuDpNOjN0_PM";
 const ADMIN_UID = "uMG9e7MljNauuHN7Ue9OeuVJgPJ3";
@@ -8,7 +16,7 @@ let cachedAccessTokenExpiry = 0;
 
 function corsHeaders(origin) {
   return {
-    "Access-Control-Allow-Origin": origin === SITE_ORIGIN ? SITE_ORIGIN : "null",
+    ...(ALLOWED_SITE_ORIGINS.has(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
@@ -690,7 +698,7 @@ export default {
     // Authenticated admin-only trigger: run the SEO generator immediately after
     // an approved-job change. The GitHub token stays in a Worker secret, never in the browser.
     if (request.method === "POST" && url.pathname === "/trigger-seo") {
-      if (origin !== SITE_ORIGIN) {
+      if (!isAllowedOrigin(origin)) {
         return json({ ok: false, error: "Origin not allowed" }, 403, origin);
       }
       if (!env.GITHUB_ACTIONS_TOKEN) {
@@ -725,7 +733,7 @@ export default {
     // Admin-only retry for jobs already in Pending or Approved. Search runs in the
     // background and saves to the record's current location.
     if (request.method === "POST" && url.pathname === "/discover-official-links") {
-      if (origin !== SITE_ORIGIN) return json({ ok: false, error: "Origin not allowed" }, 403, origin);
+      if (!isAllowedOrigin(origin)) return json({ ok: false, error: "Origin not allowed" }, 403, origin);
       const authorization = request.headers.get("Authorization") || "";
       const idToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
       if (!idToken) return json({ ok: false, error: "Admin sign-in required" }, 401, origin);
@@ -765,7 +773,7 @@ export default {
     // service account so GitHub Actions never needs Firebase credentials.
     // Requests from browsers are restricted by CORS to the official site.
     if (request.method === "GET" && url.pathname === "/approved-jobs") {
-      if (origin && origin !== SITE_ORIGIN) {
+      if (origin && !isAllowedOrigin(origin)) {
         return json({ ok: false, error: "Origin not allowed" }, 403, origin);
       }
       if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) {
@@ -788,7 +796,7 @@ export default {
       }
     }
 
-    if (origin !== SITE_ORIGIN) {
+    if (!isAllowedOrigin(origin)) {
       return json({ ok: false, error: "Origin not allowed" }, 403, origin);
     }
     if (request.method !== "POST" || url.pathname !== "/submit-job") {
