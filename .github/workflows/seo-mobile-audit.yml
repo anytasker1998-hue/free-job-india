@@ -18,7 +18,6 @@ on:
       - "location-pages.js"
       - ".lighthouserc.json"
       - "scripts/test-official-link-labels.mjs"
-      - "scripts/test-official-link-labels.mjs"
       - "scripts/test-lighthouse-analytics-optout.mjs"
       - "scripts/test-homepage-loading-contract.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
@@ -39,6 +38,7 @@ on:
       - "location-pages.js"
       - ".lighthouserc.json"
       - "scripts/test-lighthouse-analytics-optout.mjs"
+      - "scripts/test-homepage-loading-contract.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   deployment_status:
   schedule:
