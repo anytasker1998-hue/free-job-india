@@ -14,7 +14,7 @@ if (parsed.pathname !== "/" || parsed.search || parsed.hash) {
 }
 const newBase = parsed.origin + "/";
 const root = process.cwd();
-const ignored = new Set([".git", "node_modules", ".next", "dist", "coverage"]);
+const ignored = new Set([".git", ".github", "node_modules", ".next", "dist", "coverage"]);
 const textExtensions = new Set([".html", ".js", ".mjs", ".css", ".xml", ".txt", ".json", ".yml", ".yaml", ".md", ".webmanifest"]);
 let scanned = 0, changed = 0, replacements = 0;
 
