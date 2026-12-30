@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - ".github/workflows/switch-site-base-url.yml"
+      - "scripts/switch-site-base-url.mjs"
 
 permissions:
   contents: write
