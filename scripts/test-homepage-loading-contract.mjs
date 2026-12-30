@@ -30,4 +30,8 @@ requireMatch(/signInWithEmailAndPassword\(auth,/, 'Admin sign-in handler is miss
 requireMatch(/user\.uid!==ADMIN_UID/, 'Admin UID authorization check for pending jobs is missing.');
 requireMatch(/pendingJobs\.json\?auth=/, 'Authenticated pending-jobs REST read is missing.');
 
+// AdSense stays enabled but starts well after the initial render on mobile.
+requireMatch(/window\\.requestIdleCallback\\(loadAdSense, \\{ timeout: 10000 \\}\\)/, 'AdSense must wait for browser idle after its delayed start.');
+requireMatch(/window\\.setTimeout\\(scheduleAdSense, 6000\\)/, 'AdSense must remain delayed after page load.');
+
 console.log('PASS homepage loading contract: static jobs first, idle Worker refresh, deduplicated refresh, Firebase Auth and App Check guardrails.');
