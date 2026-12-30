@@ -694,7 +694,9 @@ function pageFor(id, job, duplicateOf = "") {
       ...(state ? { addressRegion: state } : {}),
       addressCountry: "IN"
     } },
-    ...(qualification ? { educationRequirements: qualification } : {}),
+    // Keep free-text qualification in the visible job description; Google rich results
+    // flags arbitrary strings here as invalid enum values. Emit this optional property
+    // only after a future source provides a validated EducationalOccupationalCredential.
     ...(apply ? { directApply: true } : {}),
     url
   };
