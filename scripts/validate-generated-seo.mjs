@@ -255,6 +255,10 @@ for (const dir of dirs) {
           data.educationRequirements["@type"] === "EducationalOccupationalCredential",
           id + ": educationRequirements must be a validated EducationalOccupationalCredential, not unstructured free text.");
       }
+      if (data.employmentType !== undefined) {
+        check(["FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"].includes(data.employmentType),
+          id + ": employmentType must be a valid Schema.org JobPosting enum value.");
+      }
       if (data.baseSalary) {
         check(data.baseSalary["@type"] === "MonetaryAmount" && data.baseSalary.currency === "INR", id + ": baseSalary must use INR MonetaryAmount.");
         check(data.baseSalary.value && data.baseSalary.value["@type"] === "QuantitativeValue" && Number.isFinite(Number(data.baseSalary.value.value)) && Number(data.baseSalary.value.value) > 0, id + ": baseSalary value must be a positive numeric QuantitativeValue.");
