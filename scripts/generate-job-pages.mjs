@@ -510,6 +510,14 @@ function safeOfficialLink(value) {
       ? upgradeKnownOfficialHttps(u) : "";
   } catch { return ""; }
 }
+function safeOfficialPdfLink(value) {
+  const safe = safeOfficialLink(value);
+  if (!safe) return "";
+  try {
+    const pathname = decodeURIComponent(new URL(safe).pathname);
+    return /\\.pdf$/i.test(pathname) ? safe : "";
+  } catch { return ""; }
+}
 function officialLinkHost(value) {
   try { return new URL(value).hostname.replace(/^www\./i, ""); }
   catch { return ""; }
@@ -633,7 +641,8 @@ function pageFor(id, job, duplicateOf = "") {
     ? "https://aniims.andamannicobar.gov.in/notices.html"
     : officialJobUrlSource;
   const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
-  const notificationPdfUrl = safeOfficialLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
+  // The optional PDF field must point to a PDF file, not a homepage or notice listing.
+  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
   const distinctOfficialWebsiteUrl = officialWebsiteUrl &&
