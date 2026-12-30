@@ -2865,13 +2865,24 @@ async function refreshPublicApprovedJobs(){
  try{return await publicJobsRefreshPromise;}
  finally{publicJobsRefreshPromise=null;}
 }
+let publicApprovedRefreshScheduled=false;
+function schedulePublicApprovedJobsRefresh(){
+ if(publicApprovedRefreshScheduled)return;
+ publicApprovedRefreshScheduled=true;
+ const run=()=>{
+  publicApprovedRefreshScheduled=false;
+  refreshPublicApprovedJobs().catch(error=>console.warn('Background approved-jobs refresh failed; static job snapshot remains available.',error));
+ };
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:5000});
+ else window.setTimeout(run,2500);
+}
 window.addEventListener('fji-static-jobs-ready',()=>{
  applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
- refreshPublicApprovedJobs();
+ schedulePublicApprovedJobsRefresh();
 });
 if(window.__fjiStaticJobsBootstrap){
  applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
- refreshPublicApprovedJobs();
+ schedulePublicApprovedJobsRefresh();
 }
 
 $('adminLoginForm').addEventListener('submit',async e=>{
