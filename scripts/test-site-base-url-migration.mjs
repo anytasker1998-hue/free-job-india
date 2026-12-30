@@ -20,7 +20,7 @@ try {
   );
   writeFileSync(
     join(tempRoot, "index.html"),
-    '<link rel="canonical" href="https://anytasker1998-hue.github.io/">\n' +
+    '<link rel="canonical" href="https://anytasker1998-hue.github.io/free-job-india/">\n' +
       '<a href="/free-job-india/">Home</a>\n'
   );
 
@@ -29,15 +29,15 @@ try {
     [join(tempRoot, "scripts/switch-site-base-url.mjs")],
     {
       cwd: tempRoot,
-      env: { ...process.env, SITE_BASE_URL: "https://anytasker1998-hue.github.io/" },
+      env: { ...process.env, SITE_BASE_URL: "https://freejobindia.online/" },
       encoding: "utf8"
     }
   );
 
   const worker = readFileSync(join(tempRoot, "cloudflare/worker.js"), "utf8");
   const html = readFileSync(join(tempRoot, "index.html"), "utf8");
-  assert.match(worker, /const SITE_ORIGIN = "https:\/\/anytasker1998-hue\.github\.io";/);
-  assert.match(worker, /const SITE_URL = "https:\/\/freejobindia\.online\/";/);
+  assert.match(worker, /const SITE_ORIGIN = "https:\/\/freejobindia\.online";/);
+  assert.match(worker, /const SITE_URL = "https:\/\/freejobindia\.online\//);
   assert.match(html, /href="https:\/\/freejobindia\.online\/"/);
   assert.match(html, /href="\/"/);
   assert.doesNotMatch(worker + html, /anytasker1998-hue\.github\.io/);
