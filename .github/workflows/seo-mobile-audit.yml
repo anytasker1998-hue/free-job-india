@@ -20,6 +20,7 @@ on:
       - "scripts/test-official-link-labels.mjs"
       - "scripts/test-official-link-labels.mjs"
       - "scripts/test-lighthouse-analytics-optout.mjs"
+      - "scripts/test-homepage-loading-contract.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   push:
     branches: [main]
