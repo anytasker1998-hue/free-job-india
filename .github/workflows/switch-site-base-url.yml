@@ -5,8 +5,12 @@ on:
     inputs:
       site_base_url:
         description: "Purchased HTTPS root domain, e.g. https://freejobindia.online/"
-        required: true
+        required: false
+        default: "https://freejobindia.online/"
         type: string
+  push:
+    paths:
+      - ".github/workflows/switch-site-base-url.yml"
 
 permissions:
   contents: write
@@ -30,7 +34,7 @@ jobs:
         run: node scripts/test-site-base-url-migration.mjs
       - name: Rewrite canonical, sitemap, internal and social URLs
         env:
-          SITE_BASE_URL: ${{ inputs.site_base_url }}
+          SITE_BASE_URL: ${{ inputs.site_base_url || 'https://freejobindia.online/' }}
         run: node scripts/switch-site-base-url.mjs
       - name: Write GitHub Pages custom-domain CNAME
         env:
