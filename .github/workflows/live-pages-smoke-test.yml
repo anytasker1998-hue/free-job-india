@@ -25,7 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://anytasker1998-hue.github.io/free-job-india"
+          BASE="https://freejobindia.online"
           check_200() {
             local path="$1"
             local status
@@ -45,7 +45,7 @@ jobs:
           import urllib.request
           import xml.etree.ElementTree as ET
 
-          base = "https://anytasker1998-hue.github.io/free-job-india/"
+          base = "https://freejobindia.online/"
           data = urllib.request.urlopen(base + "jobs-sitemap.xml", timeout=20).read()
           root = ET.fromstring(data)
           ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -88,7 +88,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://anytasker1998-hue.github.io/free-job-india"
+          BASE="https://freejobindia.online"
           curl -fsSL --max-time 20 "$BASE/" -o /tmp/fji-homepage.html
           grep -F '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html
 
@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import urllib.request, xml.etree.ElementTree as ET
-          base = "https://anytasker1998-hue.github.io/free-job-india/"
+          base = "https://freejobindia.online/"
           ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           for name in ("sitemap.xml", "jobs-sitemap.xml", "main-pages-sitemap.xml"):
               data = urllib.request.urlopen(base + name, timeout=20).read()
@@ -114,7 +114,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          URL="https://anytasker1998-hue.github.io/free-job-india/__fji_404_smoke_test__/"
+          URL="https://freejobindia.online/__fji_404_smoke_test__/"
           STATUS="$(curl -L -sS --max-time 20 -o /tmp/fji-404-body -w '%{http_code}' "$URL")"
           echo "$STATUS $URL"
           test "$STATUS" = "404"
