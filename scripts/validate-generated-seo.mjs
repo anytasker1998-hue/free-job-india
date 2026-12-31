@@ -49,6 +49,22 @@ check(simetLocations.every(place => place.address?.addressRegion === "Kerala" &&
 check(simetLocations.every(place => !place.address?.streetAddress && !place.address?.postalCode),
   "SI-MET JobPosting must not mislabel the Director's correspondence address as a campus address.");
 
+// Verify the official recruitment destinations added for three high-priority live jobs.
+const rrcHtml = await readFile(path.join(JOBS_DIR, "-P9kHhVP_dXSPOWunh2O", "index.html"), "utf8").catch(() => "");
+check(rrcHtml.includes("https://www.rrc-wr.com/"), "RRC Western Railway page must show its official website.");
+check(rrcHtml.includes("https://www.rrc-wr.com/Home/Notifications"), "RRC Western Railway page must show its official notifications/career page.");
+check(rrcHtml.includes("https://www.rrc-wr.com/tradeapp/Login/index"), "RRC Western Railway page must show its official application portal.");
+check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"), "RRC Western Railway page must show its first-party notification PDF.");
+
+const osscHtml = await readFile(path.join(JOBS_DIR, "-P9kfdAP37-YGB88mbWk", "index.html"), "utf8").catch(() => "");
+check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/Post_detail_information.aspx"), "OSSC CTSRE page must show the official Apply Online destination.");
+check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D"), "OSSC CTSRE page must show the official advertisement register.");
+
+const sameerHtml = await readFile(path.join(JOBS_DIR, "-P9vYvimPgjz9AKT_Cjd", "index.html"), "utf8").catch(() => "");
+check(sameerHtml.includes("https://sameer.gov.in/"), "SAMEER page must show its official website.");
+check(sameerHtml.includes("https://sameer.gov.in/recruitment_training"), "SAMEER page must show its official recruitment page.");
+check(sameerHtml.includes("https://recruitment.sameer.gov.in/"), "SAMEER page must show its official recruitment portal.");
+
 const notFoundText = await readFile(path.join(ROOT, "404.html"), "utf8");
 const legacyJobRouteMatcher = /^(.*\/)jobs\/([^/]+)\/?$/;
 check(notFoundText.includes(String.raw`location.pathname.match(/^(.*\/)jobs\/([^/]+)\/?$/)`),
