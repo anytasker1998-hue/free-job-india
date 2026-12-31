@@ -95,7 +95,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
-  ["-P9kfdAP37-YGB88mbWk", "2026-12-28"], // OSSC CTSRE
+  ["-P9kfdAP37-YGB88mbWk", "2026-12-31"], // OSSC CTSRE official link destinations verified
   ["-P9XqT5KW0bSESXfE7qo", "2026-12-28"], // BSF Deputy Commandant Pilot
   ["-P9DgBYZTMdhNiwi5Ktt", "2026-12-28"], // RRC Eastern Railway Apprentice
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
@@ -213,10 +213,14 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialJobUrl: "https://jkssb.nic.in/",
     careerPageUrl: "https://jkssb.nic.in/Advertisement.html"
   }],
-  // OSSC official notifications listing exposes CTSRE-2026 Advertisement No. 4717.
+  // OSSC official site: the Apply Online link opens Post_detail_information.aspx;
+  // its Advertisements menu opens the official advertisement register. No PDF URL is
+  // added until the exact first-party CTSRE PDF link is verified.
   ["-P9kfdAP37-YGB88mbWk", {
-    officialJobUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
-    careerPageUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx"
+    officialWebsiteUrl: "https://www.ossc.gov.in/Public/OSSC/Default.aspx",
+    officialJobUrl: "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D",
+    careerPageUrl: "https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D",
+    applyUrl: "https://www.ossc.gov.in/Public/Pages/Post_detail_information.aspx"
   }],
   // BSF Pilot notice: use the official recruitment portal; suppress the unrelated legacy DGR PDF.
   ["-P9XqT5KW0bSESXfE7qo", {
