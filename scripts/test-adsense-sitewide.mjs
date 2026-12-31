@@ -31,6 +31,7 @@ const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const generator = fs.readFileSync(path.join(root, "scripts", "generate-job-pages.mjs"), "utf8");
 assert.match(home, /justify-content:flex-start!important/);
 assert.match(generator, /justify-content:flex-start!important/);
-assert.match(home, /name="google-adsense-account" content="ca-pub-8942216085542562"/);\nassert.match(home, /requestIdleCallback/);
+assert.match(home, /name="google-adsense-account" content="ca-pub-8942216085542562"/);
+assert.match(home, /requestIdleCallback/);
 console.log("AdSense sitewide check passed: " + eligible.length + " eligible content pages; " + wronglyIncluded.length + " excluded pages with ad code; ads.txt publisher matches.");
 console.log("Homepage and generated job-page display controls are left-aligned.");
