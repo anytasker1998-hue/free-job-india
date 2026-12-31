@@ -1016,7 +1016,12 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
   '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
  };
  const banner=document.getElementById('dailyBanner');
- const data=festivals[key]||recurringFestivals[monthDay]||festivals[tomorrowKey]||recurringFestivals[tomorrowMonthDay];
+ const todayFestival=festivals[key]||recurringFestivals[monthDay];
+ const tomorrowFestival=festivals[tomorrowKey]||recurringFestivals[tomorrowMonthDay];
+ // Keep both visible when two Indian festivals fall on consecutive dates.
+ const data=todayFestival&&tomorrowFestival
+   ? [todayFestival[0]+' '+tomorrowFestival[0],todayFestival[1]+' | कल: '+tomorrowFestival[1],todayFestival[2]+' '+tomorrowFestival[2],todayFestival[3],todayFestival[4],todayFestival[5]]
+   : todayFestival||tomorrowFestival;
  const logoArea=document.getElementById('fjiBrandLogoArea');
  if(logoArea){
    logoArea.classList.toggle('festival-logo-active',Boolean(data));
