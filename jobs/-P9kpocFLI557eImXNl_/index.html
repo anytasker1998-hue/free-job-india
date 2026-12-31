@@ -171,6 +171,33 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 .theme-dark .job-daily-banner.festival-active #jobFestivalGreeting strong,.eye-protection .job-daily-banner.festival-active #jobFestivalGreeting strong{color:#fff8e7!important}
 .theme-dark .job-daily-banner.festival-active #jobFestivalGreeting span,.eye-protection .job-daily-banner.festival-active #jobFestivalGreeting span{color:#e9f5ff!important}
 @media(max-width:650px){.job-daily-banner.festival-active{grid-template-columns:1fr!important;gap:10px!important}.job-daily-banner.festival-active>div{min-height:104px!important;padding:16px 14px!important}}
+
+/* FINAL MOBILE HEADER FIX: reserve a dedicated control row above the job-page brand. */
+.job-brand-header{padding-top:58px!important}
+.job-header-controls{
+ position:absolute!important;top:8px!important;left:8px!important;right:8px!important;
+ z-index:2147482500!important;display:flex!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:center!important;gap:6px!important;
+}
+.job-header-controls button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:38px!important;margin:0!important;padding:7px 10px!important;
+ border:1px solid #8da3bd!important;border-radius:9px!important;
+ background:#17365d!important;color:#fff!important;font-size:12px!important;
+ font-weight:800!important;line-height:1.15!important;white-space:nowrap!important;
+ touch-action:manipulation!important;box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
+}
+.job-language-links{position:static!important;display:flex!important;gap:5px!important}
+.job-language-links button{background:#fff!important;color:#17365d!important;border-color:#cbd5e1!important}
+.job-brand-link{position:relative!important;z-index:1!important}
+@media(max-width:650px){
+ .job-brand-header{padding:104px 9px 12px!important}
+ .job-header-controls{top:7px!important;left:6px!important;right:6px!important;gap:5px!important}
+ .job-header-controls button{min-height:40px!important;padding:7px 9px!important;font-size:11px!important}
+}
+.theme-dark .job-header-controls button{background:#263b56!important;color:#f7faff!important;border-color:#7188a5!important}
+.eye-protection .job-header-controls button{background:#fff2dc!important;color:#50351d!important;border-color:#b77935!important}
+
 </style>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>
