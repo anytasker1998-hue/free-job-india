@@ -90,7 +90,7 @@ const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
 // URL_UPDATED notification for each changed page instead of re-notifying all sitemap URLs.
 const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", "2026-12-28"], // RITES Group GM / GM Civil
-  ["-P9mRW7nOAgLaZZ27NeA", "2026-12-31"], // SI-MET JobPosting schema updated from official notice
+  ["-P9mRW7nOAgLaZZ27NeA", "2026-12-31T08:28:15Z"], // SI-MET JobPosting schema updated from official notice; timestamp ensures a fresh Indexing API notification
   ["-P9kHhVP_dXSPOWunh2O", "2026-12-31"], // RRC Western Railway official links completed
   ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
