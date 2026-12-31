@@ -9,7 +9,7 @@ const excludedAdPages = new Set([
 ]);
 const PUBLISHER_ID = "pub-8942216085542562";
 const CLIENT_ID = "ca-" + PUBLISHER_ID;
-let scanned = 0, preferencesUpdated = 0, preferencesPresent = 0;
+let scanned = 0, scannedWithHead = 0, headSkipped = 0, preferencesUpdated = 0, preferencesPresent = 0;
 let adsenseUpdated = 0, adsensePresent = 0, adsenseExcluded = 0;
 
 const adsenseLoader = `<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
@@ -43,7 +43,8 @@ function walk(dir) {
     if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".html")) continue;
     scanned++;
     let html = fs.readFileSync(full, "utf8");
-    if (!/<\/head>/i.test(html)) continue;
+    if (!/<\/head>/i.test(html)) { headSkipped++; continue; }
+    scannedWithHead++;
 
     const relativePage = path.relative(root, full).split(path.sep).join("/");
     const relativeLower = relativePage.toLowerCase();
@@ -80,10 +81,10 @@ if (!fs.existsSync(path.join(root, "assets", "js", "site-preferences.js"))) {
   throw new Error("Shared display preferences script is missing.");
 }
 if (adsenseUpdated + adsensePresent < 1) throw new Error("AdSense loader was not found or installed on any eligible content page.");
-if (adsenseUpdated + adsensePresent + adsenseExcluded !== scanned) {
-  throw new Error("AdSense coverage accounting mismatch.");
+if (adsenseUpdated + adsensePresent + adsenseExcluded !== scannedWithHead) {
+  throw new Error("AdSense coverage accounting mismatch across pages with a head element.");
 }
 
-console.log("Global display preferences: " + preferencesUpdated + " pages enabled; " + preferencesPresent + " already enabled; " + scanned + " HTML pages scanned.");
+console.log("Global display preferences: " + preferencesUpdated + " pages enabled; " + preferencesPresent + " already enabled; " + scanned + " HTML files scanned; " + headSkipped + " files without a head skipped.");
 console.log("AdSense delayed loader: " + adsenseUpdated + " content pages updated; " + adsensePresent + " already configured; " + adsenseExcluded + " legal/contact/404/verification pages excluded.");
 console.log("Publisher client verified against ads.txt: " + CLIENT_ID);
