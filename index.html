@@ -980,6 +980,10 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
  const part=type=>indiaParts.find(item=>item.type===type)?.value||'';
  const key=part('year')+'-'+part('month')+'-'+part('day');
  const monthDay=part('month')+'-'+part('day');
+ // Start the celebration one full day before the festival, using India Standard Time.
+ const tomorrowDate=new Date(Date.UTC(Number(part('year')),Number(part('month'))-1,Number(part('day'))+1));
+ const tomorrowKey=tomorrowDate.toISOString().slice(0,10);
+ const tomorrowMonthDay=tomorrowKey.slice(5);
  const recurringFestivals={
   '01-01':['🎉','नववर्ष की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
   '01-26':['🇮🇳','गणतंत्र दिवस की हार्दिक शुभकामनाएँ!','आइए, एक मजबूत और शिक्षित भारत का निर्माण करें।','#fff0e4','#138808','#17365d'],
@@ -988,7 +992,7 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
   '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
  };
  const banner=document.getElementById('dailyBanner');
- const data=festivals[key]||recurringFestivals[monthDay];
+ const data=festivals[key]||recurringFestivals[monthDay]||festivals[tomorrowKey]||recurringFestivals[tomorrowMonthDay];
  const logoArea=document.getElementById('fjiBrandLogoArea');
  if(logoArea){
    logoArea.classList.toggle('festival-logo-active',Boolean(data));
