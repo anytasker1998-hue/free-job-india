@@ -953,6 +953,15 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
 .theme-dark .daily-banner.festival-active #motivationText{color:#f4f0e7!important}
 .eye-protection .daily-banner.festival-active .festival-greeting{background-color:#102b4b!important}
 
+
+/* Keep festival greeting prominent and readable in all display modes. */
+.daily-banner.festival-active{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;isolation:isolate!important;clear:both!important}
+.daily-banner.festival-active .festival-greeting{position:relative!important;z-index:1!important;display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+.daily-banner.festival-active #festivalTitle,.daily-banner.festival-active #festivalMessage{position:relative!important;z-index:2!important;display:block!important;visibility:visible!important;opacity:1!important}
+.theme-dark .daily-banner.festival-active .festival-greeting,.eye-protection .daily-banner.festival-active .festival-greeting{background-color:#102b4b!important;color:#fff8e7!important;border-color:#e5bd67!important}
+.theme-dark .daily-banner.festival-active #festivalTitle,.eye-protection .daily-banner.festival-active #festivalTitle{color:#fff8e7!important}
+.theme-dark .daily-banner.festival-active #festivalMessage,.eye-protection .daily-banner.festival-active #festivalMessage{color:#e9f5ff!important}
+
 </style>
 </head>
 <body>
@@ -1080,10 +1089,9 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
  const part=type=>indiaParts.find(item=>item.type===type)?.value||'';
  const key=part('year')+'-'+part('month')+'-'+part('day');
  const monthDay=part('month')+'-'+part('day');
- // Start the celebration one full day before the festival, using India Standard Time.
- const tomorrowDate=new Date(Date.UTC(Number(part('year')),Number(part('month'))-1,Number(part('day'))+1));
- const tomorrowKey=tomorrowDate.toISOString().slice(0,10);
- const tomorrowMonthDay=tomorrowKey.slice(5);
+ // Keep each festival visible for three India dates: day before, festival day, and day after.
+ const festivalDateInfo=offset=>{const d=new Date(Date.UTC(Number(part('year')),Number(part('month'))-1,Number(part('day'))+offset)),k=d.toISOString().slice(0,10);return {key:k,monthDay:k.slice(5)};};
+ const festivalWindow=[festivalDateInfo(-1),festivalDateInfo(0),festivalDateInfo(1)];
  const recurringFestivals={
   '01-01':['🎉','नववर्ष की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
   '01-26':['🇮🇳','गणतंत्र दिवस की हार्दिक शुभकामनाएँ!','आइए, एक मजबूत और शिक्षित भारत का निर्माण करें।','#fff0e4','#138808','#17365d'],
@@ -1092,12 +1100,12 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
   '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
  };
  const banner=document.getElementById('dailyBanner');
- const todayFestival=festivals[key]||recurringFestivals[monthDay];
- const tomorrowFestival=festivals[tomorrowKey]||recurringFestivals[tomorrowMonthDay];
- // Keep both visible when two Indian festivals fall on consecutive dates.
- const data=todayFestival&&tomorrowFestival
-   ? [todayFestival[0]+' '+tomorrowFestival[0],todayFestival[1]+' | कल: '+tomorrowFestival[1],todayFestival[2]+' '+tomorrowFestival[2],todayFestival[3],todayFestival[4],todayFestival[5]]
-   : todayFestival||tomorrowFestival;
+ // Show a greeting throughout the three-day festival window.
+ const festivalEntries=festivalWindow.map(d=>festivals[d.key]||recurringFestivals[d.monthDay]).filter(Boolean);
+ const uniqueFestivalEntries=[...new Set(festivalEntries)];
+ const data=uniqueFestivalEntries.length
+   ? [uniqueFestivalEntries.map(x=>x[0]).join(' '),uniqueFestivalEntries.map(x=>x[1]).join(' | '),uniqueFestivalEntries.map(x=>x[2]).join(' '),uniqueFestivalEntries[0][3],uniqueFestivalEntries[0][4],uniqueFestivalEntries[0][5]]
+   : null;
  const logoArea=document.getElementById('fjiBrandLogoArea');
  if(logoArea){
    logoArea.classList.toggle('festival-logo-active',Boolean(data));
