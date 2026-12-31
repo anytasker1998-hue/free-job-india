@@ -152,7 +152,15 @@ jobs:
           set -euo pipefail
           BASE="https://freejobindia.online"
           curl -fsSL --max-time 20 "$BASE/" -o /tmp/fji-homepage.html
-          grep -F '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html
+          # The homepage now loads the resource bundle only after a visitor opens a free resource.
+          # Keep the main bundle out of the initial HTML and verify the safe async loader is present.
+          if grep -Fq '<script src="assets/js/main.js"' /tmp/fji-homepage.html; then
+            echo "::error::Main resource bundle must not be loaded as a parser-blocking or eager script."
+            exit 1
+          fi
+          grep -F 'function fjiEnsureMainJs()' /tmp/fji-homepage.html
+          grep -F "script.src='assets/js/main.js'" /tmp/fji-homepage.html
+          grep -F 'script.async=true' /tmp/fji-homepage.html
           grep -F 'assets/free-job-india-logo.svg' /tmp/fji-homepage.html
 
       - name: Validate live sitemap XML and canonical host
