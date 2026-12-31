@@ -20,9 +20,9 @@ function walk(dir) {
   }
 }
 walk(root);
-const eligible = pages.filter(p => /<\\/head>/i.test(p.html) && !excluded.has(p.path.toLowerCase()) && !/^google[0-9a-f]+\.html$/i.test(path.basename(p.path)));
+const eligible = pages.filter(p => /<\/head>/i.test(p.html) && !excluded.has(p.path.toLowerCase()) && !/^google[0-9a-f]+\.html$/i.test(path.basename(p.path)));
 const missing = eligible.filter(p => !p.html.includes("adsbygoogle.js?client=" + client)).map(p => p.path);
-const wronglyIncluded = pages.filter(p => /<\\/head>/i.test(p.html) && (excluded.has(p.path.toLowerCase()) || /^google[0-9a-f]+\.html$/i.test(path.basename(p.path))) && p.html.includes("adsbygoogle.js?client=" + client)).map(p => p.path);
+const wronglyIncluded = pages.filter(p => /<\/head>/i.test(p.html) && (excluded.has(p.path.toLowerCase()) || /^google[0-9a-f]+\.html$/i.test(path.basename(p.path))) && p.html.includes("adsbygoogle.js?client=" + client)).map(p => p.path);
 assert.equal(missing.length, 0, "Eligible content pages missing delayed AdSense loader: " + missing.join(", "));
 assert.equal(wronglyIncluded.length, 0, "AdSense loader must not be installed on legal/contact/404/verification pages: " + wronglyIncluded.join(", "));
 const adsTxt = fs.readFileSync(path.join(root, "ads.txt"), "utf8");
