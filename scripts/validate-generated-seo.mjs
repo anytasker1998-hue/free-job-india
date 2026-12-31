@@ -49,6 +49,21 @@ check(simetLocations.every(place => place.address?.addressRegion === "Kerala" &&
 check(simetLocations.every(place => !place.address?.streetAddress && !place.address?.postalCode),
   "SI-MET JobPosting must not mislabel the Director's correspondence address as a campus address.");
 
+// Verify BSF's official Pay Matrix Level-11 range without inventing a work-site address.
+const bsfHtml = await readFile(path.join(JOBS_DIR, "-P9XqT5KW0bSESXfE7qo", "index.html"), "utf8").catch(() => "");
+const bsfSchemas = [...bsfHtml.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+  .filter(Boolean);
+const bsfSchema = bsfSchemas.find(schema => schema["@type"] === "JobPosting") || null;
+check(Boolean(bsfSchema), "BSF JobPosting structured data is missing or invalid.");
+check(bsfSchema?.baseSalary?.currency === "INR" &&
+  Number(bsfSchema?.baseSalary?.value?.minValue) === 67700 &&
+  Number(bsfSchema?.baseSalary?.value?.maxValue) === 208700 &&
+  bsfSchema?.baseSalary?.value?.unitText === "MONTH",
+  "BSF JobPosting must expose the official INR 67,700–2,08,700 monthly pay range.");
+check(!bsfSchema?.jobLocation?.address?.streetAddress && !bsfSchema?.jobLocation?.address?.postalCode,
+  "BSF JobPosting must not invent a specific street address or postal code for an All-India service-liability post.");
+
 // Verify the official recruitment destinations added for three high-priority live jobs.
 const rrcHtml = await readFile(path.join(JOBS_DIR, "-P9kHhVP_dXSPOWunh2O", "index.html"), "utf8").catch(() => "");
 check(rrcHtml.includes("https://www.rrc-wr.com/"), "RRC Western Railway page must show its official website.");
@@ -307,7 +322,13 @@ for (const dir of dirs) {
       }
       if (data.baseSalary) {
         check(data.baseSalary["@type"] === "MonetaryAmount" && data.baseSalary.currency === "INR", id + ": baseSalary must use INR MonetaryAmount.");
-        check(data.baseSalary.value && data.baseSalary.value["@type"] === "QuantitativeValue" && Number.isFinite(Number(data.baseSalary.value.value)) && Number(data.baseSalary.value.value) > 0, id + ": baseSalary value must be a positive numeric QuantitativeValue.");
+        const salaryValue = data.baseSalary.value;
+        const validSingleSalary = salaryValue && Number.isFinite(Number(salaryValue.value)) && Number(salaryValue.value) > 0;
+        const validSalaryRange = salaryValue &&
+          Number.isFinite(Number(salaryValue.minValue)) && Number(salaryValue.minValue) > 0 &&
+          Number.isFinite(Number(salaryValue.maxValue)) && Number(salaryValue.maxValue) >= Number(salaryValue.minValue);
+        check(salaryValue && salaryValue["@type"] === "QuantitativeValue" && (validSingleSalary || validSalaryRange),
+          id + ": baseSalary must contain a positive numeric amount or a valid minValue/maxValue range.");
       }
       if (data.datePosted && data.validThrough && Date.parse(data.datePosted) > Date.parse(data.validThrough)) {
         errors.push(id + ": datePosted is later than validThrough.");
