@@ -909,6 +909,50 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
 @media(max-width:650px){.daily-banner{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:12px auto!important;padding:0 12px!important}.daily-motivation,.festival-greeting{min-height:104px!important;padding:17px 18px!important;border-radius:15px!important}.festival-greeting .festival-emoji{width:34px!important;height:34px!important;margin-bottom:7px!important}#festivalTitle{font-size:18px!important}#festivalMessage{font-size:12px!important}#fjiBrandLogoArea.festival-logo-active:after{top:-5px!important;right:8px!important;font-size:8px!important}}
 @media(prefers-reduced-motion:reduce){.daily-banner *{transition:none!important;animation:none!important}}
 
+
+/* New Year 2027 — celebratory gold sparkle finish */
+.daily-banner.festival-active{gap:14px!important;align-items:stretch!important}
+.daily-banner.festival-active .daily-motivation{
+ background:radial-gradient(circle at 12% 18%,rgba(255,205,92,.24),transparent 30%),linear-gradient(135deg,#fff9e9 0%,#fff 48%,#f4f9ff 100%)!important;
+ border:1px solid #d9b45d!important;border-top:4px solid #e3ad3f!important;
+ box-shadow:0 8px 26px rgba(113,76,17,.14),inset 0 0 0 1px rgba(255,255,255,.9)!important
+}
+.daily-banner.festival-active .festival-greeting{
+ isolation:isolate!important;
+ background-color:#102b4b!important;
+ background-image:radial-gradient(circle at 9% 22%,#ffe9a6 0 1px,transparent 2px),radial-gradient(circle at 20% 76%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 78% 20%,#ffd36e 0 1.5px,transparent 2.5px),radial-gradient(circle at 91% 72%,rgba(255,255,255,.85) 0 1px,transparent 2px),radial-gradient(ellipse at 88% 12%,rgba(38,151,160,.55),transparent 44%),linear-gradient(115deg,#102747 0%,#174d70 55%,#11656a 100%)!important;
+ background-size:100% 100%!important;border:1px solid #e5bd67!important;border-bottom:4px solid #e7b84f!important;
+ box-shadow:0 10px 28px rgba(11,35,65,.24),inset 0 0 0 1px rgba(255,255,255,.14)!important;
+ text-shadow:0 2px 12px rgba(0,0,0,.22)!important
+}
+.daily-banner.festival-active .festival-greeting:before,.daily-banner.festival-active .festival-greeting:after{
+ content:"✦  ✧  ✦"!important;top:10px!important;color:#ffdf8a!important;font-size:17px!important;letter-spacing:9px!important;text-shadow:0 0 12px rgba(255,218,132,.9)!important;opacity:.95
+}
+.daily-banner.festival-active .festival-greeting:before{left:13px!important}.daily-banner.festival-active .festival-greeting:after{right:13px!important}
+.daily-banner.festival-active #festivalTitle{color:#fff8e7!important;font-size:clamp(19px,2.6vw,26px)!important;font-weight:900!important;letter-spacing:.1px!important;text-shadow:0 2px 14px rgba(255,205,104,.25)!important}
+.daily-banner.festival-active #festivalMessage{color:#e9f5ff!important;font-size:14px!important;font-weight:650!important}
+.daily-banner.festival-active .festival-emoji{filter:drop-shadow(0 0 9px rgba(255,213,117,.65));font-size:30px!important}
+.daily-banner.festival-active .daily-motivation:after{
+ content:"✧  ✦  ✧"!important;position:absolute!important;right:13px!important;top:10px!important;color:#c28b27!important;font-size:17px!important;letter-spacing:5px!important;pointer-events:none!important
+}
+.daily-banner.festival-active .banner-kicker{color:#96630d!important}
+.daily-banner.festival-active #motivationText{color:#17365d!important;font-weight:800!important}
+#fjiBrandLogoArea.festival-logo-active .fji-premium-mark{outline:2px solid #d9ad4f!important;outline-offset:4px!important;box-shadow:0 0 0 7px rgba(217,173,79,.15),0 7px 22px rgba(23,54,93,.16)!important}
+@media(max-width:650px){
+ .daily-banner.festival-active{gap:10px!important;margin-top:14px!important}
+ .daily-banner.festival-active .daily-motivation,.daily-banner.festival-active .festival-greeting{min-height:104px!important;padding:16px 13px!important;border-radius:16px!important}
+ .daily-banner.festival-active #festivalTitle{font-size:19px!important}
+ .daily-banner.festival-active #festivalMessage{font-size:12px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .daily-banner.festival-active .festival-greeting{animation:fjiNewYearGlow 4.5s ease-in-out infinite alternate}
+ @keyframes fjiNewYearGlow{from{box-shadow:0 8px 22px rgba(11,35,65,.2),inset 0 0 0 1px rgba(255,255,255,.12)}to{box-shadow:0 10px 30px rgba(11,35,65,.28),0 0 18px rgba(231,184,79,.22),inset 0 0 0 1px rgba(255,255,255,.2)}}
+}
+.theme-dark .daily-banner.festival-active .daily-motivation{background:linear-gradient(135deg,#292a27,#222b34)!important;border-color:#9d8048!important}
+.theme-dark .daily-banner.festival-active .banner-kicker{color:#f2ca79!important}
+.theme-dark .daily-banner.festival-active #motivationText{color:#f4f0e7!important}
+.eye-protection .daily-banner.festival-active .festival-greeting{background-color:#102b4b!important}
+
 </style>
 </head>
 <body>
