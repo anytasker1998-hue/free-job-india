@@ -963,6 +963,37 @@ body.theme-dark #fjiBrandLogoArea .fji-logo-wordmark{
 .theme-dark .daily-banner.festival-active #festivalMessage,.eye-protection .daily-banner.festival-active #festivalMessage{color:#e9f5ff!important}
 
 </style>
+<style id="fji-final-header-controls-fix">
+/* FINAL MOBILE HEADER FIX: keep theme and language controls in a dedicated row,
+   never underneath the logo, festival greeting, or page title. */
+.brand{padding-top:62px!important}
+.brand .top-controls{
+ position:absolute!important;top:8px!important;left:8px!important;right:8px!important;
+ z-index:2147482500!important;display:flex!important;flex-direction:row!important;
+ flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:auto!important;max-width:none!important;
+}
+.brand .top-controls button{
+ position:relative!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:38px!important;min-width:0!important;
+ margin:0!important;padding:7px 10px!important;border:1px solid #8da3bd!important;
+ border-radius:9px!important;background:#17365d!important;color:#fff!important;
+ font-size:12px!important;font-weight:800!important;line-height:1.15!important;
+ white-space:nowrap!important;pointer-events:auto!important;touch-action:manipulation!important;
+ box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
+}
+.brand .top-controls button.active{background:#087a3b!important;border-color:#79c89a!important;color:#fff!important}
+#fjiBrandLogoArea{position:relative!important;z-index:1!important;clear:both!important}
+@media(max-width:600px){
+ .brand{padding:104px 9px 12px!important}
+ .brand .top-controls{top:7px!important;left:6px!important;right:6px!important;gap:5px!important}
+ .brand .top-controls button{min-height:40px!important;padding:7px 9px!important;font-size:11px!important}
+ .brand-logo-area{margin-top:2px!important}
+}
+html.fji-dark-mode .brand .top-controls button,
+html.theme-dark .brand .top-controls button{background:#263b56!important;color:#f7faff!important;border-color:#7188a5!important}
+html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color:#50351d!important;border-color:#b77935!important}
+</style>
 </head>
 <body>
 <a class="skip-to-content" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
