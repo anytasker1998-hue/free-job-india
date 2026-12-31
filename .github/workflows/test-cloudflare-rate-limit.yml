@@ -23,10 +23,6 @@ on:
       - "scripts/test-adsense-sitewide.mjs"
       - "scripts/fix-main-page-analytics-and-footer.mjs"
       - "scripts/sync-main-sitemap-lastmod.mjs"
-      - "scripts/apply-global-display-preferences.mjs"
-      - "scripts/test-adsense-sitewide.mjs"
-      - "scripts/fix-main-page-analytics-and-footer.mjs"
-      - "scripts/sync-main-sitemap-lastmod.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   pull_request:
     branches: [main]
@@ -47,6 +43,10 @@ on:
       - "scripts/test-cloudflare-duplicate-guard.mjs"
       - "scripts/rewrite-sitemap-site-url.mjs"
       - "scripts/test-rewrite-sitemap-site-url.mjs"
+      - "scripts/apply-global-display-preferences.mjs"
+      - "scripts/test-adsense-sitewide.mjs"
+      - "scripts/fix-main-page-analytics-and-footer.mjs"
+      - "scripts/sync-main-sitemap-lastmod.mjs"
       - ".github/workflows/test-cloudflare-rate-limit.yml"
   workflow_dispatch:
 
