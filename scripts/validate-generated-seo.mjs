@@ -51,7 +51,7 @@ check(simetLocations.every(place => !place.address?.streetAddress && !place.addr
 
 // Verify BSF's official Pay Matrix Level-11 range without inventing a work-site address.
 const bsfHtml = await readFile(path.join(JOBS_DIR, "-P9XqT5KW0bSESXfE7qo", "index.html"), "utf8").catch(() => "");
-const bsfSchemas = [...bsfHtml.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const bsfSchemas = [...bsfHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
   .filter(Boolean);
 const bsfSchema = bsfSchemas.find(schema => schema["@type"] === "JobPosting") || null;
