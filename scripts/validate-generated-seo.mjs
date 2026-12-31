@@ -30,9 +30,10 @@ check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains
 // The notice gives the three campuses and Kerala region, but the PIN/address shown is
 // the Director's correspondence address, so it must not be copied to jobLocation.
 const simetHtml = await readFile(path.join(JOBS_DIR, "-P9mRW7nOAgLaZZ27NeA", "index.html"), "utf8").catch(() => "");
-const simetJsonMatch = simetHtml.match(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/i);
-let simetSchema = null;
-try { if (simetJsonMatch) simetSchema = JSON.parse(simetJsonMatch[1]); } catch {}
+const simetSchemas = [...simetHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+  .filter(Boolean);
+const simetSchema = simetSchemas.find(schema => schema["@type"] === "JobPosting") || null;
 check(Boolean(simetSchema), "SI-MET JobPosting structured data is missing or invalid.");
 check(simetSchema?.employmentType === "CONTRACTOR", "SI-MET JobPosting must expose its official one-year contract type.");
 check(simetSchema?.baseSalary?.currency === "INR" &&
@@ -265,13 +266,20 @@ for (const dir of dirs) {
       check(typeof data.description === "string" && data.description.trim().length > 0, id + ": JobPosting.description is required.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && typeof data.hiringOrganization.name === "string" && data.hiringOrganization.name.trim(), id + ": hiringOrganization.name is required.");
       check(data.identifier && data.identifier["@type"] === "PropertyValue" && String(data.identifier.value || "").trim(), id + ": JobPosting.identifier is required.");
-      check(data.jobLocation && data.jobLocation["@type"] === "Place" && data.jobLocation.address, id + ": jobLocation.address is required.");
-      check(data.jobLocation?.address?.addressCountry === "IN", id + ": jobLocation.addressCountry must be IN.");
+      const jobLocationsForSchema = Array.isArray(data.jobLocation) ? data.jobLocation : [data.jobLocation].filter(Boolean);
+      check(jobLocationsForSchema.length > 0 &&
+        jobLocationsForSchema.every(place => place?.["@type"] === "Place" && place.address),
+        id + ": every jobLocation must include a Place address.");
+      check(jobLocationsForSchema.length > 0 &&
+        jobLocationsForSchema.every(place => place.address?.addressCountry === "IN"),
+        id + ": every jobLocation addressCountry must be IN.");
       check(typeof data.datePosted === "string" && !Number.isNaN(Date.parse(data.datePosted)), id + ": datePosted must be a valid date.");
       // validThrough is required only when a closing date is known; omit it when expiry is unknown or the job does not expire.
       if (data.validThrough !== undefined) check(typeof data.validThrough === "string" && !Number.isNaN(Date.parse(data.validThrough)), id + ": validThrough must be a valid date.");
       check(data.hiringOrganization && data.hiringOrganization["@type"] === "Organization" && String(data.hiringOrganization.name || "").trim(), id + ": hiringOrganization is required.");
-      check(data.jobLocation && data.jobLocation.address && data.jobLocation.address.addressCountry === "IN", id + ": jobLocation must include an Indian address.");
+      check(jobLocationsForSchema.length > 0 &&
+        jobLocationsForSchema.every(place => place.address && place.address.addressCountry === "IN"),
+        id + ": jobLocation must include Indian addresses.");
       if (data.educationRequirements !== undefined) {
         check(data.educationRequirements && typeof data.educationRequirements === "object" &&
           data.educationRequirements["@type"] === "EducationalOccupationalCredential",
