@@ -91,7 +91,7 @@ const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
 const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8sVqp4Cj9Pz9CsSLTv", "2026-12-28"], // RITES Group GM / GM Civil
   ["-P9mRW7nOAgLaZZ27NeA", "2026-12-31"], // SI-MET JobPosting schema updated from official notice
-  ["-P9kHhVP_dXSPOWunh2O", "2026-12-28"], // RRC Western Railway Apprentice
+  ["-P9kHhVP_dXSPOWunh2O", "2026-12-31"], // RRC Western Railway official links completed
   ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
@@ -190,9 +190,11 @@ Apply online through the official BPSC application portal at https://bpsconline.
   }],
   // Official RRC-WR 2026-27 Apprentice notification, No. RRC/WR/02/2026 dated 23 Dec 2026.
   ["-P9kHhVP_dXSPOWunh2O", {
-    officialJobUrl: "https://www.rrc-wr.com/",
-    careerPageUrl: "https://www.rrc-wr.com/",
-    notificationPdfUrl: "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"
+    officialWebsiteUrl: "https://www.rrc-wr.com/",
+    officialJobUrl: "https://www.rrc-wr.com/Home/Notifications",
+    careerPageUrl: "https://www.rrc-wr.com/Home/Notifications",
+    notificationPdfUrl: "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
+    applyUrl: "https://www.rrc-wr.com/tradeapp/Login/index"
   }],
   // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
   ["-P9boTM0gmjxd64fKZTN", {
