@@ -18,6 +18,27 @@
 header .brand{font-size:22px;font-weight:800;margin:0 0 6px}header .brand + p{margin:6px 0 10px}.page-title{font-size:clamp(23px,3vw,30px);line-height:1.3;color:#17365d;margin:0 0 10px}
 </style>
 <link rel="stylesheet" href="../assets/css/site-preferences.css">
+<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
+<script>
+(function(){
+  var loaded=false;
+  function loadAdSense(){
+    if(loaded)return;
+    loaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin='anonymous';
+    document.head.appendChild(script);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){window.requestIdleCallback(loadAdSense,{timeout:10000});}
+    else{window.setTimeout(loadAdSense,6000);}
+  }
+  if(document.readyState==='complete'){window.setTimeout(schedule,6000);}
+  else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
+})();
+</script>
 </head>
 <body><div class="flag"></div>
 <header><p class="brand">🇮🇳 FREE JOB INDIA</p><p>भारत के सभी राज्यों और केंद्रशासित प्रदेशों की नौकरी निर्देशिका</p><a href="../">होम पेज पर जाएँ</a></header>

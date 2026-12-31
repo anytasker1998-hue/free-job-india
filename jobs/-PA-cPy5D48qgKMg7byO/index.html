@@ -177,7 +177,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 .job-header-controls{
  position:absolute!important;top:8px!important;left:8px!important;right:8px!important;
  z-index:2147482500!important;display:flex!important;flex-wrap:wrap!important;
- align-items:center!important;justify-content:center!important;gap:6px!important;
+ align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;
 }
 .job-header-controls button{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
@@ -199,6 +199,27 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 .eye-protection .job-header-controls button{background:#fff2dc!important;color:#50351d!important;border-color:#b77935!important}
 
 </style>
+<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
+<script>
+(function(){
+  var loaded=false;
+  function loadAdSense(){
+    if(loaded)return;
+    loaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin='anonymous';
+    document.head.appendChild(script);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){window.requestIdleCallback(loadAdSense,{timeout:10000});}
+    else{window.setTimeout(loadAdSense,6000);}
+  }
+  if(document.readyState==='complete'){window.setTimeout(schedule,6000);}
+  else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
+})();
+</script>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>
 <div class="job-site-header">

@@ -40,6 +40,27 @@ a{color:#0752a4}a:focus-visible{outline:3px solid var(--saffron);outline-offset:
   });
 </script>
 <script src="./assets/js/site-preferences.js" defer></script>
+<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
+<script>
+(function(){
+  var loaded=false;
+  function loadAdSense(){
+    if(loaded)return;
+    loaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin='anonymous';
+    document.head.appendChild(script);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){window.requestIdleCallback(loadAdSense,{timeout:10000});}
+    else{window.setTimeout(loadAdSense,6000);}
+  }
+  if(document.readyState==='complete'){window.setTimeout(schedule,6000);}
+  else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
+})();
+</script>
 </head><body>
 <header><a class="brand" href="https://freejobindia.online/" aria-label="Free Job India Home"><img src="https://freejobindia.online/assets/free-job-india-logo.svg" width="52" height="52" alt="Free Job India official logo" decoding="async"><span>FREE JOB INDIA</span></a><nav aria-label="Main navigation"><a href="https://freejobindia.online/">Home</a><a href="https://freejobindia.online/jobs/">All Jobs</a><a href="https://freejobindia.online/job-categories.html">Job Categories</a><a href="https://freejobindia.online/india/">Jobs by State</a><a href="https://freejobindia.online/about.html">About</a><a href="https://freejobindia.online/contact.html">Contact</a></nav></header>
 <main><article><p class="eyebrow">Recruitment directory</p><h1>Browse Jobs by Category in India</h1>

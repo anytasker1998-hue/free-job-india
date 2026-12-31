@@ -28,6 +28,27 @@ a{color:#0752a4}a:focus-visible{outline:3px solid var(--saffron);outline-offset:
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://freejobindia.online/#organization","name":"Free Job India","url":"https://freejobindia.online/","logo":{"@type":"ImageObject","url":"https://freejobindia.online/assets/free-job-india-icon-192.png"},"founder":{"@type":"Person","name":"Rinu Behera"},"description":"Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."}
 </script>
+<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
+<script>
+(function(){
+  var loaded=false;
+  function loadAdSense(){
+    if(loaded)return;
+    loaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin='anonymous';
+    document.head.appendChild(script);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){window.requestIdleCallback(loadAdSense,{timeout:10000});}
+    else{window.setTimeout(loadAdSense,6000);}
+  }
+  if(document.readyState==='complete'){window.setTimeout(schedule,6000);}
+  else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
+})();
+</script>
 </head>
 <body><header><a class="fji-shared-brand" href="/" aria-label="Free Job India Home"><img src="/assets/free-job-india-logo.svg" width="48" height="48" alt="Free Job India logo" decoding="async"><span>FREE JOB INDIA</span></a><nav aria-label="Main navigation"><a href="https://freejobindia.online/">Home</a><a href="https://freejobindia.online/jobs/">All Jobs</a><a href="https://freejobindia.online/india/">Jobs by State</a><a href="https://freejobindia.online/about.html">About</a><a href="https://freejobindia.online/contact.html">Contact</a></nav></header>
 <main><article><p class="eyebrow">Free exam preparation</p><h1>Free Mock Tests for Government Exams</h1><p class="lead">Practise at your own pace with the free quiz and mock-test resources available through Free Job India. Use practice tests to identify weak topics and improve time management.</p>

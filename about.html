@@ -18,6 +18,27 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","@id":"https://freejobindia.online/#organization","name":"Free Job India","url":"https://freejobindia.online/","logo":{"@type":"ImageObject","url":"https://freejobindia.online/assets/free-job-india-icon-192.png"},"founder":{"@type":"Person","name":"Rinu Behera"},"description":"Free Job India shares government and private job updates, recruitment notifications, admit cards, results and employment information across India."}
 </script>
+<!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
+<script>
+(function(){
+  var loaded=false;
+  function loadAdSense(){
+    if(loaded)return;
+    loaded=true;
+    var script=document.createElement('script');
+    script.async=true;
+    script.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8942216085542562';
+    script.crossOrigin='anonymous';
+    document.head.appendChild(script);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){window.requestIdleCallback(loadAdSense,{timeout:10000});}
+    else{window.setTimeout(loadAdSense,6000);}
+  }
+  if(document.readyState==='complete'){window.setTimeout(schedule,6000);}
+  else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
+})();
+</script>
 </head><body><header><a class="fji-shared-brand" href="/" aria-label="Free Job India Home"><img src="/assets/free-job-india-logo.svg" width="48" height="48" alt="FreeJobsIndia logo" decoding="async"><span>FREE JOB INDIA</span></a><p>Government &amp; Private Jobs | Free Exam Resources / सरकारी और निजी नौकरियाँ | निःशुल्क परीक्षा संसाधन</p><nav><a href="https://freejobindia.online/">Home</a><a href="https://freejobindia.online/about.html">About</a><a href="https://freejobindia.online/contact.html">Contact</a><a href="https://freejobindia.online/privacy-policy.html">Privacy</a><a href="https://freejobindia.online/disclaimer.html">Disclaimer</a><a href="https://freejobindia.online/terms.html">Terms</a><a href="https://freejobindia.online/cookies.html">Cookies</a></nav></header><main>
 <h1 class="page-title">About Free Job India / हमारे बारे में</h1>
 <p><strong>English:</strong> Free Job India is an independent employment-information website intended to help job seekers discover government and private recruitment updates and selected free exam-preparation resources. We aim to organise useful information and direct visitors to the recruiting organisation's official notice or application page wherever available. <strong>हिंदी:</strong> Free Job India एक स्वतंत्र सूचना वेबसाइट है, जिसका उद्देश्य नौकरी चाहने वालों को सरकारी और निजी भर्ती अपडेट तथा चुनिंदा निःशुल्क परीक्षा-अभ्यास सामग्री खोजने में मदद करना है। जहाँ उपलब्ध हो, हम उपयोगी जानकारी व्यवस्थित करके आधिकारिक नोटिफिकेशन या आवेदन पेज तक पहुँचने में मदद करते हैं।</p>
