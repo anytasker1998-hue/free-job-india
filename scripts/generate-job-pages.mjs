@@ -1013,7 +1013,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 .job-header-controls{
  position:absolute!important;top:8px!important;left:8px!important;right:8px!important;
  z-index:2147482500!important;display:flex!important;flex-wrap:wrap!important;
- align-items:center!important;justify-content:center!important;gap:6px!important;
+ align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;
 }
 .job-header-controls button{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
