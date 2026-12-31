@@ -951,6 +951,21 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 .eye-protection .job-daily-banner.festival-active>div+div{background-color:#102b4b!important}
 
 
+
+/* Premium festival treatment on generated job detail pages. */
+.job-daily-banner.festival-active{gap:14px!important;display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;isolation:isolate!important;clear:both!important}
+.job-daily-banner.festival-active>div:first-child{background:radial-gradient(circle at 12% 15%,rgba(255,205,92,.2),transparent 32%),linear-gradient(135deg,#fff8e8,#fff 55%,#f4f9ff)!important;border:1px solid #d9b45d!important;border-top:4px solid #e3ad3f!important;box-shadow:0 8px 24px rgba(113,76,17,.13)!important}
+.job-daily-banner.festival-active>div+div{position:relative!important;z-index:1!important;display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important;background-color:#102b4b!important;background-image:radial-gradient(circle at 9% 22%,#ffe9a6 0 1px,transparent 2px),radial-gradient(circle at 20% 76%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 78% 20%,#ffd36e 0 1.5px,transparent 2.5px),radial-gradient(circle at 91% 72%,rgba(255,255,255,.85) 0 1px,transparent 2px),radial-gradient(ellipse at 88% 12%,rgba(38,151,160,.55),transparent 44%),linear-gradient(115deg,#102747 0%,#174d70 55%,#11656a 100%)!important;border:1px solid #e5bd67!important;border-bottom:4px solid #e7b84f!important;box-shadow:0 10px 28px rgba(11,35,65,.24),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+.job-daily-banner.festival-active>div+div:after{content:"✦  ✧  ✦"!important;position:absolute!important;right:18px!important;top:10px!important;color:#ffdf8a!important;font-size:17px!important;letter-spacing:9px!important;text-shadow:0 0 12px rgba(255,218,132,.9)!important;pointer-events:none!important}
+.job-daily-banner.festival-active>div+div strong{position:relative!important;z-index:2!important;display:block!important;color:#fff8e7!important;font-size:clamp(19px,2.3vw,25px)!important;text-shadow:0 2px 14px rgba(255,205,104,.25)!important}
+.job-daily-banner.festival-active>div+div span{position:relative!important;z-index:2!important;display:block!important;color:#e9f5ff!important;font-size:14px!important}
+.theme-dark .job-daily-banner.festival-active>div:first-child,.eye-protection .job-daily-banner.festival-active>div:first-child{background:linear-gradient(135deg,#292a27,#222b34)!important;border-color:#9d8048!important}
+.theme-dark .job-daily-banner.festival-active>div+div,.eye-protection .job-daily-banner.festival-active>div+div{background-color:#102b4b!important;color:#fff8e7!important;border-color:#e5bd67!important}
+.theme-dark .job-daily-banner.festival-active>div+div strong,.eye-protection .job-daily-banner.festival-active>div+div strong{color:#fff8e7!important}
+.theme-dark .job-daily-banner.festival-active>div+div span,.eye-protection .job-daily-banner.festival-active>div+div span{color:#e9f5ff!important}
+@media(max-width:650px){.job-daily-banner.festival-active{grid-template-columns:1fr!important;gap:10px!important}.job-daily-banner.festival-active>div{min-height:104px!important;padding:16px 14px!important}.job-daily-banner.festival-active>div+div strong{font-size:19px!important}.job-daily-banner.festival-active>div+div span{font-size:12px!important}}
+@media(prefers-reduced-motion:no-preference){.job-daily-banner.festival-active>div+div{animation:fjiJobNewYearGlow 4.5s ease-in-out infinite alternate}@keyframes fjiJobNewYearGlow{from{box-shadow:0 8px 22px rgba(11,35,65,.2)}to{box-shadow:0 10px 30px rgba(11,35,65,.28),0 0 18px rgba(231,184,79,.22)}}}
+
 </style>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>${siteHeader}
