@@ -1032,6 +1032,7 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
   const festival=todayFestival&&tomorrowFestival
    ? [todayFestival[0]+' '+tomorrowFestival[0],todayFestival[1]+' | कल: '+tomorrowFestival[1],todayFestival[2]+' '+tomorrowFestival[2],todayFestival[3],todayFestival[4],todayFestival[5]]
    : todayFestival||tomorrowFestival;
+  const banner=document.querySelector('.job-daily-banner');if(banner)banner.classList.toggle('festival-active',Boolean(festival));
   const brand=document.getElementById('jobBrandArea'),greeting=document.getElementById('jobFestivalGreeting');
   if(brand){
    brand.classList.toggle('festival-logo-active',Boolean(festival));
