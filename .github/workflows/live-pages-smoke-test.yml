@@ -146,13 +146,22 @@ jobs:
           check_redirect "https://anytasker1998-hue.github.io/free-job-india/" "https://freejobindia.online/"
           check_redirect "https://anytasker1998-hue.github.io/free-job-india/odisha/" "https://freejobindia.online/odisha/"
 
-      - name: Verify homepage main bundle is deferred
+      - name: Verify homepage loads the resource bundle on demand
         shell: bash
         run: |
           set -euo pipefail
           BASE="https://freejobindia.online"
           curl -fsSL --max-time 20 "$BASE/" -o /tmp/fji-homepage.html
-          grep -F '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html
+          if grep -Fq '<script src="assets/js/main.js" defer></script>' /tmp/fji-homepage.html; then
+            echo "::error::Resource bundle is still eagerly loaded on the homepage."
+            exit 1
+          fi
+          if grep -Fq 'rel="preload" as="script" href="assets/js/main.js"' /tmp/fji-homepage.html; then
+            echo "::error::Resource bundle is still preloaded on the homepage."
+            exit 1
+          fi
+          grep -F "script.src='assets/js/main.js'" /tmp/fji-homepage.html
+          grep -F 'await fjiEnsureMainJs()' /tmp/fji-homepage.html
           grep -F 'assets/free-job-india-logo.svg' /tmp/fji-homepage.html
 
       - name: Validate live sitemap XML and canonical host
