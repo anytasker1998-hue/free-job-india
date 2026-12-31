@@ -26,6 +26,28 @@ const approvedIdSet = new Set(approvedIds);
 check(approvedIds.length > 0, "Approved-job manifest is empty or missing approvedJobIds.");
 check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains duplicate IDs.");
 
+// Verify SI-MET's JobPosting schema uses only work-location facts from its official notice.
+// The notice gives the three campuses and Kerala region, but the PIN/address shown is
+// the Director's correspondence address, so it must not be copied to jobLocation.
+const simetHtml = await readFile(path.join(JOBS_DIR, "-P9mRW7nOAgLaZZ27NeA", "index.html"), "utf8").catch(() => "");
+const simetJsonMatch = simetHtml.match(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/i);
+let simetSchema = null;
+try { if (simetJsonMatch) simetSchema = JSON.parse(simetJsonMatch[1]); } catch {}
+check(Boolean(simetSchema), "SI-MET JobPosting structured data is missing or invalid.");
+check(simetSchema?.employmentType === "CONTRACTOR", "SI-MET JobPosting must expose its official one-year contract type.");
+check(simetSchema?.baseSalary?.currency === "INR" &&
+  Number(simetSchema?.baseSalary?.value?.value) === 24590 &&
+  simetSchema?.baseSalary?.value?.unitText === "MONTH",
+  "SI-MET JobPosting must expose the official INR 24,590 monthly remuneration.");
+const simetLocations = Array.isArray(simetSchema?.jobLocation) ? simetSchema.jobLocation : [simetSchema?.jobLocation].filter(Boolean);
+const simetLocalities = simetLocations.map(place => place.address?.addressLocality).sort();
+check(JSON.stringify(simetLocalities) === JSON.stringify(["Muttathara", "Neyyattinkara", "Varkala"]),
+  "SI-MET JobPosting must list all three official work campuses.");
+check(simetLocations.every(place => place.address?.addressRegion === "Kerala" && place.address?.addressCountry === "IN"),
+  "SI-MET JobPosting must include the verified Kerala region and India country.");
+check(simetLocations.every(place => !place.address?.streetAddress && !place.address?.postalCode),
+  "SI-MET JobPosting must not mislabel the Director's correspondence address as a campus address.");
+
 const notFoundText = await readFile(path.join(ROOT, "404.html"), "utf8");
 const legacyJobRouteMatcher = /^(.*\/)jobs\/([^/]+)\/?$/;
 check(notFoundText.includes(String.raw`location.pathname.match(/^(.*\/)jobs\/([^/]+)\/?$/)`),
