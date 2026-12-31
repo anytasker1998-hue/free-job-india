@@ -127,7 +127,14 @@ jobs:
             local headers="/tmp/fji-legacy-headers"
             local status location
             status="$(curl -sS --max-time 20 -D "$headers" -o /dev/null -w '%{http_code}' "$old_url")"
-            location="$(awk 'BEGIN { IGNORECASE=1 } /^location:/ {sub(/\\r$/, "", $2); print $2; exit}' "$headers")"
+            location="$(python3 - "$headers" <<'PY'
+          import sys
+          for line in open(sys.argv[1], encoding="utf-8"):
+              if line.lower().startswith("location:"):
+                  print(line.split(":", 1)[1].strip())
+                  break
+          PY
+          )"
             echo "$status $old_url -> ${location:-<no Location>}"
             if [[ "$status" == "301" || "$status" == "308" ]]; then
               [[ "$location" == "$expected" ]] || { echo "::error::Legacy URL redirects to unexpected destination"; exit 1; }
