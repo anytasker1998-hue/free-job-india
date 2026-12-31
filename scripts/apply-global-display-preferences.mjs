@@ -43,28 +43,28 @@ function walk(dir) {
     if (!entry.isFile() || !entry.name.toLowerCase().endsWith(".html")) continue;
     scanned++;
     let html = fs.readFileSync(full, "utf8");
-    if (!/<\\/head>/i.test(html)) continue;
+    if (!/<\/head>/i.test(html)) continue;
 
     const relativePage = path.relative(root, full).split(path.sep).join("/");
     const relativeLower = relativePage.toLowerCase();
-    if (/^google[0-9a-f]+\\.html$/i.test(path.basename(relativePage))) {
+    if (/^google[0-9a-f]+\.html$/i.test(path.basename(relativePage))) {
       adsenseExcluded++;
     } else if (excludedAdPages.has(relativeLower)) {
       adsenseExcluded++;
-    } else if (/adsbygoogle\\.js|ca-pub-8942216085542562/i.test(html)) {
+    } else if (/adsbygoogle\.js|ca-pub-8942216085542562/i.test(html)) {
       adsensePresent++;
     } else {
-      html = html.replace(/<\\/head>/i, adsenseLoader + "</head>");
+      html = html.replace(/<\/head>/i, adsenseLoader + "</head>");
       adsenseUpdated++;
     }
 
-    if (/site-preferences\\.js/i.test(html)) {
+    if (/site-preferences\.js/i.test(html)) {
       preferencesPresent++;
     } else {
       const relative = path.relative(path.dirname(full), path.join(root, "assets", "js", "site-preferences.js")).split(path.sep).join("/");
       const src = relative.startsWith(".") ? relative : "./" + relative;
-      const tag = '<script src="' + src + '" defer></script>\\n';
-      html = html.replace(/<\\/head>/i, tag + "</head>");
+      const tag = '<script src="' + src + '" defer></script>\n';
+      html = html.replace(/<\/head>/i, tag + "</head>");
       preferencesUpdated++;
     }
 
