@@ -3446,8 +3446,7 @@ document.addEventListener('fji-language-change',()=>{
   const subject=encodeURIComponent('Free Job India Support Request');
   const mailBody=encodeURIComponent(body+'\n\nSent from Free Job India Support.');
   window.location.href='mailto:anytasker1998@gmail.com?subject='+subject+'&body='+mailBody;
- })
-};
+ });
  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();searchFaq();}});
  searchInput.addEventListener('input',function(){if(!searchInput.value.trim())answer.style.display='none';});
  toggle.addEventListener('click',function(){const open=!panel.classList.contains('open');panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});
