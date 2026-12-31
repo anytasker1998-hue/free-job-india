@@ -2712,12 +2712,18 @@ async function loadAdjacentJobsPage(direction){
  }catch(err){$('liveJobsPagination').innerHTML='<span>Jobs load error: '+escapeHtml(err.message)+'</span>';}
 }
 function snapshotEntries(snap){return Object.entries(snap.val()||{});}
+let approvedJobsWorkerRequest=null;
 async function fetchApprovedJobsFromWorker(){
- const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{method:'GET',cache:'no-store'});
- if(!response.ok)throw new Error('Approved jobs backup feed unavailable ('+response.status+').');
- const data=await response.json();
- if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Approved jobs backup feed returned invalid data.');
- return data;
+ if(approvedJobsWorkerRequest)return approvedJobsWorkerRequest;
+ approvedJobsWorkerRequest=(async()=>{
+  const response=await fetch('https://steep-brook-6285free-job-india-spam-protection.anytasker1998.workers.dev/approved-jobs',{method:'GET',cache:'no-store'});
+  if(!response.ok)throw new Error('Approved jobs backup feed unavailable ('+response.status+').');
+  const data=await response.json();
+  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Approved jobs backup feed returned invalid data.');
+  return data;
+ })();
+ try{return await approvedJobsWorkerRequest;}
+ finally{approvedJobsWorkerRequest=null;}
 }
 async function fetchApprovedJobsSnapshot(){
  const response=await fetch(new URL('approved-jobs-snapshot.json',document.baseURI).href,{cache:'force-cache'});
