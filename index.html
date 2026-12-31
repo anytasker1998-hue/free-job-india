@@ -576,7 +576,6 @@ nav.mainnav button{padding:9px 4px;font-size:12px}
       })();
   }
 </script>
-  <link rel="preload" as="script" href="assets/js/main.js">
 <style id="fji-lighthouse-mobile-layout-reserve">
 /* Reserve the mobile qualification navigation height before later page styles run. */
 @media(max-width:600px){#fji-qualification-nav{min-height:267px}}
@@ -1805,7 +1804,6 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
 </script>
 
 
-<script src="assets/js/main.js" defer></script>
 <script>
 /* Reliable delegated navigation and emergency exam fallback. */
 function fjiAdvancedExamFallback(box,type){
@@ -1916,7 +1914,22 @@ function fjiRenderResourceFallback(type, box, title){
   const links=[['SSC','https://ssc.gov.in/home/archives'],['Railway Recruitment Board','https://rrbbbs.gov.in/notice.php'],['IBPS','https://www.ibps.in/'],['SBI Careers','https://sbi.bank.in/web/careers/current-openings1'],['Odisha D.El.Ed / CT','https://scert.samsodisha.gov.in/']];
   box.innerHTML='<section class="exam-instructions"><h3>'+labels[type]+'</h3><p>'+info[type]+'</p><p>'+(en?'Always verify details in the latest official notification.':'हमेशा नवीनतम आधिकारिक नोटिफिकेशन से जानकारी की पुष्टि करें।')+'</p>'+(type==='papers'?'<h4>'+(en?'Official resources':'आधिकारिक संसाधन')+'</h4><ul>'+links.map(x=>'<li><a href="'+x[1]+'" target="_blank" rel="noopener noreferrer">'+x[0]+'</a></li>').join('')+'</ul>':'')+'</section>';
 }
-document.addEventListener('click',function(event){
+let fjiMainJsPromise=null;
+function fjiEnsureMainJs(){
+  if(typeof window.__fjiShowResource==='function')return Promise.resolve();
+  if(!fjiMainJsPromise){
+    fjiMainJsPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='assets/js/main.js';
+      script.async=true;
+      script.onload=()=>resolve();
+      script.onerror=()=>{fjiMainJsPromise=null;reject(new Error('Free resources could not be loaded.'));};
+      document.head.appendChild(script);
+    });
+  }
+  return fjiMainJsPromise;
+}
+document.addEventListener('click',async function(event){
   const target=event.target;
   const button=target&&target.closest?target.closest('button[data-resource]'):null;
   if(!button)return;
@@ -1931,6 +1944,7 @@ document.addEventListener('click',function(event){
   document.getElementById('adminPage')?.classList.add('hidden');
   if(page)page.classList.remove('hidden');
   try{
+    await fjiEnsureMainJs();
     if(typeof window.__fjiShowResource==='function')window.__fjiShowResource(button.dataset.resource);
     else fjiRenderResourceFallback(button.dataset.resource,body,title);
     if(body&&!body.innerHTML.trim())fjiRenderResourceFallback(button.dataset.resource,body,title);

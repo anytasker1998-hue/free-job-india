@@ -92,10 +92,13 @@ assert.doesNotMatch(teamSection, /data-fji-src|\.b64/,
 
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/question-banks.js")]);
 assert.doesNotThrow(() => new Function(frontendMain), "Extracted main JavaScript must pass a complete syntax parse");
-assert.ok(frontendHtml.includes('<script src="assets/js/main.js" defer></script>'),
-  "Homepage must defer its extracted main JavaScript asset without removing it");
-assert.ok(frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
-  "Homepage must preload its main JavaScript asset");
+assert.ok(!frontendHtml.includes('<script src="assets/js/main.js" defer></script>'),
+  "Homepage must not eagerly execute the resource engine");
+assert.ok(!frontendHtml.includes('rel="preload" as="script" href="assets/js/main.js"'),
+  "Homepage must not preload the resource engine");
+assert.ok(frontendHtml.includes("script.src='assets/js/main.js'") &&
+  frontendHtml.includes("await fjiEnsureMainJs()"),
+  "Homepage must load the resource engine on demand when a resource is opened");
 assert.ok(frontendMain.length > 50000 && frontendMain.length < 100000,
   "Main application must stay separate from the large question-bank payload");
 assert.ok(frontendBanks.length > 300000, "Question-bank payload must remain in its own external asset");
@@ -129,7 +132,7 @@ assert.ok(resourcePracticeStart.includes("mockState.value=targetSector==='odisha
   "Odisha state exam selection must set the Odisha state filter before rebuilding mock categories");
 console.log("PASS: Resource guide Practice action preserves the selected exam, sector and Odisha state");
 
-const frontend = frontendHtml.replace('<script src="assets/js/main.js" defer></script>', "<script>" + frontendMain + "</script>") + "\n<script>" + frontendBanks + "</script>";
+const frontend = frontendHtml.replace('<script>\n/* Reliable delegated navigation and emergency exam fallback. */', '<script>' + frontendMain + '</script>\n<script>\n/* Reliable delegated navigation and emergency exam fallback. */') + "\n<script>" + frontendBanks + "</script>";
 assert.match(source, /async function reserveGlobalJobKey\([\s\S]*?If-Match/,
   "Global job identity must use Firebase ETag reservation to prevent cross-IP concurrent duplicates");
 assert.match(source, /async function findExistingJobDuplicate\([\s\S]*?approvedJobs\.json[\s\S]*?pendingJobs\.json/,

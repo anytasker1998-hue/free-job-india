@@ -21,6 +21,10 @@ requireMatch(/window\.requestIdleCallback\(run,\{timeout:5000\}\)/, 'Worker refr
 requireMatch(/window\.setTimeout\(run,2500\)/, 'Worker refresh fallback timer is missing.');
 requireMatch(/if\(publicJobsRefreshPromise\)return publicJobsRefreshPromise/, 'Concurrent public jobs refreshes are not deduplicated.');
 
+// Load the large mock-test/resource engine only when a visitor opens a free resource.
+assert.ok(!html.includes('<script src="assets/js/main.js" defer></script>'), 'Resource engine must not run on the initial homepage.');
+assert.ok(!html.includes('rel="preload" as="script" href="assets/js/main.js"'), 'Resource engine must not be preloaded on the homepage.');
+requireMatch(/function fjiEnsureMainJs\(\)[\s\S]*?script\.src='assets\/js\/main\.js'[\s\S]*?await fjiEnsureMainJs\(\)/, 'Free resources must load the engine on first use.');
 // Guardrails for the coupled admin/security module: performance work must not
 // silently remove authentication, App Check, or the admin-only pending read.
 requireMatch(/initializeAppCheck\(app,\{provider:new ReCaptchaEnterpriseProvider\(/, 'Firebase App Check initialization is missing.');
