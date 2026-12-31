@@ -902,6 +902,31 @@ html.theme-dark .job-site-header .job-brand-header>p{color:#e3e8ef!important;opa
 .theme-dark .site-footer{background:#111d2c;border-color:#46505e}
 @media(max-width:600px){.site-footer .footer-inner{grid-template-columns:minmax(0,1fr);padding:22px 16px;gap:18px}.site-footer .footer-inner>*{min-width:0;max-width:100%;overflow-wrap:anywhere}}
 a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px}.overview,.description{padding:12px}.overview-grid{grid-template-columns:1fr 1fr}.overview-item{padding:9px}.overview-item strong{font-size:12px}}
+
+/* Free Job India — premium festival treatment for generated job detail pages */
+.job-daily-banner{max-width:1120px!important;margin:16px auto!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:14px!important}
+.job-daily-banner>div{min-height:112px!important;padding:19px 22px!important;border:1px solid #e4eaf1!important;border-radius:16px!important;background:linear-gradient(135deg,#fff,#f5f8fc)!important;box-shadow:0 9px 25px rgba(18,38,63,.07)!important;text-align:left!important;align-items:flex-start!important;justify-content:center!important}
+.job-daily-banner>div:first-child{border-top:3px solid #d79a35!important}
+.job-daily-banner>div:first-child strong{font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#9a6418!important}
+.job-daily-banner>div:first-child span{font-size:17px!important;line-height:1.45!important;color:#183451!important;font-weight:750!important}
+.job-daily-banner>div+div{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:linear-gradient(115deg,#102944 0%,#173e5e 58%,#1d5660 100%)!important;border:1px solid rgba(222,184,112,.7)!important}
+.job-daily-banner>div+div:before{content:""!important;position:absolute!important;width:170px!important;height:170px!important;right:-52px!important;top:-75px!important;border:1px solid rgba(255,255,255,.13)!important;border-radius:50%!important;box-shadow:0 0 0 17px rgba(255,255,255,.035),0 0 0 35px rgba(255,255,255,.025)!important;z-index:-1!important}
+.job-daily-banner>div+div strong{font-size:clamp(17px,2vw,22px)!important;line-height:1.35!important;color:#fff!important;font-weight:800!important}
+.job-daily-banner>div+div span,.job-daily-banner>div+div .job-greeting-message{font-size:13px!important;line-height:1.55!important;color:#e3edf5!important;font-weight:500!important}
+.job-brand-header.festival-logo-active .job-brand-link{padding:5px 12px!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(248,244,232,.96))!important;outline:1px solid rgba(190,145,65,.55)!important;outline-offset:3px!important;box-shadow:0 5px 18px rgba(16,41,68,.08)!important}
+.job-brand-header.festival-logo-active:before{content:none!important}
+.job-brand-header.festival-logo-active:after{content:"NEW YEAR 2027"!important;top:3px!important;right:12px!important;left:auto!important;padding:4px 9px!important;border-radius:999px!important;background:#173e5e!important;color:#fff!important;font-size:9px!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1.2!important}
+.theme-dark .job-daily-banner>div:first-child{background:linear-gradient(135deg,#202a36,#1b2028)!important;border-color:#3a4656!important;border-top-color:#d5a24b!important}
+.theme-dark .job-daily-banner>div:first-child strong{color:#f1c879!important}
+.theme-dark .job-daily-banner>div:first-child span{color:#edf2f8!important}
+.theme-dark .job-daily-banner>div+div{background:linear-gradient(115deg,#101d2d,#172d43 58%,#173f45)!important;border-color:#8d7549!important}
+.theme-dark .job-brand-header.festival-logo-active .job-brand-link{background:linear-gradient(135deg,#252c36,#1b2028)!important}
+.theme-dark .job-brand-header.festival-logo-active:after{background:#d6a84e!important;color:#142238!important}
+.eye-protection .job-daily-banner>div:first-child{background:#fffaf0!important;border-color:#e8d9b7!important}
+.eye-protection .job-daily-banner>div:first-child span{color:#28384b!important}
+.eye-protection .job-daily-banner>div+div{background:linear-gradient(115deg,#24364a,#2e4b5c)!important}
+@media(max-width:650px){.job-daily-banner{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;margin:12px auto!important;padding:0 12px!important}.job-daily-banner>div{min-height:88px!important;padding:15px 17px!important;border-radius:14px!important}.job-daily-banner>div+div strong{font-size:18px!important}.job-daily-banner>div+div span{font-size:12px!important}.job-brand-header.festival-logo-active:after{top:4px!important;right:8px!important;font-size:8px!important}}
+
 </style>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>${siteHeader}
