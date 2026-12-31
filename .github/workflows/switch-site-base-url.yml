@@ -1,5 +1,7 @@
 name: Switch site to custom domain
 
+# Run the existing validated migration now that the purchased domain serves the homepage (2026-12-31).
+
 on:
   workflow_dispatch:
     inputs:
