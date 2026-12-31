@@ -13,7 +13,7 @@ Required Cloudflare Worker secrets:
 
 Keep both values only in Cloudflare Worker Secrets. Never commit them to GitHub or send them in chat. Do not create a Workers KV binding; hashed duplicate-fingerprint records are stored in the private Firebase `submissionRateLimits` path.
 
-The website uses the public Turnstile site key in its frontend. The Worker independently verifies the submitted token with Cloudflare Siteverify and requires action `job_submission` and hostname `anytasker1998-hue.github.io`. A green browser challenge alone is not proof that the Worker accepted the submission.
+The website uses the public Turnstile site key in its frontend. The Worker independently verifies the submitted token with Cloudflare Siteverify and requires action `job_submission` and one of these approved hostnames: `freejobindia.online`, `www.freejobindia.online`, or `anytasker1998-hue.github.io`. The Worker CORS allowlist also permits both custom-domain origins. Keep the Cloudflare Turnstile widget Hostname Management list aligned with these hostnames. A green browser challenge alone is not proof that the Worker accepted the submission.
 
 ## Endpoints
 
