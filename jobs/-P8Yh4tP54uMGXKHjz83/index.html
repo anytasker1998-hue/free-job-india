@@ -217,10 +217,9 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
   const festivalPart=type=>festivalParts.find(item=>item.type===type)?.value||'';
   const festivalKey=festivalPart('year')+'-'+festivalPart('month')+'-'+festivalPart('day');
   const festivalMonthDay=festivalPart('month')+'-'+festivalPart('day');
-  // Start the celebration one full day before the festival, using India Standard Time.
-  const festivalTomorrow=new Date(Date.UTC(Number(festivalPart('year')),Number(festivalPart('month'))-1,Number(festivalPart('day'))+1));
-  const festivalTomorrowKey=festivalTomorrow.toISOString().slice(0,10);
-  const festivalTomorrowMonthDay=festivalTomorrowKey.slice(5);
+  // Keep each festival visible for three India dates: day before, festival day, and day after.
+  const festivalDateInfo=offset=>{const d=new Date(Date.UTC(Number(festivalPart('year')),Number(festivalPart('month'))-1,Number(festivalPart('day'))+offset)),k=d.toISOString().slice(0,10);return {key:k,monthDay:k.slice(5)};};
+  const festivalWindow=[festivalDateInfo(-1),festivalDateInfo(0),festivalDateInfo(1)];
   const festivals={
    '2026-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a'],
    '2027-01-01':['🎉','नववर्ष 2027 की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
@@ -275,12 +274,12 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
    '10-02':['🕊️','गांधी जयंती पर शुभकामनाएँ!','सत्य और अहिंसा के मार्ग पर आगे बढ़ें।','#f2f7ed','#138808','#23613b'],
    '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
   };
-  const todayFestival=festivals[festivalKey]||recurringFestivals[festivalMonthDay];
-  const tomorrowFestival=festivals[festivalTomorrowKey]||recurringFestivals[festivalTomorrowMonthDay];
-  // Keep both visible when two Indian festivals fall on consecutive dates.
-  const festival=todayFestival&&tomorrowFestival
-   ? [todayFestival[0]+' '+tomorrowFestival[0],todayFestival[1]+' | कल: '+tomorrowFestival[1],todayFestival[2]+' '+tomorrowFestival[2],todayFestival[3],todayFestival[4],todayFestival[5]]
-   : todayFestival||tomorrowFestival;
+  // Show a greeting throughout the three-day festival window.
+  const festivalEntries=festivalWindow.map(d=>festivals[d.key]||recurringFestivals[d.monthDay]).filter(Boolean);
+  const uniqueFestivalEntries=[...new Set(festivalEntries)];
+  const festival=uniqueFestivalEntries.length
+   ? [uniqueFestivalEntries.map(x=>x[0]).join(' '),uniqueFestivalEntries.map(x=>x[1]).join(' | '),uniqueFestivalEntries.map(x=>x[2]).join(' '),uniqueFestivalEntries[0][3],uniqueFestivalEntries[0][4],uniqueFestivalEntries[0][5]]
+   : null;
   const banner=document.querySelector('.job-daily-banner');if(banner)banner.classList.toggle('festival-active',Boolean(festival));
   const brand=document.getElementById('jobBrandArea'),greeting=document.getElementById('jobFestivalGreeting');
   if(brand){
