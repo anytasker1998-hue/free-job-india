@@ -20,8 +20,11 @@ assert.match(workflow, /deployment_status:/,
   "Lighthouse must listen for GitHub Pages deployment status events.");
 assert.match(workflow, /deployment_status\.state == 'success'[\s\S]*?deployment\.environment == 'github-pages'/,
   "Lighthouse must run only after a successful GitHub Pages deployment.");
-assert.match(workflow, /mobile-lighthouse:[\s\S]*?if: [\s\S]*?deployment_status[\s\S]*?workflow_dispatch[\s\S]*?schedule/,
-  "Lighthouse must not run on pre-deployment pushes or pull requests.");
+const lighthouseJob = workflow.split("  mobile-lighthouse:")[1].split("\n# Re-run")[0];
+assert.match(lighthouseJob, /if: [\s\S]*?deployment_status[\s\S]*?workflow_dispatch[\s\S]*?schedule/,
+  "Lighthouse must support post-deploy, manual and scheduled audits.");
+assert.doesNotMatch(lighthouseJob, /github\.event_name == 'push'/,
+  "Lighthouse must not run on pre-deployment pushes.");
 assert.match(workflow, /github\.event\.deployment\.sha/,
   "Lighthouse must inspect the exact deployed commit.");
 
