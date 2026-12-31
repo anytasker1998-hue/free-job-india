@@ -966,6 +966,16 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 @media(max-width:650px){.job-daily-banner.festival-active{grid-template-columns:1fr!important;gap:10px!important}.job-daily-banner.festival-active>div{min-height:104px!important;padding:16px 14px!important}.job-daily-banner.festival-active>div+div strong{font-size:19px!important}.job-daily-banner.festival-active>div+div span{font-size:12px!important}}
 @media(prefers-reduced-motion:no-preference){.job-daily-banner.festival-active>div+div{animation:fjiJobNewYearGlow 4.5s ease-in-out infinite alternate}@keyframes fjiJobNewYearGlow{from{box-shadow:0 8px 22px rgba(11,35,65,.2)}to{box-shadow:0 10px 30px rgba(11,35,65,.28),0 0 18px rgba(231,184,79,.22)}}}
 
+
+/* Priority visibility: keep festival banner above theme widgets and readable in all modes. */
+.job-daily-banner.festival-active{display:grid!important;grid-template-columns:1fr 1fr!important;position:relative!important;z-index:20!important;isolation:isolate!important;visibility:visible!important;opacity:1!important;overflow:visible!important;clear:both!important}
+.job-daily-banner.festival-active>div{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:1!important;min-width:0!important}
+.job-daily-banner.festival-active #jobFestivalGreeting{display:flex!important;flex-direction:column!important;justify-content:center!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;min-width:0!important;overflow:visible!important}
+.job-daily-banner.festival-active #jobFestivalGreeting strong,.job-daily-banner.festival-active #jobFestivalGreeting span{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:3!important}
+.theme-dark .job-daily-banner.festival-active #jobFestivalGreeting,.eye-protection .job-daily-banner.festival-active #jobFestivalGreeting{background-color:#102b4b!important;color:#fff8e7!important;border:1px solid #e5bd67!important}
+.theme-dark .job-daily-banner.festival-active #jobFestivalGreeting strong,.eye-protection .job-daily-banner.festival-active #jobFestivalGreeting strong{color:#fff8e7!important}
+.theme-dark .job-daily-banner.festival-active #jobFestivalGreeting span,.eye-protection .job-daily-banner.festival-active #jobFestivalGreeting span{color:#e9f5ff!important}
+@media(max-width:650px){.job-daily-banner.festival-active{grid-template-columns:1fr!important;gap:10px!important}.job-daily-banner.festival-active>div{min-height:104px!important;padding:16px 14px!important}}
 </style>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>${siteHeader}
