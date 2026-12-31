@@ -83,6 +83,11 @@ const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
     salary: "₹24,590/month",
     addressRegion: "Kerala",
     jobLocations: ["Neyyattinkara", "Muttathara", "Varkala"]
+  }],
+  // BSF's detailed advertisement No. A.8/Pers-Rectt/DC(Pilot)/Air Wing/BSF/2026
+  // specifies Pay Matrix Level-11: INR 67,700–2,08,700 per month.
+  ["-P9XqT5KW0bSESXfE7qo", {
+    salaryRange: { minValue: 67700, maxValue: 208700, unitText: "MONTH" }
   }]
 ]);
 // These active job pages received verified official-link/application updates on 28 Dec 2026.
@@ -96,7 +101,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
   ["-P9kfdAP37-YGB88mbWk", "2026-12-31"], // OSSC CTSRE official link destinations verified
-  ["-P9XqT5KW0bSESXfE7qo", "2026-12-28"], // BSF Deputy Commandant Pilot
+  ["-P9XqT5KW0bSESXfE7qo", "2026-12-31"], // BSF JobPosting salary range verified from the detailed advertisement
   ["-P9DgBYZTMdhNiwi5Ktt", "2026-12-28"], // RRC Eastern Railway Apprentice
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
@@ -781,19 +786,38 @@ function pageFor(id, job, duplicateOf = "") {
   };
   if (posted) schema.datePosted = posted;
   if (last) schema.validThrough = last + "T23:59:00+05:30";
-  // Emit machine-readable salary only when the notice gives one unambiguous
-  // numeric amount; do not guess ranges, pay levels, or post-wise salary bands.
-  const salaryMatch = salary.match(/^\s*(?:₹|Rs\.?\s*)([\d,]+)\s*(?:\/\s*(month|year|hour))?\s*$/i);
-  if (salaryMatch) {
+  // Emit machine-readable salary only from verified numeric notice facts.
+  // Explicit ranges use minValue/maxValue; single unambiguous amounts retain value.
+  const salaryRange = structuredOverride.salaryRange;
+  if (salaryRange &&
+      Number.isFinite(Number(salaryRange.minValue)) &&
+      Number.isFinite(Number(salaryRange.maxValue)) &&
+      Number(salaryRange.minValue) > 0 &&
+      Number(salaryRange.maxValue) >= Number(salaryRange.minValue) &&
+      ["HOUR", "DAY", "WEEK", "MONTH", "YEAR"].includes(String(salaryRange.unitText || "MONTH").toUpperCase())) {
     schema.baseSalary = {
       "@type": "MonetaryAmount",
       currency: "INR",
       value: {
         "@type": "QuantitativeValue",
-        value: Number(salaryMatch[1].replace(/,/g, "")),
-        unitText: (salaryMatch[2] || "MONTH").toUpperCase()
+        minValue: Number(salaryRange.minValue),
+        maxValue: Number(salaryRange.maxValue),
+        unitText: String(salaryRange.unitText || "MONTH").toUpperCase()
       }
     };
+  } else {
+    const salaryMatch = salary.match(/^\s*(?:₹|Rs\.?\s*)([\d,]+)\s*(?:\/\s*(month|year|hour))?\s*$/i);
+    if (salaryMatch) {
+      schema.baseSalary = {
+        "@type": "MonetaryAmount",
+        currency: "INR",
+        value: {
+          "@type": "QuantitativeValue",
+          value: Number(salaryMatch[1].replace(/,/g, "")),
+          unitText: (salaryMatch[2] || "MONTH").toUpperCase()
+        }
+      };
+    }
   }
   if (apply) schema.directApply = true;
   // JobPosting markup needs a valid posting date; validThrough is added only when a closing date is known.
