@@ -30,7 +30,7 @@ check(approvedIdSet.size === approvedIds.length, "Approved-job manifest contains
 // The notice gives the three campuses and Kerala region, but the PIN/address shown is
 // the Director's correspondence address, so it must not be copied to jobLocation.
 const simetHtml = await readFile(path.join(JOBS_DIR, "-P9mRW7nOAgLaZZ27NeA", "index.html"), "utf8").catch(() => "");
-const simetJsonMatch = simetHtml.match(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/i);
+const simetJsonMatch = simetHtml.match(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/i);
 let simetSchema = null;
 try { if (simetJsonMatch) simetSchema = JSON.parse(simetJsonMatch[1]); } catch {}
 check(Boolean(simetSchema), "SI-MET JobPosting structured data is missing or invalid.");
