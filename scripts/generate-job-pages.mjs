@@ -73,6 +73,18 @@ const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
   ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"], // ANIIMS Senior Resident / Demonstrator
   ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"]  // Munger PDS Shop Licences: official district notice
 ]);
+// Structured JobPosting facts verified against the recruiting authority's official notice.
+// SI-MET lists three work campuses, a one-year contract and a consolidated monthly remuneration.
+// The Director's correspondence address is deliberately NOT reused as a work-site address.
+// Source: https://simet.in/storage/2026/12/IKERPSU0000548236_1798112030121-1.pdf
+const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
+  ["-P9mRW7nOAgLaZZ27NeA", {
+    employmentType: "CONTRACTOR",
+    salary: "₹24,590/month",
+    addressRegion: "Kerala",
+    jobLocations: ["Neyyattinkara", "Muttathara", "Varkala"]
+  }]
+]);
 // These active job pages received verified official-link/application updates on 28 Dec 2026.
 // Bump only their sitemap lastmod values so the new-only Indexing API workflow sends one
 // URL_UPDATED notification for each changed page instead of re-notifying all sitemap URLs.
@@ -655,7 +667,8 @@ function pageFor(id, job, duplicateOf = "") {
         "Assistant Professor (MBA): A Master's degree with at least 55% marks in the concerned subject, plus NET qualification or a Ph.D. in the concerned subject, as per official corrigendum dated 02.12.2026.");
   }
   const details = clean(detailsRaw);
-  const salary = clean(job.salary);
+  const structuredOverride = OFFICIAL_JOBPOSTING_OVERRIDES.get(id) || {};
+  const salary = clean(structuredOverride.salary || job.salary);
   const apply = safeApply(overrides.applyUrl || job.applyUrl || job.apply);
   const last = lastDate(job, id);
   const expired = !!last && last < indiaToday;
@@ -685,7 +698,7 @@ function pageFor(id, job, duplicateOf = "") {
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
   // Keep useful job facts visible in search snippets, even for long recruitment titles.
   const qualification = clean(overrides.qualification || job.qualification || job.qualificationHi);
-  const employmentTypeRaw = clean(job.employmentType || job.employment_type).toLowerCase();
+  const employmentTypeRaw = clean(structuredOverride.employmentType || job.employmentType || job.employment_type).toLowerCase();
   // Schema.org/Google accepts only its documented JobPosting employment enum values.
   // Keep unknown source wording visible elsewhere, but omit it from structured data.
   const employmentTypeAliases = new Map([
@@ -726,7 +739,23 @@ function pageFor(id, job, duplicateOf = "") {
   if (!desc) desc = "Free Job India recruitment update: " + shorten(title, 125);
   const paragraphs = formatDetails(detailsRaw || "Official notification details have not been provided.");
   const district = id === "-P8sVqp4Cj9Pz9CsSLTv" ? "Gurugram" : clean(job.districtName || job.district);
-  const state = id === "-P8sVqp4Cj9Pz9CsSLTv" ? "Haryana" : clean(job.stateName || job.state);
+  const state = structuredOverride.addressRegion || (id === "-P8sVqp4Cj9Pz9CsSLTv" ? "Haryana" : clean(job.stateName || job.state));
+  const jobLocation = Array.isArray(structuredOverride.jobLocations) && structuredOverride.jobLocations.length
+    ? structuredOverride.jobLocations.map(addressLocality => ({
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality,
+        ...(state ? { addressRegion: state } : {}),
+        addressCountry: "IN"
+      }
+    }))
+    : { "@type": "Place", address: {
+      "@type": "PostalAddress",
+      addressLocality: district || location,
+      ...(state ? { addressRegion: state } : {}),
+      addressCountry: "IN"
+    } };
   // Structured-data descriptions use the same escaped HTML as the visible job details.
   const schema = {
     "@context": "https://schema.org",
@@ -736,12 +765,7 @@ function pageFor(id, job, duplicateOf = "") {
     hiringOrganization: { "@type": "Organization", name: org },
     identifier: { "@type": "PropertyValue", name: org, value: id },
     ...(employmentType ? { employmentType } : {}),
-    jobLocation: { "@type": "Place", address: {
-      "@type": "PostalAddress",
-      addressLocality: district || location,
-      ...(state ? { addressRegion: state } : {}),
-      addressCountry: "IN"
-    } },
+    jobLocation,
     // Keep free-text qualification in the visible job description; Google rich results
     // flags arbitrary strings here as invalid enum values. Emit this optional property
     // only after a future source provides a validated EducationalOccupationalCredential.
