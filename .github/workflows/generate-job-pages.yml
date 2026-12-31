@@ -41,6 +41,7 @@ on:
       - 'assets/free-job-india-social-card.svg'
       - 'assets/css/site-preferences.css'
       - 'scripts/apply-global-display-preferences.mjs'
+      - 'scripts/test-adsense-sitewide.mjs'
   schedule:
     # Independent GitHub fallback every ten minutes if the Cloudflare dispatch is delayed or unavailable.
     - cron: "*/10 * * * *"
@@ -142,6 +143,8 @@ jobs:
         run: node scripts/sync-main-sitemap-lastmod.mjs
       - name: Enable shared display modes on every HTML page
         run: node scripts/apply-global-display-preferences.mjs
+      - name: Validate sitewide AdSense coverage and control alignment
+        run: node scripts/test-adsense-sitewide.mjs
       - name: Validate generated SEO output before publishing
         env:
           SITE_BASE_URL: https://freejobindia.online/
