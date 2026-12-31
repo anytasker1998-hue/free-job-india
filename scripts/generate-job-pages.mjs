@@ -992,10 +992,9 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
   const festivalPart=type=>festivalParts.find(item=>item.type===type)?.value||'';
   const festivalKey=festivalPart('year')+'-'+festivalPart('month')+'-'+festivalPart('day');
   const festivalMonthDay=festivalPart('month')+'-'+festivalPart('day');
-  // Start the celebration one full day before the festival, using India Standard Time.
-  const festivalTomorrow=new Date(Date.UTC(Number(festivalPart('year')),Number(festivalPart('month'))-1,Number(festivalPart('day'))+1));
-  const festivalTomorrowKey=festivalTomorrow.toISOString().slice(0,10);
-  const festivalTomorrowMonthDay=festivalTomorrowKey.slice(5);
+  // Keep each festival visible for three India dates: day before, festival day, and day after.
+  const festivalDateInfo=offset=>{const d=new Date(Date.UTC(Number(festivalPart('year')),Number(festivalPart('month'))-1,Number(festivalPart('day'))+offset)),k=d.toISOString().slice(0,10);return {key:k,monthDay:k.slice(5)};};
+  const festivalWindow=[festivalDateInfo(-1),festivalDateInfo(0),festivalDateInfo(1)];
   const festivals={
    '2026-12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a'],
    '2027-01-01':['🎉','नववर्ष 2027 की हार्दिक शुभकामनाएँ!','नया साल आपके सपनों को नई उड़ान दे।','#fff3d6','#f0a000','#a64b00'],
@@ -1050,12 +1049,12 @@ ${expired?'<p class="notice">इस भर्ती की अंतिम त�
    '10-02':['🕊️','गांधी जयंती पर शुभकामनाएँ!','सत्य और अहिंसा के मार्ग पर आगे बढ़ें।','#f2f7ed','#138808','#23613b'],
    '12-25':['🎄','क्रिसमस की हार्दिक शुभकामनाएँ!','आपके जीवन में प्रेम, शांति और खुशियाँ बनी रहें।','#e8f5e9','#138808','#16713a']
   };
-  const todayFestival=festivals[festivalKey]||recurringFestivals[festivalMonthDay];
-  const tomorrowFestival=festivals[festivalTomorrowKey]||recurringFestivals[festivalTomorrowMonthDay];
-  // Keep both visible when two Indian festivals fall on consecutive dates.
-  const festival=todayFestival&&tomorrowFestival
-   ? [todayFestival[0]+' '+tomorrowFestival[0],todayFestival[1]+' | कल: '+tomorrowFestival[1],todayFestival[2]+' '+tomorrowFestival[2],todayFestival[3],todayFestival[4],todayFestival[5]]
-   : todayFestival||tomorrowFestival;
+  // Show a greeting throughout the three-day festival window.
+  const festivalEntries=festivalWindow.map(d=>festivals[d.key]||recurringFestivals[d.monthDay]).filter(Boolean);
+  const uniqueFestivalEntries=[...new Set(festivalEntries)];
+  const festival=uniqueFestivalEntries.length
+   ? [uniqueFestivalEntries.map(x=>x[0]).join(' '),uniqueFestivalEntries.map(x=>x[1]).join(' | '),uniqueFestivalEntries.map(x=>x[2]).join(' '),uniqueFestivalEntries[0][3],uniqueFestivalEntries[0][4],uniqueFestivalEntries[0][5]]
+   : null;
   const banner=document.querySelector('.job-daily-banner');if(banner)banner.classList.toggle('festival-active',Boolean(festival));
   const brand=document.getElementById('jobBrandArea'),greeting=document.getElementById('jobFestivalGreeting');
   if(brand){
@@ -1234,6 +1233,15 @@ const jobsDirectoryHtml = `<!doctype html>
 <title>All Government & Private Job Listings | Free Job India</title>
 <meta name="description" content="Browse all current and archived government and private job notifications on Free Job India. Open each recruitment page for eligibility, dates and official application details.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="${SITE}jobs/">\n<link rel="icon" type="image/svg+xml" href="${SITE}assets/free-job-india-logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="${SITE}assets/free-job-india-icon-192.png"><link rel="apple-touch-icon" sizes="192x192" href="${SITE}assets/free-job-india-icon-192.png"><meta name="theme-color" content="#17365d">\n<style>*{box-sizing:border-box}body{font:16px/1.6 Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#172033}.site-brand{display:flex;align-items:center;gap:10px;padding:10px 0 16px;border-bottom:3px solid #138808;margin-bottom:20px}.site-brand img{width:52px;height:52px;object-fit:contain}.site-brand span{font-size:22px;font-weight:800;color:#17365d}h1{color:#17365d}li{padding:12px 0;border-bottom:1px solid #ddd}li a{font-weight:700;color:#174b87}li p{margin:3px 0;color:#555;font-size:14px}@media(max-width:600px){body{margin:12px auto}.site-brand img{width:44px;height:44px}.site-brand span{font-size:19px}}
+
+/* Keep festival greeting prominent and readable on job pages in all modes. */
+.job-daily-banner.festival-active{display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;isolation:isolate!important;clear:both!important}
+.job-daily-banner.festival-active>div+div{position:relative!important;z-index:1!important;display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+.job-daily-banner.festival-active>div+div strong,.job-daily-banner.festival-active>div+div span{position:relative!important;z-index:2!important;display:block!important;visibility:visible!important;opacity:1!important}
+.theme-dark .job-daily-banner.festival-active>div+div,.eye-protection .job-daily-banner.festival-active>div+div{background-color:#102b4b!important;color:#fff8e7!important;border-color:#e5bd67!important}
+.theme-dark .job-daily-banner.festival-active>div+div strong,.eye-protection .job-daily-banner.festival-active>div+div strong{color:#fff8e7!important}
+.theme-dark .job-daily-banner.festival-active>div+div span,.eye-protection .job-daily-banner.festival-active>div+div span{color:#e9f5ff!important}
+
 </style></head>\n<body><header class="site-brand"><a href="${SITE}" aria-label="Free Job India Home"><img src="${SITE}assets/free-job-india-logo.svg" width="52" height="52" alt="Free Job India official logo" decoding="async"></a><span>FREE JOB INDIA</span></header><p><a href="${SITE}">← Free Job India Home</a></p>\n<h1>All Government & Private Job Listings</h1>\n<p>Browse ${directoryJobs.length} recruitment pages. Open a job title for full notification details, eligibility, important dates and official apply information.</p>
 <ul aria-label="Government and private job listings">${directoryItems}</ul></body></html>`;
 await mkdir("jobs", { recursive: true });
