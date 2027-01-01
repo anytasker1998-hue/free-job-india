@@ -95,7 +95,7 @@ const jobsDirectoryText = await readFile(path.join(ROOT, "jobs", "index.html"), 
 const jobsDirectoryDescription = jobsDirectoryText.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
 check(jobsDirectoryDescription.length >= 120 && jobsDirectoryDescription.length <= 160,
   "Jobs directory meta description must be between 120 and 160 characters.");
-const directorySchemas = [...jobsDirectoryText.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const directorySchemas = [...jobsDirectoryText.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
   .filter(Boolean);
 const directorySchema = directorySchemas.find(schema => schema["@type"] === "CollectionPage") || null;
