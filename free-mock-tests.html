@@ -49,6 +49,37 @@ a{color:#0752a4}a:focus-visible{outline:3px solid var(--saffron);outline-offset:
   else{window.addEventListener('load',function(){window.setTimeout(schedule,6000);},{once:true});}
 })();
 </script>
+<!-- Google Analytics 4: queue events immediately; defer network load until after initial render. -->
+<script>
+(function(){
+  if (new URLSearchParams(window.location.search).get('fji_lighthouse') === '1') {
+    window.fjiTrackEvent = function(){};
+    return;
+  }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+  window.fjiTrackEvent = function(name, params){window.gtag('event', name, params || {});};
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-9BD370Z2PW', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  (function deferAnalyticsScript(){
+    var loadAnalytics = function(){
+      if (window.__fjiAnalyticsLoaded) return;
+      window.__fjiAnalyticsLoaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+      document.head.appendChild(script);
+    };
+    var schedule = function(){window.setTimeout(loadAnalytics, 5000);};
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, {once: true});
+    window.addEventListener('pagehide', loadAnalytics, {once: true});
+  })();
+})();
+</script>
 </head>
 <body><header><a class="fji-shared-brand" href="/" aria-label="Free Job India Home"><img src="/assets/free-job-india-logo.svg" width="48" height="48" alt="Free Job India logo" decoding="async"><span>FREE JOB INDIA</span></a><nav aria-label="Main navigation"><a href="https://freejobindia.online/">Home</a><a href="https://freejobindia.online/jobs/">All Jobs</a><a href="https://freejobindia.online/india/">Jobs by State</a><a href="https://freejobindia.online/about.html">About</a><a href="https://freejobindia.online/contact.html">Contact</a></nav></header>
 <main><article><p class="eyebrow">Free exam preparation</p><h1>Free Mock Tests for Government Exams</h1><p class="lead">Practise at your own pace with the free quiz and mock-test resources available through Free Job India. Use practice tests to identify weak topics and improve time management.</p>

@@ -76,6 +76,8 @@ jobs:
         run: node scripts/test-odisha-employment-resources.mjs
       - name: Test distinct official job link labels
         run: node scripts/test-official-link-labels.mjs
+      - name: Test deferred GA4 coverage on resource pages
+        run: node scripts/test-resource-page-ga4.mjs
       - name: Check official external-link audit script syntax
         run: node --check scripts/audit-official-external-links.mjs
       - name: Audit all HTML pages

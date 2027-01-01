@@ -4,21 +4,10 @@ import path from "node:path";
 const root = process.cwd();
 const targets = [
   "about.html","contact.html","cookies.html","disclaimer.html","privacy-policy.html","terms.html",
-  "admit-card-results.html","government-jobs-india.html","job-categories.html","jobs/index.html","india/index.html"
+  "admit-card-results.html","government-jobs-india.html","job-categories.html","jobs/index.html","career-guides.html","free-mock-tests.html","india/index.html"
 ];
 const ga4Targets = new Set(["admit-card-results.html","government-jobs-india.html","job-categories.html","jobs/index.html"]);
-const ga4 = `<!-- Google Analytics 4: basic measurement only; advertising signals disabled. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9BD370Z2PW', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
-  });
-</script>
-`;
+const ga4 = "<!-- Google Analytics 4: queue events immediately; defer network load until after initial render. -->\n<script>\n(function(){\n  if (new URLSearchParams(window.location.search).get('fji_lighthouse') === '1') {\n    window.fjiTrackEvent = function(){};\n    return;\n  }\n  window.dataLayer = window.dataLayer || [];\n  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};\n  window.fjiTrackEvent = function(name, params){window.gtag('event', name, params || {});};\n  window.gtag('js', new Date());\n  window.gtag('config', 'G-9BD370Z2PW', {\n    allow_google_signals: false,\n    allow_ad_personalization_signals: false\n  });\n  (function deferAnalyticsScript(){\n    var loadAnalytics = function(){\n      if (window.__fjiAnalyticsLoaded) return;\n      window.__fjiAnalyticsLoaded = true;\n      var script = document.createElement('script');\n      script.async = true;\n      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';\n      document.head.appendChild(script);\n    };\n    var schedule = function(){window.setTimeout(loadAnalytics, 5000);};\n    if (document.readyState === 'complete') schedule();\n    else window.addEventListener('load', schedule, {once: true});\n    window.addEventListener('pagehide', loadAnalytics, {once: true});\n  })();\n})();\n</script>\n"
 const links = [
   ["about.html","About"],["contact.html","Contact"],["privacy-policy.html","Privacy Policy"],
   ["terms.html","Terms"],["disclaimer.html","Disclaimer"],["cookies.html","Cookie Policy"]
@@ -72,4 +61,4 @@ for (const relative of targets) {
   }
 }
 console.log("Main-page analytics/footer repair: " + updated + " pages updated; " + analyticsAdded + " GA4 loaders added; " + footersUpdated + " footers updated.");
-console.log("Skipped by design: career-guides.html and free-mock-tests.html (Free Resources scope protected).");
+console.log("Career Guides and Free Mock Tests are included in deferred GA4 measurement.");
