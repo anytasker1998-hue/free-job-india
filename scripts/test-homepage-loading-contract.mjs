@@ -63,3 +63,9 @@ const homeTranslations = readFileSync(new URL('../assets/js/home-translations.js
 assert.match(homeTranslations, /window\.setLanguage=applyLanguageNow/, 'Lazy translation engine must expose the language handler.');
 assert.match(homeTranslations, /window\.__fjiTranslationsReady=true/, 'Lazy translation engine readiness flag is missing.');
 assert.match(homeTranslations, /languageObserver\.observe\(document\.body/, 'Dynamic job-card translation observer must remain enabled.');
+
+ 
+// Homepage job cards must be appended in small animation-frame batches so
+// rendering the first page does not monopolize the mobile main thread.
+assert.ok(html.includes('const end=Math.min(index+4,visible.length);') && html.includes('requestAnimationFrame(appendNextJobBatch)'), 'Homepage job cards must render in small animation-frame batches.');
+requireMatch(/window\.__fjiJobRenderToken/, 'A newer page render must cancel stale queued card batches.');
