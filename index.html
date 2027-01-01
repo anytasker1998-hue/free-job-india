@@ -1499,7 +1499,15 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
   if(hi)hi.classList.toggle('active',lang==='hi');
   try{localStorage.setItem('fji-language',lang)}catch(e){}
   if(window.__fjiTranslationsReady){window.setLanguage(lang);return;}
-  if(lang==='en')return;
+  if(lang==='en'){
+   // The qualification navigation is rendered in Hindi for first paint. When
+   // English is the initial/saved language, translate it immediately even
+   // though the larger Hindi translation bundle is intentionally lazy-loaded.
+   document.querySelectorAll('#fji-qualification-nav [data-original-label]').forEach(el=>{
+    el.textContent=el.dataset.originalLabel;
+   });
+   return;
+  }
   if(loading)return;
   loading=true;
   const script=document.createElement('script');
