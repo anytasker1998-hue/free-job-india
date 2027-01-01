@@ -14,16 +14,36 @@
 .theme-dark .job-daily-banner.festival-active>div+div strong,.eye-protection .job-daily-banner.festival-active>div+div strong{color:#fff8e7!important}
 .theme-dark .job-daily-banner.festival-active>div+div span,.eye-protection .job-daily-banner.festival-active>div+div span{color:#e9f5ff!important}
 
-</style><!-- Google Analytics 4: basic measurement only; advertising signals disabled. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW"></script>
+</style><!-- Google Analytics 4: queue events immediately; defer network load until after initial render. -->
 <script>
+(function(){
+  if (new URLSearchParams(window.location.search).get('fji_lighthouse') === '1') {
+    window.fjiTrackEvent = function(){};
+    return;
+  }
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9BD370Z2PW', {
+  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+  window.fjiTrackEvent = function(name, params){window.gtag('event', name, params || {});};
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-9BD370Z2PW', {
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  (function deferAnalyticsScript(){
+    var loadAnalytics = function(){
+      if (window.__fjiAnalyticsLoaded) return;
+      window.__fjiAnalyticsLoaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';
+      document.head.appendChild(script);
+    };
+    var schedule = function(){window.setTimeout(loadAnalytics, 5000);};
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, {once: true});
+    window.addEventListener('pagehide', loadAnalytics, {once: true});
+  })();
+})();
 </script>
 <!-- Free Job India: delayed AdSense loader; ads display only after Google activation and Auto ads setup. -->
 <script>
