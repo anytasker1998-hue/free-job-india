@@ -58,7 +58,7 @@ console.log('PASS homepage loading contract: static jobs first, idle Worker refr
 // English remains the default; saved Hindi or an explicit Hindi selection
 // loads the translation engine on demand without breaking the language buttons.
 assert.ok(!html.includes('const translations = {'), 'Large translation dictionaries must not execute in the initial HTML.');
-requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(lang==='en'\)return;[\s\S]*?assets\/js\/home-translations\.js/, 'Hindi translation engine must load only on demand.');
+requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(lang==='en'\)\{[\s\S]*?querySelectorAll\('#fji-qualification-nav \[data-original-label\]'\)[\s\S]*?el\.textContent=el\.dataset\.originalLabel;[\s\S]*?assets\/js\/home-translations\.js/, 'English qualification labels must be restored immediately while the Hindi translation engine remains lazy-loaded.');
 const homeTranslations = readFileSync(new URL('../assets/js/home-translations.js', import.meta.url), 'utf8');
 assert.match(homeTranslations, /window\.setLanguage=applyLanguageNow/, 'Lazy translation engine must expose the language handler.');
 assert.match(homeTranslations, /window\.__fjiTranslationsReady=true/, 'Lazy translation engine readiness flag is missing.');
