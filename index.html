@@ -2483,12 +2483,31 @@ const q=String($('homeSearch')?.value||'').normalize('NFKC').trim().toLocaleLowe
 }
 function renderPagedJobs(items){
  liveMode='paged';livePageItems=items||[];
+ const token=window.__fjiJobRenderToken=(window.__fjiJobRenderToken||0)+1;
  const visible=livePageItems.map(([id,j])=>[id,normalizeJob(j)]).filter(([id,j])=>!isJobExpired(j));
- $('liveJobs').innerHTML=visible.length?visible.map(([id,j])=>jobCard(j,id,false,true)).join(''):'अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
+ const container=$('liveJobs');
+ container.replaceChildren();
+ if(!visible.length)container.textContent='अभी कोई नौकरी उपलब्ध नहीं है। नई नौकरियाँ जल्द जोड़ी जाएँगी।';
  $('liveJobsPagination').innerHTML=(livePageNumber>1?'<button type="button" id="prevJobsPage">Previous</button>':'')+'<span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span>'+(hasOlderJobsPage?'<button type="button" id="nextJobsPage">Next</button>':'');
  $('prevJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('newer');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('older');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
- renderClosingSoon(visible);
+ // Build at most four cards per frame so one large HTML/render task cannot
+ // block scrolling, language controls, or the first useful paint on mobile.
+ let index=0;
+ function appendNextJobBatch(){
+  if(token!==window.__fjiJobRenderToken)return;
+  const fragment=document.createDocumentFragment();
+  const end=Math.min(index+4,visible.length);
+  for(;index<end;index++){
+   const [id,job]=visible[index],template=document.createElement('template');
+   template.innerHTML=jobCard(job,id,false,true);
+   fragment.appendChild(template.content);
+  }
+  container.appendChild(fragment);
+  if(index<visible.length)requestAnimationFrame(appendNextJobBatch);
+  else renderClosingSoon(visible);
+ }
+ if(visible.length)requestAnimationFrame(appendNextJobBatch);
 }
 async function loadAdjacentJobsPage(direction){
  const boundary=direction==='older'?livePageItems[livePageItems.length-1]:livePageItems[0];
