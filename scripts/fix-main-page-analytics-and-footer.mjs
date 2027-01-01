@@ -19,8 +19,8 @@ for (const relative of targets) {
   let html = fs.readFileSync(file, "utf8");
   let changed = false;
   if (!html.includes("1025omfda9s")) {
-    if (!/<\\/head>/i.test(html)) throw new Error("No head close tag in " + relative);
-    html = html.replace(/<\\/head>/i, "<!-- Microsoft Clarity: visitor behaviour insights; project 1025omfda9s. -->\n<script type=\"text/javascript\">\n(function(c,l,a,r,i,t,y){\n  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n  t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n})(window, document, \"clarity\", \"script\", \"1025omfda9s\");\n</script>\n" + "</head>");
+    if (!/<\/head>/i.test(html)) throw new Error("No head close tag in " + relative);
+    html = html.replace(/<\/head>/i, "<!-- Microsoft Clarity: visitor behaviour insights; project 1025omfda9s. -->\n<script type=\"text/javascript\">\n(function(c,l,a,r,i,t,y){\n  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\n  t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\n  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);\n})(window, document, \"clarity\", \"script\", \"1025omfda9s\");\n</script>\n" + "</head>");
     changed = true;
   }
 
