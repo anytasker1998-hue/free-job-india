@@ -2564,12 +2564,22 @@ async function openRequestedJob(data){
     const job=snap.val();
     if(job)return job;
    }catch(error){firebaseError=error;}
+   let workerError=null;
    try{
     const backup=await fetchApprovedJobsFromWorker();
-    return backup?.[id]||null;
-   }catch(workerError){
-    throw new Error('Firebase और backup feed दोनों अभी उपलब्ध नहीं हैं। '+(workerError?.message||firebaseError?.message||'Network error'));
+    if(backup?.[id])return backup[id];
+   }catch(error){workerError=error;}
+   // A just-approved job can briefly be missing from the Worker response.
+   // Check the generated public snapshot before declaring the job unavailable.
+   let snapshotError=null;
+   try{
+    const snapshot=await fetchApprovedJobsSnapshot();
+    if(snapshot?.[id])return snapshot[id];
+   }catch(error){snapshotError=error;}
+   if(workerError||snapshotError||firebaseError){
+    throw new Error('Firebase, backup feed और static snapshot अभी उपलब्ध नहीं हैं। '+(snapshotError?.message||workerError?.message||firebaseError?.message||'Network error'));
    }
+   return null;
   })();
   jobDetailRequests.set(id,request);
  }
