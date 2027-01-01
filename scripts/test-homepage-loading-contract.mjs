@@ -67,5 +67,5 @@ assert.match(homeTranslations, /languageObserver\.observe\(document\.body/, 'Dyn
  
 // Homepage job cards must be appended in small animation-frame batches so
 // rendering the first page does not monopolize the mobile main thread.
-assert.ok(html.includes('const end=Math.min(index+4,visible.length);') && html.includes('requestAnimationFrame(appendNextJobBatch)'), 'Homepage job cards must render in small animation-frame batches.');
+assert.ok(html.includes('const end=Math.min(index+2,visible.length);') && html.includes('requestAnimationFrame(appendNextJobBatch)'), 'Homepage job cards must render in small animation-frame batches.');
 requireMatch(/window\.__fjiJobRenderToken/, 'A newer page render must cancel stale queued card batches.');
