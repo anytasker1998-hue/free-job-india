@@ -10,7 +10,7 @@ async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!ignored.has(entry.name)) await walk(path.join(dir, entry.name));
-    } else if (entry.isFile() && (entry.name.toLowerCase() === "index.html" || (path.dirname(path.relative(ROOT, path.join(dir, entry.name))) === "." && /\.html$/i.test(entry.name) && !["admin.html", "post-job.html", "404.html"].includes(entry.name.toLowerCase())))) {
+    } else if (entry.isFile() && (entry.name.toLowerCase() === "index.html" || (path.dirname(path.relative(ROOT, path.join(dir, entry.name))) === "." && /\.html$/i.test(entry.name) && !["admin.html", "post-job.html", "404.html"].includes(entry.name.toLowerCase()) && !/^google[a-f0-9]+\.html$/i.test(entry.name)))) {
       const rel = path.relative(ROOT, path.join(dir, entry.name)).replaceAll(path.sep, "/");
       if (rel.split("/").length === 1 || rel.split("/").length === 2 || rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name), isMainPage: rel.split("/").length === 1, isStatePage: rel.split("/").length === 2, isDistrict: rel.split("/").length === 3 });
     }
@@ -43,6 +43,8 @@ function attrs(tag) {
   return out;
 }
 function fileForHref(href, sourceRel) {
+  // Ignore runtime-generated JavaScript href expressions; they are not literal page URLs.
+  if (/\$\{|'\s*\+|\+\s*'/.test(href) || /^(?:javascript:|mailto:|tel:)/i.test(href)) return null;
   let url;
   try { url = new URL(href, "https://site.invalid" + BASE_PATH + sourceRel); } catch { return null; }
   if (url.origin !== "https://site.invalid" && url.origin !== "https://freejobindia.online") return null;
