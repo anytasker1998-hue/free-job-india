@@ -13,6 +13,9 @@ assert.ok(source.includes("return json(publicApprovedJobs(jobs), 200, origin);")
   "The public approved-jobs endpoint must sanitize records before returning them.");
 assert.ok(source.includes("Array.isArray(result.data?.web)"), "Firecrawl v2 web search results must be read from data.web.");
 assert.ok(source.includes("const searchQueries = [") && source.includes("if (rows.length >= 8) break;"), "Official-link discovery must try a broader fallback query when the exact search returns too few results.");
+assert.ok(source.includes("const isPdf = /\\.pdf$/i.test(parsed.pathname);") &&
+  source.includes("const isNotice = /notification|advertisement|detailed notice|notice/i.test(path + \" \" + titleText);"),
+  "Automatic official-link discovery must classify actual PDF files separately from HTML notice pages.");
 assert.ok(source.includes('suggestions.status === "no_results" && suggestions.provider === "firecrawl_v2" && searchedAt > now - 6 * 60 * 60 * 1000'), "Jobs with no search results must be eligible for another automatic attempt after six hours.");
 assert.ok(source.includes('suggestions.provider === "firecrawl_v2"'), "Legacy no-results searches must be eligible for automatic retry after the Firecrawl response parser fix.");
 assert.match(source, /const missingLinks = !job\.applyUrl \|\| !job\.officialWebsiteUrl \|\| !job\.officialJobUrl \|\| !job\.careerPageUrl;/, "Automatic official-link backfill must require the four core links but keep notification PDF optional.");
@@ -82,6 +85,11 @@ assert.match(frontendHtml, /const backup=await fetchApprovedJobsFromWorker\(\)/,
   "A failed direct Firebase job read must fall back to the public approved-jobs Worker feed.");
 assert.match(frontendHtml, /const snapshot=await fetchApprovedJobsSnapshot\(\)/,
   "A job missing from the Worker response must be checked against the recent static approved-jobs snapshot before showing Job Not Found.");
+assert.ok(frontendHtml.includes("const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl});") &&
+  frontendHtml.includes("decodeURIComponent(new URL(pdfCandidate).pathname)"),
+  "Dynamic job details must only display an optional PDF link when its path ends in .pdf.");
+assert.ok(frontendHtml.includes("seenOfficialDestinations=new Set()"),
+  "Dynamic job details must avoid repeating the same destination under multiple official-link labels.");
 assert.match(frontendHtml, /if\(jobDetailRequests\.get\(id\)===request\)jobDetailRequests\.delete\(id\)/,
   "Concurrent job-detail requests must clean up only their own request entry.");
 assert.match(frontendHtml, /event\.target\?\.closest\?\.\('a\[href\]'\)/,
