@@ -3199,8 +3199,13 @@ function schedulePublicApprovedJobsRefresh(){
   publicApprovedRefreshScheduled=false;
   refreshPublicApprovedJobs().catch(error=>console.warn('Background approved-jobs refresh failed; static job snapshot remains available.',error));
  };
- if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:5000});
- else window.setTimeout(run,2500);
+ // Do not parse the large Worker feed during the initial visit. The generated
+ // latest-jobs.json is already rendered; refresh the full feed only after the
+ // first 30 seconds, then wait for an idle browser slot where supported.
+ window.setTimeout(()=>{
+  if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(run,{timeout:30000});
+  else window.setTimeout(run,10000);
+ },30000);
 }
 window.addEventListener('fji-static-jobs-ready',()=>{
  applyStaticLatestJobs(window.__fjiStaticJobsBootstrap);
