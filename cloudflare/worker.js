@@ -494,16 +494,15 @@ async function discoverOfficialLinks(env, jobId, title, org, context = null) {
       const path = (parsed.pathname + parsed.search).toLowerCase();
       const titleText = clean(row.title, 180);
       const description = clean(row.description || row.snippet, 360);
-      const kind = /\.pdf(?:$|[?#])|pdf|notification|advertisement|detailed notice/i.test(path + " " + titleText)
-        ? "pdf"
-        : /apply|application|online.?form|registration|register/i.test(path + " " + titleText)
-          ? "apply"
-          : /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText)
-            ? "career"
-            : /^\/(?:$|(?:index|home)(?:\.html?)?\/?$)/i.test(parsed.pathname)
-              ? "website"
-              : "notice";
-      candidates.push({ kind, url: parsed.href, title: titleText, description });
+      // A notification title or notice-listing URL is not proof of a PDF.
+      // Only a real .pdf pathname may populate the optional PDF field.
+      const isPdf = /\.pdf$/i.test(parsed.pathname);
+      const isApply = /apply|application|online.?form|registration|register/i.test(path + " " + titleText);
+      const isNotice = /notification|advertisement|detailed notice|notice/i.test(path + " " + titleText);
+      const isCareer = /career|recruit|vacanc|jobs?|opportunit/i.test(path + " " + titleText);
+      const isWebsite = /^\/(?:$|(?:index|home)(?:\.html?)?\/?$)/i.test(parsed.pathname);
+      const kind = isPdf ? "pdf" : isApply ? "apply" : isNotice ? "notice" : isCareer ? "career" : isWebsite ? "website" : "notice";
+
       if (candidates.length >= 8) break;
     }
     const status = candidates.length ? "found" : "no_results";
