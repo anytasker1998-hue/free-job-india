@@ -1814,9 +1814,10 @@ function flushPendingLanguageNodes(){
  languageFlushScheduled=false;
  const nodes=[...pendingLanguageNodes];
  pendingLanguageNodes.clear();
+ const nodeSet=new Set(nodes);
  const roots=nodes.filter(node=>{
   let parent=node.parentNode;
-  while(parent){if(pendingLanguageNodes.has(parent)||nodes.includes(parent))return false;parent=parent.parentNode;}
+  while(parent){if(nodeSet.has(parent))return false;parent=parent.parentNode;}
   return true;
  });
  const lang=document.documentElement.lang||"hi";
