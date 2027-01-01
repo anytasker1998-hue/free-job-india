@@ -1760,11 +1760,20 @@ const staticLanguageText = {
   "Main Menu":"मुख्य मेन्यू"
  }
 };
+// Cache normalized dictionaries: rebuilding the Hindi reverse-lookup map for every
+// dynamically inserted job card was unnecessary main-thread work on mobile.
+const staticLanguageDictionaries=Object.create(null);
+const normalizeStaticLanguageText=value=>String(value||"").replace(/\s+/g," ").trim().toLocaleLowerCase();
+function getStaticLanguageDictionary(lang){
+ if(!staticLanguageDictionaries[lang]){
+  const source=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
+  staticLanguageDictionaries[lang]=new Map(Object.entries(source).map(([key,value])=>[normalizeStaticLanguageText(key),value]));
+ }
+ return staticLanguageDictionaries[lang];
+}
 function applyStaticLanguage(lang,root=document.body){
- const source=lang==="hi"?{...staticLanguageText.hi,...Object.fromEntries(Object.entries(staticLanguageText.en).map(([original,translated])=>[translated,original]))}:(staticLanguageText[lang]||staticLanguageText.hi);
- const normalize=value=>String(value||"").replace(/\s+/g," ").trim().toLocaleLowerCase();
- const dict=new Map(Object.entries(source).map(([key,value])=>[normalize(key),value]));
- const translate=value=>{const key=normalize(value);return dict.has(key)?dict.get(key):null;};
+ const dict=getStaticLanguageDictionary(lang);
+ const translate=value=>{const key=normalizeStaticLanguageText(value);return dict.has(key)?dict.get(key):null;};
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];if(root.nodeType===Node.TEXT_NODE)nodes.push(root);while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(node=>{const raw=node.nodeValue;if(!raw.trim())return;const value=translate(raw);if(value!==null)node.nodeValue=raw.replace(raw.trim(),value);});
@@ -1799,11 +1808,29 @@ let savedLanguage="en";try{savedLanguage=localStorage.getItem("fji-language")||"
 setLanguage(savedLanguage);
 window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==document.documentElement.lang)setLanguage(event.newValue);});
 // Translate UI text added later by job cards, detail pages, quizzes and update feeds.
-const languageObserver=new MutationObserver(records=>{
+const pendingLanguageNodes=new Set();
+let languageFlushScheduled=false;
+function flushPendingLanguageNodes(){
+ languageFlushScheduled=false;
+ const nodes=[...pendingLanguageNodes];
+ pendingLanguageNodes.clear();
+ const roots=nodes.filter(node=>{
+  let parent=node.parentNode;
+  while(parent){if(pendingLanguageNodes.has(parent)||nodes.includes(parent))return false;parent=parent.parentNode;}
+  return true;
+ });
  const lang=document.documentElement.lang||"hi";
+ roots.forEach(node=>{if(node.isConnected)applyStaticLanguage(lang,node);});
+}
+const languageObserver=new MutationObserver(records=>{
  records.forEach(record=>record.addedNodes.forEach(node=>{
-  if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE)applyStaticLanguage(lang,node);
+  if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE)pendingLanguageNodes.add(node);
  }));
+ if(pendingLanguageNodes.size&&!languageFlushScheduled){
+  languageFlushScheduled=true;
+  if("requestAnimationFrame" in window)window.requestAnimationFrame(flushPendingLanguageNodes);
+  else window.setTimeout(flushPendingLanguageNodes,0);
+ }
 });
 languageObserver.observe(document.body,{childList:true,subtree:true});
 </script>
