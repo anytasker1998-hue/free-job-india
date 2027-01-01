@@ -2499,13 +2499,13 @@ function renderPagedJobs(items){
  $('liveJobsPagination').innerHTML=(livePageNumber>1?'<button type="button" id="prevJobsPage">Previous</button>':'')+'<span style="font-size:13px">Page '+livePageNumber+' · 20 Jobs per page</span>'+(hasOlderJobsPage?'<button type="button" id="nextJobsPage">Next</button>':'');
  $('prevJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('newer');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
  $('nextJobsPage')?.addEventListener('click',async()=>{await loadAdjacentJobsPage('older');$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});});
- // Build at most four cards per frame so one large HTML/render task cannot
+ // Build at most two cards per frame so one large HTML/render task cannot
  // block scrolling, language controls, or the first useful paint on mobile.
  let index=0;
  function appendNextJobBatch(){
   if(token!==window.__fjiJobRenderToken)return;
   const fragment=document.createDocumentFragment();
-  const end=Math.min(index+4,visible.length);
+  const end=Math.min(index+2,visible.length);
   for(;index<end;index++){
    const [id,job]=visible[index],template=document.createElement('template');
    template.innerHTML=jobCard(job,id,false,true);
