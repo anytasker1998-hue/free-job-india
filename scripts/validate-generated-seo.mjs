@@ -91,6 +91,25 @@ for (const route of ["/jobs/job_123/", "/jobs/job-456"]) {
 check(!legacyJobRouteMatcher.test("/contact.html"),
   "404 legacy job redirect matcher must not redirect ordinary missing pages.");
 
+const jobsDirectoryText = await readFile(path.join(ROOT, "jobs", "index.html"), "utf8");
+const jobsDirectoryDescription = jobsDirectoryText.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
+check(jobsDirectoryDescription.length >= 120 && jobsDirectoryDescription.length <= 160,
+  "Jobs directory meta description must be between 120 and 160 characters.");
+const directorySchemas = [...jobsDirectoryText.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+  .filter(Boolean);
+const directorySchema = directorySchemas.find(schema => schema["@type"] === "CollectionPage") || null;
+check(Boolean(directorySchema), "Jobs directory CollectionPage structured data is missing or invalid.");
+check(directorySchema?.url === SITE + "jobs/", "Jobs directory structured data URL must match its canonical URL.");
+const directoryItems = directorySchema?.mainEntity?.itemListElement;
+check(directorySchema?.mainEntity?.["@type"] === "ItemList" && Array.isArray(directoryItems) && directoryItems.length > 0,
+  "Jobs directory must expose a non-empty ItemList.");
+check(directorySchema?.mainEntity?.numberOfItems === directoryItems?.length,
+  "Jobs directory ItemList numberOfItems must match its entries.");
+check(directoryItems?.every((item, index) => item["@type"] === "ListItem" &&
+  item.position === index + 1 && typeof item.name === "string" && item.url?.startsWith(SITE + "jobs/")),
+  "Jobs directory ItemList entries must have ordered names and canonical job URLs.");
+
 const homepageText = await readFile(path.join(ROOT, "index.html"), "utf8");
 check(homepageText.includes('data-job-id="${escapeHtml(id)}"'),
   "Homepage job-card Apply links must include the job ID for GA4 tracking.");
