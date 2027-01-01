@@ -2468,12 +2468,27 @@ function showJobDetail(id,j){
  const officialWebsiteUrl=getApplyUrl({apply:j.officialWebsiteUrl});
  const officialCareerUrl=getApplyUrl({apply:j.officialJobUrl});
  const officialNoticeUrl=getApplyUrl({apply:j.careerPageUrl});
- const officialPdfUrl=getApplyUrl({apply:j.notificationPdfUrl});
+ const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl});
+ let officialPdfUrl='';
+ // The optional PDF field must link to an actual .pdf file, never a homepage or notice listing.
+ try{if(pdfCandidate&&/\.pdf$/i.test(decodeURIComponent(new URL(pdfCandidate).pathname)))officialPdfUrl=pdfCandidate;}catch(_){}
  const officialLinksHtml=[];
- if(officialWebsiteUrl&&officialWebsiteUrl!==officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialWebsiteUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक वेबसाइट':'Official Website')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website')+'</span><small>'+escapeHtml(new URL(officialWebsiteUrl).hostname)+'</small></a>');
- if(officialCareerUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialCareerUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page')+' ↗</strong><span>'+(lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page')+'</span><small>'+escapeHtml(new URL(officialCareerUrl).hostname)+'</small></a>');
- if(officialNoticeUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialNoticeUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification')+' ↗</strong><span>'+(lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice')+'</span><small>'+escapeHtml(new URL(officialNoticeUrl).hostname)+'</small></a>');
- if(officialPdfUrl)officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(officialPdfUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+(lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF')+' ↗</strong><span>'+(lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF')+'</span><small>'+escapeHtml(new URL(officialPdfUrl).hostname)+'</small></a>');
+ const officialLinkCandidates=[
+  [officialWebsiteUrl,lang==='hi'?'आधिकारिक वेबसाइट':'Official Website',lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website'],
+  [officialCareerUrl,lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page',lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page'],
+  [officialNoticeUrl,lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
+  [officialPdfUrl,lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF',lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF']
+ ];
+ const seenOfficialDestinations=new Set();
+ const officialDestinationKey=value=>{try{const u=new URL(value);u.hash='';u.pathname=u.pathname.replace(/\/+$/,'')||'/';return u.href;}catch(_){return String(value||'');}};
+ if(!expired&&applyUrl)seenOfficialDestinations.add(officialDestinationKey(applyUrl));
+ for(const [linkUrl,linkTitle,linkDescription] of officialLinkCandidates){
+  if(!linkUrl)continue;
+  const key=officialDestinationKey(linkUrl);
+  if(seenOfficialDestinations.has(key))continue;
+  seenOfficialDestinations.add(key);
+  officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(linkUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+linkTitle+' ↗</strong><span>'+linkDescription+'</span><small>'+escapeHtml(new URL(linkUrl).hostname)+'</small></a>');
+ }
  const officialLinksSection=officialLinksHtml.length?'<section class="job-detail-official-links"><h2>'+(lang==='hi'?'आधिकारिक भर्ती लिंक':'Official Recruitment Links')+' / आधिकारिक लिंक</h2><div class="job-detail-official-link-grid">'+officialLinksHtml.join('')+'</div></section>':'';
  const title=jobText(j,'title')||'Job Details',org=jobText(j,'org'),location=jobText(j,'location');
  const salary=jobText(j,'salary'),details=jobText(j,'details')||(lang==='hi'?'आधिकारिक नोटिफिकेशन की जानकारी उपलब्ध नहीं है।':'Official notification details have not been provided.');
