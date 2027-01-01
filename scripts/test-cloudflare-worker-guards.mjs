@@ -80,6 +80,8 @@ assert.match(frontendHtml, /id="retryRequestedJob"/,
   "The job-detail recovery state must expose a working retry control.");
 assert.match(frontendHtml, /const backup=await fetchApprovedJobsFromWorker\(\)/,
   "A failed direct Firebase job read must fall back to the public approved-jobs Worker feed.");
+assert.match(frontendHtml, /const snapshot=await fetchApprovedJobsSnapshot\(\)/,
+  "A job missing from the Worker response must be checked against the recent static approved-jobs snapshot before showing Job Not Found.");
 assert.match(frontendHtml, /if\(jobDetailRequests\.get\(id\)===request\)jobDetailRequests\.delete\(id\)/,
   "Concurrent job-detail requests must clean up only their own request entry.");
 assert.match(frontendHtml, /event\.target\?\.closest\?\.\('a\[href\]'\)/,
