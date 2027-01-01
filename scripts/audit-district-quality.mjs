@@ -10,9 +10,9 @@ async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!ignored.has(entry.name)) await walk(path.join(dir, entry.name));
-    } else if (entry.isFile() && entry.name.toLowerCase() === "index.html") {
+    } else if (entry.isFile() && (entry.name.toLowerCase() === "index.html" || (path.dirname(path.relative(ROOT, path.join(dir, entry.name))) === "." && /\.html$/i.test(entry.name) && !["admin.html", "post-job.html", "404.html"].includes(entry.name.toLowerCase())))) {
       const rel = path.relative(ROOT, path.join(dir, entry.name)).replaceAll(path.sep, "/");
-      if (rel.split("/").length === 2 || rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name), isDistrict: rel.split("/").length === 3 });
+      if (rel.split("/").length === 1 || rel.split("/").length === 2 || rel.split("/").length === 3) pages.push({ rel, file: path.join(dir, entry.name), isMainPage: rel.split("/").length === 1, isStatePage: rel.split("/").length === 2, isDistrict: rel.split("/").length === 3 });
     }
   }
 }
@@ -45,7 +45,7 @@ function attrs(tag) {
 function fileForHref(href, sourceRel) {
   let url;
   try { url = new URL(href, "https://site.invalid" + BASE_PATH + sourceRel); } catch { return null; }
-  if (url.origin !== "https://site.invalid") return null;
+  if (url.origin !== "https://site.invalid" && url.origin !== "https://freejobindia.online") return null;
   let pathname = decodeURIComponent(url.pathname);
   if (pathname.startsWith(BASE_PATH)) pathname = pathname.slice(BASE_PATH.length);
   else if (pathname.startsWith("/")) pathname = pathname.slice(1);
@@ -95,7 +95,7 @@ for (const record of records) {
 const districtRecords = records.filter(record => record.isDistrict);
 const indexableRecords = districtRecords.filter(record => !record.isNoindex);
 const analyticsMissing = records.filter(record => !record.isNoindex && !record.hasAnalyticsLoader);
-const footerMissing = records.filter(record => record.missingPolicy.length > 0);
+const footerMissing = records.filter(record => !record.isNoindex && record.missingPolicy.length > 0);
 const documentFrequency = new Map();
 for (const record of indexableRecords) {
   for (const shingle of record.shingles) documentFrequency.set(shingle, (documentFrequency.get(shingle) || 0) + 1);
@@ -121,8 +121,10 @@ const repeatedH1 = [...h1Groups.entries()].filter(([, files]) => files.length > 
 const summary = [
   "# District internal-link and duplicate-content audit",
   "",
-  "- State and district pages scanned: " + records.length,
+  "- Main HTML pages scanned: " + records.filter(record => record.isMainPage).length,
+  "- State pages scanned: " + records.filter(record => record.isStatePage).length,
   "- District pages scanned: " + districtRecords.length,
+  "- Total pages scanned: " + records.length,
   "- Indexable district pages: " + indexableRecords.length,
   "- Noindex district pages: " + (districtRecords.length - indexableRecords.length),
   "- Pages without a detected GA4 loader: " + analyticsMissing.length,
