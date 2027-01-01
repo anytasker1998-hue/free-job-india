@@ -317,7 +317,6 @@ window.setLanguage=applyLanguageNow;
 window.__fjiTranslationsReady=true;
 let savedLanguage="en";try{savedLanguage=localStorage.getItem("fji-language")||"en"}catch(e){}
 applyLanguageNow(window.__fjiPendingLanguage||savedLanguage);
-window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue)&&event.newValue!==document.documentElement.lang)applyLanguageNow(event.newValue);});
 // Translate UI text added later by job cards, detail pages, quizzes and update feeds.
 const pendingLanguageNodes=new Set();
 let languageFlushScheduled=false;
