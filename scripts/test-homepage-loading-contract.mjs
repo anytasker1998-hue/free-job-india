@@ -17,8 +17,8 @@ requireMatch(/if\(window\.__fjiStaticJobsBootstrap\)\s*\{\s*applyStaticLatestJob
 // The network refresh must remain background/idle work and retain a fallback
 // for browsers without requestIdleCallback.
 requireMatch(/function schedulePublicApprovedJobsRefresh\(\)/, 'Background jobs refresh scheduler is missing.');
-requireMatch(/window\.requestIdleCallback\(run,\{timeout:5000\}\)/, 'Worker refresh is no longer scheduled during idle time.');
-requireMatch(/window\.setTimeout\(run,2500\)/, 'Worker refresh fallback timer is missing.');
+requireMatch(/window\.setTimeout\(\(\)=>\{[\s\S]*?window\.requestIdleCallback\(run,\{timeout:30000\}\)[\s\S]*?\},30000\)/, 'Large Worker refresh must wait at least 30 seconds and then use an idle browser slot.');
+requireMatch(/window\.setTimeout\(run,10000\)/, 'Delayed Worker refresh fallback timer is missing.');
 requireMatch(/if\(publicJobsRefreshPromise\)return publicJobsRefreshPromise/, 'Concurrent public jobs refreshes are not deduplicated.');
 
 // Load the large mock-test/resource engine only when a visitor opens a free resource.
