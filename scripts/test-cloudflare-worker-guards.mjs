@@ -74,6 +74,17 @@ assert.ok(source.includes("else if (Number(suggestions.searchedAt || 0) < now - 
 execFileSync(process.execPath, ["--check", resolve(root, "assets/js/main.js")]);
 console.log("PASS: main frontend JavaScript parses successfully after on-demand question-bank extraction");
 const frontendHtml = readFileSync(resolve(root, "index.html"), "utf8");
+assert.match(frontendHtml, /function showJobDetailLoadError\(id,message\)/,
+  "A transient job-detail load failure must show a visible retry state instead of a blank page.");
+assert.match(frontendHtml, /id="retryRequestedJob"/,
+  "The job-detail recovery state must expose a working retry control.");
+assert.match(frontendHtml, /const backup=await fetchApprovedJobsFromWorker\(\)/,
+  "A failed direct Firebase job read must fall back to the public approved-jobs Worker feed.");
+assert.match(frontendHtml, /if\(jobDetailRequests\.get\(id\)===request\)jobDetailRequests\.delete\(id\)/,
+  "Concurrent job-detail requests must clean up only their own request entry.");
+assert.match(frontendHtml, /event\.target\?\.closest\?\.\('a\[href\]'\)/,
+  "Job-card navigation must safely handle click targets that are not ordinary element nodes.");
+
 const frontendMain = readFileSync(resolve(root, "assets/js/main.js"), "utf8");
 const frontendBanks = readFileSync(resolve(root, "assets/js/question-banks.js"), "utf8");
 const displayPreferences = readFileSync(resolve(root, "assets/js/site-preferences.js"), "utf8");
