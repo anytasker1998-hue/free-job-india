@@ -1509,6 +1509,7 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
   document.head.appendChild(script);
  }
  window.setLanguage=setLanguage;
+ window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue))setLanguage(event.newValue);});
  let savedLanguage='en';
  try{savedLanguage=localStorage.getItem('fji-language')||'en'}catch(e){}
  setLanguage(savedLanguage);
