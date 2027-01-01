@@ -1335,6 +1335,30 @@ await writeFile("approved-jobs-snapshot.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
   jobs: directoryJobs.map(([id, job]) => ({ id, job }))
 }) + "\n", "utf8");
+const directoryStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "All Government & Private Job Listings | Free Job India",
+  "url": SITE + "jobs/",
+  "description": "Latest government and private jobs in India. Check eligibility, qualifications, dates and official notices, then apply online with Free Job India.",
+  "isPartOf": { "@type": "WebSite", "name": "Free Job India", "url": SITE },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "numberOfItems": directoryJobs.length,
+    "itemListElement": directoryJobs.map(([id, job], index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": clean(job.title),
+      "url": SITE + "jobs/" + encodeURIComponent(id) + "/"
+    }))
+  }
+};
+// Escape HTML-significant characters before embedding JSON-LD in a script element.
+const directoryStructuredDataJson = JSON.stringify(directoryStructuredData)
+  .replace(/</g, "\\u003c")
+  .replace(/>/g, "\\u003e")
+  .replace(/&/g, "\\u0026");
 const directoryItems = directoryJobs.map(([id, job]) => {
   const title = esc(clean(job.title));
   const org = esc(clean(job.org));
@@ -1346,7 +1370,8 @@ const directoryItems = directoryJobs.map(([id, job]) => {
 const jobsDirectoryHtml = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All Government & Private Job Listings | Free Job India</title>
-<meta name="description" content="Browse all current and archived government and private job notifications on Free Job India. Open each recruitment page for eligibility, dates and official application details.">
+<meta name="description" content="Latest government and private jobs in India. Check eligibility, qualifications, dates and official notices, then apply online with Free Job India.">
+<script type="application/ld+json">${directoryStructuredDataJson}</script>
 <meta name="robots" content="index,follow"><link rel="canonical" href="${SITE}jobs/">\n<link rel="icon" type="image/svg+xml" href="${SITE}assets/free-job-india-logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="${SITE}assets/free-job-india-icon-192.png"><link rel="apple-touch-icon" sizes="192x192" href="${SITE}assets/free-job-india-icon-192.png"><meta name="theme-color" content="#17365d">\n<style>*{box-sizing:border-box}body{font:16px/1.6 Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#172033}.site-brand{display:flex;align-items:center;gap:10px;padding:10px 0 16px;border-bottom:3px solid #138808;margin-bottom:20px}.site-brand img{width:52px;height:52px;object-fit:contain}.site-brand span{font-size:22px;font-weight:800;color:#17365d}h1{color:#17365d}li{padding:12px 0;border-bottom:1px solid #ddd}li a{font-weight:700;color:#174b87}li p{margin:3px 0;color:#555;font-size:14px}@media(max-width:600px){body{margin:12px auto}.site-brand img{width:44px;height:44px}.site-brand span{font-size:19px}}
 
 /* Keep festival greeting prominent and readable on job pages in all modes. */
