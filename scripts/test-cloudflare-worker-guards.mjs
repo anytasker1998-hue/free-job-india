@@ -88,8 +88,10 @@ assert.match(frontendHtml, /const snapshot=await fetchApprovedJobsSnapshot\(\)/,
 assert.ok(frontendHtml.includes("const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl});") &&
   frontendHtml.includes("decodeURIComponent(new URL(pdfCandidate).pathname)"),
   "Dynamic job details must only display an optional PDF link when its path ends in .pdf.");
-assert.ok(frontendHtml.includes("seenOfficialDestinations=new Set()"),
-  "Dynamic job details must avoid repeating the same destination under multiple official-link labels.");
+assert.ok(!frontendHtml.includes("seenOfficialDestinations.has(key)"),
+  "Dynamic job details must not silently hide a manually supplied official link when its URL matches Apply or another field.");
+assert.match(frontendHtml, /for\(const \[linkUrl,linkTitle,linkDescription\] of officialLinkCandidates\)/,
+  "Every non-empty official link field must render under its own label.");
 assert.match(frontendHtml, /if\(jobDetailRequests\.get\(id\)===request\)jobDetailRequests\.delete\(id\)/,
   "Concurrent job-detail requests must clean up only their own request entry.");
 assert.match(frontendHtml, /event\.target\?\.closest\?\.\('a\[href\]'\)/,
