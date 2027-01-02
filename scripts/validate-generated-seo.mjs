@@ -73,6 +73,8 @@ check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9d
 
 // OICL's source record once stored its Careers HTML page in the optional PDF field.
 // Ensure the generated page keeps the Careers destination and never labels it as a PDF.
+const cdfdHtml = await readFile(path.join(JOBS_DIR, "-PAFZhqdiMzmfqDjvD7E", "index.html"), "utf8").catch(() => "");
+check(cdfdHtml.includes("https://cdfd.org.in/APPS/Advt06_2026/admin_28112026.pdf"), "BRIC-CDFD page must show its first-party Advertisement 06/2026 PDF.");
 const oiclHtml = await readFile(path.join(JOBS_DIR, "-PAAZ0fcEK5gqHVQnzDK", "index.html"), "utf8").catch(() => "");
 check(oiclHtml.includes("https://orientalinsurance.org.in/Careers"), "OICL page must show its official Careers page.");
 check(oiclHtml.includes("<strong>Official Career Page</strong>"), "OICL Careers destination must use the Official Career Page label.");

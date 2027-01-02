@@ -242,6 +242,10 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // OICL DR-AO Exercise 2026: keep the official Careers page as the
   // career destination. The source record previously held that HTML page in
   // notificationPdfUrl; suppress it rather than mislabel a webpage as a PDF.
+  // BRIC-CDFD Advertisement 06/2026: official notification PDF verified on the institute website.
+  ["-PAFZhqdiMzmfqDjvD7E", {
+    notificationPdfUrl: "https://cdfd.org.in/APPS/Advt06_2026/admin_28112026.pdf"
+  }],
   ["-PAAZ0fcEK5gqHVQnzDK", {
     officialWebsiteUrl: "https://orientalinsurance.org.in/",
     officialJobUrl: "https://orientalinsurance.org.in/Careers",
