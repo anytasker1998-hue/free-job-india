@@ -39,6 +39,9 @@ assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits 
 assert.ok(html.includes("approvedAt,updatedAt:approvedAt}"), "Approving a job must set the public page update timestamp.");
 assert.ok(html.includes("createdAt:Number(j.createdAt)||approvedAt"), "Approval must keep or create a fresh timestamp so the approved job is consistently sorted into Latest Jobs.");
 assert.ok(html.includes("fullJobsCache=null;fullJobsCacheAt=0;latestJobsCacheAt=0;"), "Approval and live-job edits must invalidate stale public list caches.");
+assert.ok(html.includes("publishApprovedJobImmediately(id)") && html.includes("liveMode='paged';livePageNumber=1;liveJobsPage=1;"), "Approving a job must immediately switch to Latest Jobs page one and publish the new job visibly.");
+assert.ok(html.includes("for(let attempt=0;attempt<3;attempt++)") && html.includes("get(ref(db,'approvedJobs/'+jobId))"), "Immediate approval publishing must retry the live Worker feed and verify the Firebase approved record as fallback.");
+assert.ok(html.includes("resetToLatestJobs(true);$('liveJobs').scrollIntoView"), "Selecting Latest Jobs must bypass the one-minute stale-list cache.");
 assert.ok(html.includes("try{await refreshPublicApprovedJobs();}catch(refreshError)"), "Approval must immediately refresh the authoritative public approved-jobs feed.");
 assert.ok(html.includes("fullJobsCache=await fetchApprovedJobsFromWorker();") && html.includes("fullJobsCache=await fetchApprovedJobsSnapshot();"), "Search and Archive must prefer the live approved-jobs feed and use snapshots only as fallback.");
 assert.ok(html.includes("window.setInterval(run,60000)") && html.includes("document.addEventListener('visibilitychange'"), "Public job listings must refresh periodically and when visitors return to the tab.");

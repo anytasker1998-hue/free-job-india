@@ -1860,7 +1860,7 @@ function showPage(name,preserveScroll=false){
   }
   if(!preserveScroll)window.scrollTo({top:0,behavior:'instant'});
 }
-navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs();};
+navs.home.onclick=()=>{history.pushState({},'',SITE_URL);activeStateCode='';liveJobsPage=1;showPage('home');$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));document.querySelectorAll('[data-resource]').forEach(b=>b.classList.remove('active'));resetToLatestJobs(true);};
 navs.post.onclick=()=>showPage('post');
 navs.admin.onclick=()=>showPage('admin');
 document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1870,7 +1870,7 @@ document.querySelectorAll('[data-info]').forEach(btn=>btn.addEventListener('clic
   activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));
   showPage('home');
   if(section==='Jobs by Category'){$('fji-category-nav')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
-  if(section==='Latest Jobs'){history.pushState({},'',SITE_URL);activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';resetToLatestJobs();$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(section==='Latest Jobs'){history.pushState({},'',SITE_URL);activeStateCode='';document.querySelectorAll('[data-state]').forEach(b=>b.classList.remove('active'));liveJobsPage=1;$('homeSearch').value='';$('homePage').querySelector('h1').textContent='Latest Government & Private Jobs';resetToLatestJobs(true);$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(section==='Last Date Reminder'){loadAllApprovedJobs().then(data=>renderClosingSoon(sortedJobs(data).filter(([id,j])=>!isJobExpired(j)))).catch(err=>$('closingSoonJobs').textContent='Load error: '+err.message);$('closingSoonJobs').scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(['Admit Card','Results','Answer Key','Syllabus','Exam Dates'].includes(section)){renderExamUpdates(section);return;}
   $('homePage').querySelector('h1').textContent=section+' — जल्द उपलब्ध';$('liveJobs').textContent='इस सेक्शन की सत्यापित जानकारी अभी प्रकाशित नहीं है। कृपया आधिकारिक भर्ती वेबसाइट पर जानकारी जाँचें।';$('liveJobs').scrollIntoView({behavior:'smooth',block:'start'});
@@ -2835,11 +2835,14 @@ function renderPending(data){
    try{
     const approvedAt=Date.now();
     await update(ref(db),{['approvedJobs/'+id]:{...j,createdAt:Number(j.createdAt)||approvedAt,lastDate:dateAwaited?'TBA':validDate,lastDateStatus:dateAwaited?'awaited':'known',apply:safeApply,applyUrl:safeApply,status:'approved',approvedAt,updatedAt:approvedAt},['pendingJobs/'+id]:null});
-    // Invalidate stale generated/list caches and read the authoritative public
-    // Worker feed immediately; don't make the user wait for the next cron build.
+    // Publish the newly approved record into the visible Latest Jobs list immediately.
+    // Do this before the SEO dispatch so a slow GitHub trigger cannot delay the public UI.
     fullJobsCache=null;fullJobsCacheAt=0;latestJobsCacheAt=0;
+    liveMode='paged';livePageNumber=1;liveJobsPage=1;
+    let publishedImmediately=false;
+    try{publishedImmediately=await publishApprovedJobImmediately(id);}
+    catch(refreshError){console.error('Approval saved but immediate public-list refresh could not be verified:',refreshError);}
     const seoTriggered=await triggerSeoRefresh();
-    try{await refreshPublicApprovedJobs();}catch(refreshError){console.warn('Approved job saved, but immediate public refresh failed; periodic refresh will retry.',refreshError);}
     if(window.__pendingJobsCache&&typeof window.__pendingJobsCache==='object'){
      delete window.__pendingJobsCache[id];
      renderPending(window.__pendingJobsCache);
@@ -2966,6 +2969,35 @@ function applyStaticLatestJobs(payload){
  }
 }
 let publicJobsRefreshPromise=null;
+async function publishApprovedJobImmediately(jobId){
+ let data=null,lastError=null;
+ // The Worker reads the authoritative Firebase approvedJobs collection.
+ // Retry briefly in case the approval write and the following public read race.
+ for(let attempt=0;attempt<3;attempt++){
+  try{
+   data=await fetchApprovedJobsFromWorker();
+   if(data&&data[jobId])break;
+   data=null;
+  }catch(error){lastError=error;}
+  if(attempt<2)await new Promise(resolve=>window.setTimeout(resolve,500));
+ }
+ // If the public Worker is temporarily unavailable, verify the committed Firebase
+ // record directly and still show it in this visitor's live list.
+ if(!data||!data[jobId]){
+  const snapshot=await get(ref(db,'approvedJobs/'+jobId));
+  const approved=snapshot.val();
+  if(!approved||approved.status!=='approved')throw lastError||new Error('Approved job is not yet visible in the public feed.');
+  data={...(data||{}),[jobId]:approved};
+ }
+ fullJobsCache=data;fullJobsCacheAt=Date.now();
+ liveMode='paged';livePageNumber=1;liveJobsPage=1;
+ const entries=Object.entries(data).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+ hasOlderJobsPage=entries.length>JOBS_PER_PAGE;
+ livePageItems=entries.slice(0,JOBS_PER_PAGE);
+ latestJobsCacheAt=Date.now();
+ renderPagedJobs(livePageItems);
+ return !!data[jobId];
+}
 async function refreshPublicApprovedJobs(){
  if(publicJobsRefreshPromise)return publicJobsRefreshPromise;
  publicJobsRefreshPromise=(async()=>{
