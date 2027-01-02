@@ -93,7 +93,9 @@ for (const [id, expectedLocation] of [
 }
 
 const dhsHtml = await readFile(path.join(JOBS_DIR, "-PAFAArmI_wv6K_VIsdr", "index.html"), "utf8").catch(() => "");
-const dhsApplyBar = dhsHtml.match(/<div class="applybar">([\\s\\S]*?)<\\/div>/)?.[1] || "";
+const dhsApplyStart = dhsHtml.indexOf('<div class="applybar">');
+const dhsApplyEnd = dhsHtml.indexOf("</div>", dhsApplyStart);
+const dhsApplyBar = dhsApplyStart >= 0 && dhsApplyEnd > dhsApplyStart ? dhsHtml.slice(dhsApplyStart, dhsApplyEnd) : "";
 check(dhsApplyBar.includes("Official Job Notice ↗") && !dhsApplyBar.includes("Apply Online ↗"),
   "DHS Tiruvannamalai offline recruitment link must be labelled Official Job Notice, not Apply Online.");
 check(dhsHtml.includes("https://tiruvannamalai.nic.in/"), "DHS Tiruvannamalai page must show its official website.");
