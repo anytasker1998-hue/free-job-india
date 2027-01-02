@@ -219,6 +219,14 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://simet.in/notification-for-the-post-of-confidential-assisstant-at-trivandrum/",
     notificationPdfUrl: "https://simet.in/storage/2026/12/IKERPSU0000548236_1798112030121-1.pdf"
   }],
+  // Official DHS Tiruvannamalai NHM recruitment notice, posted on the
+  // district administration's Recruitment page on 30 Dec 2026.
+  ["-PAFAArmI_wv6K_VIsdr", {
+    officialWebsiteUrl: "https://tiruvannamalai.nic.in/",
+    officialJobUrl: "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
+    careerPageUrl: "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
+    notificationPdfUrl: "https://cdn.s3waas.gov.in/s318997733ec258a9fcaf239cc55d53363/uploads/2026/12/17987268989682.pdf"
+  }],
   // Official RRC-WR 2026-27 Apprentice notification, No. RRC/WR/02/2026 dated 23 Dec 2026.
   ["-P9kHhVP_dXSPOWunh2O", {
     officialWebsiteUrl: "https://www.rrc-wr.com/",
