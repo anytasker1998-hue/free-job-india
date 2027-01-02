@@ -1424,7 +1424,7 @@ if (previousJobsSitemap !== sitemap) {
 
 const directoryJobs = entries
   .filter(([id, job]) => !duplicateOfById.has(id) && clean(job.title))
-  .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
+  .sort((a, b) => (Number(b[1].approvedAt) || Number(b[1].createdAt) || 0) - (Number(a[1].approvedAt) || Number(a[1].createdAt) || 0));
 await writeFile("approved-jobs-snapshot.json", JSON.stringify({
   generatedAt: new Date().toISOString(),
   jobs: directoryJobs.map(([id, job]) => ({ id, job }))
