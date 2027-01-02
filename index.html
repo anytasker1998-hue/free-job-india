@@ -3319,13 +3319,7 @@ document.addEventListener('fji-language-change',()=>{
 
 
 <script>
-/* Capture fallback: language buttons remain functional even if another script changes handlers. */
-document.addEventListener('click',function(event){
- const button=event.target&&event.target.closest?event.target.closest('#langEn,#langHi'):null;
- if(!button||typeof setLanguage!=='function')return;
- setLanguage(button.id==='langEn'?'en':'hi');
-},true);
-</script>
+>
 
 
 
