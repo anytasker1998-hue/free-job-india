@@ -20,12 +20,12 @@ const cases = [
 
 for (const { file, background } of cases) {
   const html = await readFile(file, "utf8");
-  const nav = html.match(/<nav\\b[^>]*class=["'][^"']*\\bfji-policy-footer[^"']*["'][^>]*>[\\s\\S]*?<\\/nav>/i)?.[0];
+  const nav = html.match(/<nav\b[^>]*class=["'][^"']*\bfji-policy-footer[^"']*["'][^>]*>[\s\S]*?<\/nav>/i)?.[0];
   assert.ok(nav, file + " is missing its policy footer navigation.");
-  const links = [...nav.matchAll(/<a\\b([^>]*)>/gi)];
+  const links = [...nav.matchAll(/<a\b([^>]*)>/gi)];
   assert.ok(links.length > 0, file + " has no policy footer links.");
   for (const [, attrs] of links) {
-    const color = attrs.match(/style=["'][^"']*color\\s*:\\s*(#[0-9a-f]{6})/i)?.[1];
+    const color = attrs.match(/style=["'][^"']*color\s*:\s*(#[0-9a-f]{6})/i)?.[1];
     assert.equal(color?.toLowerCase(), "#ffffff", file + " policy footer link must use white text on its dark footer.");
     assert.ok(contrastRatio(color, background) >= 4.5, file + " policy footer contrast is below WCAG AA 4.5:1.");
   }
