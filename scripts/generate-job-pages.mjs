@@ -1150,11 +1150,13 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 </style>
 <!-- Microsoft Clarity: visitor behaviour insights; project 1025omfda9s. -->
 <script type="text/javascript">
+if (new URLSearchParams(window.location.search).get("fji_lighthouse") !== "1") {
 (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
   y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "1025omfda9s");
+}
 </script>
 </head>
 <body><a class="skip-to-content" href="#main-content">Skip to main content</a>${siteHeader}
