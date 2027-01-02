@@ -114,6 +114,11 @@ const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
   // specifies Pay Matrix Level-11: INR 67,700–2,08,700 per month.
   ["-P9XqT5KW0bSESXfE7qo", {
     salaryRange: { minValue: 67700, maxValue: 208700, unitText: "MONTH" }
+  }],
+  // BOBCAPS describes this role as full-time, on-site and off-roll; compensation
+  // and a specific street address are not disclosed, so do not invent them.
+  ["-P85vs-N1BrDQ6RS6vkd", {
+    employmentType: "FULL_TIME"
   }]
 ]);
 // These active job pages received verified official-link/application updates on 28 Dec 2026.
