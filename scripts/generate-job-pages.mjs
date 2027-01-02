@@ -136,7 +136,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
   ["-P9kfdAP37-YGB88mbWk", "2026-12-31"], // OSSC CTSRE official link destinations verified
   ["-P9XqT5KW0bSESXfE7qo", "2026-12-31"], // BSF JobPosting salary range verified from the detailed advertisement
-  ["-P9DgBYZTMdhNiwi5Ktt", "2026-12-28"], // RRC Eastern Railway Apprentice
+  ["-P9DgBYZTMdhNiwi5Ktt", "2027-01-21"], // RRC Eastern Railway Apprentice: official portal shows applications through 21 Jan 2027
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
   ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links
@@ -291,11 +291,12 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://rectt.bsf.gov.in/",
     notificationPdfUrl: ""
   }],
-  // RRC Eastern Railway Act Apprentices 2026-27: official notice and application site.
+  // RRC Eastern Railway Act Apprentices 2026-27: first-party application portal, notice board and PDF.
   ["-P9DgBYZTMdhNiwi5Ktt", {
-    officialJobUrl: "https://www.rrcer.org/",
-    careerPageUrl: "https://www.rrcer.org/",
-    notificationPdfUrl: "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf"
+    officialWebsiteUrl: "https://www.rrcer.org/",
+    officialJobUrl: "https://rrcer.org/notice_board.html",
+    notificationPdfUrl: "https://rrcrecruit.co.in/ActAprt2627Lv01/Notification_2627.pdf",
+    applyUrl: "https://rrcrecruit.co.in/ActAprt2627Lv01/howtoapply_er.aspx"
   }],
   // IIM Sambalpur Non-Teaching Recruitment 2026: official recruitment details and 30-page notice.
   ["-P9DDB3-aAHFhB3gdWP1", {
