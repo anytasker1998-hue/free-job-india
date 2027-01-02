@@ -12,6 +12,8 @@ assert.ok(config.ci.collect.url.every(url => new URL(url).searchParams.get("fji_
   "Every synthetic Lighthouse URL must opt out of GA4 collection.");
 assert.match(homepage, /get\('fji_lighthouse'\) === '1'[\s\S]*?window\.fjiTrackEvent = function\(\)\{\};/,
   "Homepage GA4 must be disabled for synthetic Lighthouse runs.");
+assert.match(homepage, /Microsoft Clarity[\s\S]*?get\("fji_lighthouse"\) === "1"[\s\S]*?return;/,
+  "Homepage Clarity must be disabled for synthetic Lighthouse runs.");
 assert.match(about, /get\('fji_lighthouse'\) !== '1'[\s\S]*?gtag\('config'/,
   "About-page GA4 must be disabled for synthetic Lighthouse runs.");
 assert.match(locations, /get\('fji_lighthouse'\)!=='1'/,
