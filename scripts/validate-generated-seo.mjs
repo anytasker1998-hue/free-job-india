@@ -84,6 +84,10 @@ for (const id of ["-P9vcZUw1GDRObcRrpfm", "-P9vc4Xo4QZBMAxXx7zL"]) {
   check(/class="apply job-apply-link" href="https:\/\/mponline\.gov\.in\//.test(html), id + " Apply CTA must point to the official MPOnline portal.");
 }
 
+const cdfdApplyHtml = await readFile(path.join(JOBS_DIR, "-PAFZhqdiMzmfqDjvD7E", "index.html"), "utf8").catch(() => "");
+check(/class="apply job-apply-link" href="https:\/\/cdfd\.org\.in\/APPS\/Advt06_2026\//.test(cdfdApplyHtml),
+  "BRIC-CDFD Apply CTA must open the official Advertisement 06/2026 registration portal.");
+
 const nalcoHtml = await readFile(path.join(JOBS_DIR, "-PA-6GCM_lL_Yt4FsTQP", "index.html"), "utf8").catch(() => "");
 check(nalcoHtml.includes("https://nalcoindia.com/wp-content/uploads/2026/12/Advertisement-No_10260613_Bilingual.pdf"), "NALCO page must show the first-party Advt 10260613 PDF.");
 check(nalcoHtml.includes("https://nalcoindia.com/career/careers/"), "NALCO page must show its current official Careers page.");
