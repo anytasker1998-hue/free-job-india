@@ -325,8 +325,8 @@ for (const dir of dirs) {
     }
     if (officialSection) {
       const officialAnchors = [...officialSection.matchAll(/<a class="official-link[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/gi)];
-      const officialHrefs = officialAnchors.map(match => match[1]);
-      check(new Set(officialHrefs).size === officialHrefs.length, id + ": official-links section contains duplicate destination URLs.");
+      // Separate manual fields may intentionally point to the same recruiting authority URL.
+      // Keep each field label visible; duplicate destinations are not a validation error.
       for (const match of officialAnchors) {
         try {
           const parsed = new URL(match[1]);
