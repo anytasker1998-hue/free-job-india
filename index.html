@@ -2583,8 +2583,11 @@ async function fetchApprovedJobsSnapshot(){
  if(!response.ok)throw new Error('Static approved-jobs snapshot unavailable ('+response.status+').');
  const payload=await response.json();
  const generatedAt=Date.parse(payload&&payload.generatedAt||'');
- if(!Array.isArray(payload&&payload.jobs)||!Number.isFinite(generatedAt)||generatedAt>Date.now()+60000||Date.now()-generatedAt>15*60*1000){
-  throw new Error('Static approved-jobs snapshot is invalid or older than 15 minutes.');
+ // A snapshot is a resilient offline/network fallback, not proof of live freshness.
+ // Accept a previously cached snapshot for up to 30 days; expired jobs are filtered
+ // separately by their closing date. Reject malformed or future-dated snapshots only.
+ if(!Array.isArray(payload&&payload.jobs)||!Number.isFinite(generatedAt)||generatedAt>Date.now()+60000||Date.now()-generatedAt>30*24*60*60*1000){
+  throw new Error('Static approved-jobs snapshot is invalid or older than 30 days.');
  }
  return Object.fromEntries(payload.jobs.filter(item=>item&&typeof item.id==='string'&&item.job&&typeof item.job==='object').map(item=>[item.id,item.job]));
 }
