@@ -24,6 +24,9 @@ assert.ok(generator.includes("const distinctOfficialWebsiteUrl = officialWebsite
 assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), "Static pages must preserve the manually supplied Official Career Page URL.");
 assert.ok(generator.includes("const distinctCareerPageUrl = careerPageUrl;"), "Static pages must preserve the manually supplied Official Job Notice URL.");
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
+assert.ok(generator.includes("overrides.careerPageUrl || job.careerPageUrl"), "A blank legacy career-page override must not erase a manually supplied Firebase URL.");
+assert.ok(generator.includes("overrides.notificationPdfUrl || job.notificationPdfUrl"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
+assert.ok(html.includes("Static jobs snapshot fallback failed:"), "Background job refresh must preserve the static snapshot on network failure.");
 assert.ok(html.includes("Prefer the freshly generated static snapshot") && html.includes("Check the static generated snapshot before the slower live Worker fallback."), "Job loading must fall back to the static snapshot before showing an error.");
 assert.ok(html.includes("Date.now()-generatedAt>30*24*60*60*1000") && !html.includes("Date.now()-generatedAt>15*60*1000"), "Cached approved-job snapshots up to 30 days old must remain available as a fallback when live refresh fails.");
 assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must not silently hide manually supplied official links that share a destination.");
