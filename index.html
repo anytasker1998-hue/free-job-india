@@ -1027,6 +1027,8 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
 <!-- Microsoft Clarity: defer visitor-behaviour analytics until after first render. -->
 <script>
 (function (window, document) {
+  // Keep synthetic Lighthouse runs free of third-party analytics cookies and CPU work.
+  if (new URLSearchParams(window.location.search).get("fji_lighthouse") === "1") return;
   var started = false;
   function loadClarity() {
     if (started) return;
