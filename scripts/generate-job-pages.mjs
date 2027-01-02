@@ -98,7 +98,8 @@ const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
   ["-P8sFFz1s_VX2neho065", "2026-12-30"], // A&N Police ITI Trade Apprentices
   ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"], // ANIIMS Senior Resident / Demonstrator
   ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"], // Munger PDS Shop Licences: official district notice
-  ["-P8yKCu2v-HsnJbhljxu", "2026-12-31"]  // CAPF SI LDCE: BSF official advertisement closes 31 Dec 2026
+  ["-P8yKCu2v-HsnJbhljxu", "2026-12-31"], // CAPF SI LDCE: BSF official advertisement closes 31 Dec 2026
+  ["-P9DgBYZTMdhNiwi5Ktt", "2027-01-21"]  // Eastern Railway Apprentices: official application portal closes 21 Jan 2027
 ]);
 // Structured JobPosting facts verified against the recruiting authority's official notice.
 // SI-MET lists three work campuses, a one-year contract and a consolidated monthly remuneration.
@@ -136,7 +137,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
   ["-P9kfdAP37-YGB88mbWk", "2026-12-31"], // OSSC CTSRE official link destinations verified
   ["-P9XqT5KW0bSESXfE7qo", "2026-12-31"], // BSF JobPosting salary range verified from the detailed advertisement
-  ["-P9DgBYZTMdhNiwi5Ktt", "2027-01-21"], // RRC Eastern Railway Apprentice: official portal shows applications through 21 Jan 2027
+  ["-P9DgBYZTMdhNiwi5Ktt", "2027-01-02"], // RRC Eastern Railway Apprentice: links/deadline verified and page refreshed
   ["-P9DDB3-aAHFhB3gdWP1", "2026-12-28"], // IIM Sambalpur Non-Teaching
   ["-P9D2HCnGak3Poc7vdsp", "2026-12-28"], // AFT Chandigarh
   ["-P8t1VcaAiJwcL1lITOx", "2026-12-28"], // BPSC AGEQD: corrected official title, details and links

@@ -50,5 +50,8 @@ assert.ok(generator.includes("safeOfficialLink(job.officialJobUrl || job.officia
 assert.ok(generator.includes("safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl)"), "Manual Job Notice URL must override stale generator data.");
 assert.ok(generator.includes("safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl)"), "Manual PDF URL must override stale generator data.");
 
+assert.ok(generator.includes('["-P9DgBYZTMdhNiwi5Ktt", "2027-01-21"]  // Eastern Railway Apprentices: official application portal closes 21 Jan 2027'), "Eastern Railway must remain active through its verified 21 January 2027 deadline.");
+assert.ok(generator.includes('["-P9DgBYZTMdhNiwi5Ktt", "2027-01-02"], // RRC Eastern Railway Apprentice: links/deadline verified and page refreshed'), "Eastern Railway sitemap lastmod must record the actual page update date, not its future closing date.");
+assert.ok(generator.includes('const expired = !!last && last < indiaToday;') && generator.includes('const applyVisible = !expired && !!apply;') && generator.includes('!expired && !duplicateOf'), "Expired jobs must automatically lose Apply visibility and JobPosting schema while remaining archived.");
 assert.ok(generator.includes('const officialJobUrl = id === "-PAAZ0fcEK5gqHVQnzDK"'), "OICL must use its verified Careers destination instead of a stale Firebase URL.");
 assert.ok(generator.includes('id === "-P9vhYKokO-St7yFjW_o"\n    ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"'), "DMI must use its verified current deputation PDF instead of a stale unrelated PDF.");
