@@ -71,12 +71,6 @@ check(rrcHtml.includes("https://www.rrc-wr.com/Home/Notifications"), "RRC Wester
 check(rrcHtml.includes("https://www.rrc-wr.com/tradeapp/Login/index"), "RRC Western Railway page must show its official application portal.");
 check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"), "RRC Western Railway page must show its first-party notification PDF.");
 
-// OICL's source record once stored its Careers HTML page in the optional PDF field.
-// Ensure the generated page keeps the Careers destination and never labels it as a PDF.
-const dhsHtml = await readFile(path.join(JOBS_DIR, "-PAFAArmI_wv6K_VIsdr", "index.html"), "utf8").catch(() => "");
-check(dhsHtml.includes('class="apply job-apply-link"') && /class="apply job-apply-link"[^>]*>Official Job Notice ↗<\/a>/.test(dhsHtml),
-  "DHS Tiruvannamalai offline recruitment link must be labelled Official Job Notice, not Apply Online.");
-
 const oiclHtml = await readFile(path.join(JOBS_DIR, "-PAAZ0fcEK5gqHVQnzDK", "index.html"), "utf8").catch(() => "");
 check(oiclHtml.includes("https://orientalinsurance.org.in/Careers"), "OICL page must show its official Careers page.");
 check(oiclHtml.includes("<strong>Official Career Page</strong>"), "OICL Careers destination must use the Official Career Page label.");
@@ -97,6 +91,8 @@ for (const [id, expectedLocation] of [
 }
 
 const dhsHtml = await readFile(path.join(JOBS_DIR, "-PAFAArmI_wv6K_VIsdr", "index.html"), "utf8").catch(() => "");
+check(/class="apply job-apply-link"[^>]*>Official Job Notice ↗<\/a>/.test(dhsHtml),
+  "DHS Tiruvannamalai offline recruitment link must be labelled Official Job Notice, not Apply Online.");
 check(dhsHtml.includes("https://tiruvannamalai.nic.in/"), "DHS Tiruvannamalai page must show its official website.");
 check(dhsHtml.includes("https://tiruvannamalai.nic.in/notice_category/recruitment-en/"), "DHS Tiruvannamalai page must show the official recruitment notice page.");
 check(dhsHtml.includes("https://cdn.s3waas.gov.in/s318997733ec258a9fcaf239cc55d53363/uploads/2026/12/17987268989682.pdf"), "DHS Tiruvannamalai page must show its verified official notification PDF.");
