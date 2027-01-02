@@ -46,6 +46,9 @@ on:
       - "scripts/enrich-odisha-district-pages.mjs"
       - ".github/workflows/seo-mobile-audit.yml"
   deployment_status:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   schedule:
     - cron: "41 3 * * 1"
 
@@ -54,7 +57,7 @@ permissions:
 
 jobs:
   metadata:
-    if: github.event_name != 'deployment_status'
+    if: github.event_name != 'deployment_status' && github.event_name != 'workflow_run'
     name: Audit titles, descriptions and canonicals
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -111,7 +114,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event_name == 'deployment_status' && github.event.deployment.sha || github.sha }}
+          ref: ${{ github.event_name == 'deployment_status' && github.event.deployment.sha || github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - name: Check location-page script syntax
         run: node --check location-pages.js
       - name: Run Lighthouse on key website pages
