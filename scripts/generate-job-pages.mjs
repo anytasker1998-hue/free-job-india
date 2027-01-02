@@ -244,6 +244,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // notificationPdfUrl; suppress it rather than mislabel a webpage as a PDF.
   // BRIC-CDFD Advertisement 06/2026: official notification PDF verified on the institute website.
   ["-PAFZhqdiMzmfqDjvD7E", {
+    applyUrl: "https://cdfd.org.in/APPS/Advt06_2026/",
     notificationPdfUrl: "https://cdfd.org.in/APPS/Advt06_2026/admin_28112026.pdf"
   }],
   ["-PAAZ0fcEK5gqHVQnzDK", {
