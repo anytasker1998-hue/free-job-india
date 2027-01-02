@@ -2075,7 +2075,7 @@ function getJobLastDate(j){if(isDateAwaited(j))return '';if(j&&validIsoDate(j.la
 }
 function indiaToday(){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const date=Object.fromEntries(parts.filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));return date.year+'-'+date.month+'-'+date.day;}
 function isJobExpired(j){const last=getJobLastDate(j);return !!last&&last<indiaToday();}
-function jobCreatedAt(j){const n=Number(j&&j.createdAt);return Number.isFinite(n)?n:0;}
+function jobCreatedAt(j){const approved=Number(j&&j.approvedAt);if(Number.isFinite(approved)&&approved>0)return approved;const created=Number(j&&j.createdAt);return Number.isFinite(created)?created:0;}
 function sortedJobs(data){return Object.entries(data||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));}
 function isHindiSelected(){
  return (document.documentElement.lang||'hi').toLowerCase().startsWith('hi');
@@ -2848,7 +2848,12 @@ function renderPending(data){
      renderPending(window.__pendingJobsCache);
      $('pendingJobsStatus').textContent='Approval सफल: Job Live Jobs में प्रकाशित हो गई। बाकी Pending posts: '+Object.keys(window.__pendingJobsCache).length;
     }
-    alert(seoTriggered?'Job Live हो गई और SEO Generator तुरंत trigger हो गया।':'Job Live हो गई। Instant trigger अभी उपलब्ध नहीं है; scheduled SEO refresh अगली run में इसे उठाएगा।');
+    if(publishedImmediately){
+     alert(seoTriggered?'Job Live हो गई और SEO Generator तुरंत trigger हो गया।':'Job Live हो गई और सार्वजनिक सूची में verify हो गई। SEO का scheduled refresh अगली run में इसे उठाएगा।');
+    }else{
+     schedulePublicApprovedJobsRefresh();
+     alert('Approval save हुआ, लेकिन सार्वजनिक Live Feed में Job verify नहीं हुई। इसे अभी Live मानकर न चलें। Admin में Approved Jobs refresh करें; अगर Job वहाँ भी नहीं है तो Pending से दोबारा Approve करें।');
+    }
    }catch(e){alert('Approve error: '+e.message);btn.disabled=false;}
   };
  });
