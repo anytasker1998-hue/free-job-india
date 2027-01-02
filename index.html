@@ -1498,7 +1498,17 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
 <script>
 (function(){
  let loading=false;
- function setLanguage(lang){
+ function loadHomeTranslations(){
+  if(window.__fjiTranslationsReady||loading)return;
+  loading=true;
+  const script=document.createElement('script');
+  script.src='assets/js/home-translations.js';
+  script.async=true;
+  script.onload=()=>{loading=false;};
+  script.onerror=()=>{loading=false;script.remove();window.__fjiTranslationLoadFailed=true;};
+  document.head.appendChild(script);
+ }
+ function setLanguage(lang,initial=false){
   if(!['en','hi'].includes(lang))return;
   window.__fjiPendingLanguage=lang;
   document.documentElement.lang=lang;
@@ -1508,27 +1518,24 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
   try{localStorage.setItem('fji-language',lang)}catch(e){}
   if(window.__fjiTranslationsReady){window.setLanguage(lang);return;}
   if(lang==='en'){
-   // The qualification navigation is rendered in Hindi for first paint. When
-   // English is the initial/saved language, translate it immediately even
-   // though the larger Hindi translation bundle is intentionally lazy-loaded.
    document.querySelectorAll('#fji-qualification-nav [data-original-label]').forEach(el=>{
     el.textContent=el.dataset.originalLabel;
    });
-   return;
+   if(initial){
+    const loadWhenIdle=()=>loadHomeTranslations();
+    if('requestIdleCallback' in window)window.requestIdleCallback(loadWhenIdle,{timeout:8000});
+    else window.setTimeout(loadWhenIdle,2500);
+    return;
+   }
   }
-  if(loading)return;
-  loading=true;
-  const script=document.createElement('script');
-  script.src='assets/js/home-translations.js';
-  script.async=true;
-  script.onerror=()=>{loading=false;};
-  document.head.appendChild(script);
+  // Explicit selection of either language loads the same complete dictionary.
+  loadHomeTranslations();
  }
  window.setLanguage=setLanguage;
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue))setLanguage(event.newValue);});
  let savedLanguage='en';
  try{savedLanguage=localStorage.getItem('fji-language')||'en'}catch(e){}
- setLanguage(savedLanguage);
+ setLanguage(savedLanguage,true);
 })();
 </script>
 
@@ -2623,9 +2630,24 @@ async function resetToLatestJobs(forceRefresh=false){
    latestJobsCacheAt=Date.now();
    renderPagedJobs(livePageItems);
   }catch(workerError){
-   $('liveJobs').textContent='Jobs load error: '+workerError.message;
-   $('liveJobsPagination').innerHTML='<button type="button" id="retryJobsLoad">Retry loading jobs</button>';
-   $('retryJobsLoad')?.addEventListener('click',()=>resetToLatestJobs(true));
+   // A transient Worker/network failure must not erase the generated public job list.
+   const cachedEntries=livePageItems.length?livePageItems:Object.entries(window.__fjiStaticJobsCache||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+   if(cachedEntries.length){
+    livePageItems=cachedEntries.slice(0,JOBS_PER_PAGE);
+    hasOlderJobsPage=!!window.__fjiStaticJobsBootstrap?.hasOlderJobsPage||cachedEntries.length>JOBS_PER_PAGE;
+    renderPagedJobs(livePageItems);
+    const status=document.createElement('span');
+    status.setAttribute('role','status');
+    status.textContent=isHindiSelected()?'सेव की गई नौकरी सूची दिखाई जा रही है; लाइव अपडेट अभी उपलब्ध नहीं है।':'Showing saved job listings; live refresh is temporarily unavailable.';
+    $('liveJobsPagination').prepend(status);
+   }else{
+    $('liveJobs').textContent=(isHindiSelected()?'नौकरियाँ लोड नहीं हो सकीं: ':'Jobs could not be loaded: ')+workerError.message;
+   }
+   const retry=document.createElement('button');
+   retry.type='button';retry.id='retryJobsLoad';
+   retry.textContent=isHindiSelected()?'दोबारा कोशिश करें':'Retry loading jobs';
+   retry.addEventListener('click',()=>resetToLatestJobs(true));
+   $('liveJobsPagination').appendChild(retry);
   }
   finally{latestJobsRefreshPromise=null;}
  })();
