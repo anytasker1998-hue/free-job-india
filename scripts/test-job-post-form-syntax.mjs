@@ -5,12 +5,12 @@ import { spawnSync } from "node:child_process";
 
 const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
 const generator = readFileSync(resolve(process.cwd(), "scripts/generate-job-pages.mjs"), "utf8");
-const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let checked = 0;
 for (const match of scripts) {
   const attrs = match[1] || "";
   const body = match[2] || "";
-  if (/\\btype\\s*=\\s*["']application\\/ld\\+json["']/i.test(attrs) || !body.trim()) continue;
+  if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(attrs) || !body.trim()) continue;
   const result = spawnSync(process.execPath, ["--check", "--input-type=module"], {
     input: body,
     encoding: "utf8"
