@@ -34,6 +34,6 @@ for (const { file, background } of cases) {
 
 const repairScript = await readFile("scripts/fix-main-page-analytics-and-footer.mjs", "utf8");
 assert.ok(repairScript.includes('const darkFooterTargets = new Set(["career-guides.html","india/index.html"]);'));
-assert.ok(repairScript.includes('const footerLinkColor = darkFooterTargets.has(relative) ? "#fff" : "#0752a4";'));
+assert.ok(repairScript.includes('const footerLinkColor = darkFooterTargets.has(relative) ? "#ffffff" : "#0752a4";'));
 
 console.log("PASS: Career Guides and India directory policy footer links meet WCAG AA contrast.");
