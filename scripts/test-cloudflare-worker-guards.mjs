@@ -85,9 +85,9 @@ assert.match(frontendHtml, /const backup=await fetchApprovedJobsFromWorker\(\)/,
   "A failed direct Firebase job read must fall back to the public approved-jobs Worker feed.");
 assert.match(frontendHtml, /const snapshot=await fetchApprovedJobsSnapshot\(\)/,
   "A job missing from the Worker response must be checked against the recent static approved-jobs snapshot before showing Job Not Found.");
-assert.ok(frontendHtml.includes("const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl});") &&
+assert.ok(frontendHtml.includes("const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl||j.officialNotificationPdfUrl||j.officialPdfUrl});") &&
   frontendHtml.includes("decodeURIComponent(new URL(pdfCandidate).pathname)"),
-  "Dynamic job details must only display an optional PDF link when its path ends in .pdf.");
+  "Dynamic job details must only display an optional PDF link when its path ends in .pdf, including legacy field names.");
 assert.ok(!frontendHtml.includes("seenOfficialDestinations.has(key)"),
   "Dynamic job details must not silently hide a manually supplied official link when its URL matches Apply or another field.");
 assert.match(frontendHtml, /for\(const \[linkUrl,linkTitle,linkDescription\] of officialLinkCandidates\)/,

@@ -2005,7 +2005,7 @@ function findDuplicateJob(candidate,records,excludeId){
 function isDateAwaited(j){const value=String(j&&j.lastDate||'').trim().toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();return !!(j&&(j.lastDateStatus==='awaited'||['TBA','TO BE ANNOUNCED','TO BE ANNOUNCED DETAILED NOTIFICATION AWAITED','DETAILED NOTIFICATION AWAITED','NOT ANNOUNCED','AWAITED'].includes(value)));}
 function dateAwaitedLabel(lang){return lang==='hi'?'घोषित होना बाकी (विस्तृत अधिसूचना प्रतीक्षित)':'To be announced (Detailed notification awaited)';}
 function displayJobLastDate(j,lang){return isDateAwaited(j)?dateAwaitedLabel(lang):getJobLastDate(j)||(lang==='hi'?'अधिसूचना देखें':'Check notification');}
-function normalizeJob(j){const x={...(j||{})},u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);x.lastDate=isDateAwaited(x)?'TBA':(validIsoDate(x.lastDate)||getJobLastDate(x)||'');return x;}
+function normalizeJob(j){const x={...(j||{})};x.officialWebsiteUrl=x.officialWebsiteUrl||x.officialWebsite||'';x.officialJobUrl=x.officialJobUrl||x.officialCareerPageUrl||x.officialCareerUrl||'';x.careerPageUrl=x.careerPageUrl||x.officialJobNoticeUrl||x.officialNoticeUrl||'';x.notificationPdfUrl=x.notificationPdfUrl||x.officialNotificationPdfUrl||x.officialPdfUrl||'';const u=getApplyUrl(x);if(u){x.applyUrl=u;if(!x.apply)x.apply=u;}x.qualification=inferQualification(x);x.category=inferCategory(x);x.lastDate=isDateAwaited(x)?'TBA':(validIsoDate(x.lastDate)||getJobLastDate(x)||'');return x;}
 function getJobLastDate(j){if(isDateAwaited(j))return '';if(j&&validIsoDate(j.lastDate))return validIsoDate(j.lastDate);
  const text=[j&&j.details,j&&j.detailsHi].filter(Boolean).join(' ');
  const label=/(?:last\s*date(?:\s*to\s*apply)?|closing\s*date|application\s+dates?|अंतिम\s+तिथि|आवेदन\s+की\s+अंतिम\s+तिथि|आवेदन\s+की\s+आखिरी\s+तारीख)/ig;
@@ -2197,10 +2197,10 @@ function showJobDetail(id,j){
  });
  const descriptionText=cleanText([j.title,j.org,j.location,j.details].filter(Boolean).join(' | '));const description=descriptionText.length>155?descriptionText.slice(0,155).replace(/\s+\S*$/,'').trimEnd():descriptionText;
  const lang=isHindiSelected()?'hi':'en';
- const officialWebsiteUrl=getApplyUrl({apply:j.officialWebsiteUrl});
- const officialCareerUrl=getApplyUrl({apply:j.officialJobUrl});
- const officialNoticeUrl=getApplyUrl({apply:j.careerPageUrl});
- const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl});
+ const officialWebsiteUrl=getApplyUrl({apply:j.officialWebsiteUrl||j.officialWebsite});
+ const officialCareerUrl=getApplyUrl({apply:j.officialJobUrl||j.officialCareerPageUrl||j.officialCareerUrl});
+ const officialNoticeUrl=getApplyUrl({apply:j.careerPageUrl||j.officialJobNoticeUrl||j.officialNoticeUrl});
+ const pdfCandidate=getApplyUrl({apply:j.notificationPdfUrl||j.officialNotificationPdfUrl||j.officialPdfUrl});
  let officialPdfUrl='';
  // The optional PDF field must link to an actual .pdf file, never a homepage or notice listing.
  try{if(pdfCandidate&&/\.pdf$/i.test(decodeURIComponent(new URL(pdfCandidate).pathname)))officialPdfUrl=pdfCandidate;}catch(_){}
@@ -2208,7 +2208,7 @@ function showJobDetail(id,j){
  const officialLinkCandidates=[
   [officialWebsiteUrl,lang==='hi'?'आधिकारिक वेबसाइट':'Official Website',lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website'],
   [officialCareerUrl,lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page',lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page'],
-  [officialNoticeUrl && officialNoticeUrl!==officialCareerUrl ? officialNoticeUrl : '',lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
+  [officialNoticeUrl,lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
   [officialPdfUrl,lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF',lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF']
  ];
  // Keep each manually supplied field visible under its own label, even when

@@ -25,7 +25,11 @@ assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), 
 assert.ok(generator.includes('const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;'), "Static pages must preserve manual Official Job Notice URLs while retaining the verified OICL duplicate exception.");
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
 assert.ok(generator.includes("overrides.careerPageUrl || job.careerPageUrl"), "A blank legacy career-page override must not erase a manually supplied Firebase URL.");
-assert.ok(generator.includes("overrides.notificationPdfUrl || job.notificationPdfUrl"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
+assert.ok(generator.includes("overrides.notificationPdfUrl || job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
+assert.ok(generator.includes("job.officialCareerPageUrl || job.officialCareerUrl"), "Static pages must support older Official Career Page field aliases.");
+assert.ok(generator.includes("job.officialJobNoticeUrl || job.officialNoticeUrl"), "Static pages must support older Official Job Notice field aliases.");
+assert.ok(html.includes("x.officialJobUrl=x.officialJobUrl||x.officialCareerPageUrl||x.officialCareerUrl||''"), "Dynamic job details must normalize legacy Official Career Page fields.");
+assert.ok(html.includes("[officialNoticeUrl,lang==="), "Dynamic job details must not hide a duplicate Official Notice URL.");
 assert.ok(html.includes("Static jobs snapshot fallback failed:"), "Background job refresh must preserve the static snapshot on network failure.");
 assert.ok(html.includes("Prefer the freshly generated static snapshot") && html.includes("Check the static generated snapshot before the slower live Worker fallback."), "Job loading must fall back to the static snapshot before showing an error.");
 assert.ok(html.includes("Date.now()-generatedAt>30*24*60*60*1000") && !html.includes("Date.now()-generatedAt>15*60*1000"), "Cached approved-job snapshots up to 30 days old must remain available as a fallback when live refresh fails.");
