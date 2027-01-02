@@ -37,6 +37,10 @@ assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must no
 assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved',updatedAt:Date.now()}"), "Admin edits to approved job links must update sitemap lastmod.");
 assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
 assert.ok(html.includes("approvedAt,updatedAt:approvedAt}"), "Approving a job must set the public page update timestamp.");
+assert.ok(html.includes("function jobCreatedAt(j){const approved=Number(j&&j.approvedAt);if(Number.isFinite(approved)&&approved>0)return approved;"), "Latest Jobs must sort by approval time so a newly approved older post appears first.");
+assert.ok(html.includes("if(publishedImmediately){") && html.includes("सार्वजनिक Live Feed में Job verify नहीं हुई"), "Admin must never claim a job is live when the public feed could not verify it.");
+assert.ok(generator.includes(".sort((a, b) => (Number(b[1].approvedAt) || Number(b[1].createdAt) || 0) - (Number(a[1].approvedAt) || Number(a[1].createdAt) || 0));"), "Generated Latest Jobs and snapshots must sort by approval time, falling back to creation time.");
+
 assert.ok(html.includes("createdAt:Number(j.createdAt)||approvedAt"), "Approval must keep or create a fresh timestamp so the approved job is consistently sorted into Latest Jobs.");
 assert.ok(html.includes("fullJobsCache=null;fullJobsCacheAt=0;latestJobsCacheAt=0;"), "Approval and live-job edits must invalidate stale public list caches.");
 assert.ok(html.includes("publishApprovedJobImmediately(id)") && html.includes("liveMode='paged';livePageNumber=1;liveJobsPage=1;"), "Approving a job must immediately switch to Latest Jobs page one and publish the new job visibly.");
