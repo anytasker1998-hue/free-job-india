@@ -174,6 +174,11 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8Q-cbYb5H8uEqXJjip", "2026-12-29"] // Sainik School Kapurthala
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
+  // DHS Tiruvannamalai accepts offline applications; the stored Apply URL is
+  // the official recruitment notice listing, not an online application form.
+  ["-PAFAArmI_wv6K_VIsdr", {
+    applyLinkLabel: "Official Job Notice"
+  }],
   ["-P8-1gyrpvVzrdLbXHov", {
     officialWebsiteUrl: "https://slprb.ap.gov.in/"
   }],
@@ -730,6 +735,7 @@ function pageFor(id, job, duplicateOf = "") {
   const last = lastDate(job, id);
   const expired = !!last && last < indiaToday;
   const applyVisible = !expired && !!apply;
+  const applyLinkLabel = clean(overrides.applyLinkLabel || "Apply Online");
   const officialWebsiteUrl = safeOfficialLink(overrides.officialWebsiteUrl || job.officialWebsiteUrl);
   const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
@@ -1125,7 +1131,7 @@ a{color:#0752a4}@media(max-width:600px){.job{padding:13px}.job-head{padding:15px
 <div class="overview-item"><span>Salary</span><strong>${esc(salary||'As per notification')}</strong></div>
 <div class="overview-item"><span>Last Date</span><strong class="last-date">${esc(job.lastDateStatus === "awaited" || String(job.lastDate || "").trim().toUpperCase() === "TBA" ? "To be announced (Detailed notification awaited)" : (last || "Check notification"))}</strong></div>
 </div></section>
-${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">Apply Online ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
+${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="${esc(apply)}" data-job-id="${esc(id)}" data-job-title="${esc(title)}" target="_blank" rel="noopener noreferrer">${esc(applyLinkLabel)} ↗</a><span class="apply-note">Read the official notification before applying.</span></div>`:''}
 
 
 ${distinctOfficialWebsiteUrl||distinctOfficialJobUrl||distinctCareerPageUrl||distinctNotificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
