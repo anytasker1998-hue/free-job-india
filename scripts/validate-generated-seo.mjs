@@ -92,6 +92,11 @@ for (const [id, expectedLocation] of [
   check(!/[()]/.test(description), id + " search description must omit parenthetical location qualifiers.");
 }
 
+const dhsHtml = await readFile(path.join(JOBS_DIR, "-PAFAArmI_wv6K_VIsdr", "index.html"), "utf8").catch(() => "");
+check(dhsHtml.includes("https://tiruvannamalai.nic.in/"), "DHS Tiruvannamalai page must show its official website.");
+check(dhsHtml.includes("https://tiruvannamalai.nic.in/notice_category/recruitment-en/"), "DHS Tiruvannamalai page must show the official recruitment notice page.");
+check(dhsHtml.includes("https://cdn.s3waas.gov.in/s318997733ec258a9fcaf239cc55d53363/uploads/2026/12/17987268989682.pdf"), "DHS Tiruvannamalai page must show its verified official notification PDF.");
+
 const osscHtml = await readFile(path.join(JOBS_DIR, "-P9kfdAP37-YGB88mbWk", "index.html"), "utf8").catch(() => "");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/Post_detail_information.aspx"), "OSSC CTSRE page must show the official Apply Online destination.");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D"), "OSSC CTSRE page must show the official advertisement register.");
