@@ -801,8 +801,8 @@ assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
   "The shared search request must be cleared after completion or failure");
 assert.match(seoGenerator, /approved-jobs-snapshot\.json[\s\S]*?directoryJobs\.map\(\(\[id, job\]\) => \(\{ id, job \}\)\)/,
   "SEO generation must publish an approved-only static snapshot for fast archive and filter views");
-assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?approved-jobs-snapshot\.json[\s\S]*?15\*60\*1000/,
-  "Full-job filters must prefer a fresh static approved-jobs snapshot and reject snapshots older than 15 minutes");
+assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?approved-jobs-snapshot\.json[\s\S]*?30\*24\*60\*60\*1000/,
+  "Full-job filters must prefer a static approved-jobs snapshot and accept cached snapshots up to 30 days old as an outage fallback");
 assert.match(frontend, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)[\s\S]*?Object\.fromEntries\(livePageItems\|\|\[\]\)/,
   "Full search must merge fresh realtime first-page jobs into the static snapshot so newly approved jobs are searchable immediately");
 assert.match(frontend, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)[\s\S]*?Object\.fromEntries\(livePageItems\|\|\[\]\)[\s\S]*?get\(ref\(db,'approvedJobs'\)\)[\s\S]*?fetchApprovedJobsFromWorker\(\)/,
