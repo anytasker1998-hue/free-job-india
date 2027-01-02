@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 const generator = readFileSync(new URL("../scripts/generate-job-pages.mjs", import.meta.url), "utf8");
 const admin = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-assert.match(generator, /Apply Online ↗/);
+assert.ok(generator.includes('const applyLinkLabel = clean(overrides.applyLinkLabel || "Apply Online");'));
+assert.ok(generator.includes('applyLinkLabel: "Official Job Notice"'));
 assert.doesNotMatch(generator, /Apply Online – Official Website/);
 assert.match(generator, /<strong>Official Website<\/strong>/);
 assert.match(generator, /<strong>Official Career Page<\/strong>/);
