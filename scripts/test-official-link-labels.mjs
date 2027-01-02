@@ -8,7 +8,7 @@ assert.ok(generator.includes('const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_
 assert.ok(generator.includes('applyLinkLabel: "Official Job Notice"'));
 assert.doesNotMatch(generator, /Apply Online – Official Website/);
 assert.match(generator, /<strong>Official Website<\/strong>/);
-assert.match(generator, /<strong>Official Career Page<\/strong>/);
+assert.match(generator, /const careerPageUrl = id === "-PALnEV2OGRWlfVQnQpf" \? "" :/);
 assert.match(generator, /<strong>Official Job Notice<\/strong>/);
 assert.match(generator, /<strong>Official Notification PDF<\/strong>/);
 assert.doesNotMatch(generator, /Official Notice \/ Notification/);

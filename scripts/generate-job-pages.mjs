@@ -800,7 +800,7 @@ function pageFor(id, job, duplicateOf = "") {
       ? "https://aniims.andamannicobar.gov.in/notices.html"
       : officialJobUrlSource);
   // A blank legacy override must never erase a URL manually saved in Firebase.
-  const careerPageUrl = (safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl));
+  const careerPageUrl = id === "-PALnEV2OGRWlfVQnQpf" ? "" : (safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl));
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
   const notificationPdfUrl = id === "-P9vhYKokO-St7yFjW_o"
     ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
