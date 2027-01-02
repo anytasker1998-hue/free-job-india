@@ -35,6 +35,8 @@ requireMatch(/user\.uid!==ADMIN_UID/, 'Admin UID authorization check for pending
 requireMatch(/pendingJobs\.json\?auth=/, 'Authenticated pending-jobs REST read is missing.');
 requireMatch(/function initAdminTools\(\)[\s\S]*?adminToolsInitialized=true[\s\S]*?startAdminAuthObserver = function\(/, 'Admin-only event handlers must be initialized lazily when the Admin page is opened.');
 requireMatch(/if\(name==='admin'\)\{[\s\S]*?initAdminTools\(\);[\s\S]*?ensureFirebase\(\)\.then\(startAdminAuthObserver\)/, 'Opening Admin must initialize its controls before starting the authenticated observer.');
+requireMatch(/let pendingListenerStarted=false;[\s\S]*?document\.addEventListener\('fji-language-change',[\s\S]*?if\(pendingListenerStarted\)renderPending/, 'Admin Pending translations must be refreshed from within the lazy Admin initializer.');
+assert.ok(!html.slice(html.lastIndexOf("document.addEventListener('fji-language-change'"), html.indexOf('</script>',html.lastIndexOf("document.addEventListener('fji-language-change'"))).includes('pendingListenerStarted'), 'The public language-change handler must not reference Admin-only state.');
 
 // AdSense stays enabled but starts well after the initial render on mobile.
 assert.ok(html.includes('window.requestIdleCallback(loadAdSense, { timeout: 10000 })'), 'AdSense must wait for browser idle after its delayed start.');
