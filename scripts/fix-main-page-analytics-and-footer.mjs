@@ -7,6 +7,7 @@ const targets = [
   "admit-card-results.html","government-jobs-india.html","job-categories.html","jobs/index.html","career-guides.html","free-mock-tests.html","india/index.html"
 ];
 const ga4Targets = new Set(["admit-card-results.html","government-jobs-india.html","job-categories.html","jobs/index.html"]);
+const darkFooterTargets = new Set(["career-guides.html","india/index.html"]);
 const ga4 = "<!-- Google Analytics 4: queue events immediately; defer network load until after initial render. -->\n<script>\n(function(){\n  if (new URLSearchParams(window.location.search).get('fji_lighthouse') === '1') {\n    window.fjiTrackEvent = function(){};\n    return;\n  }\n  window.dataLayer = window.dataLayer || [];\n  window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};\n  window.fjiTrackEvent = function(name, params){window.gtag('event', name, params || {});};\n  window.gtag('js', new Date());\n  window.gtag('config', 'G-9BD370Z2PW', {\n    allow_google_signals: false,\n    allow_ad_personalization_signals: false\n  });\n  (function deferAnalyticsScript(){\n    var loadAnalytics = function(){\n      if (window.__fjiAnalyticsLoaded) return;\n      window.__fjiAnalyticsLoaded = true;\n      var script = document.createElement('script');\n      script.async = true;\n      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-9BD370Z2PW';\n      document.head.appendChild(script);\n    };\n    var schedule = function(){window.setTimeout(loadAnalytics, 5000);};\n    if (document.readyState === 'complete') schedule();\n    else window.addEventListener('load', schedule, {once: true});\n    window.addEventListener('pagehide', loadAnalytics, {once: true});\n  })();\n})();\n</script>\n"
 const links = [
   ["about.html","About"],["contact.html","Contact"],["privacy-policy.html","Privacy Policy"],
@@ -32,15 +33,16 @@ for (const relative of targets) {
   }
   const rootRelative = path.relative(path.dirname(file), root).split(path.sep).join("/") || ".";
   const prefix = rootRelative === "." ? "" : rootRelative + "/";
+  const footerLinkColor = darkFooterTargets.has(relative) ? "#fff" : "#0752a4";
   const normalizedFooter = html.replace(/(<nav\b[^>]*class=["'][^"']*\bfji-policy-footer[^"']*["'][^>]*>)([\s\S]*?)(<\/nav>)/gi, (_match, open, inner, close) => {
-    const accessibleLinks = inner.replace(/<a\b([^>]*)>/gi, (_a, attrs) => '<a style="color:#0752a4"' + attrs.replace(/\sstyle=["'][^"']*["']/i, "") + '>');
+    const accessibleLinks = inner.replace(/<a\b([^>]*)>/gi, (_a, attrs) => '<a style="color:' + footerLinkColor + '"' + attrs.replace(/\sstyle=["'][^"']*["']/i, "") + '>');
     return open + accessibleLinks + close;
   });
   if (normalizedFooter !== html) { html = normalizedFooter; changed = true; }
   const footerMatch = /<\/footer>/i.exec(html);
   if (!footerMatch) {
     const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
-      links.map(([target,label]) => '<a style="color:#0752a4" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+      links.map(([target,label]) => '<a style="color:' + footerLinkColor + '" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
       '</nav>';
     const footer = '<footer><p>Free Job India · Job Listings</p>' + nav + '</footer>';
     html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, footer + '</body>') : html + footer;
@@ -53,7 +55,7 @@ for (const relative of targets) {
     const missing = links.filter(([target]) => !footerHrefs.some(href => href.endsWith(target)));
     if (missing.length) {
       const nav = '<nav class="fji-policy-footer" aria-label="Website policies" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:13px">' +
-        missing.map(([target,label]) => '<a style="color:#0752a4" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
+        missing.map(([target,label]) => '<a style="color:' + footerLinkColor + '" href="' + prefix + target + '">' + label + '</a>').join(' · ') +
         '</nav>';
       html = html.slice(0, footerMatch.index) + nav + html.slice(footerMatch.index);
       footersUpdated++;
