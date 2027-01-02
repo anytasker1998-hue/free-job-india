@@ -291,11 +291,13 @@ Apply online through the official BPSC application portal at https://bpsconline.
     careerPageUrl: "https://rectt.bsf.gov.in/",
     notificationPdfUrl: ""
   }],
-  // RRC Eastern Railway Act Apprentices 2026-27: official notice and application site.
+  // RRC Eastern Railway Act Apprentices 2026-27: use the first-party application portal and notification.
   ["-P9DgBYZTMdhNiwi5Ktt", {
-    officialJobUrl: "https://www.rrcer.org/",
-    careerPageUrl: "https://www.rrcer.org/",
-    notificationPdfUrl: "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf"
+    officialWebsiteUrl: "https://www.rrcer.org/",
+    officialJobUrl: "https://rrcrecruit.co.in/ActAprt2627Lv01/Notification_2627.pdf",
+    careerPageUrl: "https://rrcer.org/notice_board.html",
+    notificationPdfUrl: "https://rrcrecruit.co.in/ActAprt2627Lv01/Notification_2627.pdf",
+    applyUrl: "https://rrcrecruit.co.in/ActAprt2627Lv01/howtoapply_er.aspx"
   }],
   // IIM Sambalpur Non-Teaching Recruitment 2026: official recruitment details and 30-page notice.
   ["-P9DDB3-aAHFhB3gdWP1", {
