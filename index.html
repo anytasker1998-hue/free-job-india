@@ -1734,6 +1734,8 @@ document.addEventListener('click',async function(event){
 </script>
 
 <script type="module">
+let adminToolsInitialized=false;
+let startAdminAuthObserver=null;
 // Load Firebase only when a visitor opens Admin or a job detail needs a network fallback.
 let initializeApp,getDatabase,ref,push,set,remove,update,onValue,get,query,orderByChild,limitToLast,endAt,startAt,limitToFirst;
 let getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,initializeAppCheck,ReCaptchaEnterpriseProvider,getToken;
@@ -1853,6 +1855,7 @@ function showPage(name,preserveScroll=false){
   if(name==='post')window.fjiLoadTurnstile?.();
   if(name==='admin'){
    $('loginMsg').textContent='Admin सुरक्षित रूप से लोड हो रहा है...';
+   initAdminTools();
    ensureFirebase().then(startAdminAuthObserver).catch(error=>{$('loginMsg').textContent='Firebase load error: '+(error?.message||String(error));});
   }
   if(!preserveScroll)window.scrollTo({top:0,behavior:'instant'});
@@ -3039,6 +3042,9 @@ if(window.__fjiStaticJobsBootstrap){
  schedulePublicApprovedJobsRefresh();
 }
 
+function initAdminTools(){
+ if(adminToolsInitialized)return;
+ adminToolsInitialized=true;
 $('adminLoginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const button=$('loginBtn');
@@ -3231,7 +3237,7 @@ let pendingListenerStarted=false;
 let stopPendingListener=null;
 let approvedAdminListenerStarted=false;
 let stopApprovedAdminListener=null;
-function startAdminAuthObserver(){
+startAdminAuthObserver = function(){
  if(authStateObserverStarted)return;
  authStateObserverStarted=true;
  onAuthStateChanged(auth,user=>{
@@ -3266,6 +3272,8 @@ function startAdminAuthObserver(){
   $('approvedJobsAdminMsg').textContent='Admin login करें।';
  }
 });
+};
+
 }
 document.addEventListener('fji-language-change',()=>{
  const id=new URLSearchParams(location.search).get('job');
