@@ -67,7 +67,7 @@ check(!bsfSchema?.jobLocation?.address?.streetAddress && !bsfSchema?.jobLocation
 // BOBCAPS confirms this role is full-time, but does not disclose numeric compensation
 // or a specific street address; validate only the supported employment enum.
 const bobcapsHtml = await readFile(path.join(JOBS_DIR, "-P85vs-N1BrDQ6RS6vkd", "index.html"), "utf8").catch(() => "");
-const bobcapsSchemas = [...bobcapsHtml.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const bobcapsSchemas = [...bobcapsHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
   .filter(Boolean);
 const bobcapsSchema = bobcapsSchemas.find(schema => schema["@type"] === "JobPosting") || null;
