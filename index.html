@@ -2931,7 +2931,32 @@ async function refreshPublicApprovedJobs(){
     renderPagedJobs(livePageItems);
    }
   }catch(error){
-   if(!livePageItems.length)$('liveJobs').textContent='Jobs load error: '+error.message;
+   // Never replace a useful static list with a network error. If the initial
+   // bootstrap has not arrived yet, fetch the generated approved-job snapshot.
+   let fallback=livePageItems.length?livePageItems:Object.entries(window.__fjiStaticJobsCache||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+   if(!fallback.length){
+    try{
+     const snapshot=await fetchApprovedJobsSnapshot();
+     fallback=Object.entries(snapshot).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+     if(fallback.length){fullJobsCache=snapshot;fullJobsCacheAt=Date.now();window.__fjiStaticJobsCache=snapshot;}
+    }catch(snapshotError){console.warn('Static jobs snapshot fallback failed:',snapshotError);}
+   }
+   if(fallback.length){
+    livePageItems=fallback.slice(0,JOBS_PER_PAGE);
+    hasOlderJobsPage=!!window.__fjiStaticJobsBootstrap?.hasOlderJobsPage||fallback.length>JOBS_PER_PAGE;
+    latestJobsCacheAt=Date.now();
+    renderPagedJobs(livePageItems);
+    const status=document.createElement('span');
+    status.setAttribute('role','status');
+    status.textContent=isHindiSelected()?'सेव की गई नौकरी सूची दिखाई जा रही है; लाइव अपडेट अभी उपलब्ध नहीं है।':'Showing saved job listings; live refresh is temporarily unavailable.';
+    $('liveJobsPagination').prepend(status);
+   }else{
+    const status=$('liveJobs').querySelector('[role="status"]')||document.createElement('p');
+    status.setAttribute('role','status');
+    status.textContent=isHindiSelected()?'नौकरियाँ अभी लोड नहीं हो सकीं। कृपया Retry करें।':'Jobs are temporarily unavailable. Please retry.';
+    if(!status.isConnected)$('liveJobs').append(status);
+    console.warn('Live jobs refresh failed; no static snapshot was available:',error);
+   }
   }
  })();
  try{return await publicJobsRefreshPromise;}
