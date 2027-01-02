@@ -106,6 +106,11 @@ const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
 // The Director's correspondence address is deliberately NOT reused as a work-site address.
 // Source: https://simet.in/storage/2026/12/IKERPSU0000548236_1798112030121-1.pdf
 const OFFICIAL_JOBPOSTING_OVERRIDES = new Map([
+  // BISAG-N applications are submitted offline by post; never mark this as directApply.
+  ["-PALnEV2OGRWlfVQnQpf", {
+    employmentType: "CONTRACTOR",
+    directApply: false
+  }],
   ["-P9mRW7nOAgLaZZ27NeA", {
     employmentType: "CONTRACTOR",
     salary: "₹24,590/month",
@@ -181,6 +186,16 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8Q-cbYb5H8uEqXJjip", "2026-12-29"] // Sainik School Kapurthala
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
+  // BISAG-N Young Professionals 2027: offline application; official notice board is the verified destination.
+  ["-PALnEV2OGRWlfVQnQpf", {
+    applyUrl: "https://www.bisag-n.gov.in/notice",
+    applyLinkLabel: "Official Job Notice",
+    officialWebsiteUrl: "https://www.bisag-n.gov.in/",
+    officialJobUrl: "https://www.bisag-n.gov.in/notice",
+    officialJobLinkLabel: "Official Job Notice",
+    careerPageUrl: "",
+    notificationPdfUrl: ""
+  }],
   ["-P8-1gyrpvVzrdLbXHov", {
     officialWebsiteUrl: "https://slprb.ap.gov.in/"
   }],
@@ -770,8 +785,13 @@ function pageFor(id, job, duplicateOf = "") {
   const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"
     ? "Official Notification PDF"
     : clean(overrides.applyLinkLabel || "Apply Online");
-  const officialWebsiteUrl = (safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl));
-  const officialJobUrlSource = (safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl));
+  const officialJobLinkLabel = clean(overrides.officialJobLinkLabel || "Official Career Page");
+  const officialWebsiteUrl = id === "-PALnEV2OGRWlfVQnQpf"
+    ? safeOfficialLink(overrides.officialWebsiteUrl)
+    : (safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl));
+  const officialJobUrlSource = id === "-PALnEV2OGRWlfVQnQpf"
+    ? safeOfficialLink(overrides.officialJobUrl)
+    : (safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl));
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
   // Render the current official notice centre instead of the retired andssw1.and.nic.in URL.
   const officialJobUrl = id === "-PAAZ0fcEK5gqHVQnzDK"
@@ -873,7 +893,7 @@ function pageFor(id, job, duplicateOf = "") {
     // Keep free-text qualification in the visible job description; Google rich results
     // flags arbitrary strings here as invalid enum values. Emit this optional property
     // only after a future source provides a validated EducationalOccupationalCredential.
-    ...(apply ? { directApply: true } : {}),
+    ...(apply && structuredOverride.directApply !== false ? { directApply: true } : {}),
     url
   };
   if (posted) schema.datePosted = posted;
@@ -911,7 +931,7 @@ function pageFor(id, job, duplicateOf = "") {
       };
     }
   }
-  if (apply) schema.directApply = true;
+  if (apply && structuredOverride.directApply !== false) schema.directApply = true;
   // JobPosting markup needs a valid posting date; validThrough is added only when a closing date is known.
   // Google requires validThrough when a closing date is known; omit it when expiry is unknown or the job does not expire.
   const schemaAllowed = !!(title && org && location && detailsRaw && posted && !expired && !duplicateOf);
@@ -1176,7 +1196,7 @@ ${!expired&&apply?`<div class="applybar"><a class="apply job-apply-link" href="$
 
 ${distinctOfficialWebsiteUrl||distinctOfficialJobUrl||distinctCareerPageUrl||distinctNotificationPdfUrl?'<section class="official-links"><h2>Official Recruitment Links / आधिकारिक लिंक</h2><div class="official-link-grid">'+
 (distinctOfficialWebsiteUrl?'<a class="official-link job-apply-link" href="'+esc(distinctOfficialWebsiteUrl)+'" aria-label="Open official website at '+esc(officialLinkHost(officialWebsiteUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Website</strong><span>Recruiting authority official website ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialWebsiteUrl))+'</small></a>':'')+
-(distinctOfficialJobUrl?'<a class="official-link job-apply-link" href="'+esc(distinctOfficialJobUrl)+'" aria-label="Open official recruitment website at '+esc(officialLinkHost(officialJobUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Career Page</strong><span>संस्था का आधिकारिक करियर पेज ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialJobUrl))+'</small></a>':'')+
+(distinctOfficialJobUrl?'<a class="official-link job-apply-link" href="'+esc(distinctOfficialJobUrl)+'" aria-label="Open official recruitment website at '+esc(officialLinkHost(officialJobUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>'+esc(officialJobLinkLabel)+'</strong><span>संस्था का आधिकारिक करियर पेज ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(officialJobUrl))+'</small></a>':'')+
 (distinctCareerPageUrl?'<a class="official-link job-apply-link" href="'+esc(distinctCareerPageUrl)+'" aria-label="Open official notification page at '+esc(officialLinkHost(careerPageUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Job Notice</strong><span>भर्ती की आधिकारिक सूचना ↗</span><small class="official-link-host">Source website: '+esc(officialLinkHost(careerPageUrl))+'</small></a>':'')+
 (distinctNotificationPdfUrl?'<a class="official-link job-apply-link" href="'+esc(distinctNotificationPdfUrl)+'" aria-label="Open official notification PDF at '+esc(officialLinkHost(distinctNotificationPdfUrl))+'" data-job-id="'+esc(id)+'" data-job-title="'+esc(title)+'" target="_blank" rel="noopener noreferrer"><strong>Official Notification PDF</strong><span>मूल PDF देखें / डाउनलोड करें ↗</span><small class="official-link-host">PDF source: '+esc(officialLinkHost(distinctNotificationPdfUrl))+'</small></a>':'')+
 '</div><p class="apply-note">Links open the recruiting authority website. Check the official notice before applying.</p></section>':''}
