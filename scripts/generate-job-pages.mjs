@@ -764,7 +764,9 @@ function pageFor(id, job, duplicateOf = "") {
   const last = lastDate(job, id);
   const expired = !!last && last < indiaToday;
   const applyVisible = !expired && !!apply;
-  const applyLinkLabel = clean(overrides.applyLinkLabel || "Apply Online");
+  const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"
+    ? "Official Notification PDF"
+    : clean(overrides.applyLinkLabel || "Apply Online");
   const officialWebsiteUrl = (safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl));
   const officialJobUrlSource = (safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl));
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
