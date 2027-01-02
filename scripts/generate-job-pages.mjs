@@ -97,7 +97,8 @@ function getJobLastDate(job) {
 const OFFICIAL_LAST_DATE_OVERRIDES = new Map([
   ["-P8sFFz1s_VX2neho065", "2026-12-30"], // A&N Police ITI Trade Apprentices
   ["-P8sH4S0WS2zG2QC98B4", "2026-12-30"], // ANIIMS Senior Resident / Demonstrator
-  ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"]  // Munger PDS Shop Licences: official district notice
+  ["-P8sw0gyPk--QUkz8QV6", "2026-12-31"], // Munger PDS Shop Licences: official district notice
+  ["-P8yKCu2v-HsnJbhljxu", "2026-12-31"]  // CAPF SI LDCE: BSF official advertisement closes 31 Dec 2026
 ]);
 // Structured JobPosting facts verified against the recruiting authority's official notice.
 // SI-MET lists three work campuses, a one-year contract and a consolidated monthly remuneration.
