@@ -60,16 +60,34 @@
 <link rel="preload" as="image" href="assets/free-job-india-logo.svg" fetchpriority="high"> <!-- Prioritize the logo identified as the homepage LCP element in mobile Lighthouse. -->
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <script>
-/* Load the generated public job snapshot in parallel with Firebase startup. */
+/* Load the fast first-page feed; fall back to the complete generated snapshot if it is unavailable. */
 window.__fjiStaticJobsBootstrap = null;
-fetch(new URL('latest-jobs.json', document.baseURI).href)
- .then(response => response.ok ? response.json() : null)
- .then(data => {
-  if (!data || !Array.isArray(data.jobs)) return;
-  window.__fjiStaticJobsBootstrap = data;
+(async function loadStaticJobsBootstrap(){
+ let data=null;
+ try{
+  const response=await fetch(new URL('latest-jobs.json',document.baseURI).href,{cache:'no-store'});
+  if(response.ok){
+   const candidate=await response.json();
+   if(candidate&&Array.isArray(candidate.jobs))data=candidate;
+  }
+ }catch(error){console.warn('Latest jobs bootstrap unavailable; trying full static snapshot.',error);}
+ if(!data){
+  try{
+   const response=await fetch(new URL('approved-jobs-snapshot.json',document.baseURI).href,{cache:'force-cache'});
+   if(response.ok){
+    const candidate=await response.json();
+    const generatedAt=Date.parse(candidate&&candidate.generatedAt||'');
+    if(Array.isArray(candidate&&candidate.jobs)&&Number.isFinite(generatedAt)&&generatedAt<=Date.now()+60000&&Date.now()-generatedAt<=30*24*60*60*1000)data=candidate;
+   }
+  }catch(error){console.warn('Full static jobs snapshot fallback unavailable.',error);}
+ }
+ if(data){
+  window.__fjiStaticJobsBootstrap=data;
   window.dispatchEvent(new Event('fji-static-jobs-ready'));
- })
- .catch(() => {});
+ }else{
+  window.dispatchEvent(new Event('fji-static-jobs-unavailable'));
+ }
+})();
 </script>
 <link rel="preconnect" href="https://free-job-india-e8971-default-rtdb.firebaseio.com">
 <link rel="dns-prefetch" href="https://free-job-india-e8971.firebaseapp.com">

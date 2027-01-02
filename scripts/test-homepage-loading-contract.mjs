@@ -72,3 +72,6 @@ assert.match(homeTranslations, /languageObserver\.observe\(document\.body/, 'Dyn
 // rendering the first page does not monopolize the mobile main thread.
 assert.ok(html.includes('const end=Math.min(index+2,visible.length);') && html.includes('requestAnimationFrame(appendNextJobBatch)'), 'Homepage job cards must render in small animation-frame batches.');
 requireMatch(/window\.__fjiJobRenderToken/, 'A newer page render must cancel stale queued card batches.');
+
+// If the small first-page feed fails, load the validated full static snapshot immediately.
+requireMatch(/async function loadStaticJobsBootstrap\(\)[\s\S]*?latest-jobs\.json[\s\S]*?approved-jobs-snapshot\.json[\s\S]*?generatedAt[\s\S]*?fji-static-jobs-ready/, 'The homepage must fall back to the full generated jobs snapshot when latest-jobs.json fails.');
