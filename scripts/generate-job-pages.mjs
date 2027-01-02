@@ -772,16 +772,18 @@ function pageFor(id, job, duplicateOf = "") {
   const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
     ? "https://aniims.andamannicobar.gov.in/notices.html"
     : officialJobUrlSource;
-  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl !== undefined ? overrides.careerPageUrl : job.careerPageUrl);
+  // A blank legacy override must never erase a URL manually saved in Firebase.
+  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
-  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
+  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl || job.notificationPdfUrl);
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
   // Do not hide manually entered official links just because their URL is also
   // used by Apply or another official field. Each field has its own user-facing label.
   const distinctOfficialWebsiteUrl = officialWebsiteUrl;
   const distinctOfficialJobUrl = officialJobUrl;
-  const distinctCareerPageUrl = careerPageUrl;
+  // Suppress only an exact duplicate between Career and Notice; preserve all distinct manual URLs.
+  const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;
   const distinctNotificationPdfUrl = notificationPdfUrl;
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
