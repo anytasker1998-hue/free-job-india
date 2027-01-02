@@ -33,7 +33,7 @@ for (const relative of targets) {
   }
   const rootRelative = path.relative(path.dirname(file), root).split(path.sep).join("/") || ".";
   const prefix = rootRelative === "." ? "" : rootRelative + "/";
-  const footerLinkColor = darkFooterTargets.has(relative) ? "#fff" : "#0752a4";
+  const footerLinkColor = darkFooterTargets.has(relative) ? "#ffffff" : "#0752a4";
   const normalizedFooter = html.replace(/(<nav\b[^>]*class=["'][^"']*\bfji-policy-footer[^"']*["'][^>]*>)([\s\S]*?)(<\/nav>)/gi, (_match, open, inner, close) => {
     const accessibleLinks = inner.replace(/<a\b([^>]*)>/gi, (_a, attrs) => '<a style="color:' + footerLinkColor + '"' + attrs.replace(/\sstyle=["'][^"']*["']/i, "") + '>');
     return open + accessibleLinks + close;
