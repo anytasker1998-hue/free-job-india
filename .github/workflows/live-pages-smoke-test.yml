@@ -40,10 +40,24 @@ jobs:
           BASE="https://freejobindia.online"
           check_200() {
             local path="$1"
-            local status
-            status="$(curl -L -sS --max-time 20 -o /tmp/fji-smoke-body -w '%{http_code}' "$BASE$path")"
-            echo "$status $BASE$path"
-            test "$status" = "200"
+            local status=""
+            local attempt
+            for attempt in 1 2 3; do
+              # Cloudflare/GitHub Pages can briefly return 5xx during a deployment
+              # or when the smoke test has just checked many job URLs. Retry only
+              # transient statuses; persistent failures still fail the workflow.
+              status="$(curl -L -sS --max-time 20 -o /tmp/fji-smoke-body -w '%{http_code}' "$BASE$path" || true)"
+              echo "Attempt $attempt: ${status:-000} $BASE$path"
+              if [[ "$status" == "200" ]]; then
+                return 0
+              fi
+              case "$status" in
+                000|408|425|429|500|502|503|504) ;;
+                *) return 1 ;;
+              esac
+              if [[ "$attempt" -lt 3 ]]; then sleep $((attempt * 2)); fi
+            done
+            return 1
           }
           check_200 "/"
           check_200 "/odisha/"
