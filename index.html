@@ -3235,6 +3235,9 @@ $('refreshPendingJobsBtn').addEventListener('click',refreshPendingJobsAdmin);
 $('logoutBtn').onclick=()=>signOut(auth);
 let pendingListenerStarted=false;
 let stopPendingListener=null;
+document.addEventListener('fji-language-change',()=>{
+ if(pendingListenerStarted)renderPending(window.__pendingJobsCache||{});
+});
 let approvedAdminListenerStarted=false;
 let stopApprovedAdminListener=null;
 startAdminAuthObserver = function(){
@@ -3280,7 +3283,6 @@ document.addEventListener('fji-language-change',()=>{
  if(id){openRequestedJob({});}
  else if(liveMode==='paged'){renderPagedJobs(livePageItems);}
  else if(fullJobsCache){renderLive(fullJobsCache);}
- if(pendingListenerStarted)renderPending(window.__pendingJobsCache||{});
 });
 </script>
 
