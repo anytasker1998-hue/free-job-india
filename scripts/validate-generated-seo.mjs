@@ -87,7 +87,7 @@ check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9d
 // Ensure the generated page keeps the Careers destination and never labels it as a PDF.
 
 const dmiApplyHtml = await readFile(path.join(JOBS_DIR, "-P9vhYKokO-St7yFjW_o", "index.html"), "utf8").catch(() => "");
-check(/class="apply job-apply-link" href="https:\/\/dmibhopal\.mp\.gov\.in\/uploads\/events\/b77c2b6dbf973b31c2c045cb321e6e81\.pdf"[^>]*>Official Job Notice/.test(dmiApplyHtml),
+check(/class="apply job-apply-link" href="https:\/\/dmibhopal\.mp\.gov\.in\/uploads\/events\/b77c2b6dbf973b31c2c045cb321e6e81\.pdf"[^>]*>Official Notification PDF/.test(dmiApplyHtml),
   "DMI offline deputation CTA must point to its official notice and not say Apply Online.");
 
 for (const id of ["-P9vcZUw1GDRObcRrpfm", "-P9vc4Xo4QZBMAxXx7zL"]) {
