@@ -571,7 +571,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-P9vhYKokO-St7yFjW_o", {
     officialWebsiteUrl: "https://dmibhopal.mp.gov.in/",
     careerPageUrl: "https://dmibhopal.mp.gov.in/",
-    officialJobUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf",
+    officialJobUrl: "https://dmibhopal.mp.gov.in/",
     notificationPdfUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
   }] // DMI Bhopal current official deputation notification
 ]);
