@@ -993,8 +993,8 @@ assert.match(notFoundPage, /location\.replace\(match\[1\]\+'\?job='\+encodeURICo
   "A missing generated job page must fall back to the live app job route instead of showing a dead 404");
 assert.ok(notFoundPage.includes(String.raw`jobs\/([^/]+)`),
   "404 fallback must only match a single job ID path segment");
-assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<120000\)/,
-  "Approved-job search data must stay in memory long enough to make repeat filter clicks immediate");
+assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<30000\)/,
+  "Approved-job search data must refresh quickly so newly approved jobs do not remain hidden from filters and Archive");
 assert.match(frontend, /fetch\(new URL\('approved-jobs-snapshot\.json',[\s\S]*?cache:'force-cache'/,
   "Approved-job snapshot requests must reuse the browser cache where freshness checks permit");
 const openRequestedJobStart = frontend.indexOf("async function openRequestedJob(data){");
