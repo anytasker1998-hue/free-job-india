@@ -62,7 +62,7 @@ console.log('PASS homepage loading contract: static jobs first, idle Worker refr
 // Saved English loads it after first paint; explicit choices load it immediately.
 assert.ok(!html.includes('const translations = {'), 'Large translation dictionaries must not execute inline in the homepage.');
 requireMatch(/function loadHomeTranslations\(\)[\s\S]*?assets\/js\/home-translations\.js[\s\S]*?script\.onerror/, 'Shared language bundle loader and retryable failure handling are missing.');
-requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(initialLanguageSetup\)[\s\S]*?requestIdleCallback\(loadWhenIdle[\s\S]*?loadHomeTranslations\(\)/, 'Saved English must defer the shared dictionary until idle while explicit language choices load it.');
+requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(initialLanguageSetup\)[\s\S]*?setTimeout\(loadHomeTranslations,5000\)[\s\S]*?addEventListener\('load',loadAfterFirstPaint[\s\S]*?loadHomeTranslations\(\)/, 'Saved English must delay the shared dictionary until after the first-load interaction window while explicit language choices still load it immediately.');
 requireMatch(/setLanguage\(savedLanguage\)/, 'Initial language setup must be distinguished from an explicit language selection.');
 assert.equal((html.match(/closest\('#langEn,#langHi'\)/g)||[]).length,1,'Language buttons must have exactly one delegated click handler to avoid duplicate full-page translations.');
 requireMatch(/catch\(workerError\)[\s\S]*?__fjiStaticJobsCache[\s\S]*?renderPagedJobs\(livePageItems\)[\s\S]*?Retry loading jobs/, 'A transient live-jobs Worker failure must preserve cached static jobs and offer retry.');
