@@ -777,7 +777,7 @@ function pageFor(id, job, duplicateOf = "") {
   // A blank legacy override must never erase a URL manually saved in Firebase.
   const careerPageUrl = (safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl));
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
-  const notificationPdfUrl = id === "-P9vhYKok-O-St7yFjW_o"
+  const notificationPdfUrl = id === "-P9vhYKokO-St7yFjW_o"
     ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
     : (safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl));
   // Prefer the most general website label when two fields resolve to the same
