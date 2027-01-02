@@ -88,7 +88,7 @@ check(Boolean(bisagSchema), "BISAG-N JobPosting structured data is missing or in
 check(bisagSchema?.employmentType === "CONTRACTOR", "BISAG-N must be marked as contractual employment.");
 check(!Object.prototype.hasOwnProperty.call(bisagSchema || {}, "directApply"), "BISAG-N offline applications must not be marked directApply.");
 check(bisagHtml.includes('class="apply job-apply-link" href="https://www.bisag-n.gov.in/notice"') &&
-  bisagHtml.includes(">Official Job Notice</a>"),
+  bisagHtml.includes(">Official Job Notice ↗</a>"),
   "BISAG-N Apply CTA must open the official notice board and be labelled Official Job Notice.");
 check(bisagHtml.includes("https://www.bisag-n.gov.in/") && bisagHtml.includes("https://www.bisag-n.gov.in/notice"),
   "BISAG-N page must distinguish the official home page from the official notice board.");
