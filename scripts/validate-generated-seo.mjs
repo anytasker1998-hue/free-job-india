@@ -80,6 +80,18 @@ check(!oiclHtml.includes("<strong>Official Job Notice</strong>"), "OICL page mus
 check(oiclHtml.includes("https://orientalinsurance.org.in/"), "OICL page must show its official website.");
 check(!oiclHtml.includes("Official Notification PDF"), "OICL page must not label its Careers HTML page as a notification PDF.");
 
+// Search snippets must not be cut inside parenthetical location qualifiers.
+for (const [id, expectedLocation] of [
+  ["-PAFAArmI_wv6K_VIsdr", "Tiruvannamalai"],
+  ["-PAAZ0fcEK5gqHVQnzDK", "All India"],
+  ["-P9kHhVP_dXSPOWunh2O", "Mumbai"]
+]) {
+  const html = await readFile(path.join(JOBS_DIR, id, "index.html"), "utf8").catch(() => "");
+  const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || "";
+  check(description.includes(expectedLocation), id + " search description must retain its concise base location.");
+  check(!/[()]/.test(description), id + " search description must omit parenthetical location qualifiers.");
+}
+
 const osscHtml = await readFile(path.join(JOBS_DIR, "-P9kfdAP37-YGB88mbWk", "index.html"), "utf8").catch(() => "");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/Post_detail_information.aspx"), "OSSC CTSRE page must show the official Apply Online destination.");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D"), "OSSC CTSRE page must show the official advertisement register.");
