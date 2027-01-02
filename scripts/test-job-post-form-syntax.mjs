@@ -46,4 +46,4 @@ assert.ok(generator.includes("safeOfficialLink(job.careerPageUrl || job.official
 assert.ok(generator.includes("safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl)"), "Manual PDF URL must override stale generator data.");
 
 assert.ok(generator.includes('const officialJobUrl = id === "-PAAZ0fcEK5gqHVQnzDK"'), "OICL must use its verified Careers destination instead of a stale Firebase URL.");
-assert.ok(generator.includes('id === "-P9vhYKok-O-St7yFjW_o"\n    ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"'), "DMI must use its verified current deputation PDF instead of a stale unrelated PDF.");
+assert.ok(generator.includes('id === "-P9vhYKokO-St7yFjW_o"\n    ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"'), "DMI must use its verified current deputation PDF instead of a stale unrelated PDF.");
