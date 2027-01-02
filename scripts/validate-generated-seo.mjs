@@ -77,6 +77,23 @@ check(!bobcapsSchema?.jobLocation?.address?.streetAddress && !bobcapsSchema?.job
   "BOBCAPS JobPosting must not invent a specific street address or postal code for a PAN-India role.");
 
 // Verify the official recruitment destinations added for three high-priority live jobs.
+// BISAG-N applications are offline: the CTA must lead to the official notice board,
+// the home page and notice destinations must be distinct, and JobPosting must not claim directApply.
+const bisagHtml = await readFile(path.join(JOBS_DIR, "-PALnEV2OGRWlfVQnQpf", "index.html"), "utf8").catch(() => "");
+const bisagSchemas = [...bisagHtml.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+  .filter(Boolean);
+const bisagSchema = bisagSchemas.find(schema => schema["@type"] === "JobPosting") || null;
+check(Boolean(bisagSchema), "BISAG-N JobPosting structured data is missing or invalid.");
+check(bisagSchema?.employmentType === "CONTRACTOR", "BISAG-N must be marked as contractual employment.");
+check(!Object.prototype.hasOwnProperty.call(bisagSchema || {}, "directApply"), "BISAG-N offline applications must not be marked directApply.");
+check(bisagHtml.includes('class="apply job-apply-link" href="https://www.bisag-n.gov.in/notice"') &&
+  bisagHtml.includes(">Official Job Notice</a>"),
+  "BISAG-N Apply CTA must open the official notice board and be labelled Official Job Notice.");
+check(bisagHtml.includes("https://www.bisag-n.gov.in/") && bisagHtml.includes("https://www.bisag-n.gov.in/notice"),
+  "BISAG-N page must distinguish the official home page from the official notice board.");
+check(!bisagHtml.includes("Official Notification PDF"), "BISAG-N must not display a PDF link when no official PDF URL is confirmed.");
+
 const rrcHtml = await readFile(path.join(JOBS_DIR, "-P9kHhVP_dXSPOWunh2O", "index.html"), "utf8").catch(() => "");
 check(rrcHtml.includes("https://www.rrc-wr.com/"), "RRC Western Railway page must show its official website.");
 check(rrcHtml.includes("https://www.rrc-wr.com/Home/Notifications"), "RRC Western Railway page must show its official notifications/career page.");
