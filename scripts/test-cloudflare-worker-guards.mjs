@@ -793,8 +793,8 @@ const searchCacheLoader = frontend.slice(
   frontend.indexOf("async function loadAllApprovedJobs(){"),
   frontend.indexOf("\n\nasync function resetToLatestJobs", frontend.indexOf("async function loadAllApprovedJobs(){"))
 );
-assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<120000/,
-  "Full approved-job search cache must refresh within 120 seconds");
+assert.match(searchCacheLoader, /Date\.now\(\)-fullJobsCacheAt<30000/,
+  "Full approved-job search cache must refresh quickly so Search and Archive do not keep stale approved-job data.");
 assert.match(searchCacheLoader, /if\(fullJobsCachePromise\)return fullJobsCachePromise/,
   "Concurrent full-job searches must share one in-flight Firebase read");
 assert.match(searchCacheLoader, /finally\{fullJobsCachePromise=null;\}/,
@@ -803,10 +803,10 @@ assert.match(seoGenerator, /approved-jobs-snapshot\.json[\s\S]*?directoryJobs\.m
   "SEO generation must publish an approved-only static snapshot for fast archive and filter views");
 assert.match(frontend, /async function fetchApprovedJobsSnapshot\(\)[\s\S]*?approved-jobs-snapshot\.json[\s\S]*?30\*24\*60\*60\*1000/,
   "Full-job filters must prefer a static approved-jobs snapshot and accept cached snapshots up to 30 days old as an outage fallback");
-assert.match(frontend, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)[\s\S]*?Object\.fromEntries\(livePageItems\|\|\[\]\)/,
-  "Full search must merge fresh realtime first-page jobs into the static snapshot so newly approved jobs are searchable immediately");
-assert.match(frontend, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)[\s\S]*?Object\.fromEntries\(livePageItems\|\|\[\]\)[\s\S]*?get\(ref\(db,'approvedJobs'\)\)[\s\S]*?fetchApprovedJobsFromWorker\(\)/,
-  "Static snapshot loading must fall back to Firebase and then the existing Worker feed without changing access rules");
+assert.match(searchCacheLoader, /fullJobsCache=await fetchApprovedJobsFromWorker\(\)[\s\S]*?catch\(workerError\)[\s\S]*?fullJobsCache=await fetchApprovedJobsSnapshot\(\)/,
+  "Search and Archive must prefer the current public Worker feed and use the generated snapshot only as an outage fallback");
+assert.doesNotMatch(searchCacheLoader, /const snapshotJobs=await fetchApprovedJobsSnapshot\(\)/,
+  "A stale generated snapshot must not hide a newly approved job from Search or Archive");
 console.log("PASS: full job search keeps a short-lived cache and deduplicates concurrent reads");
 
 const liveSearchStart = frontend.indexOf("function renderLive(data){");
@@ -993,8 +993,8 @@ assert.match(notFoundPage, /location\.replace\(match\[1\]\+'\?job='\+encodeURICo
   "A missing generated job page must fall back to the live app job route instead of showing a dead 404");
 assert.ok(notFoundPage.includes(String.raw`jobs\/([^/]+)`),
   "404 fallback must only match a single job ID path segment");
-assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<120000\)/,
-  "Approved-job search data must stay in memory long enough to make repeat filter clicks immediate");
+assert.match(frontend, /if\(fullJobsCache&&Date\.now\(\)-fullJobsCacheAt<30000\)/,
+  "Approved-job search data must refresh quickly so newly approved jobs do not remain hidden from filters and Archive");
 assert.match(frontend, /fetch\(new URL\('approved-jobs-snapshot\.json',[\s\S]*?cache:'force-cache'/,
   "Approved-job snapshot requests must reuse the browser cache where freshness checks permit");
 const openRequestedJobStart = frontend.indexOf("async function openRequestedJob(data){");

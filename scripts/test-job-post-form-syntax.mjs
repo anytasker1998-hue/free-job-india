@@ -36,7 +36,12 @@ assert.ok(html.includes("Date.now()-generatedAt>30*24*60*60*1000") && !html.incl
 assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must not silently hide manually supplied official links that share a destination.");
 assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved',updatedAt:Date.now()}"), "Admin edits to approved job links must update sitemap lastmod.");
 assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
-assert.ok(html.includes("approvedAt:Date.now(),updatedAt:Date.now()}"), "Approving a job must set the public page update timestamp.");
+assert.ok(html.includes("approvedAt,updatedAt:approvedAt}"), "Approving a job must set the public page update timestamp.");
+assert.ok(html.includes("createdAt:Number(j.createdAt)||approvedAt"), "Approval must keep or create a fresh timestamp so the approved job is consistently sorted into Latest Jobs.");
+assert.ok(html.includes("fullJobsCache=null;fullJobsCacheAt=0;latestJobsCacheAt=0;"), "Approval and live-job edits must invalidate stale public list caches.");
+assert.ok(html.includes("try{await refreshPublicApprovedJobs();}catch(refreshError)"), "Approval must immediately refresh the authoritative public approved-jobs feed.");
+assert.ok(html.includes("fullJobsCache=await fetchApprovedJobsFromWorker();") && html.includes("fullJobsCache=await fetchApprovedJobsSnapshot();"), "Search and Archive must prefer the live approved-jobs feed and use snapshots only as fallback.");
+assert.ok(html.includes("window.setInterval(run,60000)") && html.includes("document.addEventListener('visibilitychange'"), "Public job listings must refresh periodically and when visitors return to the tab.");
 console.log("PASS: " + checked + " inline JavaScript blocks parse; official links remain visible; job loading has a static snapshot fallback.");
 
 // A manually saved Firebase value must take precedence over a stale generated override.
