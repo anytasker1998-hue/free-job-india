@@ -54,11 +54,13 @@ assert.match(preferences, /aria-pressed/, 'Display controls must expose their ac
 console.log('PASS homepage loading contract: static jobs first, idle Worker refresh, deduplicated refresh, Firebase Auth and App Check guardrails.');
 
 
-// Keep the large Hindi/English dictionary off the initial homepage path.
-// English remains the default; saved Hindi or an explicit Hindi selection
-// loads the translation engine on demand without breaking the language buttons.
-assert.ok(!html.includes('const translations = {'), 'Large translation dictionaries must not execute in the initial HTML.');
-requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(lang==='en'\)\{[\s\S]*?querySelectorAll\('#fji-qualification-nav \[data-original-label\]'\)[\s\S]*?el\.textContent=el\.dataset\.originalLabel;[\s\S]*?assets\/js\/home-translations\.js/, 'English qualification labels must be restored immediately while the Hindi translation engine remains lazy-loaded.');
+// Keep the large Hindi/English dictionary out of the parser-blocking path.
+// Saved English loads it after first paint; explicit choices load it immediately.
+assert.ok(!html.includes('const translations = {'), 'Large translation dictionaries must not execute inline in the homepage.');
+requireMatch(/function loadHomeTranslations\(\)[\s\S]*?assets\/js\/home-translations\.js[\s\S]*?script\.onerror/, 'Shared language bundle loader and retryable failure handling are missing.');
+requireMatch(/function setLanguage\(lang,initial=false\)[\s\S]*?if\(initial\)[\s\S]*?requestIdleCallback\(loadWhenIdle[\s\S]*?loadHomeTranslations\(\)/, 'Saved English must defer the shared dictionary until idle while explicit language choices load it.');
+requireMatch(/setLanguage\(savedLanguage,true\)/, 'Initial language setup must be distinguished from an explicit language selection.');
+requireMatch(/catch\(workerError\)[\s\S]*?__fjiStaticJobsCache[\s\S]*?renderPagedJobs\(livePageItems\)[\s\S]*?Retry loading jobs/, 'A transient live-jobs Worker failure must preserve cached static jobs and offer retry.');
 const homeTranslations = readFileSync(new URL('../assets/js/home-translations.js', import.meta.url), 'utf8');
 assert.match(homeTranslations, /window\.setLanguage=applyLanguageNow/, 'Lazy translation engine must expose the language handler.');
 assert.match(homeTranslations, /window\.__fjiTranslationsReady=true/, 'Lazy translation engine readiness flag is missing.');
