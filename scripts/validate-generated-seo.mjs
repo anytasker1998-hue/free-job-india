@@ -73,6 +73,17 @@ check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9d
 
 // OICL's source record once stored its Careers HTML page in the optional PDF field.
 // Ensure the generated page keeps the Careers destination and never labels it as a PDF.
+check(/class="apply job-apply-link" href="https:\/\/nalcoindia\.com\/career\/careers\//.test(nalcoHtml), "NALCO Apply CTA must open its official Careers application listing.");
+
+const dmiApplyHtml = await readFile(path.join(JOBS_DIR, "-P9vhYKokO-St7yFjW_o", "index.html"), "utf8").catch(() => "");
+check(/class="apply job-apply-link" href="https:\/\/dmibhopal\.mp\.gov\.in\/uploads\/events\/b77c2b6dbf973b31c2c045cb321e6e81\.pdf"[^>]*>Official Job Notice/.test(dmiApplyHtml),
+  "DMI offline deputation CTA must point to its official notice and not say Apply Online.");
+
+for (const id of ["-P9vcZUw1GDRObcRrpfm", "-P9vc4Xo4QZBMAxXx7zL"]) {
+  const html = await readFile(path.join(JOBS_DIR, id, "index.html"), "utf8").catch(() => "");
+  check(/class="apply job-apply-link" href="https:\/\/mponline\.gov\.in\//.test(html), id + " Apply CTA must point to the official MPOnline portal.");
+}
+
 const nalcoHtml = await readFile(path.join(JOBS_DIR, "-PA-6GCM_lL_Yt4FsTQP", "index.html"), "utf8").catch(() => "");
 check(nalcoHtml.includes("https://nalcoindia.com/wp-content/uploads/2026/12/Advertisement-No_10260613_Bilingual.pdf"), "NALCO page must show the first-party Advt 10260613 PDF.");
 check(nalcoHtml.includes("https://nalcoindia.com/career/careers/"), "NALCO page must show its current official Careers page.");
