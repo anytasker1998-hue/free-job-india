@@ -548,15 +548,32 @@ Apply online through the official BPSC application portal at https://bpsconline.
     officialWebsiteUrl: "https://www.apsgopalpur.in/"
   }], // Army Public School Gopalpur
   ["-PA-6GCM_lL_Yt4FsTQP", {
-    officialWebsiteUrl: "https://www.nalcoindia.com/",
-    officialJobUrl: "https://nalcoindia.com/career/careers/"
-  }], // NALCO careers
+    officialWebsiteUrl: "https://nalcoindia.com/",
+    careerPageUrl: "https://nalcoindia.com/career/careers/",
+    officialJobUrl: "https://nalcoindia.com/career/careers/",
+    notificationPdfUrl: "https://nalcoindia.com/wp-content/uploads/2026/12/Advertisement-No_10260613_Bilingual.pdf"
+  }], // NALCO careers and verified Advt 10260613 PDF
   ["-P9viMR8T-7dxCIXoB8X", {
     officialWebsiteUrl: "https://www.iiti.ac.in/"
   }], // IIT Indore, project hub
+  ["-P9vcZUw1GDRObcRrpfm", {
+    officialWebsiteUrl: "https://mppsc.mp.gov.in/",
+    careerPageUrl: "https://mppsc.mp.gov.in/",
+    officialJobUrl: "https://mppsc.mp.gov.in/",
+    notificationPdfUrl: "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Forest_Service_Examination_2027_Dated_24_12_2026.pdf"
+  }], // MPPSC State Forest Service Examination 2027 official advertisement
+  ["-P9vc4Xo4QZBMAxXx7zL", {
+    officialWebsiteUrl: "https://mppsc.mp.gov.in/",
+    careerPageUrl: "https://mppsc.mp.gov.in/",
+    officialJobUrl: "https://mppsc.mp.gov.in/",
+    notificationPdfUrl: "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf"
+  }], // MPPSC State Service Examination 2027 official advertisement
   ["-P9vhYKokO-St7yFjW_o", {
-    officialWebsiteUrl: "https://dmibhopal.mp.gov.in/"
-  }] // DMI Bhopal
+    officialWebsiteUrl: "https://dmibhopal.mp.gov.in/",
+    careerPageUrl: "https://dmibhopal.mp.gov.in/",
+    officialJobUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf",
+    notificationPdfUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
+  }] // DMI Bhopal current official deputation notification
 ]);
 
 function lastDate(job, id = "") {
