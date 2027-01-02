@@ -71,6 +71,13 @@ check(rrcHtml.includes("https://www.rrc-wr.com/Home/Notifications"), "RRC Wester
 check(rrcHtml.includes("https://www.rrc-wr.com/tradeapp/Login/index"), "RRC Western Railway page must show its official application portal.");
 check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf"), "RRC Western Railway page must show its first-party notification PDF.");
 
+// OICL's source record once stored its Careers HTML page in the optional PDF field.
+// Ensure the generated page keeps the Careers destination and never labels it as a PDF.
+const oiclHtml = await readFile(path.join(JOBS_DIR, "-PAAZ0fcEK5gqHVQnzDK", "index.html"), "utf8").catch(() => "");
+check(oiclHtml.includes("https://orientalinsurance.org.in/Careers"), "OICL page must show its official Careers page.");
+check(oiclHtml.includes("https://orientalinsurance.org.in/"), "OICL page must show its official website.");
+check(!oiclHtml.includes("Official Notification PDF"), "OICL page must not label its Careers HTML page as a notification PDF.");
+
 const osscHtml = await readFile(path.join(JOBS_DIR, "-P9kfdAP37-YGB88mbWk", "index.html"), "utf8").catch(() => "");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/Post_detail_information.aspx"), "OSSC CTSRE page must show the official Apply Online destination.");
 check(osscHtml.includes("https://www.ossc.gov.in/Public/Pages/View_Content.aspx?id=MeNGKau42B9VX4Nn6oZfXA%3D%3D"), "OSSC CTSRE page must show the official advertisement register.");
