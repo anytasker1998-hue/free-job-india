@@ -73,6 +73,21 @@ check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9d
 
 // OICL's source record once stored its Careers HTML page in the optional PDF field.
 // Ensure the generated page keeps the Careers destination and never labels it as a PDF.
+const nalcoHtml = await readFile(path.join(JOBS_DIR, "-PA-6GCM_lL_Yt4FsTQP", "index.html"), "utf8").catch(() => "");
+check(nalcoHtml.includes("https://nalcoindia.com/wp-content/uploads/2026/12/Advertisement-No_10260613_Bilingual.pdf"), "NALCO page must show the first-party Advt 10260613 PDF.");
+check(nalcoHtml.includes("https://nalcoindia.com/career/careers/"), "NALCO page must show its current official Careers page.");
+check(!nalcoHtml.includes("Official Notification PDF</strong></a>") || nalcoHtml.includes("Advertisement-No_10260613_Bilingual.pdf"), "NALCO PDF label must point to the official Advt 10260613 PDF.");
+
+const dmiHtml = await readFile(path.join(JOBS_DIR, "-P9vhYKokO-St7yFjW_o", "index.html"), "utf8").catch(() => "");
+check(dmiHtml.includes("https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"), "DMI page must show its current official deputation notification.");
+check(!dmiHtml.includes("Recruitment-to-various-Administrative-Posts_2026-dated-01.03.2026.pdf"), "DMI page must not show an unrelated March 2026 administrative-post PDF.");
+
+const mppscSfsHtml = await readFile(path.join(JOBS_DIR, "-P9vcZUw1GDRObcRrpfm", "index.html"), "utf8").catch(() => "");
+check(mppscSfsHtml.includes("https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Forest_Service_Examination_2027_Dated_24_12_2026.pdf"), "MPPSC Forest Service page must show its official 2027 advertisement PDF.");
+const mppscSseHtml = await readFile(path.join(JOBS_DIR, "-P9vc4Xo4QZBMAxXx7zL", "index.html"), "utf8").catch(() => "");
+check(mppscSseHtml.includes("https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf"), "MPPSC State Service page must show its official 2027 advertisement PDF.");
+check(!mppscSseHtml.includes("drishtipublications.com"), "MPPSC State Service page must not label a third-party article as the official notification PDF.");
+
 const cdfdHtml = await readFile(path.join(JOBS_DIR, "-PAFZhqdiMzmfqDjvD7E", "index.html"), "utf8").catch(() => "");
 check(cdfdHtml.includes("https://cdfd.org.in/APPS/Advt06_2026/admin_28112026.pdf"), "BRIC-CDFD page must show its first-party Advertisement 06/2026 PDF.");
 const oiclHtml = await readFile(path.join(JOBS_DIR, "-PAAZ0fcEK5gqHVQnzDK", "index.html"), "utf8").catch(() => "");
