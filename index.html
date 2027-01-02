@@ -1497,7 +1497,7 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
 
 <script>
 (function(){
- let loading=false;
+ let loading=false,initialLanguageSetup=true;
  function loadHomeTranslations(){
   if(window.__fjiTranslationsReady||loading)return;
   loading=true;
@@ -1508,7 +1508,7 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
   script.onerror=()=>{loading=false;script.remove();window.__fjiTranslationLoadFailed=true;};
   document.head.appendChild(script);
  }
- function setLanguage(lang,initial=false){
+ function setLanguage(lang){
   if(!['en','hi'].includes(lang))return;
   window.__fjiPendingLanguage=lang;
   document.documentElement.lang=lang;
@@ -1521,7 +1521,7 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
    document.querySelectorAll('#fji-qualification-nav [data-original-label]').forEach(el=>{
     el.textContent=el.dataset.originalLabel;
    });
-   if(initial){
+   if(initialLanguageSetup){
     const loadWhenIdle=()=>loadHomeTranslations();
     if('requestIdleCallback' in window)window.requestIdleCallback(loadWhenIdle,{timeout:8000});
     else window.setTimeout(loadWhenIdle,2500);
@@ -1535,7 +1535,8 @@ html.fji-eye-care .brand .top-controls button{background:#fff2dc!important;color
  window.addEventListener('storage',event=>{if(event.key==='fji-language'&&['en','hi'].includes(event.newValue))setLanguage(event.newValue);});
  let savedLanguage='en';
  try{savedLanguage=localStorage.getItem('fji-language')||'en'}catch(e){}
- setLanguage(savedLanguage,true);
+ setLanguage(savedLanguage);
+ initialLanguageSetup=false;
 })();
 </script>
 
