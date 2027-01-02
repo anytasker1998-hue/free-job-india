@@ -6,6 +6,7 @@ const admin = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 assert.ok(generator.includes('const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"'));
 assert.ok(generator.includes('applyLinkLabel: "Official Job Notice"'));
+assert.ok(generator.includes('["-PAFAArmI_wv6K_VIsdr", {\n    // This is an offline application; the destination is the official notice listing.\n    applyLinkLabel: "Official Job Notice"'), "DHS Tiruvannamalai offline recruitment must use the Official Job Notice label.");
 assert.doesNotMatch(generator, /Apply Online – Official Website/);
 assert.match(generator, /<strong>Official Website<\/strong>/);
 assert.match(generator, /const careerPageUrl = id === "-PALnEV2OGRWlfVQnQpf" \? "" :/);
