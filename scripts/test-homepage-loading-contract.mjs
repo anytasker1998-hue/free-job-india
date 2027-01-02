@@ -33,6 +33,8 @@ requireMatch(/getAuth\(app\)/, 'Firebase Authentication initialization is missin
 requireMatch(/signInWithEmailAndPassword\(auth,/, 'Admin sign-in handler is missing.');
 requireMatch(/user\.uid!==ADMIN_UID/, 'Admin UID authorization check for pending jobs is missing.');
 requireMatch(/pendingJobs\.json\?auth=/, 'Authenticated pending-jobs REST read is missing.');
+requireMatch(/function initAdminTools\(\)[\s\S]*?adminToolsInitialized=true[\s\S]*?startAdminAuthObserver = function\(/, 'Admin-only event handlers must be initialized lazily when the Admin page is opened.');
+requireMatch(/if\(name==='admin'\)\{[\s\S]*?initAdminTools\(\);[\s\S]*?ensureFirebase\(\)\.then\(startAdminAuthObserver\)/, 'Opening Admin must initialize its controls before starting the authenticated observer.');
 
 // AdSense stays enabled but starts well after the initial render on mobile.
 assert.ok(html.includes('window.requestIdleCallback(loadAdSense, { timeout: 10000 })'), 'AdSense must wait for browser idle after its delayed start.');
