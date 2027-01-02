@@ -11,8 +11,34 @@ const APPROVED_JOBS_URL = "https://steep-brook-6285free-job-india-spam-protectio
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const response = await fetch(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
-if (!response.ok) throw new Error(`Approved jobs API read failed: HTTP ${response.status}`);
+// GitHub-hosted runners can occasionally lose the TLS connection to the Worker.
+// Retry only transient transport/HTTP failures; never replace generated output with partial data.
+const RETRYABLE_NETWORK_CODES = new Set(["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN", "ECONNREFUSED", "UND_ERR_CONNECT_TIMEOUT"]);
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function fetchApprovedJobsWithRetry(url, options, maxAttempts = 4) {
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetch(url, options);
+      if (response.ok) return response;
+      if (![408, 429, 500, 502, 503, 504].includes(response.status) || attempt === maxAttempts) {
+        throw new Error(`Approved jobs API read failed: HTTP ${response.status}`);
+      }
+      lastError = new Error(`Temporary approved jobs API response: HTTP ${response.status}`);
+    } catch (error) {
+      const code = error?.cause?.code || error?.code || "";
+      const retryable = RETRYABLE_NETWORK_CODES.has(code) ||
+        (error instanceof TypeError && /fetch failed|network|socket/i.test(error.message));
+      if (!retryable || attempt === maxAttempts) throw error;
+      lastError = error;
+    }
+    const delayMs = 1000 * (2 ** (attempt - 1));
+    console.warn(`Approved jobs API transient failure (attempt ${attempt}/${maxAttempts}); retrying in ${delayMs}ms.`);
+    await sleep(delayMs);
+  }
+  throw lastError || new Error("Approved jobs API read failed after retries.");
+}
+const response = await fetchApprovedJobsWithRetry(APPROVED_JOBS_URL, { headers: { accept: "application/json" } });
 const jobs = await response.json();
 if (!jobs || typeof jobs !== "object" || Array.isArray(jobs)) {
   throw new Error("Firebase approvedJobs returned no job object; refusing to replace sitemap.");
