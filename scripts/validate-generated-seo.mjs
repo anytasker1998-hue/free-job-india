@@ -151,10 +151,11 @@ check(homepageText.includes("job_view"), "Homepage job-view GA4 tracking is miss
 check(homepageText.includes('"@type": "SearchAction"') && homepageText.includes("?q={search_term_string}"), "Website SearchAction must target the supported q search URL.");
 
 const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
+const sitemapEntries = [...sitemapText.matchAll(/<url>\\s*<loc>([^<]+)<\\/loc>\\s*<lastmod>([^<]+)<\\/lastmod>\\s*<\\/url>/g)];
+const sitemapLastmodByUrl = new Map(sitemapEntries.map(match => [match[1].trim(), Date.parse(match[2])]));
 for (const id of ["-PAFAArmI_wv6K_VIsdr", "-PAAZ0fcEK5gqHVQnzDK", "-P9kHhVP_dXSPOWunh2O"]) {
-  const entry = [...sitemapText.matchAll(new RegExp("<url>\\\\s*<loc>" + SITE.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
-") + "jobs/" + id + "/</loc>\\\\s*<lastmod>([^<]+)</lastmod>\\\\s*</url>", "g"))];
-  check(entry.length === 1 && Date.parse(entry[0][1]) >= Date.parse("2027-01-02"),
+  const url = SITE + "jobs/" + id + "/";
+  check(sitemapLastmodByUrl.has(url) && sitemapLastmodByUrl.get(url) >= Date.parse("2027-01-02"),
     id + " sitemap lastmod must reflect its 2027-01-02 official-link/snippet update.");
 }
 check(sitemapText.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), "jobs-sitemap.xml has no valid urlset root.");
