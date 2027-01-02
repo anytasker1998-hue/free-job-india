@@ -777,14 +777,12 @@ function pageFor(id, job, duplicateOf = "") {
   const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
-  const distinctOfficialWebsiteUrl = officialWebsiteUrl &&
-    !sameOfficialDestination(officialWebsiteUrl, applyVisible ? apply : "") ? officialWebsiteUrl : "";
-  const distinctOfficialJobUrl = officialJobUrl &&
-    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl].some(url => sameOfficialDestination(officialJobUrl, url)) ? officialJobUrl : "";
-  const distinctCareerPageUrl = careerPageUrl &&
-    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl, distinctOfficialJobUrl].some(url => sameOfficialDestination(careerPageUrl, url)) ? careerPageUrl : "";
-  const distinctNotificationPdfUrl = notificationPdfUrl &&
-    ![applyVisible ? apply : "", distinctOfficialWebsiteUrl, distinctOfficialJobUrl, distinctCareerPageUrl].some(url => sameOfficialDestination(notificationPdfUrl, url)) ? notificationPdfUrl : "";
+  // Do not hide manually entered official links just because their URL is also
+  // used by Apply or another official field. Each field has its own user-facing label.
+  const distinctOfficialWebsiteUrl = officialWebsiteUrl;
+  const distinctOfficialJobUrl = officialJobUrl;
+  const distinctCareerPageUrl = careerPageUrl;
+  const distinctNotificationPdfUrl = notificationPdfUrl;
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
   const url = SITE + "jobs/" + encodeURIComponent(id) + "/";
