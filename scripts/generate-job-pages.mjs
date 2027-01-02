@@ -162,7 +162,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9D3h71A9sz7gFQHu_B", "2026-12-28"], // MHU Karnal: current Advt. 06/2026 PDF
   ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
   ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
-  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02T10:35:00Z"], // BOBCAPS JobPosting employment type corrected; refresh Indexing API lastmod
+  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02"], // BOBCAPS JobPosting employment type corrected; refresh sitemap and Indexing API
   ["-P9vYvimPgjz9AKT_Cjd", "2026-12-31"], // SAMEER official website link confirmed
   ["-P9Df2KM4HZO87ufFh_U", "2026-12-29"], // Indian Navy 10+2 B.Tech,
   ["-P9D95J_MnWG0p5gLyxw", "2026-12-29"], // RITES GGM/GM Civil,
