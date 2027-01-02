@@ -782,7 +782,8 @@ function pageFor(id, job, duplicateOf = "") {
   // used by Apply or another official field. Each field has its own user-facing label.
   const distinctOfficialWebsiteUrl = officialWebsiteUrl;
   const distinctOfficialJobUrl = officialJobUrl;
-  const distinctCareerPageUrl = careerPageUrl;
+  // Suppress only an exact duplicate between Career and Notice; preserve all distinct manual URLs.
+  const distinctCareerPageUrl = careerPageUrl && !sameOfficialDestination(careerPageUrl, officialJobUrl) ? careerPageUrl : "";
   const distinctNotificationPdfUrl = notificationPdfUrl;
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
