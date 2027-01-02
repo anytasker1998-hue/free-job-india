@@ -39,6 +39,10 @@ assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits 
 assert.ok(html.includes("approvedAt,updatedAt:approvedAt}"), "Approving a job must set the public page update timestamp.");
 assert.ok(html.includes("function jobCreatedAt(j){const approved=Number(j&&j.approvedAt);if(Number.isFinite(approved)&&approved>0)return approved;"), "Latest Jobs must sort by approval time so a newly approved older post appears first.");
 assert.ok(html.includes("if(publishedImmediately){") && html.includes("सार्वजनिक Live Feed में Job verify नहीं हुई"), "Admin must never claim a job is live when the public feed could not verify it.");
+assert.ok(html.includes("let data=null,lastError=null,publicFeedVerified=false;") && html.includes("return publicFeedVerified;"), "An authenticated Firebase fallback must never be mistaken for public Worker feed verification.");
+assert.ok(html.includes("const approved=snapshot.val();") && html.includes("Keep the record visible in this Admin session while reporting it as unverified."), "A saved approval may be shown to the Admin while the public feed remains explicitly unverified.");
+assert.ok(html.includes("Approval Firebase में सेव हुई; सार्वजनिक Live Feed की पुष्टि alert में दी गई है।"), "Pending list status must not claim a job is publicly live before Worker verification.");
+
 assert.ok(generator.includes(".sort((a, b) => (Number(b[1].approvedAt) || Number(b[1].createdAt) || 0) - (Number(a[1].approvedAt) || Number(a[1].createdAt) || 0));"), "Generated Latest Jobs and snapshots must sort by approval time, falling back to creation time.");
 
 assert.ok(html.includes("createdAt:Number(j.createdAt)||approvedAt"), "Approval must keep or create a fresh timestamp so the approved job is consistently sorted into Latest Jobs.");

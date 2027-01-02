@@ -2846,7 +2846,7 @@ function renderPending(data){
     if(window.__pendingJobsCache&&typeof window.__pendingJobsCache==='object'){
      delete window.__pendingJobsCache[id];
      renderPending(window.__pendingJobsCache);
-     $('pendingJobsStatus').textContent='Approval सफल: Job Live Jobs में प्रकाशित हो गई। बाकी Pending posts: '+Object.keys(window.__pendingJobsCache).length;
+     $('pendingJobsStatus').textContent='Approval Firebase में सेव हुई; सार्वजनिक Live Feed की पुष्टि alert में दी गई है। बाकी Pending posts: '+Object.keys(window.__pendingJobsCache).length;
     }
     if(publishedImmediately){
      alert(seoTriggered?'Job Live हो गई और SEO Generator तुरंत trigger हो गया।':'Job Live हो गई और सार्वजनिक सूची में verify हो गई। SEO का scheduled refresh अगली run में इसे उठाएगा।');
@@ -2975,23 +2975,24 @@ function applyStaticLatestJobs(payload){
 }
 let publicJobsRefreshPromise=null;
 async function publishApprovedJobImmediately(jobId){
- let data=null,lastError=null;
- // The Worker reads the authoritative Firebase approvedJobs collection.
+ let data=null,lastError=null,publicFeedVerified=false;
+ // Only the public Worker response proves that ordinary visitors can see the job.
  // Retry briefly in case the approval write and the following public read race.
  for(let attempt=0;attempt<3;attempt++){
   try{
    data=await fetchApprovedJobsFromWorker();
-   if(data&&data[jobId])break;
+   if(data&&data[jobId]){publicFeedVerified=true;break;}
    data=null;
   }catch(error){lastError=error;}
   if(attempt<2)await new Promise(resolve=>window.setTimeout(resolve,500));
  }
- // If the public Worker is temporarily unavailable, verify the committed Firebase
- // record directly and still show it in this visitor's live list.
+ // A direct authenticated Firebase read can prove that Admin approval was saved,
+ // but it cannot prove that the public Worker feed is serving the record.
+ // Keep the record visible in this Admin session while reporting it as unverified.
  if(!data||!data[jobId]){
   const snapshot=await get(ref(db,'approvedJobs/'+jobId));
   const approved=snapshot.val();
-  if(!approved||approved.status!=='approved')throw lastError||new Error('Approved job is not yet visible in the public feed.');
+  if(!approved||approved.status!=='approved')throw lastError||new Error('Approved job was not found in Firebase.');
   data={...(data||{}),[jobId]:approved};
  }
  fullJobsCache=data;fullJobsCacheAt=Date.now();
@@ -3001,7 +3002,7 @@ async function publishApprovedJobImmediately(jobId){
  livePageItems=entries.slice(0,JOBS_PER_PAGE);
  latestJobsCacheAt=Date.now();
  renderPagedJobs(livePageItems);
- return !!data[jobId];
+ return publicFeedVerified;
 }
 async function refreshPublicApprovedJobs(){
  if(publicJobsRefreshPromise)return publicJobsRefreshPromise;
