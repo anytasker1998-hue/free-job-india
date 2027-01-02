@@ -139,6 +139,8 @@ jobs:
         run: node --check scripts/fix-main-page-analytics-and-footer.mjs
       - name: Repair analytics and policy footers on non-resource main pages
         run: node scripts/fix-main-page-analytics-and-footer.mjs
+      - name: Test dark policy footer contrast
+        run: node scripts/test-policy-footer-contrast.mjs
       - name: Synchronize main-pages sitemap index lastmod
         run: node scripts/sync-main-sitemap-lastmod.mjs
       - name: Enable shared display modes on every HTML page

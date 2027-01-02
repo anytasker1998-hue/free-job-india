@@ -18,6 +18,7 @@ on:
       - "location-pages.js"
       - ".lighthouserc.json"
       - "scripts/test-official-link-labels.mjs"
+      - "scripts/test-policy-footer-contrast.mjs"
       - "scripts/test-lighthouse-analytics-optout.mjs"
       - "scripts/test-homepage-loading-contract.mjs"
       - "scripts/test-odisha-employment-resources.mjs"
@@ -76,6 +77,8 @@ jobs:
         run: node scripts/test-odisha-employment-resources.mjs
       - name: Test distinct official job link labels
         run: node scripts/test-official-link-labels.mjs
+      - name: Test dark policy footer contrast
+        run: node scripts/test-policy-footer-contrast.mjs
       - name: Test deferred GA4 coverage on resource pages
         run: node scripts/test-resource-page-ga4.mjs
       - name: Check official external-link audit script syntax
