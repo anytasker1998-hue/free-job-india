@@ -765,17 +765,17 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const applyVisible = !expired && !!apply;
   const applyLinkLabel = clean(overrides.applyLinkLabel || "Apply Online");
-  const officialWebsiteUrl = safeOfficialLink(overrides.officialWebsiteUrl || job.officialWebsiteUrl);
-  const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl);
+  const officialWebsiteUrl = safeOfficialLink(overrides.officialWebsiteUrl || job.officialWebsiteUrl || job.officialWebsite);
+  const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl);
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
   // Render the current official notice centre instead of the retired andssw1.and.nic.in URL.
   const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
     ? "https://aniims.andamannicobar.gov.in/notices.html"
     : officialJobUrlSource;
   // A blank legacy override must never erase a URL manually saved in Firebase.
-  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
+  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl);
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
-  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl || job.notificationPdfUrl);
+  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl || job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl);
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
   // Do not hide manually entered official links just because their URL is also
@@ -783,7 +783,7 @@ function pageFor(id, job, duplicateOf = "") {
   const distinctOfficialWebsiteUrl = officialWebsiteUrl;
   const distinctOfficialJobUrl = officialJobUrl;
   // Suppress only an exact duplicate between Career and Notice; preserve all distinct manual URLs.
-  const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;
+  const distinctCareerPageUrl = careerPageUrl;
   const distinctNotificationPdfUrl = notificationPdfUrl;
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
