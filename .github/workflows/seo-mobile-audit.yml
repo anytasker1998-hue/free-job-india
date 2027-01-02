@@ -57,12 +57,14 @@ permissions:
 
 jobs:
   metadata:
-    if: github.event_name != 'deployment_status' && github.event_name != 'workflow_run'
+    if: github.event_name != 'deployment_status'
     name: Audit titles, descriptions and canonicals
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
