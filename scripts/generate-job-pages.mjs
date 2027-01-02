@@ -130,7 +130,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-PAFAArmI_wv6K_VIsdr", "2027-01-02"], // DHS Tiruvannamalai verified official notification PDF added
   ["-PAAZ0fcEK5gqHVQnzDK", "2027-01-02"], // OICL incorrect PDF destination suppressed; official links corrected
   ["-P9kHhVP_dXSPOWunh2O", "2027-01-02"], // RRC Western Railway location snippet and official links corrected
-  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02"], // BOBCAPS JobPosting employment type corrected from the official recruitment details
+  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02T10:35:00Z"], // BOBCAPS JobPosting employment type corrected from the official recruitment details; refresh Indexing API lastmod
   ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
