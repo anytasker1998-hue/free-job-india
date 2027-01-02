@@ -763,10 +763,15 @@ function pageFor(id, job, duplicateOf = "") {
       .replace(/\s+(?:for|to|of|and|or|with|in|on|at|by|from|the|a|an|as|via)$/i, "")
       .trimEnd();
   };
+  // Keep snippets readable when location fields contain long parenthetical
+  // qualifiers (for example, district/unit names or "transferable" notes).
+  // Parenthetical detail remains on the full job page; the search snippet uses
+  // the concise base location so it never ends with an unmatched bracket.
+  const snippetLocation = location.replace(/\s*\([^)]*$/, "").trim();
   const descParts = [
     (expired ? "Archived: " : "Apply: ") + shorten(title, 50),
     org ? "Org: " + shorten(org, 20) : "",
-    location ? "Location: " + shorten(location, 22) : "",
+    snippetLocation ? "Location: " + shorten(snippetLocation, 28) : "",
     last ? "Last date: " + last : ""
   ].filter(Boolean);
   let desc = "";
