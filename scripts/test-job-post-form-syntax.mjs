@@ -25,6 +25,7 @@ assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), 
 assert.ok(generator.includes("const distinctCareerPageUrl = careerPageUrl;"), "Static pages must preserve the manually supplied Official Job Notice URL.");
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
 assert.ok(html.includes("Prefer the freshly generated static snapshot") && html.includes("Check the static generated snapshot before the slower live Worker fallback."), "Job loading must fall back to the static snapshot before showing an error.");
+assert.ok(html.includes("Date.now()-generatedAt>30*24*60*60*1000") && !html.includes("Date.now()-generatedAt>15*60*1000"), "Cached approved-job snapshots up to 30 days old must remain available as a fallback when live refresh fails.");
 assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must not silently hide manually supplied official links that share a destination.");
 assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved',updatedAt:Date.now()}"), "Admin edits to approved job links must update sitemap lastmod.");
 assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
