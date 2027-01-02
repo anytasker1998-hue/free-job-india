@@ -17,7 +17,7 @@ assert.match(html, /async function refreshPublicApprovedJobs\(\)[\s\S]*?fetchApp
   "Public job refresh must use the sanitized Worker feed.");
 assert.match(html, /async function loadAdjacentJobsPage\(direction\)[\s\S]*?loadAllApprovedJobs\(\)/,
   "Public pagination must use the public snapshot/Worker data.");
-assert.match(html, /catch\(snapshotError\)\{\s*fullJobsCache=await fetchApprovedJobsFromWorker\(\);/,
-  "Public full-job cache fallback must use the Worker, not Firebase.");
+assert.match(html, /fullJobsCache=await fetchApprovedJobsFromWorker\(\)[\s\S]*?catch\(workerError\)\{[\s\S]*?fullJobsCache=await fetchApprovedJobsSnapshot\(\);/,
+  "Public full-job cache must prefer the live Worker feed and use the generated snapshot only as an outage fallback.");
 
 console.log("PASS: public job reads use the sanitized Worker feed; App Check remains for Admin RTDB access.");
