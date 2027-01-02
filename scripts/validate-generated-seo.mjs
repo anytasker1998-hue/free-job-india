@@ -73,6 +73,10 @@ check(rrcHtml.includes("https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9d
 
 // OICL's source record once stored its Careers HTML page in the optional PDF field.
 // Ensure the generated page keeps the Careers destination and never labels it as a PDF.
+const dhsHtml = await readFile(path.join(JOBS_DIR, "-PAFAArmI_wv6K_VIsdr", "index.html"), "utf8").catch(() => "");
+check(dhsHtml.includes('class="apply job-apply-link"') && /class="apply job-apply-link"[^>]*>Official Job Notice ↗<\/a>/.test(dhsHtml),
+  "DHS Tiruvannamalai offline recruitment link must be labelled Official Job Notice, not Apply Online.");
+
 const oiclHtml = await readFile(path.join(JOBS_DIR, "-PAAZ0fcEK5gqHVQnzDK", "index.html"), "utf8").catch(() => "");
 check(oiclHtml.includes("https://orientalinsurance.org.in/Careers"), "OICL page must show its official Careers page.");
 check(oiclHtml.includes("<strong>Official Career Page</strong>"), "OICL Careers destination must use the Official Career Page label.");
