@@ -4,13 +4,13 @@ import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
+const generator = readFileSync(resolve(process.cwd(), "scripts/generate-job-pages.mjs"), "utf8");
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let checked = 0;
 for (const match of scripts) {
   const attrs = match[1] || "";
   const body = match[2] || "";
   if (/\btype\s*=\s*["']application\/ld\+json["']/i.test(attrs) || !body.trim()) continue;
-  // Parse as an ES module so import/export statements are accepted too.
   const result = spawnSync(process.execPath, ["--check", "--input-type=module"], {
     input: body,
     encoding: "utf8"
@@ -19,5 +19,11 @@ for (const match of scripts) {
   checked++;
 }
 assert.ok(checked > 0, "Expected at least one inline JavaScript block");
-assert.ok(html.includes("officialLinksSection") && html.includes('class="job-detail-official-links"'), "Homepage job-detail view must render official career, notice and optional PDF links.");
-console.log("PASS: all " + checked + " inline JavaScript blocks, including Job Post submit handler, parse successfully");
+assert.ok(html.includes("officialLinksSection") && html.includes('class="job-detail-official-links"'), "Homepage job-detail view must render official links.");
+assert.ok(generator.includes("const distinctOfficialWebsiteUrl = officialWebsiteUrl;"), "Static pages must preserve the manually supplied Official Website URL.");
+assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), "Static pages must preserve the manually supplied Official Career Page URL.");
+assert.ok(generator.includes("const distinctCareerPageUrl = careerPageUrl;"), "Static pages must preserve the manually supplied Official Job Notice URL.");
+assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
+assert.ok(html.includes("Prefer the freshly generated static snapshot") && html.includes("Check the static generated snapshot before the slower live Worker fallback."), "Job loading must fall back to the static snapshot before showing an error.");
+assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must not silently hide manually supplied official links that share a destination.");
+console.log("PASS: " + checked + " inline JavaScript blocks parse; official links remain visible; job loading has a static snapshot fallback.");
