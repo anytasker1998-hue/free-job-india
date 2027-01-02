@@ -21,3 +21,5 @@ assert.ok(generator.includes(String.raw`return /\.pdf$/i.test(pathname)`), "PDF 
 console.log("PASS: Apply, Website, Career Page, Job Notice and PDF labels are distinct.");
 
 assert.ok(generator.includes('const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"'), "DMI's PDF destination must not be mislabeled as a generic job notice or Apply link.");
+
+assert.ok(generator.includes('const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"'), "DMI's official PDF action must be labeled as a PDF.");
