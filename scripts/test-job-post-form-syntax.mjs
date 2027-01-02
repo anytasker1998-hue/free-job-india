@@ -22,7 +22,7 @@ assert.ok(checked > 0, "Expected at least one inline JavaScript block");
 assert.ok(html.includes("officialLinksSection") && html.includes('class="job-detail-official-links"'), "Homepage job-detail view must render official links.");
 assert.ok(generator.includes("const distinctOfficialWebsiteUrl = officialWebsiteUrl;"), "Static pages must preserve the manually supplied Official Website URL.");
 assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), "Static pages must preserve the manually supplied Official Career Page URL.");
-assert.ok(generator.includes("const distinctCareerPageUrl = careerPageUrl && !sameOfficialDestination(careerPageUrl, officialJobUrl)"), "Static pages must preserve distinct manually supplied Official Job Notice URLs without duplicating the exact Career URL.");
+assert.ok(generator.includes('const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;'), "Static pages must preserve manual Official Job Notice URLs while retaining the verified OICL duplicate exception.");
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
 assert.ok(generator.includes("overrides.careerPageUrl || job.careerPageUrl"), "A blank legacy career-page override must not erase a manually supplied Firebase URL.");
 assert.ok(generator.includes("overrides.notificationPdfUrl || job.notificationPdfUrl"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
