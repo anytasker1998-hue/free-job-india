@@ -58,8 +58,8 @@ console.log('PASS homepage loading contract: static jobs first, idle Worker refr
 // Saved English loads it after first paint; explicit choices load it immediately.
 assert.ok(!html.includes('const translations = {'), 'Large translation dictionaries must not execute inline in the homepage.');
 requireMatch(/function loadHomeTranslations\(\)[\s\S]*?assets\/js\/home-translations\.js[\s\S]*?script\.onerror/, 'Shared language bundle loader and retryable failure handling are missing.');
-requireMatch(/function setLanguage\\(lang\\)[\s\S]*?if\\(initialLanguageSetup\\)[\s\S]*?requestIdleCallback\(loadWhenIdle[\s\S]*?loadHomeTranslations\(\)/, 'Saved English must defer the shared dictionary until idle while explicit language choices load it.');
-requireMatch(/setLanguage\\(savedLanguage\\)/, 'Initial language setup must be distinguished from an explicit language selection.');
+requireMatch(/function setLanguage\(lang\)[\s\S]*?if\(initialLanguageSetup\)[\s\S]*?requestIdleCallback\(loadWhenIdle[\s\S]*?loadHomeTranslations\(\)/, 'Saved English must defer the shared dictionary until idle while explicit language choices load it.');
+requireMatch(/setLanguage\(savedLanguage\)/, 'Initial language setup must be distinguished from an explicit language selection.');
 requireMatch(/catch\(workerError\)[\s\S]*?__fjiStaticJobsCache[\s\S]*?renderPagedJobs\(livePageItems\)[\s\S]*?Retry loading jobs/, 'A transient live-jobs Worker failure must preserve cached static jobs and offer retry.');
 const homeTranslations = readFileSync(new URL('../assets/js/home-translations.js', import.meta.url), 'utf8');
 assert.match(homeTranslations, /window\.setLanguage=applyLanguageNow/, 'Lazy translation engine must expose the language handler.');
