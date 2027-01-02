@@ -24,8 +24,8 @@ assert.ok(generator.includes("const distinctOfficialWebsiteUrl = officialWebsite
 assert.ok(generator.includes("const distinctOfficialJobUrl = officialJobUrl;"), "Static pages must preserve the manually supplied Official Career Page URL.");
 assert.ok(generator.includes('const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;'), "Static pages must preserve manual Official Job Notice URLs while retaining the verified OICL duplicate exception.");
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
-assert.ok(generator.includes("overrides.careerPageUrl || job.careerPageUrl"), "A blank legacy career-page override must not erase a manually supplied Firebase URL.");
-assert.ok(generator.includes("overrides.notificationPdfUrl || job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
+assert.ok(generator.includes("safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl)"), "A blank legacy career-page override must not erase a manually supplied Firebase URL.");
+assert.ok(generator.includes("safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl)"), "A blank legacy PDF override must not erase a manually supplied Firebase URL.");
 assert.ok(generator.includes("job.officialCareerPageUrl || job.officialCareerUrl"), "Static pages must support older Official Career Page field aliases.");
 assert.ok(generator.includes("job.officialJobNoticeUrl || job.officialNoticeUrl"), "Static pages must support older Official Job Notice field aliases.");
 assert.ok(html.includes("x.officialJobUrl=x.officialJobUrl||x.officialCareerPageUrl||x.officialCareerUrl||''"), "Dynamic job details must normalize legacy Official Career Page fields.");
@@ -38,3 +38,12 @@ assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved'
 assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
 assert.ok(html.includes("approvedAt:Date.now(),updatedAt:Date.now()}"), "Approving a job must set the public page update timestamp.");
 console.log("PASS: " + checked + " inline JavaScript blocks parse; official links remain visible; job loading has a static snapshot fallback.");
+
+// A manually saved Firebase value must take precedence over a stale generated override.
+assert.ok(generator.includes("safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl)"), "Manual Official Website URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl)"), "Manual Career Page URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl)"), "Manual Job Notice URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl)"), "Manual PDF URL must override stale generator data.");
+
+assert.ok(generator.includes('const officialJobUrl = id === "-PAAZ0fcEK5gqHVQnzDK"'), "OICL must use its verified Careers destination instead of a stale Firebase URL.");
+assert.ok(generator.includes('id === "-P9vhYKokO-St7yFjW_o"\n    ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"'), "DMI must use its verified current deputation PDF instead of a stale unrelated PDF.");

@@ -765,17 +765,21 @@ function pageFor(id, job, duplicateOf = "") {
   const expired = !!last && last < indiaToday;
   const applyVisible = !expired && !!apply;
   const applyLinkLabel = clean(overrides.applyLinkLabel || "Apply Online");
-  const officialWebsiteUrl = safeOfficialLink(overrides.officialWebsiteUrl || job.officialWebsiteUrl || job.officialWebsite);
-  const officialJobUrlSource = safeOfficialLink(overrides.officialJobUrl || job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl);
+  const officialWebsiteUrl = (safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl));
+  const officialJobUrlSource = (safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl));
   // ANIIMS migrated its official recruitment notices to the new aniims.andamannicobar.gov.in domain in 2026.
   // Render the current official notice centre instead of the retired andssw1.and.nic.in URL.
-  const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
-    ? "https://aniims.andamannicobar.gov.in/notices.html"
-    : officialJobUrlSource;
+  const officialJobUrl = id === "-PAAZ0fcEK5gqHVQnzDK"
+    ? "https://orientalinsurance.org.in/Careers"
+    : (id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
+      ? "https://aniims.andamannicobar.gov.in/notices.html"
+      : officialJobUrlSource);
   // A blank legacy override must never erase a URL manually saved in Firebase.
-  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl);
+  const careerPageUrl = (safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl));
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
-  const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl || job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl);
+  const notificationPdfUrl = id === "-P9vhYKokO-St7yFjW_o"
+    ? "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
+    : (safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl));
   // Prefer the most general website label when two fields resolve to the same
   // destination, then keep only distinct career, notice and PDF destinations.
   // Do not hide manually entered official links just because their URL is also
