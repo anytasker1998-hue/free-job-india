@@ -151,7 +151,7 @@ check(homepageText.includes("job_view"), "Homepage job-view GA4 tracking is miss
 check(homepageText.includes('"@type": "SearchAction"') && homepageText.includes("?q={search_term_string}"), "Website SearchAction must target the supported q search URL.");
 
 const sitemapText = await readFile(path.join(ROOT, "jobs-sitemap.xml"), "utf8");
-const sitemapEntries = [...sitemapText.matchAll(/<url>\\s*<loc>([^<]+)<\\/loc>\\s*<lastmod>([^<]+)<\\/lastmod>\\s*<\\/url>/g)];
+const sitemapEntries = [...sitemapText.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
 const sitemapLastmodByUrl = new Map(sitemapEntries.map(match => [match[1].trim(), Date.parse(match[2])]));
 for (const id of ["-PAFAArmI_wv6K_VIsdr", "-PAAZ0fcEK5gqHVQnzDK", "-P9kHhVP_dXSPOWunh2O"]) {
   const url = SITE + "jobs/" + id + "/";
