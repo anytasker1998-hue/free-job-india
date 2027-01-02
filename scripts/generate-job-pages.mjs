@@ -227,6 +227,14 @@ Apply online through the official BPSC application portal at https://bpsconline.
     notificationPdfUrl: "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
     applyUrl: "https://www.rrc-wr.com/tradeapp/Login/index"
   }],
+  // OICL DR-AO Exercise 2026: keep the official Careers page as the
+  // career destination. The source record previously held that HTML page in
+  // notificationPdfUrl; suppress it rather than mislabel a webpage as a PDF.
+  ["-PAAZ0fcEK5gqHVQnzDK", {
+    officialWebsiteUrl: "https://orientalinsurance.org.in/",
+    careerPageUrl: "https://orientalinsurance.org.in/Careers",
+    notificationPdfUrl: ""
+  }],
   // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
   ["-P9boTM0gmjxd64fKZTN", {
     officialJobUrl: "https://rect.crpf.gov.in/",
