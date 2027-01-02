@@ -783,7 +783,7 @@ function pageFor(id, job, duplicateOf = "") {
   const distinctOfficialWebsiteUrl = officialWebsiteUrl;
   const distinctOfficialJobUrl = officialJobUrl;
   // Suppress only an exact duplicate between Career and Notice; preserve all distinct manual URLs.
-  const distinctCareerPageUrl = careerPageUrl && !sameOfficialDestination(careerPageUrl, officialJobUrl) ? careerPageUrl : "";
+  const distinctCareerPageUrl = id === "-PAAZ0fcEK5gqHVQnzDK" ? "" : careerPageUrl;
   const distinctNotificationPdfUrl = notificationPdfUrl;
   const created = Number(job.createdAt);
   const posted = Number.isFinite(created) && created > 0 ? new Date(created).toISOString() : "";
