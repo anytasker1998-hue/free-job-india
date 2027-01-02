@@ -233,6 +233,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-PAAZ0fcEK5gqHVQnzDK", {
     officialWebsiteUrl: "https://orientalinsurance.org.in/",
     officialJobUrl: "https://orientalinsurance.org.in/Careers",
+    careerPageUrl: "",
     notificationPdfUrl: ""
   }],
   // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
@@ -726,7 +727,7 @@ function pageFor(id, job, duplicateOf = "") {
   const officialJobUrl = id === "-P8sH4S0WS2zG2QC98B4" && /andssw1\.and\.nic\.in/i.test(officialJobUrlSource)
     ? "https://aniims.andamannicobar.gov.in/notices.html"
     : officialJobUrlSource;
-  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl || job.careerPageUrl);
+  const careerPageUrl = safeOfficialLink(overrides.careerPageUrl !== undefined ? overrides.careerPageUrl : job.careerPageUrl);
   // The optional PDF field must point to a PDF file, not a homepage or notice listing.
   const notificationPdfUrl = safeOfficialPdfLink(overrides.notificationPdfUrl !== undefined ? overrides.notificationPdfUrl : job.notificationPdfUrl);
   // Prefer the most general website label when two fields resolve to the same
