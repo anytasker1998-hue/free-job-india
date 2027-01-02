@@ -233,6 +233,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   ["-PAAZ0fcEK5gqHVQnzDK", {
     officialWebsiteUrl: "https://orientalinsurance.org.in/",
     officialJobUrl: "https://orientalinsurance.org.in/Careers",
+    careerPageUrl: "",
     notificationPdfUrl: ""
   }],
   // Official CRPF Paramedical Staff Recruitment 2027 notice, 502 posts.
