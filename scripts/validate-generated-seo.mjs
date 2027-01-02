@@ -64,6 +64,18 @@ check(bsfSchema?.baseSalary?.currency === "INR" &&
 check(!bsfSchema?.jobLocation?.address?.streetAddress && !bsfSchema?.jobLocation?.address?.postalCode,
   "BSF JobPosting must not invent a specific street address or postal code for an All-India service-liability post.");
 
+// BOBCAPS confirms this role is full-time, but does not disclose numeric compensation
+// or a specific street address; validate only the supported employment enum.
+const bobcapsHtml = await readFile(path.join(JOBS_DIR, "-P85vs-N1BrDQ6RS6vkd", "index.html"), "utf8").catch(() => "");
+const bobcapsSchemas = [...bobcapsHtml.matchAll(/<script\\b(?=[^>]*type=["']application\\/ld\\+json["'])[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+  .filter(Boolean);
+const bobcapsSchema = bobcapsSchemas.find(schema => schema["@type"] === "JobPosting") || null;
+check(bobcapsSchema?.employmentType === "FULL_TIME", "BOBCAPS JobPosting must expose its verified full-time employment type.");
+check(!bobcapsSchema?.baseSalary, "BOBCAPS JobPosting must not invent undisclosed numeric compensation.");
+check(!bobcapsSchema?.jobLocation?.address?.streetAddress && !bobcapsSchema?.jobLocation?.address?.postalCode,
+  "BOBCAPS JobPosting must not invent a specific street address or postal code for a PAN-India role.");
+
 // Verify the official recruitment destinations added for three high-priority live jobs.
 const rrcHtml = await readFile(path.join(JOBS_DIR, "-P9kHhVP_dXSPOWunh2O", "index.html"), "utf8").catch(() => "");
 check(rrcHtml.includes("https://www.rrc-wr.com/"), "RRC Western Railway page must show its official website.");
