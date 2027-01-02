@@ -2211,14 +2211,10 @@ function showJobDetail(id,j){
   [officialNoticeUrl,lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
   [officialPdfUrl,lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF',lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF']
  ];
- const seenOfficialDestinations=new Set();
- const officialDestinationKey=value=>{try{const u=new URL(value);u.hash='';u.pathname=u.pathname.replace(/\/+$/,'')||'/';return u.href;}catch(_){return String(value||'');}};
- if(!expired&&applyUrl)seenOfficialDestinations.add(officialDestinationKey(applyUrl));
+ // Keep each manually supplied field visible under its own label, even when
+ // two official destinations happen to share the same URL as Apply or each other.
  for(const [linkUrl,linkTitle,linkDescription] of officialLinkCandidates){
   if(!linkUrl)continue;
-  const key=officialDestinationKey(linkUrl);
-  if(seenOfficialDestinations.has(key))continue;
-  seenOfficialDestinations.add(key);
   officialLinksHtml.push('<a class="job-detail-official-link" href="'+escapeHtml(linkUrl)+'" target="_blank" rel="noopener noreferrer"><strong>'+linkTitle+' ↗</strong><span>'+linkDescription+'</span><small>'+escapeHtml(new URL(linkUrl).hostname)+'</small></a>');
  }
  const officialLinksSection=officialLinksHtml.length?'<section class="job-detail-official-links"><h2>'+(lang==='hi'?'आधिकारिक भर्ती लिंक':'Official Recruitment Links')+' / आधिकारिक लिंक</h2><div class="job-detail-official-link-grid">'+officialLinksHtml.join('')+'</div></section>':'';
@@ -2311,18 +2307,18 @@ async function openRequestedJob(data){
     const job=snap.val();
     if(job)return job;
    }catch(error){firebaseError=error;}
-   let workerError=null;
-   try{
-    const backup=await fetchApprovedJobsFromWorker();
-    if(backup?.[id])return backup[id];
-   }catch(error){workerError=error;}
-   // A just-approved job can briefly be missing from the Worker response.
-   // Check the generated public snapshot before declaring the job unavailable.
+   // Check the static generated snapshot before the slower live Worker fallback.
+   // Most published jobs are already present here, so direct links open faster on mobile.
    let snapshotError=null;
    try{
     const snapshot=await fetchApprovedJobsSnapshot();
     if(snapshot?.[id])return snapshot[id];
    }catch(error){snapshotError=error;}
+   let workerError=null;
+   try{
+    const backup=await fetchApprovedJobsFromWorker();
+    if(backup?.[id])return backup[id];
+   }catch(error){workerError=error;}
    if(workerError||snapshotError||firebaseError){
     throw new Error('Firebase, backup feed और static snapshot अभी उपलब्ध नहीं हैं। '+(snapshotError?.message||workerError?.message||firebaseError?.message||'Network error'));
    }
@@ -2631,11 +2627,20 @@ async function resetToLatestJobs(forceRefresh=false){
    latestJobsCacheAt=Date.now();
    renderPagedJobs(livePageItems);
   }catch(workerError){
-   // A transient Worker/network failure must not erase the generated public job list.
-   const cachedEntries=livePageItems.length?livePageItems:Object.entries(window.__fjiStaticJobsCache||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+   // Prefer the freshly generated static snapshot when the live Worker is slow or unavailable.
+   // This keeps the page useful even when the first visit has no in-memory job cache yet.
+   let cachedEntries=livePageItems.length?livePageItems:Object.entries(window.__fjiStaticJobsCache||{}).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+   if(!cachedEntries.length){
+    try{
+     const snapshot=await fetchApprovedJobsSnapshot();
+     cachedEntries=Object.entries(snapshot).sort((a,b)=>jobCreatedAt(b[1])-jobCreatedAt(a[1]));
+     if(cachedEntries.length){fullJobsCache=snapshot;fullJobsCacheAt=Date.now();window.__fjiStaticJobsCache=snapshot;}
+    }catch(snapshotError){console.warn('Static approved-job fallback unavailable:',snapshotError);}
+   }
    if(cachedEntries.length){
     livePageItems=cachedEntries.slice(0,JOBS_PER_PAGE);
     hasOlderJobsPage=!!window.__fjiStaticJobsBootstrap?.hasOlderJobsPage||cachedEntries.length>JOBS_PER_PAGE;
+    latestJobsCacheAt=Date.now();
     renderPagedJobs(livePageItems);
     const status=document.createElement('span');
     status.setAttribute('role','status');
