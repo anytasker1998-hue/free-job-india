@@ -6,6 +6,12 @@ const homepage = readFileSync(new URL("../index.html", import.meta.url), "utf8")
 const about = readFileSync(new URL("../about.html", import.meta.url), "utf8");
 const locations = readFileSync(new URL("../location-pages.js", import.meta.url), "utf8");
 const workflow = readFileSync(new URL("../.github/workflows/seo-mobile-audit.yml", import.meta.url), "utf8");
+const clarityPages = [
+  "contact.html", "disclaimer.html", "cookies.html", "terms.html", "india/index.html",
+  "admit-card-results.html", "government-jobs-india.html", "job-categories.html",
+  "privacy-policy.html", "jobs/index.html", "about.html", "career-guides.html",
+  "scripts/generate-job-pages.mjs"
+].map(path => [path, readFileSync(new URL(`../${path}`, import.meta.url), "utf8")]);
 
 assert.ok(config.ci.collect.url.length >= 5, "Lighthouse must keep key-page coverage.");
 assert.ok(config.ci.collect.url.every(url => new URL(url).searchParams.get("fji_lighthouse") === "1"),
@@ -18,6 +24,10 @@ assert.match(about, /get\('fji_lighthouse'\) !== '1'[\s\S]*?gtag\('config'/,
   "About-page GA4 must be disabled for synthetic Lighthouse runs.");
 assert.match(locations, /get\('fji_lighthouse'\)!=='1'/,
   "Location-page GA4 must be disabled for synthetic Lighthouse runs.");
+for (const [path, source] of clarityPages) {
+  assert.match(source, /get\("fji_lighthouse"\) !== "1"[\s\S]*?\(function\(c,l,a,r,i,t,y\)/,
+    `Clarity must be disabled for synthetic Lighthouse runs in ${path}.`);
+}
 assert.match(workflow, /deployment_status:/,
   "Lighthouse must listen for GitHub Pages deployment status events.");
 assert.match(workflow, /deployment_status\.state == 'success'[\s\S]*?deployment\.environment == 'github-pages'/,
