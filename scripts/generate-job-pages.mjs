@@ -174,11 +174,6 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P8Q-cbYb5H8uEqXJjip", "2026-12-29"] // Sainik School Kapurthala
 ]);
 const OFFICIAL_JOB_OVERRIDES = new Map([
-  // DHS Tiruvannamalai accepts offline applications; the stored Apply URL is
-  // the official recruitment notice listing, not an online application form.
-  ["-PAFAArmI_wv6K_VIsdr", {
-    applyLinkLabel: "Official Job Notice"
-  }],
   ["-P8-1gyrpvVzrdLbXHov", {
     officialWebsiteUrl: "https://slprb.ap.gov.in/"
   }],
@@ -229,6 +224,8 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // Official DHS Tiruvannamalai NHM recruitment notice, posted on the
   // district administration's Recruitment page on 30 Dec 2026.
   ["-PAFAArmI_wv6K_VIsdr", {
+    // This is an offline application; the destination is the official notice listing.
+    applyLinkLabel: "Official Job Notice",
     officialWebsiteUrl: "https://tiruvannamalai.nic.in/",
     officialJobUrl: "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
     careerPageUrl: "https://tiruvannamalai.nic.in/notice_category/recruitment-en/",
