@@ -2208,7 +2208,7 @@ function showJobDetail(id,j){
  const officialLinkCandidates=[
   [officialWebsiteUrl,lang==='hi'?'आधिकारिक वेबसाइट':'Official Website',lang==='hi'?'भर्ती संस्था की आधिकारिक वेबसाइट':'Recruiting authority official website'],
   [officialCareerUrl,lang==='hi'?'आधिकारिक करियर पेज':'Official Career Page',lang==='hi'?'भर्ती संस्था का आधिकारिक करियर पेज':'Recruiting authority career page'],
-  [officialNoticeUrl,lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
+  [officialNoticeUrl && officialNoticeUrl!==officialCareerUrl ? officialNoticeUrl : '',lang==='hi'?'आधिकारिक नोटिस / अधिसूचना':'Official Notice / Notification',lang==='hi'?'भर्ती की मूल आधिकारिक सूचना':'Original recruitment notice'],
   [officialPdfUrl,lang==='hi'?'आधिकारिक नोटिफिकेशन PDF':'Official Notification PDF',lang==='hi'?'मूल PDF देखें / डाउनलोड करें':'View or download the original PDF']
  ];
  // Keep each manually supplied field visible under its own label, even when
