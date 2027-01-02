@@ -19,3 +19,5 @@ assert.match(generator, /function safeOfficialPdfLink/);
 assert.match(generator, /const notificationPdfUrl = id === .*safeOfficialPdfLink/s);
 assert.ok(generator.includes(String.raw`return /\.pdf$/i.test(pathname)`), "PDF guard must match a literal .pdf file extension.");
 console.log("PASS: Apply, Website, Career Page, Job Notice and PDF labels are distinct.");
+
+assert.ok(generator.includes('const applyLinkLabel = id === "-P9vhYKokO-St7yFjW_o"'), "DMI's PDF destination must not be mislabeled as a generic job notice or Apply link.");
