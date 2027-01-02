@@ -244,6 +244,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   // notificationPdfUrl; suppress it rather than mislabel a webpage as a PDF.
   // BRIC-CDFD Advertisement 06/2026: official notification PDF verified on the institute website.
   ["-PAFZhqdiMzmfqDjvD7E", {
+    applyUrl: "https://cdfd.org.in/APPS/Advt06_2026/",
     notificationPdfUrl: "https://cdfd.org.in/APPS/Advt06_2026/admin_28112026.pdf"
   }],
   ["-PAAZ0fcEK5gqHVQnzDK", {
@@ -549,6 +550,7 @@ Apply online through the official BPSC application portal at https://bpsconline.
   }], // Army Public School Gopalpur
   ["-PA-6GCM_lL_Yt4FsTQP", {
     officialWebsiteUrl: "https://nalcoindia.com/",
+    applyUrl: "https://nalcoindia.com/career/careers/",
     careerPageUrl: "https://nalcoindia.com/career/careers/",
     officialJobUrl: "https://nalcoindia.com/career/careers/",
     notificationPdfUrl: "https://nalcoindia.com/wp-content/uploads/2026/12/Advertisement-No_10260613_Bilingual.pdf"
@@ -558,18 +560,22 @@ Apply online through the official BPSC application portal at https://bpsconline.
   }], // IIT Indore, project hub
   ["-P9vcZUw1GDRObcRrpfm", {
     officialWebsiteUrl: "https://mppsc.mp.gov.in/",
+    applyUrl: "https://mponline.gov.in/",
     careerPageUrl: "https://mppsc.mp.gov.in/",
     officialJobUrl: "https://mppsc.mp.gov.in/",
     notificationPdfUrl: "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Forest_Service_Examination_2027_Dated_24_12_2026.pdf"
   }], // MPPSC State Forest Service Examination 2027 official advertisement
   ["-P9vc4Xo4QZBMAxXx7zL", {
     officialWebsiteUrl: "https://mppsc.mp.gov.in/",
+    applyUrl: "https://mponline.gov.in/",
     careerPageUrl: "https://mppsc.mp.gov.in/",
     officialJobUrl: "https://mppsc.mp.gov.in/",
     notificationPdfUrl: "https://mppsc.mp.gov.in/uploads/advertisement/Advt_State_Service_Exam_2027_Dated_24_12_2026.pdf"
   }], // MPPSC State Service Examination 2027 official advertisement
   ["-P9vhYKokO-St7yFjW_o", {
     officialWebsiteUrl: "https://dmibhopal.mp.gov.in/",
+    applyUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf",
+    applyLinkLabel: "Official Job Notice",
     careerPageUrl: "https://dmibhopal.mp.gov.in/",
     officialJobUrl: "https://dmibhopal.mp.gov.in/",
     notificationPdfUrl: "https://dmibhopal.mp.gov.in/uploads/events/b77c2b6dbf973b31c2c045cb321e6e81.pdf"
