@@ -38,3 +38,9 @@ assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved'
 assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
 assert.ok(html.includes("approvedAt:Date.now(),updatedAt:Date.now()}"), "Approving a job must set the public page update timestamp.");
 console.log("PASS: " + checked + " inline JavaScript blocks parse; official links remain visible; job loading has a static snapshot fallback.");
+
+// A manually saved Firebase value must take precedence over a stale generated override.
+assert.ok(generator.includes("safeOfficialLink(job.officialWebsiteUrl || job.officialWebsite) || safeOfficialLink(overrides.officialWebsiteUrl)"), "Manual Official Website URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialLink(job.officialJobUrl || job.officialCareerPageUrl || job.officialCareerUrl) || safeOfficialLink(overrides.officialJobUrl)"), "Manual Career Page URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialLink(job.careerPageUrl || job.officialJobNoticeUrl || job.officialNoticeUrl) || safeOfficialLink(overrides.careerPageUrl)"), "Manual Job Notice URL must override stale generator data.");
+assert.ok(generator.includes("safeOfficialPdfLink(job.notificationPdfUrl || job.officialNotificationPdfUrl || job.officialPdfUrl) || safeOfficialPdfLink(overrides.notificationPdfUrl)"), "Manual PDF URL must override stale generator data.");
