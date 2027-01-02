@@ -130,7 +130,6 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-PAFAArmI_wv6K_VIsdr", "2027-01-02"], // DHS Tiruvannamalai verified official notification PDF added
   ["-PAAZ0fcEK5gqHVQnzDK", "2027-01-02"], // OICL incorrect PDF destination suppressed; official links corrected
   ["-P9kHhVP_dXSPOWunh2O", "2027-01-02"], // RRC Western Railway location snippet and official links corrected
-  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02T10:35:00Z"], // BOBCAPS JobPosting employment type corrected from the official recruitment details; refresh Indexing API lastmod
   ["-P9boTM0gmjxd64fKZTN", "2026-12-28"], // CRPF Paramedical Staff
   ["-P9knFaLFLgGDZYCJmNy", "2026-12-28"], // JKSSB Warder
   ["-P9km6Tvc8WpS7vRAV0F", "2026-12-28"], // JKSSB Junior Assistant
@@ -163,7 +162,7 @@ const OFFICIAL_LASTMOD_OVERRIDES = new Map([
   ["-P9D3h71A9sz7gFQHu_B", "2026-12-28"], // MHU Karnal: current Advt. 06/2026 PDF
   ["-P9ClB4syKZGFWeU2IGx", "2026-12-28"], // Kachchh Additional Public Prosecutor: exact district PDF
   ["-P8t2VEmkTmFrC9FzDXw", "2026-12-28"], // Narayanpur Gram Rozgar Sahayak: exact district PDF
-  ["-P85vs-N1BrDQ6RS6vkd", "2026-12-28"], // BOBCAPS Business Development Manager: verified careers listing
+  ["-P85vs-N1BrDQ6RS6vkd", "2027-01-02T10:35:00Z"], // BOBCAPS JobPosting employment type corrected; refresh Indexing API lastmod
   ["-P9vYvimPgjz9AKT_Cjd", "2026-12-31"], // SAMEER official website link confirmed
   ["-P9Df2KM4HZO87ufFh_U", "2026-12-29"], // Indian Navy 10+2 B.Tech,
   ["-P9D95J_MnWG0p5gLyxw", "2026-12-29"], // RITES GGM/GM Civil,
