@@ -26,4 +26,7 @@ assert.ok(generator.includes("const distinctCareerPageUrl = careerPageUrl;"), "S
 assert.ok(generator.includes("const distinctNotificationPdfUrl = notificationPdfUrl;"), "Static pages must preserve the manually supplied Official Notification PDF URL.");
 assert.ok(html.includes("Prefer the freshly generated static snapshot") && html.includes("Check the static generated snapshot before the slower live Worker fallback."), "Job loading must fall back to the static snapshot before showing an error.");
 assert.ok(!html.includes("seenOfficialDestinations.has(key)"), "Homepage must not silently hide manually supplied official links that share a destination.");
+assert.ok(html.includes("apply,applyUrl:apply,...officialLinks,status:'approved',updatedAt:Date.now()}"), "Admin edits to approved job links must update sitemap lastmod.");
+assert.ok(html.includes("status:'pending',updatedAt:Date.now()}"), "Admin edits to pending job links must retain a fresh update timestamp.");
+assert.ok(html.includes("approvedAt:Date.now(),updatedAt:Date.now()}"), "Approving a job must set the public page update timestamp.");
 console.log("PASS: " + checked + " inline JavaScript blocks parse; official links remain visible; job loading has a static snapshot fallback.");
